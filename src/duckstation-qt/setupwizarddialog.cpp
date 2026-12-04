@@ -159,7 +159,6 @@ void SetupWizardDialog::confirmCancel()
 void SetupWizardDialog::setupUi()
 {
   m_ui.setupUi(this);
-  QtUtils::FixSpinBoxTextMargins(this);
 
   const QPixmap app_logo = QtHost::GetAppLogo();
   setWindowIcon(app_logo);
@@ -653,7 +652,7 @@ void SetupWizardDialog::updateAchievementsLoginState()
   if (logged_in)
   {
     const u64 login_unix_timestamp =
-      StringUtil::FromChars<u64>(
+      StringUtil::FromCharsExact<u64>(
         Core::GetBaseStringSettingValue(Settings::ACHIEVEMENTS_SECTION_NAME, "LoginTimestamp", "0"))
         .value_or(0);
     const TinyString login_timestamp =

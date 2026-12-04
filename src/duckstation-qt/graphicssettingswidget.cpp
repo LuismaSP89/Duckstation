@@ -60,7 +60,6 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
   SettingsInterface* sif = dialog->getSettingsInterface();
 
   m_ui.setupUi(this);
-  QtUtils::FixSpinBoxTextMargins(this);
   removePlatformSpecificUi();
 
   // Rendering Tab
@@ -285,6 +284,8 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
                                                "EnableTextureCache", false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.preloadTextureReplacements,
                                                Settings::TEXTURE_REPLACEMENTS_SECTION_NAME, "PreloadTextures", false);
+  SettingWidgetBinder::BindWidgetToBoolSetting(
+    sif, m_ui.asyncTextureLoading, Settings::TEXTURE_REPLACEMENTS_SECTION_NAME, "AsyncTextureLoading", true);
 
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.enableTextureReplacements,
                                                Settings::TEXTURE_REPLACEMENTS_SECTION_NAME, "EnableTextureReplacements",
@@ -601,6 +602,9 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
        "experimental, and may cause rendering errors in some games.</strong>"));
   dialog->registerWidgetHelp(m_ui.preloadTextureReplacements, tr("Preload Texture Replacements"), tr("Unchecked"),
                              tr("Loads all replacement texture to RAM, reducing stuttering at runtime."));
+  dialog->registerWidgetHelp(m_ui.asyncTextureLoading, tr("Load Replacements Asynchronously"), tr("Checked"),
+                             tr("Loads replacement textures in the background, reducing stuttering at runtime. The "
+                                "original texture is shown for a few frames until the replacement has loaded."));
 
   dialog->registerWidgetHelp(m_ui.enableTextureReplacements, tr("Enable Texture Replacements"), tr("Unchecked"),
                              tr("Enables loading of replacement textures. Not compatible with all games."));
@@ -1321,6 +1325,9 @@ void GraphicsSettingsWidget::onEnableAnyTextureReplacementsChanged()
       m_dialog->getEffectiveBoolValue(Settings::TEXTURE_REPLACEMENTS_SECTION_NAME, "EnableTextureReplacements",
                                       false)));
   m_ui.preloadTextureReplacements->setEnabled(any_replacements_enabled);
+  m_ui.asyncTextureLoading->setEnabled(
+    m_dialog->getEffectiveBoolValue(Settings::GPU_SECTION_NAME, "EnableTextureCache", false) &&
+    m_dialog->getEffectiveBoolValue(Settings::TEXTURE_REPLACEMENTS_SECTION_NAME, "EnableTextureReplacements", false));
 }
 
 void GraphicsSettingsWidget::onGPUThreadChanged()
@@ -1334,7 +1341,6 @@ TextureReplacementSettingsDialog::TextureReplacementSettingsDialog(SettingsWindo
   : QDialog(parent)
 {
   m_ui.setupUi(this);
-  QtUtils::FixSpinBoxTextMargins(this);
   m_ui.icon->setPixmap(QIcon(u":/icons/monochrome/svg/image-fill.svg"_s).pixmap(32));
 
   constexpr Settings::TextureReplacementSettings::Configuration default_replacement_config;

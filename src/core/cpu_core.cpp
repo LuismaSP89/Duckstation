@@ -28,6 +28,7 @@
 #include "fmt/format.h"
 
 #include <cstdio>
+#include <utility>
 
 LOG_CHANNEL(CPU);
 
@@ -1956,7 +1957,7 @@ restart_instruction:
               if constexpr (pgxp_mode == PGXPMode::CPU)
               {
                 if (inst.r.rt != Reg::zero) [[likely]]
-                  PGXP::CPU_MFC0(inst, *value);
+                  PGXP::CPU_MFC0(inst);
               }
             }
             else
@@ -3094,7 +3095,7 @@ bool CPU::RecompilerThunks::InterpretInstructionPGXP()
 
 void CPU::UpdateMemoryPointers()
 {
-  g_state.memory_handlers = Bus::GetMemoryHandlers(g_state.cop0_regs.sr.Isc, g_state.cop0_regs.sr.Swc);
+  g_state.memory_handlers = Bus::GetMemoryHandlers(g_state.cop0_regs.sr.Isc);
   g_state.fastmem_base = Bus::GetFastmemBase(g_state.cop0_regs.sr.Isc);
 }
 

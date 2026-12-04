@@ -34,6 +34,7 @@ class Controller;
 
 class GPUTexture;
 class INISettingsInterface;
+class SettingsAccessor;
 class MediaCapture;
 enum class MediaCaptureBackend : u8;
 enum class MediaCaptureMode : u8;
@@ -250,9 +251,35 @@ ALWAYS_INLINE_RELEASE TickCount UnscaleTicksToOverclock(TickCount ticks, TickCou
   return t;
 }
 
+/// Scales base clock ticks for overclocking, saturating at the largest TickCount. Event delays are 32-bit CPU ticks,
+/// so at high overclocks, multi-second delays such as CD-ROM spin-ups or the memory card save delay no longer fit.
+/// Saturating only shortens those delays, and only near the overclock limit, which games don't notice.
+ALWAYS_INLINE_RELEASE TickCount ScaleAndClampTicksToOverclock(TickCount ticks)
+{
+  if (!g_settings.cpu_overclock_active)
+    return ticks;
+
+  return static_cast<TickCount>(
+    std::min<u64>(((static_cast<u64>(static_cast<u32>(ticks)) * g_settings.cpu_overclock_numerator) +
+                   (g_settings.cpu_overclock_denominator - 1)) /
+                    g_settings.cpu_overclock_denominator,
+                  static_cast<u64>(std::numeric_limits<TickCount>::max())));
+}
+
+/// Converts CPU ticks back to base clock ticks, rounding up so that rescaling never undershoots.
+ALWAYS_INLINE_RELEASE TickCount UnscaleTicksToOverclock(TickCount ticks)
+{
+  if (!g_settings.cpu_overclock_active)
+    return ticks;
+
+  return static_cast<TickCount>(((static_cast<u64>(static_cast<u32>(ticks)) * g_settings.cpu_overclock_denominator) +
+                                 (g_settings.cpu_overclock_numerator - 1)) /
+                                g_settings.cpu_overclock_numerator);
+}
+
 TickCount GetTicksPerSecond();
-TickCount GetMaxSliceTicks();
-void UpdateOverclock();
+/// Updates everything that depends on the CPU clock speed, after g_settings changed it from the given ratio.
+void UpdateOverclock(u32 old_numerator, u32 old_denominator, bool old_active);
 
 GlobalTicks GetGlobalTickCounter();
 u32 GetFrameNumber();
@@ -291,13 +318,15 @@ bool PopulateGameListEntryFromCurrentGame(GameList::Entry* entry, Error* error);
 
 void FormatLatencyStats(SmallStringBase& str);
 
-void SetDefaultSettings(SettingsInterface& si, bool ignore_user_prefs);
+/// Visits settings which are not stored in Settings, for restoring defaults and copying to game settings.
+void SerializeSettings(SettingsAccessor& intf);
 
 /// Reloads settings, and applies any changes present.
 void ApplySettings(bool display_osd_messages);
 
 /// Reloads settings if the given path matches any of the currently active layers.
-void ReloadSettingsForPath(std::string_view path);
+/// If reload_post_processing is set and the path is the running game's settings, post-processing is reloaded too.
+void ReloadSettingsForPath(std::string_view path, bool reload_post_processing = false);
 
 /// Updates the variables in the EmuFolders namespace, reloading subsystems if needed.
 void UpdateFolderPaths();

@@ -1770,8 +1770,8 @@ bool GameList::ParsePlayedTimeLine(char* line, std::string_view& serial, PlayedT
   const std::string_view last_played_time_tok(StringUtil::StripWhitespace(std::string_view(
     line + PLAYED_TIME_SERIAL_LENGTH + 1 + PLAYED_TIME_TOTAL_TIME_LENGTH + 1, PLAYED_TIME_LAST_TIME_LENGTH)));
 
-  const std::optional<u64> total_played_time(StringUtil::FromChars<u64>(total_played_time_tok));
-  const std::optional<u64> last_played_time(StringUtil::FromChars<u64>(last_played_time_tok));
+  const std::optional<u64> total_played_time(StringUtil::FromCharsExact<u64>(total_played_time_tok));
+  const std::optional<u64> last_played_time(StringUtil::FromCharsExact<u64>(last_played_time_tok));
   if (serial_tok.empty() || !last_played_time.has_value() || !total_played_time.has_value())
   {
     WARNING_LOG("Malformed line: '{}'", line);
@@ -1949,7 +1949,7 @@ void GameList::ClearPlayedTimeForEntry(const GameList::Entry* entry)
     {
       if (!member->serial.empty())
       {
-        if (std::find(serials.begin(), serials.end(), member->serial) == serials.end())
+        if (std::ranges::find(serials, member->serial) == serials.end())
           serials.emplace_back(member->serial);
       }
     }
@@ -1967,7 +1967,7 @@ void GameList::ClearPlayedTimeForEntry(const GameList::Entry* entry)
 
   for (GameList::Entry& list_entry : s_state.entries)
   {
-    if (std::find(serials.begin(), serials.end(), list_entry.serial) == serials.end())
+    if (std::ranges::find(serials, list_entry.serial) == serials.end())
       continue;
 
     list_entry.last_played_time = 0;

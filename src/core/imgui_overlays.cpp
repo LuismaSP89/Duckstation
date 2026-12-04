@@ -124,28 +124,18 @@ static InputOverlayState s_input_overlay_state = {};
 
 } // namespace ImGuiManager
 
-u8 ImGuiManager::LoadDebugWindowVisibility(const SettingsInterface& si)
-{
-  u8 visible = 0;
-
-  for (size_t i = 0; i < NUM_DEBUG_WINDOWS; i++)
-  {
-    const DebugWindowInfo& info = s_debug_window_info[i];
-    if (si.GetBoolValue(Settings::DEBUG_WINDOWS_SECTION_NAME, info.name, false))
-      visible |= (1u << i);
-  }
-
-  return visible;
-}
-
-void ImGuiManager::SaveDebugWindowVisibility(SettingsInterface& si, u8 debug_window_visibility)
+u8 ImGuiManager::SerializeDebugWindowVisibility(SettingsAccessor& intf, u8 debug_window_visibility)
 {
   for (size_t i = 0; i < NUM_DEBUG_WINDOWS; i++)
   {
     const DebugWindowInfo& info = s_debug_window_info[i];
-    const bool enabled = ((debug_window_visibility & (1u << i)) != 0);
-    si.SetBoolValue(Settings::DEBUG_WINDOWS_SECTION_NAME, info.name, enabled);
+    const u8 bit = static_cast<u8>(1u << i);
+    const bool enabled = intf.Bool((debug_window_visibility & bit) != 0, Settings::DEBUG_WINDOWS_SECTION_NAME,
+                                   info.name, false, SettingFlags::NoCopy);
+    debug_window_visibility = enabled ? (debug_window_visibility | bit) : (debug_window_visibility & ~bit);
   }
+
+  return debug_window_visibility;
 }
 
 bool ImGuiManager::IsCDROMDebugWindowVisible(u8 debug_window_visibility)
@@ -1022,6 +1012,10 @@ void SaveStateSelectorUI::Open(float open_time /* = DEFAULT_OPEN_TIME */)
                             TRANSLATE_STR("SaveStateSelectorUI", "No save state slots available."));
     CloseImmediately();
   }
+  else
+  {
+    VideoThread::SetRunIdleReason(VideoThread::RunIdleReason::SaveStateSelectorActive, true);
+  }
 }
 
 void SaveStateSelectorUI::Close()
@@ -1046,6 +1040,7 @@ void SaveStateSelectorUI::CloseImmediately()
   s_state.save_legend = {};
   s_state.prev_legend = {};
   s_state.next_legend = {};
+  VideoThread::SetRunIdleReason(VideoThread::RunIdleReason::SaveStateSelectorActive, false);
 }
 
 void SaveStateSelectorUI::RefreshList()
@@ -1530,12 +1525,10 @@ void SaveStateSelectorUI::Draw()
                               row_min + ImVec2(row_padding, row_padding) + thumb_size);
         draw_thumbnail(list_dl, entry, thumb_bb, LayoutScale(6.0f), true, 1.0f);
 
-        const bool selected = (i == selected_index);
         const ImVec2 text_min(thumb_bb.Max.x + row_padding * 1.5f, row_min.y + (row_height - text_height) * 0.5f);
         const ImVec2 text_max(row_min.x + row_width - row_padding, row_min.y + row_height);
         RenderShadowedTextClipped(list_dl, font, UIStyle.MediumFontSize, UIStyle.BoldFontWeight, text_min, text_max,
-                                  selected ? ImGui::GetColorU32(UIStyle.PrimaryTextColor) : text_color,
-                                  slot_title(entry));
+                                  text_color, slot_title(entry));
         RenderShadowedTextClipped(list_dl, font, UIStyle.MediumSmallFontSize, UIStyle.NormalFontWeight,
                                   ImVec2(text_min.x, text_min.y + UIStyle.MediumFontSize + spacing), text_max,
                                   muted_color, entry.summary);

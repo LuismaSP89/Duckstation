@@ -16,8 +16,8 @@
 
 static constexpr const char* DEFAULT_CROSSHAIR_PATH = "images" FS_OSPATH_SEPARATOR_STR "crosshair.png";
 
-LightgunController::LightgunController(u32 index, const std::array<u8, 4>& button_indices)
-  : Controller(index), m_button_indices(button_indices)
+LightgunController::LightgunController(u32 index, ControllerType type, const std::array<u8, 4>& button_indices)
+  : Controller(index, type), m_button_indices(button_indices)
 {
 }
 
@@ -80,7 +80,7 @@ void LightgunController::SetBindState(u32 index, float value)
 
 u32 LightgunController::GetButtonStateBits() const
 {
-  return m_button_state;
+  return m_button_state ^ 0xFFFF;
 }
 
 LightgunController::Position LightgunController::GetPosition() const
@@ -135,7 +135,7 @@ void LightgunController::LoadSettings(const SettingsInterface& si, const char* s
   if (std::string cursor_color_str = si.GetStringValue(section, "CrosshairColor", ""); !cursor_color_str.empty())
   {
     // Strip the leading hash, if it's a CSS style colour.
-    const std::optional<u32> cursor_color_opt(StringUtil::FromChars<u32>(
+    const std::optional<u32> cursor_color_opt(StringUtil::FromCharsExact<u32>(
       cursor_color_str[0] == '#' ? std::string_view(cursor_color_str).substr(1) : std::string_view(cursor_color_str),
       16));
     if (cursor_color_opt.has_value())

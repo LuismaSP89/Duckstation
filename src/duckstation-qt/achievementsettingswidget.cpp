@@ -28,7 +28,6 @@ AchievementSettingsWidget::AchievementSettingsWidget(SettingsWindow* dialog, QWi
   SettingsInterface* sif = dialog->getSettingsInterface();
 
   m_ui.setupUi(this);
-  QtUtils::FixSpinBoxTextMargins(this);
   setupAdditionalUi();
 
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.enable, Settings::ACHIEVEMENTS_SECTION_NAME, "Enabled", false);
@@ -309,7 +308,7 @@ void AchievementSettingsWidget::updateLoginState()
   if (logged_in)
   {
     const u64 login_unix_timestamp =
-      StringUtil::FromChars<u64>(
+      StringUtil::FromCharsExact<u64>(
         Core::GetBaseStringSettingValue(Settings::ACHIEVEMENTS_SECTION_NAME, "LoginTimestamp", "0"))
         .value_or(0);
     const TinyString login_timestamp =

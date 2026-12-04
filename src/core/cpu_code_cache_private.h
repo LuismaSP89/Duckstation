@@ -93,6 +93,14 @@ enum class BlockFlags : u8
 };
 IMPLEMENT_ENUM_CLASS_BITWISE_OPERATORS(BlockFlags);
 
+enum class FastmemFaultFlags : u8
+{
+  None = 0,
+  Scratchpad = (1 << 0),
+  Other = (1 << 1),
+};
+IMPLEMENT_ENUM_CLASS_BITWISE_OPERATORS(FastmemFaultFlags);
+
 enum class PageProtectionMode : u8
 {
   WriteProtected,
@@ -246,7 +254,7 @@ void AddLoadStoreInfo(void* code_address, u32 code_size, u32 guest_pc, const voi
 void AddLoadStoreInfo(void* code_address, u32 code_size, u32 guest_pc, u32 guest_block, TickCount cycles,
                       u32 gpr_bitmask, u8 address_register, u8 data_register, MemoryAccessSize size, bool is_signed,
                       bool is_load);
-bool HasPreviouslyFaultedOnPC(u32 guest_pc);
+FastmemFaultFlags GetFastmemFaultFlags(u32 guest_pc);
 
 u32 EmitASMFunctions(void* code, u32 code_size);
 u32 EmitJump(void* code, const void* dst, bool flush_icache);
@@ -266,9 +274,14 @@ struct RecompilerFunctions
   const void* block_dispatcher;
   const void* interpret_block;
   const void* discard_and_recompile_block;
+  const void* flush_load_delay;
 };
 
 extern RecompilerFunctions g_recompiler_functions;
+
+// Enable profiling of JIT blocks. With ProfileWithPerfJitDump in perf_scope.cpp, guest instructions are written to
+// jit-<pid>.mips and mapped to host code, so that perf annotate can interleave them with the host disassembly.
+// #define ENABLE_RECOMPILER_PROFILING 1
 
 #ifdef ENABLE_RECOMPILER_PROFILING
 

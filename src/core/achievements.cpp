@@ -2448,9 +2448,8 @@ static TinyString GetLoginEncryptionMachineKey()
     ret = std::string_view(machine_id.value());
 #elifdef __APPLE__
   // use gethostuuid(2) on macOS
-  const struct timespec ts{};
-  uuid_t uuid{};
-  if (gethostuuid(uuid, &ts) == 0)
+  const struct timespec ts = {};
+  if (uuid_t uuid = {}; gethostuuid(uuid, &ts) == 0)
     ret.append_hex(uuid, sizeof(uuid), false);
 #endif
 
@@ -2916,7 +2915,7 @@ bool Achievements::CreateGameDatabaseFromSeedDatabase(Error* error)
   std::string badge_name, badge_url;
   for (const ryml::ConstNodeRef& current : root.cchildren())
   {
-    const std::optional<u32> game_id = StringUtil::FromChars<u32>(to_stringview(current.key()));
+    const std::optional<u32> game_id = StringUtil::FromCharsExact<u32>(to_stringview(current.key()));
     std::string_view title;
     u32 num_achievements, num_leaderboards, num_points;
     if (!game_id.has_value() || !GetStringFromObject(current, "title", &title) ||
@@ -3138,7 +3137,7 @@ void Achievements::FetchGameListIfOutdated()
     return;
 
   std::optional<s64> last_updated =
-    StringUtil::FromChars<s64>(GetAchievementsDatabaseMetadata(GAME_LIST_LAST_UPDATED_METADATA_KEY));
+    StringUtil::FromCharsExact<s64>(GetAchievementsDatabaseMetadata(GAME_LIST_LAST_UPDATED_METADATA_KEY));
   const s64 current_time = static_cast<s64>(std::time(nullptr));
   const s64 max_age = current_time - GAME_LIST_MAX_AGE_SECONDS;
   if (last_updated.value_or(0) < max_age)

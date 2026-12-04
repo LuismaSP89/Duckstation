@@ -14,7 +14,7 @@ NEVER_INLINE bool SettingsInterface::FindIntValue(const char* section, const cha
   if (!LookupValue(section, key, &str_value))
     return false;
 
-  const std::optional<s32> parsed = StringUtil::FromChars<s32>(str_value, 10);
+  const std::optional<s32> parsed = StringUtil::FromCharsExact<s32>(str_value, 10);
   if (!parsed.has_value())
     return false;
 
@@ -28,7 +28,7 @@ NEVER_INLINE bool SettingsInterface::FindUIntValue(const char* section, const ch
   if (!LookupValue(section, key, &str_value))
     return false;
 
-  const std::optional<u32> parsed = StringUtil::FromChars<u32>(str_value, 10);
+  const std::optional<u32> parsed = StringUtil::FromCharsExact<u32>(str_value, 10);
   if (!parsed.has_value())
     return false;
 
@@ -42,7 +42,7 @@ NEVER_INLINE bool SettingsInterface::FindFloatValue(const char* section, const c
   if (!LookupValue(section, key, &str_value))
     return false;
 
-  const std::optional<float> parsed = StringUtil::FromChars<float>(str_value);
+  const std::optional<float> parsed = StringUtil::FromCharsExact<float>(str_value);
   if (!parsed.has_value())
     return false;
 
@@ -56,7 +56,7 @@ NEVER_INLINE bool SettingsInterface::FindDoubleValue(const char* section, const 
   if (!LookupValue(section, key, &str_value))
     return false;
 
-  const std::optional<double> parsed = StringUtil::FromChars<double>(str_value);
+  const std::optional<double> parsed = StringUtil::FromCharsExact<double>(str_value);
   if (!parsed.has_value())
     return false;
 
@@ -224,24 +224,6 @@ SettingsInterface::GetOptionalTinyStringValue(const char* section, const char* k
            std::optional<TinyString>(ret) :
            (default_value.has_value() ? std::optional<TinyString>(default_value.value()) : std::optional<TinyString>());
 }
-
-template<typename T>
-  requires std::is_integral_v<T>
-T SettingsInterface::GetSaturatedIntValue(const char* section, const char* key, T default_value /*= 0*/) const
-{
-  s32 value;
-  if (!FindIntValue(section, key, &value))
-    return default_value;
-  if (value < static_cast<s32>(std::numeric_limits<T>::min()))
-    return std::numeric_limits<T>::min();
-  if (value > static_cast<s32>(std::numeric_limits<T>::max()))
-    return std::numeric_limits<T>::max();
-  return static_cast<T>(value);
-}
-
-template u8 SettingsInterface::GetSaturatedIntValue(const char* section, const char* key, u8 default_value) const;
-template s16 SettingsInterface::GetSaturatedIntValue(const char* section, const char* key, s16 default_value) const;
-template u16 SettingsInterface::GetSaturatedIntValue(const char* section, const char* key, u16 default_value) const;
 
 void SettingsInterface::SetIntValue(const char* section, const char* key, s32 value)
 {

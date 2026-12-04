@@ -853,7 +853,7 @@ std::optional<InputBindingKey> InputManager::ParseHostKeyboardKey(std::string_vi
 std::optional<InputBindingKey> InputManager::ParsePointerKey(std::string_view source, std::string_view sub_binding)
 {
   // Threading: No shared state access.
-  const std::optional<s32> pointer_index = StringUtil::FromChars<s32>(source.substr(8));
+  const std::optional<s32> pointer_index = StringUtil::FromCharsExact<s32>(source.substr(8));
   if (!pointer_index.has_value() || pointer_index.value() < 0)
     return std::nullopt;
 
@@ -863,7 +863,7 @@ std::optional<InputBindingKey> InputManager::ParsePointerKey(std::string_view so
 
   if (sub_binding.starts_with("Button"))
   {
-    const std::optional<s32> button_number = StringUtil::FromChars<s32>(sub_binding.substr(6));
+    const std::optional<s32> button_number = StringUtil::FromCharsExact<s32>(sub_binding.substr(6));
     if (!button_number.has_value() || button_number.value() < 0)
       return std::nullopt;
 
@@ -910,7 +910,7 @@ std::optional<u32> InputManager::GetIndexFromPointerBinding(std::string_view sou
   if (!source.starts_with("Pointer-"))
     return std::nullopt;
 
-  const std::optional<s32> pointer_index = StringUtil::FromChars<s32>(source.substr(8));
+  const std::optional<s32> pointer_index = StringUtil::FromCharsExact<s32>(source.substr(8));
   if (!pointer_index.has_value() || pointer_index.value() < 0)
     return std::nullopt;
 
@@ -1025,10 +1025,18 @@ void InputManager::AddPadBindings(const SettingsInterface& si, const std::string
             vib_binding.last_update_time = 0;
 
             // If we're reloading bindings due to e.g. device connection, sync the vibration state.
-            if (Controller* controller = System::GetController(pad_index))
+            // When the controller type changes, the bindings are reloaded before the old controller is replaced, so
+            // the bind index would read an unrelated input of the old type and could start vibrating. The new
+            // controller's motors start off, so leave it at zero.
+            if (Controller* controller = System::GetController(pad_index);
+                controller && controller->GetType() == cinfo.type)
+            {
               vib_binding.last_intensity = controller->GetBindState(bi.bind_index);
+            }
             else
+            {
               vib_binding.last_intensity = 0.0f;
+            }
 
             s_state.pad_vibration_array.push_back(vib_binding);
           }
@@ -1049,10 +1057,18 @@ void InputManager::AddPadBindings(const SettingsInterface& si, const std::string
             led_binding.pad_index = pad_index;
 
             // If we're reloading bindings due to e.g. device connection, sync the LED state.
-            if (Controller* controller = System::GetController(pad_index))
+            // When the controller type changes, the bindings are reloaded before the old controller is replaced, so
+            // the bind index would read an unrelated input of the old type. The new controller starts in digital mode,
+            // and sets the LED if it switches to analog mode on reset.
+            if (Controller* controller = System::GetController(pad_index);
+                controller && controller->GetType() == cinfo.type)
+            {
               led_binding.last_intensity = controller->GetBindState(bi.bind_index);
+            }
             else
+            {
               led_binding.last_intensity = 0.0f;
+            }
 
             // Need to pass it through unconditionally, otherwise if the LED was on it'll stay on.
             led_binding.source->UpdateLEDState(led_binding.binding, led_binding.last_intensity);
@@ -1671,6 +1687,11 @@ void InputManager::OnApplicationBackgroundStateChanged(bool in_background)
   UpdateInputIgnoreState();
 }
 
+bool InputManager::IsApplicationInBackground()
+{
+  return s_state.application_in_background;
+}
+
 void InputManager::UpdateInputIgnoreState()
 {
   // Threading: Called on core thread.
@@ -1698,11 +1719,6 @@ void InputManager::SetDefaultSourceConfig(SettingsInterface& si)
 {
   // Threading: No shared state access.
   si.ClearSection(SOURCES_CONFIG_SECTION);
-  si.SetBoolValue(SOURCES_CONFIG_SECTION, "SDL", true);
-  si.SetBoolValue(SOURCES_CONFIG_SECTION, "SDLControllerEnhancedMode", false);
-  si.SetBoolValue(SOURCES_CONFIG_SECTION, "SDLPS5PlayerLED", false);
-  si.SetBoolValue(SOURCES_CONFIG_SECTION, "XInput", false);
-  si.SetBoolValue(SOURCES_CONFIG_SECTION, "RawInput", false);
 }
 
 void InputManager::ClearPortBindings(SettingsInterface& si, u32 port)
@@ -1737,7 +1753,7 @@ void InputManager::CopyConfiguration(SettingsInterface* dest_si, const SettingsI
     }
 
     // I hate this, but there isn't a better location for it...
-    if (dest_si->GetBoolValue(SOURCES_CONFIG_SECTION, "SDL"))
+    if (dest_si->GetBoolValue(SOURCES_CONFIG_SECTION, "SDL", GetInputSourceDefaultEnabled(InputSourceType::SDL)))
       InputSource::CopySDLSourceSettings(dest_si, src_si);
   }
 
@@ -1759,7 +1775,7 @@ void InputManager::CopyConfiguration(SettingsInterface* dest_si, const SettingsI
     const TinyString type = src_si.GetTinyStringValue(
       section.c_str(), "Type", Controller::GetControllerInfo(Settings::GetDefaultControllerType(port)).name);
     if (copy_pad_config)
-      dest_si->SetStringValue(section.c_str(), "Type", type.c_str());
+      dest_si->CopyStringValue(src_si, section.c_str(), "Type");
 
     const Controller::ControllerInfo* info = Controller::GetControllerInfo(type);
     if (!info)

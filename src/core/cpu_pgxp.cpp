@@ -1001,7 +1001,16 @@ void CPU::PGXP::CPU_LHU(Instruction instr, u32 addr, u32 rtVal)
 void CPU::PGXP::CPU_SB(Instruction instr, u32 addr, u32 rtVal)
 {
   LOG_VALUES_STORE(instr.r.rt.GetValue(), rtVal, addr);
-  WriteMem(addr, INVALID_VALUE);
+  PGXPValue* const dest = GetPtr(addr);
+  if (!dest)
+    return;
+
+  // Only invalidate the half which was written, the other half can still hold a precise coordinate.
+  const u32 shift = (addr & 3) * 8;
+  dest->value = (dest->value & ~(0xFFu << shift)) | ((rtVal & 0xFFu) << shift);
+  dest->flags &= (addr & 2) ? ~(VALID_Y | VALID_HIGHZ) : ~(VALID_X | VALID_LOWZ);
+  if (!(dest->flags & (VALID_LOWZ | VALID_HIGHZ)))
+    dest->flags &= ~VALID_Z;
 }
 
 void CPU::PGXP::CPU_SH(Instruction instr, u32 addr, u32 rtVal)
@@ -1453,13 +1462,14 @@ void CPU::PGXP::CPU_ADD(Instruction instr, u32 rsVal, u32 rtVal)
   // Rd may be the same as Rs or Rt, so build the result separately to avoid clobbering the source.
   PGXPValue prdVal;
 
-  // When both are natively zero, prefer the one that may have fractions.
-  if (rtVal == 0 && !IsExactZero(prsVal, rsVal))
+  // Only copy the other side when the zero has no fraction to add, e.g. a delta between two precise positions in the
+  // same pixel. When both are natively zero, prefer the one that may have fractions.
+  if (rtVal == 0 && !IsExactZero(prsVal, rsVal) && (!(prtVal.flags & VALID_X) || prtVal.x == 0.0f))
   {
     prdVal = prsVal;
     CopyZIfMissing(prdVal, prtVal);
   }
-  else if (rsVal == 0)
+  else if (rsVal == 0 && (!(prsVal.flags & VALID_X) || prsVal.x == 0.0f))
   {
     prdVal = prtVal;
     CopyZIfMissing(prdVal, prsVal);
@@ -1504,7 +1514,8 @@ void CPU::PGXP::CPU_SUB(Instruction instr, u32 rsVal, u32 rtVal)
   // Rd may be the same as Rs or Rt, so build the result separately to avoid clobbering the source.
   PGXPValue prdVal;
 
-  if (rtVal == 0)
+  // Only copy rs when the zero has no fraction to subtract, as in ADD.
+  if (rtVal == 0 && (!(prtVal.flags & VALID_X) || prtVal.x == 0.0f))
   {
     prdVal = prsVal;
     CopyZIfMissing(prdVal, prtVal);
@@ -2117,9 +2128,14 @@ void CPU::PGXP::CPU_SRAV(Instruction instr, u32 rsVal, u32 rtVal)
   CPU_SRx(instr, rtVal, sh, true, true);
 }
 
-void CPU::PGXP::CPU_MFC0(Instruction instr, u32 rdVal)
+void CPU::PGXP::CPU_MFC0(Instruction instr)
 {
   const u32 idx = static_cast<u8>(instr.r.rd.GetValue());
+  const u32* rdValPtr = GetCop0RegPtr(static_cast<Cop0Reg>(idx));
+  if (!rdValPtr) [[unlikely]]
+    return;
+
+  const u32 rdVal = *rdValPtr;
   LOG_VALUES_1(TinyString::from_format("cop0_{}", idx).c_str(), rdVal, &g_state.pgxp_cop0[idx]);
 
   // CPU[Rt] = CP0[Rd]
