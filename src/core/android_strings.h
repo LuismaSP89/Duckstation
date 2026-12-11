@@ -78,6 +78,8 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Output Volume", "settings_output_volume");
 TRANSLATE_DISAMBIG_NOOP("Android", "Controls the volume of the audio played on the host.", "settings_summary_output_volume");
 TRANSLATE_DISAMBIG_NOOP("Android", "Fast Forward Volume", "settings_fast_forward_volume");
 TRANSLATE_DISAMBIG_NOOP("Android", "Controls the volume of the audio played on the host when fast forwarding.", "settings_summary_fast_forward_volume");
+TRANSLATE_DISAMBIG_NOOP("Android", "CD Audio Volume", "settings_cd_audio_volume");
+TRANSLATE_DISAMBIG_NOOP("Android", "Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game's audio.", "settings_summary_cd_audio_volume");
 TRANSLATE_DISAMBIG_NOOP("Android", "Menu Volume", "settings_menu_volume");
 TRANSLATE_DISAMBIG_NOOP("Android", "Controls the volume of sound effects played by the Big Picture UI and achievement notifications.", "settings_summary_menu_volume");
 TRANSLATE_DISAMBIG_NOOP("Android", "Mute All Sound", "settings_output_muted");
@@ -133,7 +135,7 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Shows information about input and audio late
 TRANSLATE_DISAMBIG_NOOP("Android", "Show Status Indicators", "settings_show_status_indicators");
 TRANSLATE_DISAMBIG_NOOP("Android", "Shows indicators when running outside normal parameters (e.g. fast forward).", "settings_summary_show_status_indicators");
 TRANSLATE_DISAMBIG_NOOP("Android", "Show Frame Times", "settings_show_frame_times");
-TRANSLATE_DISAMBIG_NOOP("Android", "Shows a visual history of frame times in the upper-left corner of the display.", "settings_summary_show_frame_times");
+TRANSLATE_DISAMBIG_NOOP("Android", "Shows a visual history of frame times in the top-right corner of the display.", "settings_summary_show_frame_times");
 TRANSLATE_DISAMBIG_NOOP("Android", "Show Frame Number", "settings_show_frame_number");
 TRANSLATE_DISAMBIG_NOOP("Android", "Shows the number of the current frame in the top-right corner of the display.", "settings_summary_show_frame_number");
 TRANSLATE_DISAMBIG_NOOP("Android", "Please wait…", "android_progress_callback_please_wait");
@@ -193,6 +195,7 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Are you sure you want to delete %s? This can
 TRANSLATE_DISAMBIG_NOOP("Android", "Global Settings", "settings_category_global");
 TRANSLATE_DISAMBIG_NOOP("Android", "Latency Control", "settings_category_latency_control");
 TRANSLATE_DISAMBIG_NOOP("Android", "Configuration", "settings_category_audio_configuration");
+TRANSLATE_DISAMBIG_NOOP("Android", "Surround Decoding", "settings_category_audio_surround");
 TRANSLATE_DISAMBIG_NOOP("Android", "Volume Control", "settings_category_audio_volume");
 TRANSLATE_DISAMBIG_NOOP("Android", "Console Settings", "settings_category_console");
 TRANSLATE_DISAMBIG_NOOP("Android", "Logging Settings", "settings_category_logging");
@@ -299,19 +302,19 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Login", "achievement_settings_login_button")
 TRANSLATE_DISAMBIG_NOOP("Android", "Cancel", "achievement_settings_login_cancel_button");
 TRANSLATE_DISAMBIG_NOOP("Android", "Login failed: %s", "achievement_settings_login_failed");
 //: Android plural quantities: one="%1$d point"; other="%1$d points"
-QT_TRANSLATE_N_NOOP3("Android", "%1$d points", "achievement_points_format_string");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%1$d points", "achievement_points_format_string");
 //: Android plural quantities: one="You have unlocked %1$d of %2$d achievement, earning %3$d of %4$d possible points."; other="You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points."
-QT_TRANSLATE_N_NOOP3("Android", "You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.", "achievement_summary_format_string");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.", "achievement_summary_format_string");
 //: Android plural quantities: one="You have unlocked all achievements and earned %1$d point!"; other="You have unlocked all achievements and earned %1$d points!"
-QT_TRANSLATE_N_NOOP3("Android", "You have unlocked all achievements and earned %1$d points!", "achievement_summary_all_unlocked_format_string");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "You have unlocked all achievements and earned %1$d points!", "achievement_summary_all_unlocked_format_string");
 //: Android plural quantities: one="You have unlocked %1$d of %2$d achievement in this subset, earning %3$d of %4$d possible points."; other="You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points."
-QT_TRANSLATE_N_NOOP3("Android", "You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.", "achievement_subset_summary_format_string");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.", "achievement_subset_summary_format_string");
 //: Android plural quantities: one="You have unlocked all achievements in this subset and earned %1$d point!"; other="You have unlocked all achievements in this subset and earned %1$d points!"
-QT_TRANSLATE_N_NOOP3("Android", "You have unlocked all achievements in this subset and earned %1$d points!", "achievement_subset_all_unlocked_format_string");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "You have unlocked all achievements in this subset and earned %1$d points!", "achievement_subset_all_unlocked_format_string");
 //: Android plural quantities: one="You have unlocked %1$d of %2$d unpromoted achievement, earning %3$d of %4$d possible points."; other="You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points."
-QT_TRANSLATE_N_NOOP3("Android", "You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.", "achievement_unpromoted_summary_format_string");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.", "achievement_unpromoted_summary_format_string");
 //: Android plural quantities: one="%1$d achievement is not supported by DuckStation and cannot be unlocked."; other="%1$d achievements are not supported by DuckStation and cannot be unlocked."
-QT_TRANSLATE_N_NOOP3("Android", "%1$d achievements are not supported by DuckStation and cannot be unlocked.", "achievement_unsupported_count_format_string");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%1$d achievements are not supported by DuckStation and cannot be unlocked.", "achievement_unsupported_count_format_string");
 TRANSLATE_DISAMBIG_NOOP("Android", "Game was beaten on %1$s, and completed on %2$s.", "achievement_game_beaten_completed_format_string");
 TRANSLATE_DISAMBIG_NOOP("Android", "Subset was beaten on %1$s, and completed on %2$s.", "achievement_subset_beaten_completed_format_string");
 TRANSLATE_DISAMBIG_NOOP("Android", "Game was beaten on %1$s.", "achievement_game_beaten_format_string");
@@ -336,9 +339,9 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Pinned to OSD", "achievement_pinned_to_osd_i
 TRANSLATE_DISAMBIG_NOOP("Android", "%1$s pinned to OSD.", "achievement_pinned_to_osd");
 TRANSLATE_DISAMBIG_NOOP("Android", "%1$s unpinned from OSD.", "achievement_unpinned_from_osd");
 //: Android plural quantities: one="This game has %d leaderboard."; other="This game has %d leaderboards."
-QT_TRANSLATE_N_NOOP3("Android", "This game has %d leaderboards.", "leaderboard_summary_format_string");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "This game has %d leaderboards.", "leaderboard_summary_format_string");
 //: Android plural quantities: one="This game has %d leaderboard. Submission requires hardcore mode."; other="This game has %d leaderboards. Submission requires hardcore mode."
-QT_TRANSLATE_N_NOOP3("Android", "This game has %d leaderboards. Submission requires hardcore mode.", "leaderboard_summary_no_submission_format_string");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "This game has %d leaderboards. Submission requires hardcore mode.", "leaderboard_summary_no_submission_format_string");
 TRANSLATE_DISAMBIG_NOOP("Android", "Rank", "leaderboard_heading_rank");
 TRANSLATE_DISAMBIG_NOOP("Android", "Name", "leaderboard_heading_name");
 TRANSLATE_DISAMBIG_NOOP("Android", "Time", "leaderboard_heading_time");
@@ -381,6 +384,7 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Shows the current controller state of the sy
 TRANSLATE_DISAMBIG_NOOP("Android", "Edit Menu", "touchscreen_controller_edit_menu");
 TRANSLATE_DISAMBIG_NOOP("Android", "Change Opacity", "touchscreen_controller_change_opacity");
 TRANSLATE_DISAMBIG_NOOP("Android", "Resize Buttons", "touchscreen_controller_resize_buttons");
+TRANSLATE_DISAMBIG_NOOP("Android", "Move Screen", "touchscreen_controller_move_screen");
 TRANSLATE_DISAMBIG_NOOP("Android", "Move Left", "touchscreen_controller_nudge_left");
 TRANSLATE_DISAMBIG_NOOP("Android", "Move Right", "touchscreen_controller_nudge_right");
 TRANSLATE_DISAMBIG_NOOP("Android", "Move Up", "touchscreen_controller_nudge_up");
@@ -482,14 +486,14 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Replaces the sequence with one input that is
 TRANSLATE_DISAMBIG_NOOP("Android", "Turbo Interval for %1$s", "edit_macro_quick_setup_interval_title");
 TRANSLATE_DISAMBIG_NOOP("Android", "Hold", "edit_macro_hold");
 //: Android plural quantities: one="Toggle every %d frame"; other="Toggle every %d frames"
-QT_TRANSLATE_N_NOOP3("Android", "Toggle every %d frames", "edit_macro_toggle_every_frames");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "Toggle every %d frames", "edit_macro_toggle_every_frames");
 TRANSLATE_DISAMBIG_NOOP("Android", "Clear Sequence", "edit_macro_clear_sequence");
 TRANSLATE_DISAMBIG_NOOP("Android", "Removes every action from the sequence.", "edit_macro_clear_sequence_summary");
 TRANSLATE_DISAMBIG_NOOP("Android", "Remove every action from this macro's sequence?", "edit_macro_clear_sequence_confirm");
 TRANSLATE_DISAMBIG_NOOP("Android", "Select Input", "edit_macro_select_input");
 TRANSLATE_DISAMBIG_NOOP("Android", "Wait", "edit_macro_wait");
 //: Android plural quantities: one="%d frame"; other="%d frames"
-QT_TRANSLATE_N_NOOP3("Android", "%d frames", "edit_macro_wait_frames");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%d frames", "edit_macro_wait_frames");
 TRANSLATE_DISAMBIG_NOOP("Android", "Wait Duration", "edit_macro_wait_title");
 TRANSLATE_DISAMBIG_NOOP("Android", "%1$s Value", "edit_macro_value_title");
 TRANSLATE_DISAMBIG_NOOP("Android", "Action options", "edit_macro_action_options");
@@ -593,7 +597,7 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Use Single Card For Multi-Disc Games", "sett
 TRANSLATE_DISAMBIG_NOOP("Android", "When playing a multi-disc game with per-game (title) memory cards, uses a single card for all discs. If disabled, each disc uses a separate card.", "settings_summary_memory_card_use_playlist_title");
 TRANSLATE_DISAMBIG_NOOP("Android", "The number of memory cards that can be used depends on multitap and game support.", "settings_memory_card_multitap_message");
 //: Android plural quantities: one="Current Multitap Mode: %1$s (%2$d Card)"; other="Current Multitap Mode: %1$s (%2$d Cards)"
-QT_TRANSLATE_N_NOOP3("Android", "Current Multitap Mode: %1$s (%2$d Cards)", "settings_memory_card_multitap_mode");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "Current Multitap Mode: %1$s (%2$d Cards)", "settings_memory_card_multitap_mode");
 TRANSLATE_DISAMBIG_NOOP("Android", "Memory Card Type", "settings_memory_card_type");
 TRANSLATE_DISAMBIG_NOOP("Android", "Selects which memory card image is inserted in this slot.", "settings_summary_memory_card_type");
 TRANSLATE_DISAMBIG_NOOP("Android", "Shared Card Name", "settings_memory_card_name");
@@ -669,7 +673,7 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Setup Complete", "setup_wizard_complete_titl
 TRANSLATE_DISAMBIG_NOOP("Android", "Press finish to open the game list and start scanning for games. If you need to, you can re-run this setup wizard again from within App Settings.", "setup_wizard_complete_message");
 TRANSLATE_DISAMBIG_NOOP("Android", "Add New", "controller_binding_add_new_multibinding");
 //: Android plural quantities: one="<%d Binding>"; other="<%d Bindings>"
-QT_TRANSLATE_N_NOOP3("Android", "<%d Bindings>", "controller_binding_multiple_bindings");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "<%d Bindings>", "controller_binding_multiple_bindings");
 TRANSLATE_DISAMBIG_NOOP("Android", "Edit %s Bindings", "controller_binding_multibind_title");
 TRANSLATE_DISAMBIG_NOOP("Android", "Alignment (Landscape)", "settings_display_alignment_landscape");
 TRANSLATE_DISAMBIG_NOOP("Android", "Selects where the screen will be rendered in landscape mode.", "settings_summary_display_alignment_landscape");
@@ -707,7 +711,7 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Subframes", "postfx_setting_subframes");
 TRANSLATE_DISAMBIG_NOOP("Android", "Presents extra frames for effects such as black frame insertion.", "postfx_setting_summary_subframes");
 TRANSLATE_DISAMBIG_NOOP("Android", "Automatic", "postfx_subframes_automatic");
 //: Android plural quantities: one="%d Frame"; other="%d Frames"
-QT_TRANSLATE_N_NOOP3("Android", "%d Frames", "postfx_subframes_frames");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%d Frames", "postfx_subframes_frames");
 TRANSLATE_DISAMBIG_NOOP("Android", "Stage actions", "postfx_stage_actions");
 TRANSLATE_DISAMBIG_NOOP("Android", "Tap to change shader options.", "postfx_stage_summary");
 TRANSLATE_DISAMBIG_NOOP("Android", "Preset", "postfx_border_overlay_preset_name");
@@ -757,7 +761,7 @@ TRANSLATE_DISAMBIG_NOOP("Android", "File", "game_properties_import_patch_codes_f
 TRANSLATE_DISAMBIG_NOOP("Android", "Disable All", "game_properties_disable_patch_codes");
 TRANSLATE_DISAMBIG_NOOP("Android", "Import Failed", "game_properties_import_failed");
 //: Android plural quantities: one="%d patch code was added."; other="%d patch codes were added."
-QT_TRANSLATE_N_NOOP3("Android", "%d patch codes were added.", "game_properties_import_count");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%d patch codes were added.", "game_properties_import_count");
 TRANSLATE_DISAMBIG_NOOP("Android", "Confirm Removal", "game_properties_remove_patch_codes");
 TRANSLATE_DISAMBIG_NOOP("Android", "You are removing all patch codes manually added for this game. This action cannot be reversed.\n\nAny database cheats will still be loaded and present unless you uncheck the \"Load Database Cheats\" option.\n\nAre you sure you want to continue?", "game_properties_remove_patch_codes_message");
 TRANSLATE_DISAMBIG_NOOP("Android", "Patch Codes Disabled", "game_properties_should_enable_patch_codes");
@@ -768,8 +772,21 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Edit Details", "game_properties_edit_details
 TRANSLATE_DISAMBIG_NOOP("Android", "Default (%1$s)", "game_properties_default_value");
 TRANSLATE_DISAMBIG_NOOP("Android", "Disable All Patches", "patch_codes_disable_all_patches");
 TRANSLATE_DISAMBIG_NOOP("Android", "Disables every patch currently enabled for this game.", "patch_codes_disable_all_patches_summary");
+TRANSLATE_DISAMBIG_NOOP("Android", "Compatibility Patches", "patch_codes_compatibility_patches");
+TRANSLATE_DISAMBIG_NOOP("Android", "These patches are enabled automatically when needed.", "patch_codes_compatibility_patches_automatic");
+TRANSLATE_DISAMBIG_NOOP("Android", "Automatic enabling is turned off, so these patches must be enabled manually.", "patch_codes_compatibility_patches_manual");
 TRANSLATE_DISAMBIG_NOOP("Android", "Author: %1$s", "patch_codes_author");
-TRANSLATE_DISAMBIG_NOOP("Android", "Unavailable while RetroAchievements hardcore mode is active.", "patch_codes_hardcore_restricted");
+TRANSLATE_DISAMBIG_NOOP("Android", "Enhanced %1$s Widescreen Rendering", "patch_codes_effect_widescreen_aspect_ratio");
+TRANSLATE_DISAMBIG_NOOP("Android", "%1$s Aspect Ratio", "patch_codes_effect_aspect_ratio");
+TRANSLATE_DISAMBIG_NOOP("Android", "Enhanced Widescreen Rendering", "patch_codes_effect_widescreen");
+TRANSLATE_DISAMBIG_NOOP("Android", "Enabled by PGXP", "patch_codes_effect_pgxp");
+TRANSLATE_DISAMBIG_NOOP("Android", "Enabled by PGXP Depth Buffer", "patch_codes_effect_pgxp_depth");
+TRANSLATE_DISAMBIG_NOOP("Android", "Enables %1$s RAM", "patch_codes_effect_ram_size");
+TRANSLATE_DISAMBIG_NOOP("Android", "Enables %1$s VRAM", "patch_codes_effect_vram_size");
+TRANSLATE_DISAMBIG_NOOP("Android", "%1$d%% Overclock", "patch_codes_effect_overclock");
+TRANSLATE_DISAMBIG_NOOP("Android", "Enables PGXP Projection Precision", "patch_codes_effect_pgxp_projection_precision");
+TRANSLATE_DISAMBIG_NOOP("Android", "Enables Idle Timeout Scaling", "patch_codes_effect_vsync_timeout_scaling");
+TRANSLATE_DISAMBIG_NOOP("Android", "Restricted in Hardcore Mode", "patch_codes_effect_hardcore_restricted");
 TRANSLATE_DISAMBIG_NOOP("Android", "Add", "cheat_codes_add");
 TRANSLATE_DISAMBIG_NOOP("Android", "Import", "cheat_codes_import");
 TRANSLATE_DISAMBIG_NOOP("Android", "Export", "cheat_codes_export");
@@ -851,6 +868,14 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Disable Mailbox Presentation", "settings_dis
 TRANSLATE_DISAMBIG_NOOP("Android", "Forces the use of FIFO over mailbox presentation, which may be needed for some drivers.", "settings_summary_disable_mailbox_presentation");
 TRANSLATE_DISAMBIG_NOOP("Android", "Minimal Output Latency", "settings_output_latency_minimal");
 TRANSLATE_DISAMBIG_NOOP("Android", "When enabled, the minimum supported output latency will be used for the host API.", "settings_summary_output_latency_minimal");
+TRANSLATE_DISAMBIG_NOOP("Android", "Speaker Layout", "settings_surround_mode");
+TRANSLATE_DISAMBIG_NOOP("Android", "Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.", "settings_summary_surround_mode");
+TRANSLATE_DISAMBIG_NOOP("Android", "Enable LFE Channel", "settings_surround_lfe");
+TRANSLATE_DISAMBIG_NOOP("Android", "Sends low frequencies to the LFE (subwoofer) channel.", "settings_summary_surround_lfe");
+TRANSLATE_DISAMBIG_NOOP("Android", "Send Ambience to Rear Channels", "settings_surround_rear_ambience");
+TRANSLATE_DISAMBIG_NOOP("Android", "Sends the diffuse stereo component of the audio to the rear speakers.", "settings_summary_surround_rear_ambience");
+TRANSLATE_DISAMBIG_NOOP("Android", "Multi-Band Steering", "settings_surround_multiband");
+TRANSLATE_DISAMBIG_NOOP("Android", "Steers low, mid and high frequencies separately, to better separate simultaneous sounds.", "settings_summary_surround_multiband");
 TRANSLATE_DISAMBIG_NOOP("Android", "Sequence Length", "settings_stretch_sequence_length_ms");
 TRANSLATE_DISAMBIG_NOOP("Android", "Sets the length of each audio stretch sequence in milliseconds.", "settings_summary_stretch_sequence_length_ms");
 TRANSLATE_DISAMBIG_NOOP("Android", "Seek Window", "settings_stretch_seek_window_ms");
@@ -1050,9 +1075,9 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Unknown (%1$d)", "postfx_choice_unknown");
 TRANSLATE_DISAMBIG_NOOP("Android", "Selected URI is not a document tree.", "game_folders_not_document_tree");
 TRANSLATE_DISAMBIG_NOOP("Android", "Disabled", "settings_runahead_disabled");
 //: Android plural quantities: one="%d second"; other="%d seconds"
-QT_TRANSLATE_N_NOOP3("Android", "%d seconds", "settings_duration_seconds");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%d seconds", "settings_duration_seconds");
 //: Android plural quantities: one="%d Frame"; other="%d Frames"
-QT_TRANSLATE_N_NOOP3("Android", "%d Frames", "settings_runahead_frames");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%d Frames", "settings_runahead_frames");
 TRANSLATE_DISAMBIG_NOOP("Android", "CPU Settings", "settings_category_cpu");
 TRANSLATE_DISAMBIG_NOOP("Android", "CD-ROM Settings", "settings_category_cdrom");
 TRANSLATE_DISAMBIG_NOOP("Android", "Region", "settings_region");
@@ -1176,6 +1201,8 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Enable VRAM Write Replacement", "settings_en
 TRANSLATE_DISAMBIG_NOOP("Android", "Enables the replacement of background textures in supported games.", "settings_summary_enable_vram_write_replacements");
 TRANSLATE_DISAMBIG_NOOP("Android", "Preload Replacement Textures", "settings_preload_textures");
 TRANSLATE_DISAMBIG_NOOP("Android", "Loads all replacement texture to RAM, reducing stuttering at runtime.", "settings_summary_preload_textures");
+TRANSLATE_DISAMBIG_NOOP("Android", "Load Replacements Asynchronously", "settings_async_texture_loading");
+TRANSLATE_DISAMBIG_NOOP("Android", "Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.", "settings_summary_async_texture_loading");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enable Texture Dumping", "settings_enable_texture_dumping");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.", "settings_summary_enable_texture_dumping");
 TRANSLATE_DISAMBIG_NOOP("Android", "Always Track Uploads", "settings_always_track_uploads");
@@ -1221,7 +1248,7 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Denominator", "preference_ratio_denominator"
 TRANSLATE_DISAMBIG_NOOP("Android", "Apply Compatibility Settings", "settings_apply_compatibility_settings");
 TRANSLATE_DISAMBIG_NOOP("Android", "Readahead Sectors", "settings_readahead_sectors");
 //: Android plural quantities: one="%d Sector"; other="%d Sectors"
-QT_TRANSLATE_N_NOOP3("Android", "%d Sectors", "settings_readahead_sectors_value");
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%d Sectors", "settings_readahead_sectors_value");
 TRANSLATE_DISAMBIG_NOOP("Android", "Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread.", "settings_summary_readahead_sectors");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enable Region Check", "settings_region_check");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enable TTY Logging", "settings_tty_logging");
@@ -1277,6 +1304,8 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Disable Vertex Lighting", "settings_disable_
 TRANSLATE_DISAMBIG_NOOP("Android", "Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.", "settings_summary_disable_vertex_lighting");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enable Recompiler Memory Exceptions", "settings_recompiler_memory_exceptions");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enables alignment and bus exceptions. Not needed for any known games.", "settings_summary_recompiler_memory_exceptions");
+TRANSLATE_DISAMBIG_NOOP("Android", "Auto-Enable PGXP Patches", "settings_pgxp_enable_patches");
+TRANSLATE_DISAMBIG_NOOP("Android", "Automatically enables game patches made for PGXP, when available and PGXP is turned on.", "settings_summary_pgxp_enable_patches");
 TRANSLATE_DISAMBIG_NOOP("Android", "Depth Test Transparent Polygons", "settings_pgxp_transparent_depth_test");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.", "settings_summary_pgxp_transparent_depth_test");
 TRANSLATE_DISAMBIG_NOOP("Android", "Geometry Tolerance", "settings_pgxp_tolerance");
@@ -1385,20 +1414,6 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Accelerometer Tilt Backwards (Y)", "controll
 TRANSLATE_DISAMBIG_NOOP("Android", "Accelerometer Tilt Forwards (Y)", "controller_other_binding_entries[8]");
 TRANSLATE_DISAMBIG_NOOP("Android", "Accelerometer Rotate Left (Z)", "controller_other_binding_entries[9]");
 TRANSLATE_DISAMBIG_NOOP("Android", "Accelerometer Rotate Right (Z)", "controller_other_binding_entries[10]");
-TRANSLATE_DISAMBIG_NOOP("Android", "None (Double Speed)", "settings_cdrom_read_speedup_entries[0]");
-TRANSLATE_DISAMBIG_NOOP("Android", "2x (Quad Speed)", "settings_cdrom_read_speedup_entries[1]");
-TRANSLATE_DISAMBIG_NOOP("Android", "3x (6x Speed)", "settings_cdrom_read_speedup_entries[2]");
-TRANSLATE_DISAMBIG_NOOP("Android", "4x (8x Speed)", "settings_cdrom_read_speedup_entries[3]");
-TRANSLATE_DISAMBIG_NOOP("Android", "5x (10x Speed)", "settings_cdrom_read_speedup_entries[4]");
-TRANSLATE_DISAMBIG_NOOP("Android", "6x (12x Speed)", "settings_cdrom_read_speedup_entries[5]");
-TRANSLATE_DISAMBIG_NOOP("Android", "Maximum (Safer)", "settings_cdrom_read_speedup_entries[6]");
-TRANSLATE_DISAMBIG_NOOP("Android", "None (Normal Speed)", "settings_cdrom_seek_speedup_entries[0]");
-TRANSLATE_DISAMBIG_NOOP("Android", "2x", "settings_cdrom_seek_speedup_entries[1]");
-TRANSLATE_DISAMBIG_NOOP("Android", "3x", "settings_cdrom_seek_speedup_entries[2]");
-TRANSLATE_DISAMBIG_NOOP("Android", "4x", "settings_cdrom_seek_speedup_entries[3]");
-TRANSLATE_DISAMBIG_NOOP("Android", "5x", "settings_cdrom_seek_speedup_entries[4]");
-TRANSLATE_DISAMBIG_NOOP("Android", "6x", "settings_cdrom_seek_speedup_entries[5]");
-TRANSLATE_DISAMBIG_NOOP("Android", "Maximum (Safer)", "settings_cdrom_seek_speedup_entries[6]");
 TRANSLATE_DISAMBIG_NOOP("Android", "Automatic", "settings_gpu_resolution_scale_entries[0]");
 TRANSLATE_DISAMBIG_NOOP("Android", "1x", "settings_gpu_resolution_scale_entries[1]");
 TRANSLATE_DISAMBIG_NOOP("Android", "2x", "settings_gpu_resolution_scale_entries[2]");
@@ -1454,9 +1469,6 @@ TRANSLATE_NOOP("FullscreenUI", "State {0} of {1} (frame {2})");
 TRANSLATE_NOOP("FullscreenUI", "The rewind buffer is too small to hold a single state.");
 TRANSLATE_NOOP("FullscreenUI", "Rewind states could not be allocated.");
 TRANSLATE_DISAMBIG_NOOP("GameList", "Automatic", "IconSource");
-TRANSLATE_DISAMBIG_NOOP("Settings", "Off", "AudioStretchMode");
-TRANSLATE_DISAMBIG_NOOP("Settings", "Resampling", "AudioStretchMode");
-TRANSLATE_DISAMBIG_NOOP("Settings", "Time Stretch", "AudioStretchMode");
 TRANSLATE_NOOP("System", "Runahead Disabled");
 TRANSLATE_NOOP("System", "Failed to allocate runahead states: {}");
 TRANSLATE_NOOP("System", "Rewind Disabled");

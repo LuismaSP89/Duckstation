@@ -37,6 +37,11 @@ void AudioStreamParameters::Clear(SettingsInterface& si, const char* section)
   si.DeleteValue(section, "StretchOverlapMS");
   si.DeleteValue(section, "StretchUseQuickSeek");
   si.DeleteValue(section, "StretchUseAAFilter");
+
+  si.DeleteValue(section, "SurroundMode");
+  si.DeleteValue(section, "SurroundLFE");
+  si.DeleteValue(section, "SurroundRearAmbience");
+  si.DeleteValue(section, "SurroundMultiBand");
 }
 
 bool AudioStreamParameters::operator!=(const AudioStreamParameters& rhs) const
@@ -82,10 +87,18 @@ bool CoreAudioStream::Initialize(AudioBackend backend, u32 sample_rate, const Au
   AllocateBuffer();
   StretchAllocate();
 
+  if (m_parameters.surround_mode != AudioSurroundMode::Disabled)
+  {
+    m_matrix_decoder.Reset(m_parameters.surround_mode, m_parameters.surround_lfe, m_parameters.surround_rear_ambience,
+                           m_parameters.surround_multiband, sample_rate);
+  }
+
   const u32 output_latency_frames =
     GetBufferSizeForMS(sample_rate, (params.output_latency_ms != 0) ? params.output_latency_ms : params.buffer_ms);
+  const AudioChannelLayout output_layout =
+    AudioMatrixDecoder::GetOutputLayout(m_parameters.surround_mode, m_parameters.surround_lfe);
   if (backend != AudioBackend::Null && !(m_stream = AudioStream::CreateStream(
-                                           backend, sample_rate, NUM_CHANNELS, output_latency_frames,
+                                           backend, sample_rate, output_layout, output_latency_frames,
                                            params.output_latency_minimal, driver_name, device_name, this, true, error)))
   {
     Destroy();
@@ -129,11 +142,6 @@ static constexpr const std::array s_stretch_mode_names = {
   "Resample",
   "TimeStretch",
 };
-static constexpr const std::array s_stretch_mode_display_names = {
-  TRANSLATE_DISAMBIG_NOOP("Settings", "Off (Noisy)", "AudioStretchMode"),
-  TRANSLATE_DISAMBIG_NOOP("Settings", "Resampling (Pitch Shift)", "AudioStretchMode"),
-  TRANSLATE_DISAMBIG_NOOP("Settings", "Time Stretch (Tempo Change, Best Sound)", "AudioStretchMode"),
-};
 
 const char* CoreAudioStream::GetStretchModeName(AudioStretchMode mode)
 {
@@ -143,9 +151,27 @@ const char* CoreAudioStream::GetStretchModeName(AudioStretchMode mode)
 
 const char* CoreAudioStream::GetStretchModeDisplayName(AudioStretchMode mode)
 {
-  return (static_cast<size_t>(mode) < s_stretch_mode_display_names.size()) ?
-           Host::TranslateToCString("Settings", s_stretch_mode_display_names[static_cast<size_t>(mode)],
-                                    "AudioStretchMode") :
+  static constexpr const std::array names = {
+    TRANSLATE_DISAMBIG_NOOP("Settings", "Off", "AudioStretchMode"),
+    TRANSLATE_DISAMBIG_NOOP("Settings", "Resampling", "AudioStretchMode"),
+    TRANSLATE_DISAMBIG_NOOP("Settings", "Time Stretch", "AudioStretchMode"),
+  };
+
+  return (static_cast<size_t>(mode) < names.size()) ?
+           Host::TranslateToCString("Settings", names[static_cast<size_t>(mode)], "AudioStretchMode") :
+           "";
+}
+
+const char* CoreAudioStream::GetStretchModeLongDisplayName(AudioStretchMode mode)
+{
+  static constexpr const std::array names = {
+    TRANSLATE_DISAMBIG_NOOP("Settings", "Off (Noisy)", "AudioStretchMode"),
+    TRANSLATE_DISAMBIG_NOOP("Settings", "Resampling (Pitch Shift)", "AudioStretchMode"),
+    TRANSLATE_DISAMBIG_NOOP("Settings", "Time Stretch (Tempo Change, Best Sound)", "AudioStretchMode"),
+  };
+
+  return (static_cast<size_t>(mode) < names.size()) ?
+           Host::TranslateToCString("Settings", names[static_cast<size_t>(mode)], "AudioStretchMode") :
            "";
 }
 
@@ -222,6 +248,13 @@ u32 CoreAudioStream::ReadBufferFrames(SampleType* samples, u32 rpos, u32 num_fra
 }
 
 void CoreAudioStream::ReadFrames(SampleType* samples, u32 num_frames)
+{
+  ReadStereoFrames(samples, num_frames);
+  if (m_parameters.surround_mode != AudioSurroundMode::Disabled)
+    m_matrix_decoder.Decode(samples, num_frames);
+}
+
+void CoreAudioStream::ReadStereoFrames(SampleType* samples, u32 num_frames)
 {
   m_callback_frames.store(num_frames, std::memory_order_relaxed);
 

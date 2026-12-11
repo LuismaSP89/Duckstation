@@ -11,6 +11,7 @@
 #include "displaywidget.h"
 #include "gamelistsettingswidget.h"
 #include "gamelistwidget.h"
+#include "iconlabel.h"
 #include "interfacesettingswidget.h"
 #include "isobrowserwindow.h"
 #include "logwindow.h"
@@ -2004,21 +2005,10 @@ void MainWindow::setupAdditionalUi()
     if (status_layout->count() > 0)
       status_layout->addSpacing(8);
 
-    QLabel* const icon = new QLabel(m_status_performance_widget);
-    icon->setToolTip(tooltip);
-    status_layout->addWidget(icon);
-
-    QLabel* const label = new QLabel(m_status_performance_widget);
+    IconLabel* const label = new IconLabel(icon_path, QString(), m_status_performance_widget);
+    label->setMinimumTextWidth(min_width_text);
     label->setToolTip(tooltip);
     status_layout->addWidget(label);
-
-    // Pixmaps use the palette colours at creation time, and the font can change with the theme.
-    const auto update_appearance = [icon, label, icon_path, min_width_text]() {
-      icon->setPixmap(QIcon(icon_path).pixmap(16));
-      label->setMinimumWidth(label->fontMetrics().horizontalAdvance(min_width_text));
-    };
-    update_appearance();
-    connect(this, &MainWindow::themeChanged, label, update_appearance);
     return label;
   };
 
@@ -2819,7 +2809,7 @@ void MainWindow::connectSignals()
                                              Settings::DEFAULT_CPU_EXECUTION_MODE, CPUExecutionMode::Count);
   SettingWidgetBinder::BindMenuToEnumSetting(
     m_ui.menuRenderer, Settings::GPU_SECTION_NAME, "Renderer", &Settings::ParseRendererName, &Settings::GetRendererName,
-    &Settings::GetRendererDisplayName, Settings::DEFAULT_GPU_RENDERER, GPURenderer::Count);
+    &Settings::GetRendererDisplayName, Settings::DEFAULT_GPU_RENDERER, GPURenderer::VisibleCount);
   SettingWidgetBinder::BindMenuToEnumSetting(m_ui.menuCropMode, Settings::DISPLAY_SECTION_NAME, "CropMode",
                                              &Settings::ParseDisplayCropMode, &Settings::GetDisplayCropModeName,
                                              &Settings::GetDisplayCropModeDisplayName,
@@ -2850,6 +2840,8 @@ void MainWindow::connectSignals()
                                                Settings::DEBUG_SECTION_NAME, "DumpCPUToVRAMCopies", false);
   SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.actionDebugDumpVRAMtoCPUCopies,
                                                Settings::DEBUG_SECTION_NAME, "DumpVRAMToCPUCopies", false);
+  SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.actionDebugDumpSPUVoices, Settings::DEBUG_SECTION_NAME,
+                                               "DumpSPUVoices", false);
   connect(m_ui.actionDumpRAM, &QAction::triggered, [this]() {
     const QString filename = QDir::toNativeSeparators(
       QFileDialog::getSaveFileName(this, tr("Destination File"), QString(), tr("Binary Files (*.bin)")));

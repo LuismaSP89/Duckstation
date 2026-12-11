@@ -32,6 +32,9 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* dialog, QWidget* parent
   SettingWidgetBinder::BindSliderAndLabelToIntSetting(sif, m_ui.soundEffectVolume, m_ui.soundEffectVolumeLabel,
                                                       m_ui.resetSoundEffectVolume, Settings::AUDIO_SECTION_NAME,
                                                       "SoundEffectVolume", 100, tr("%"));
+  SettingWidgetBinder::BindSliderAndLabelToIntSetting(sif, m_ui.cdAudioVolume, m_ui.cdAudioVolumeLabel,
+                                                      m_ui.resetCDAudioVolume, Settings::CDROM_SECTION_NAME,
+                                                      "CDAudioVolume", 100, tr("%"));
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.muted, Settings::AUDIO_SECTION_NAME, "OutputMuted", false);
   SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.audioBackend, Settings::AUDIO_SECTION_NAME, "Backend",
                                                &AudioStream::ParseBackendName, &AudioStream::GetBackendName,
@@ -39,8 +42,19 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* dialog, QWidget* parent
                                                AudioBackend::Count);
   SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.stretchMode, Settings::AUDIO_SECTION_NAME, "StretchMode",
                                                &CoreAudioStream::ParseStretchMode, &CoreAudioStream::GetStretchModeName,
-                                               &CoreAudioStream::GetStretchModeDisplayName,
+                                               &CoreAudioStream::GetStretchModeLongDisplayName,
                                                AudioStreamParameters::DEFAULT_STRETCH_MODE, AudioStretchMode::Count);
+  SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.surroundMode, Settings::AUDIO_SECTION_NAME, "SurroundMode",
+                                               &AudioMatrixDecoder::ParseMode, &AudioMatrixDecoder::GetModeName,
+                                               &AudioMatrixDecoder::GetModeDisplayName,
+                                               AudioStreamParameters::DEFAULT_SURROUND_MODE, AudioSurroundMode::Count);
+  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.surroundLFE, Settings::AUDIO_SECTION_NAME, "SurroundLFE",
+                                               AudioStreamParameters::DEFAULT_SURROUND_LFE);
+  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.surroundRearAmbience, Settings::AUDIO_SECTION_NAME,
+                                               "SurroundRearAmbience",
+                                               AudioStreamParameters::DEFAULT_SURROUND_REAR_AMBIENCE);
+  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.surroundMultiBand, Settings::AUDIO_SECTION_NAME,
+                                               "SurroundMultiBand", AudioStreamParameters::DEFAULT_SURROUND_MULTIBAND);
   SettingWidgetBinder::BindSliderAndLabelToIntSetting(sif, m_ui.bufferMS, m_ui.bufferMSLabel, m_ui.resetBufferSize,
                                                       Settings::AUDIO_SECTION_NAME, "BufferMS",
                                                       AudioStreamParameters::DEFAULT_BUFFER_MS, tr(" ms"));
@@ -70,6 +84,7 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* dialog, QWidget* parent
 
   connect(m_ui.audioBackend, &QComboBox::currentIndexChanged, this, &AudioSettingsWidget::updateDriverNames);
   connect(m_ui.stretchMode, &QComboBox::currentIndexChanged, this, &AudioSettingsWidget::onStretchModeChanged);
+  connect(m_ui.surroundMode, &QComboBox::currentIndexChanged, this, &AudioSettingsWidget::onSurroundModeChanged);
   connect(m_ui.outputLatencyMS, &QSlider::valueChanged, this, &AudioSettingsWidget::updateMinimumLatencyLabel);
   connect(m_ui.outputLatencyMinimal, &QCheckBox::checkStateChanged, this,
           &AudioSettingsWidget::onMinimalOutputLatencyToggled);
@@ -81,6 +96,7 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* dialog, QWidget* parent
 
   updateDriverNames();
   onStretchModeChanged();
+  onSurroundModeChanged();
   onMinimalOutputLatencyToggled(); // also calls updateLatencyLabel()
 
   dialog->registerWidgetHelp(
@@ -107,6 +123,9 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* dialog, QWidget* parent
   dialog->registerWidgetHelp(m_ui.soundEffectVolume, tr("Menu Volume"), "100%",
                              tr("Controls the volume of sound effects played by the Big Picture UI and "
                                 "achievement notifications."));
+  dialog->registerWidgetHelp(m_ui.cdAudioVolume, tr("CD Audio Volume"), "100%",
+                             tr("Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of "
+                                "the game's audio."));
   dialog->registerWidgetHelp(m_ui.muted, tr("Mute Game Audio"), tr("Unchecked"),
                              tr("Prevents the game from producing any audible sound."));
   dialog->registerWidgetHelp(m_ui.muteCDAudio, tr("Mute CD Audio"), tr("Unchecked"),
@@ -116,6 +135,26 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* dialog, QWidget* parent
     m_ui.stretchMode, tr("Stretch Mode"), tr("Time Stretching"),
     tr("When running outside of 100% speed, adjusts the tempo on audio instead of dropping frames. Produces "
        "much nicer fast forward/slowdown audio at a small cost to performance."));
+  dialog->registerWidgetHelp(
+    m_ui.surroundMode, tr("Surround Decoding"), tr("Disabled"),
+    tr("Decodes matrix-encoded surround from the stereo output to quadraphonic or "
+       "5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front "
+       "speakers."));
+  dialog->registerWidgetHelp(
+    m_ui.surroundLFE, tr("Enable LFE Channel"),
+    AudioStreamParameters::DEFAULT_SURROUND_LFE ? tr("Checked") : tr("Unchecked"),
+    tr("Sends low frequencies to the LFE (subwoofer) channel. Not needed if your receiver already redirects bass from "
+       "the main speakers."));
+  dialog->registerWidgetHelp(
+    m_ui.surroundRearAmbience, tr("Send Ambience to Rear Channels"),
+    AudioStreamParameters::DEFAULT_SURROUND_REAR_AMBIENCE ? tr("Checked") : tr("Unchecked"),
+    tr("Sends the diffuse stereo component of the audio to the rear speakers at a reduced volume, for a more "
+       "enveloping sound with music."));
+  dialog->registerWidgetHelp(
+    m_ui.surroundMultiBand, tr("Multi-Band Steering"),
+    AudioStreamParameters::DEFAULT_SURROUND_MULTIBAND ? tr("Checked") : tr("Unchecked"),
+    tr("Steers low, mid and high frequencies separately, so that simultaneous sounds in different directions are "
+       "separated slightly better, at the cost of a less stable image for ambient sounds."));
   dialog->registerWidgetHelp(m_ui.resetVolume, tr("Reset Volume"), tr("N/A"),
                              m_dialog->isPerGameSettings() ? tr("Resets volume back to the global/inherited setting.") :
                                                              tr("Resets volume back to the default, i.e. full."));
@@ -123,6 +162,9 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* dialog, QWidget* parent
                              m_dialog->isPerGameSettings() ? tr("Resets volume back to the global/inherited setting.") :
                                                              tr("Resets volume back to the default, i.e. full."));
   dialog->registerWidgetHelp(m_ui.resetSoundEffectVolume, tr("Reset Menu Volume"), tr("N/A"),
+                             m_dialog->isPerGameSettings() ? tr("Resets volume back to the global/inherited setting.") :
+                                                             tr("Resets volume back to the default, i.e. full."));
+  dialog->registerWidgetHelp(m_ui.resetCDAudioVolume, tr("Reset CD Audio Volume"), tr("N/A"),
                              m_dialog->isPerGameSettings() ? tr("Resets volume back to the global/inherited setting.") :
                                                              tr("Resets volume back to the default, i.e. full."));
   dialog->registerWidgetHelp(m_ui.sequenceLength, tr("Stretch Sequence Length"),
@@ -165,6 +207,16 @@ void AudioSettingsWidget::onStretchModeChanged()
       .value_or(AudioStreamParameters::DEFAULT_STRETCH_MODE);
   m_ui.timeStretchGroup->setEnabled(stretch_mode == AudioStretchMode::TimeStretch);
   updateMinimumLatencyLabel();
+}
+
+void AudioSettingsWidget::onSurroundModeChanged()
+{
+  const bool enabled =
+    (AudioMatrixDecoder::ParseMode(m_dialog->getEffectiveStringValue(Settings::AUDIO_SECTION_NAME, "SurroundMode"))
+       .value_or(AudioStreamParameters::DEFAULT_SURROUND_MODE) != AudioSurroundMode::Disabled);
+  m_ui.surroundLFE->setEnabled(enabled);
+  m_ui.surroundRearAmbience->setEnabled(enabled);
+  m_ui.surroundMultiBand->setEnabled(enabled);
 }
 
 AudioBackend AudioSettingsWidget::getEffectiveBackend() const

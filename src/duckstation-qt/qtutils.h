@@ -102,6 +102,9 @@ void SetColumnWidthsForTreeView(QTreeView* view, const std::initializer_list<int
 /// Call from a paint event filter on the view's viewport, returning true from the filter if this returns true.
 bool DrawItemViewPlaceholderText(QAbstractItemView* view, const QString& text);
 
+/// Draws placeholder text in place of a widget.
+void PaintItemViewPlaceholderText(QWidget* view, const QString& text);
+
 /// Returns a key id for a key event, including any modifiers that we need (e.g. Keypad).
 std::optional<u32> KeyEventToCode(const QKeyEvent* ev);
 
@@ -130,6 +133,10 @@ SmallString QStringToSmallString(const QString& str);
 
 /// Sets a widget to italics if the setting value is inherited.
 void SetWidgetFontForInheritedSetting(QWidget* widget, bool inherited);
+
+/// Re-applies the stylesheet to a widget after its dynamic properties (e.g. class) change. Also recalculates geometry
+/// that some widgets only calculate on creation or style changes, such as group box margins.
+void RepolishWidget(QWidget* widget);
 
 /// Binds a label to a slider's value.
 void BindLabelToSlider(QSlider* slider, QLabel* label, float range = 1.0f, const QString& format = QString());

@@ -340,6 +340,12 @@ if(APPLE)
 endif()
 
 function(add_resources TARGET DEST_SUBDIR SOURCE_DIR)
+  # Outside of bundles, all targets share the same resources directory, so only create the copy rules once.
+  if(NOT BUILD_MACOS_BUNDLE AND TARGET duckstation-resources)
+    add_dependencies(${TARGET} duckstation-resources)
+    return()
+  endif()
+
   # Recursively find all files in the source directory
   file(GLOB_RECURSE SOURCE_FILES CONFIGURE_DEPENDS "${SOURCE_DIR}/*")
 
@@ -367,18 +373,19 @@ function(add_resources TARGET DEST_SUBDIR SOURCE_DIR)
       endif()
     else()
       # On other platforms, use custom command to copy files
-      if(REL_SUBDIR)
-        set(DEST_PATH "$<TARGET_FILE_DIR:${TARGET}>/${DEST_SUBDIR}/${REL_SUBDIR}")
-      else()
-        set(DEST_PATH "$<TARGET_FILE_DIR:${TARGET}>/${DEST_SUBDIR}")
-      endif()
-
-      add_custom_command(TARGET ${TARGET} POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E make_directory "${DEST_PATH}"
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${SOURCE_FILE}" "${DEST_PATH}/"
-      )
+      set(DEST_PATH "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/${DEST_SUBDIR}/${REL_PATH}")
+      add_custom_command(OUTPUT "${DEST_PATH}"
+        COMMAND ${CMAKE_COMMAND} -E copy "${SOURCE_FILE}" "${DEST_PATH}"
+        DEPENDS "${SOURCE_FILE}"
+        VERBATIM)
+      list(APPEND DEST_FILES "${DEST_PATH}")
     endif()
   endforeach()
+
+  if(NOT BUILD_MACOS_BUNDLE)
+    add_custom_target(duckstation-resources ALL DEPENDS ${DEST_FILES})
+    add_dependencies(${TARGET} duckstation-resources)
+  endif()
 endfunction()
 
 function(add_runtime_libraries TARGET)
@@ -486,7 +493,9 @@ function(add_binary_resources TARGET QRC_FILE OUTPUT_FILE)
     set(rcc_env "${CMAKE_COMMAND}" -E env "SOURCE_DATE_EPOCH=${source_date}")
   endif()
 
+  get_filename_component(output_dir "${OUTPUT_FILE}" DIRECTORY)
   add_custom_command(OUTPUT "${OUTPUT_FILE}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${output_dir}"
     COMMAND ${rcc_env} "$<TARGET_FILE:Qt6::rcc>" -no-compress --binary --name ${TARGET} --output "${OUTPUT_FILE}" "${qrc_path}"
     DEPENDS Qt6::rcc "${qrc_path}" ${qrc_depends}
     VERBATIM)

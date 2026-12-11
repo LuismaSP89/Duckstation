@@ -157,6 +157,7 @@ static bool ShouldStartPaused();
 
 /// Checks for settings changes, std::move() the old settings away for comparing beforehand.
 static void CheckForSettingsChanges(const Settings& old_settings);
+static void CheckForMemorySizeChanges(bool booting);
 static void SetTaintsFromSettings();
 static void WarnAboutStateTaints(u32 state_taints);
 static void WarnAboutUnsafeSettings();
@@ -1263,6 +1264,7 @@ void System::SerializeSettings(SettingsAccessor& intf)
 #ifdef _WIN32
   intf.Key(Settings::DISPLAY_SECTION_NAME, "UseBlitSwapChain");
 #endif
+  intf.Key(Settings::DEBUG_SECTION_NAME, "DumpSPUVoices", SettingFlags::NoCopy);
 
   intf.Section(Settings::BORDER_OVERLAY_SECTION_NAME, SettingFlags::PostProcessing);
 
@@ -1317,8 +1319,9 @@ void System::ApplySettings(bool display_osd_messages)
         LoadSettings(false);
     }
 
-    // Reload patches if PGXP is toggled, since some patches are enabled with it.
-    if (g_settings.UsingPGXPPatches() != old_settings.UsingPGXPPatches())
+    // Reload patches if PGXP or its depth buffer is toggled, since some patches are enabled with them.
+    if (g_settings.UsingPGXPPatches() != old_settings.UsingPGXPPatches() ||
+        (g_settings.UsingPGXPPatches() && g_settings.gpu_pgxp_depth_buffer != old_settings.gpu_pgxp_depth_buffer))
     {
       const bool had_setting_overrides = Cheats::HasAnySettingOverrides();
       Cheats::ReloadCheats(false, true, false, true, true);
@@ -1673,7 +1676,17 @@ void System::ResetSystem()
   if (g_settings.gpu_pgxp_enable)
     CPU::PGXP::Reset();
 
+  const u32 old_ram_size = g_bus.ram_size;
+  const u32 old_vram_height = GPU::GetVRAMHeight();
   Bus::Reset();
+
+  // PGXP memory is sized from the RAM size, and the reset can change it.
+  if (g_settings.gpu_pgxp_enable && g_bus.ram_size != old_ram_size) [[unlikely]]
+  {
+    CPU::PGXP::Shutdown();
+    CPU::PGXP::Initialize();
+  }
+
   PIO::Reset();
   DMA::Reset();
   InterruptController::Reset();
@@ -1686,6 +1699,33 @@ void System::ResetSystem()
   SIO::Reset();
   PCDrv::Reset();
   Achievements::OnSystemReset();
+
+  // Memory state buffers are sized for the previous RAM/VRAM size, and patches may need the new size.
+  if (g_bus.ram_size != old_ram_size || GPU::GetVRAMHeight() != old_vram_height) [[unlikely]]
+  {
+    ClearMemorySaveStates(true, false);
+    Cheats::ReloadCheats(false, false, false, true, false);
+
+    SmallString details;
+    if (g_bus.ram_size != old_ram_size)
+    {
+      details.append(" " ICON_EMOJI_BULLET " ");
+      details.append_format(TRANSLATE_FS("System", "RAM changed to {}."),
+                            Settings::GetCPURAMSizeDisplayName(g_settings.cpu_ram_size));
+      details.append('\n');
+    }
+    if (GPU::GetVRAMHeight() != old_vram_height)
+    {
+      details.append(" " ICON_EMOJI_BULLET " ");
+      details.append_format(TRANSLATE_FS("System", "VRAM changed to {}."),
+                            Settings::GetGPUVRAMSizeDisplayName(g_settings.gpu_vram_size));
+      details.append('\n');
+    }
+    details.pop_back();
+
+    Host::AddIconOSDMessage(OSDMessageType::Info, "MemorySizeChanged", ICON_FA_MEMORY,
+                            TRANSLATE_STR("System", "Memory size changed."), std::string(details.view()));
+  }
 
   s_state.frame_number = 1;
   s_state.internal_frame_number = 0;
@@ -2017,6 +2057,9 @@ System::BootResult System::BootSystem(SystemBootParameters parameters, Error* er
     DestroySystem();
     return BootResult::Failure;
   }
+
+  // Must be done after state because it can change RAM size.
+  CheckForMemorySizeChanges(true);
 
   InputManager::UpdateHostMouseMode();
   InputManager::SynchronizeBindingHandlerState();
@@ -2816,20 +2859,23 @@ bool System::DoState(StateWrapper& sw, bool update_display)
   sw.Do(&cpu_overclock_numerator);
   sw.Do(&cpu_overclock_denominator);
 
+  // Same limit as Settings, the SPU's tick divider (numerator * 768) overflows above it.
+  if (cpu_overclock_numerator == 0 || cpu_overclock_denominator == 0 ||
+      cpu_overclock_numerator > static_cast<u32>(std::numeric_limits<TickCount>::max() / 768)) [[unlikely]]
+  {
+    ERROR_LOG("Invalid CPU overclock in save state: {}/{}", cpu_overclock_numerator, cpu_overclock_denominator);
+    return false;
+  }
+
   if (sw.IsReading() && (cpu_overclock_active != g_settings.cpu_overclock_active ||
                          (cpu_overclock_active && (g_settings.cpu_overclock_numerator != cpu_overclock_numerator ||
                                                    g_settings.cpu_overclock_denominator != cpu_overclock_denominator))))
   {
-    Host::AddIconOSDMessage(
-      OSDMessageType::Warning, "StateOverclockDifference", ICON_EMOJI_WARNING,
-      TRANSLATE_STR("System", "CPU Overclock Changed"),
-      fmt::format(
-        TRANSLATE_FS("System",
-                     "The save state does not match the current configuration.\nSave State: {0}%\nConfiguration: {1}%"),
-        cpu_overclock_active ?
-          Settings::CPUOverclockFractionToPercent(cpu_overclock_numerator, cpu_overclock_denominator) :
-          100u,
-        g_settings.cpu_overclock_enable ? g_settings.GetCPUOverclockPercent() : 100u));
+    WARNING_LOG("Save state overclock does not match current configuration (state: {}%, current: {}%)",
+                cpu_overclock_active ?
+                  Settings::CPUOverclockFractionToPercent(cpu_overclock_numerator, cpu_overclock_denominator) :
+                  100u,
+                g_settings.cpu_overclock_enable ? g_settings.GetCPUOverclockPercent() : 100u);
     UpdateOverclock(cpu_overclock_numerator, cpu_overclock_denominator, cpu_overclock_active);
   }
 
@@ -3058,7 +3104,7 @@ void System::DoMemoryState(StateWrapper& sw, MemorySaveState& mss, bool update_d
   SAVE_COMPONENT("CDROM", CDROM::DoState(sw));
   SAVE_COMPONENT("Pad", Pad::DoState(sw, true));
   SAVE_COMPONENT("Timers", Timers::DoState(sw));
-  SAVE_COMPONENT("SPU", SPU::DoState(sw));
+  SAVE_COMPONENT("SPU", SPU::DoMemoryState(sw));
   SAVE_COMPONENT("MDEC", MDEC::DoState(sw));
   SAVE_COMPONENT("SIO", SIO::DoState(sw));
   SAVE_COMPONENT("Events", TimingEvents::DoState(sw));
@@ -3346,6 +3392,9 @@ bool System::LoadStateFromBuffer(const SaveStateBuffer& buffer, Error* error, bo
     }
 
     ClearMemorySaveStates(true, false);
+
+    // Enable or disable patches that need expanded RAM/VRAM.
+    Cheats::ReloadCheats(false, false, false, true, false);
   }
   else if (!s_state.memory_save_states.empty() &&
            s_state.memory_save_states.front().state_data.size() < GetMaxSaveStateSize(true)) [[unlikely]]
@@ -4328,6 +4377,7 @@ void System::UpdateMemoryCards()
       card->Flush();
   }
 
+  SmallString changed_cards;
   for (u32 i = 0; i < NUM_CONTROLLER_AND_CARD_PORTS; i++)
   {
     const MemoryCardType type = g_settings.memory_card_types[i];
@@ -4347,9 +4397,8 @@ void System::UpdateMemoryCards()
 
     if (current_card)
     {
-      Host::AddIconOSDMessage(OSDMessageType::Info, fmt::format("MemoryCardChange{}", i), ICON_PF_MEMORY_CARD,
-                              fmt::format(TRANSLATE_FS("System", "Memory Card Slot {}"), i + 1),
-                              fmt::format(TRANSLATE_FS("System", "Card changed to {}."), Path::GetFileName(path)));
+      changed_cards.append("\n \u2022 ");
+      changed_cards.append_format(TRANSLATE_FS("System", "Slot {}: {}"), i + 1, Path::GetFileName(path));
     }
 
     std::unique_ptr<MemoryCard> card;
@@ -4359,6 +4408,13 @@ void System::UpdateMemoryCards()
       card = MemoryCard::Create(i);
 
     Pad::SetMemoryCard(i, std::move(card));
+  }
+
+  if (!changed_cards.empty())
+  {
+    Host::AddIconOSDMessage(OSDMessageType::Info, "MemoryCardChange", ICON_PF_MEMORY_CARD,
+                            TRANSLATE_STR("System", "Memory cards changed."),
+                            std::string(changed_cards.view().substr(1)));
   }
 }
 
@@ -5046,6 +5102,10 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
       Bus::UpdateMappedRAMSize();
     }
 
+    // RAM/VRAM size changes only take effect on reset.
+    if (g_settings.cpu_ram_size != old_settings.cpu_ram_size || g_settings.gpu_vram_size != old_settings.gpu_vram_size)
+      CheckForMemorySizeChanges(false);
+
     SPU::GetOutputStream().SetOutputVolume(GetAudioOutputVolume());
 
     // Console region can be changed
@@ -5249,6 +5309,9 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
     if (g_settings.cdrom_readahead_sectors != old_settings.cdrom_readahead_sectors)
       CDROM::SetReadaheadSectors(g_settings.cdrom_readahead_sectors);
 
+    if (g_settings.debug_window_visibility != old_settings.debug_window_visibility)
+      SPU::UpdateDebugEnabled();
+
     bool controllers_updated = false;
     for (u32 i = 0; i < NUM_CONTROLLER_AND_CARD_PORTS; i++)
     {
@@ -5393,6 +5456,40 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
   }
 }
 
+void System::CheckForMemorySizeChanges(bool booting)
+{
+  // RAM/VRAM size changes only take effect on reset.
+  const bool ram_pending = (Settings::GetCPURAMSizeBytes(g_settings.cpu_ram_size) != g_bus.ram_size);
+  const bool vram_pending = ((g_settings.gpu_vram_size != GPUVRAMSize::Default) != GPU::Is2MBVRAMEnabled());
+  if (ram_pending || vram_pending)
+  {
+    SmallString details;
+    if (ram_pending)
+    {
+      details.append(" " ICON_EMOJI_BULLET " ");
+      details.append_format(TRANSLATE_FS("System", "RAM will change to {}."),
+                            Settings::GetCPURAMSizeDisplayName(g_settings.cpu_ram_size));
+      details.append('\n');
+    }
+    if (vram_pending)
+    {
+      details.append(" " ICON_EMOJI_BULLET " ");
+      details.append_format(TRANSLATE_FS("System", "VRAM will change to {}."),
+                            Settings::GetGPUVRAMSizeDisplayName(g_settings.gpu_vram_size));
+      details.append('\n');
+    }
+    details.pop_back();
+
+    Host::AddIconOSDMessage(OSDMessageType::Warning, "MemorySizeChanged", ICON_FA_MEMORY,
+                            TRANSLATE_STR("System", "Memory size changes will apply when the game is reset."),
+                            std::string(details.view()));
+  }
+  else if (!booting)
+  {
+    Host::RemoveKeyedOSDMessage("MemorySizeChanged");
+  }
+}
+
 void System::SetTaintsFromSettings()
 {
   s_state.taints = 0;
@@ -5509,6 +5606,8 @@ void System::WarnAboutUnsafeSettings()
       append(TRANSLATE_SV("System", "CD-ROM seek speedup disabled."));
     if (g_settings.cdrom_mute_cd_audio)
       append(TRANSLATE_SV("System", "Mute CD-ROM audio disabled."));
+    else if (g_settings.cdrom_cd_audio_volume != 100)
+      append(TRANSLATE_SV("System", "CD-ROM audio volume reset."));
     if (g_settings.texture_replacements.enable_vram_write_replacements)
       append(TRANSLATE_SV("System", "VRAM write texture replacements disabled."));
     if (g_settings.mdec_use_old_routines)
@@ -6271,6 +6370,7 @@ bool System::StartMediaCapture(MediaCaptureMode mode, std::string path, u32 vide
                                                                s_state.media_capture->IsCapturingAudio()),
                                       Path::GetFileName(s_state.media_capture->GetPath())));
 
+  SPU::OnMediaCaptureStarted(s_state.media_capture.get());
   Host::OnMediaCaptureStarted(mode);
   return true;
 }
@@ -6279,6 +6379,8 @@ void System::StopMediaCapture()
 {
   if (!s_state.media_capture)
     return;
+
+  SPU::OnMediaCaptureStopped();
 
   if (s_state.media_capture->IsCapturingVideo())
   {
@@ -6701,7 +6803,7 @@ void System::ToggleWidescreen()
 
 void System::ToggleSoftwareRendering()
 {
-  if (IsShutdown() || g_settings.gpu_renderer == GPURenderer::Software)
+  if (IsShutdown() || g_settings.gpu_renderer == GPURenderer::Software || g_settings.gpu_renderer == GPURenderer::Null)
     return;
 
   const GPURenderer new_renderer =

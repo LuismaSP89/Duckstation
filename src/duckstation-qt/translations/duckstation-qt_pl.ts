@@ -142,10 +142,6 @@ Czy chcesz włączyć tryb hardcore?</translation>
 <context>
     <name>AchievementSettingsWidget</name>
     <message>
-        <source>Enable Achievements</source>
-        <translation>Włącz osiągnięcia</translation>
-    </message>
-    <message>
         <source>Enable Hardcore Mode</source>
         <translation>Włącz tryb Hardcore</translation>
     </message>
@@ -181,6 +177,10 @@ Czy chcesz włączyć tryb hardcore?</translation>
         <source>Enable Encore Mode</source>
         <translatorcomment>Unlocks achievements every time so it&apos;s literally encore here but idk, feels funny.</translatorcomment>
         <translation>Włącz tryb Encore</translation>
+    </message>
+    <message>
+        <source>Enable Achievement Tracking</source>
+        <translation>Włącz śledzenie osiągnięć</translation>
     </message>
     <message>
         <source>Prefetch Badges</source>
@@ -235,6 +235,10 @@ Czy chcesz włączyć tryb hardcore?</translation>
         <translation>Rozmiar wskaźnika:</translation>
     </message>
     <message>
+        <source>Rich Presence Monitor</source>
+        <translation>Monitor Rich Presence</translation>
+    </message>
+    <message>
         <source>Show Achievement Notifications</source>
         <translation>Pokazuj powiadomienia osiągnięć</translation>
     </message>
@@ -249,10 +253,6 @@ Czy chcesz włączyć tryb hardcore?</translation>
     <message>
         <source>Unchecked</source>
         <translation>Niezaznaczone</translation>
-    </message>
-    <message>
-        <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <translation>Gdy ta opcja jest włączona i użytkownik jest zalogowany, DuckStation będzie wyszukiwać osiągnięcia podczas uruchamiania.</translation>
     </message>
     <message>
         <source>Displays popup messages on events such as achievement unlocks and game completion.</source>
@@ -363,6 +363,10 @@ Czy chcesz włączyć tryb hardcore?</translation>
         <translation>Pokazuje wyskakujące okno w wybranym miejscu, gdy zmienia się postęp mierzonego osiągnięcia.</translation>
     </message>
     <message>
+        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
+        <translation>Zawsze pokazuje aktualny tekst Rich Presence z RetroAchievements w obszarze wskaźników.</translation>
+    </message>
+    <message>
         <source>Use OSD Scale</source>
         <translation>Używaj skali OSD</translation>
     </message>
@@ -379,10 +383,16 @@ Czy chcesz włączyć tryb hardcore?</translation>
         <translation>Tryb hardcore nie zostanie włączony, dopóki gra nie zostanie uruchomiona ponownie. Czy chcesz uruchomić grę ponownie teraz?</translation>
     </message>
     <message>
-        <source>Logged in as %1
-Token generated %2</source>
-        <translation>Zalogowano jako %1
-Token wygenerowano %2</translation>
+        <source>Logged in as %1</source>
+        <translation>Zalogowano jako %1</translation>
+    </message>
+    <message>
+        <source>Token generated %1</source>
+        <translation>Czas wygenerowania tokenu: %1</translation>
+    </message>
+    <message>
+        <source>Create an account or log in to use RetroAchievements.</source>
+        <translation>Utwórz konto lub zaloguj się, aby korzystać z RetroAchievements.</translation>
     </message>
     <message>
         <source>When enabled, each session will behave as if no achievements have been unlocked.</source>
@@ -403,6 +413,10 @@ Token wygenerowano %2</translation>
     <message>
         <source> seconds</source>
         <translation> sekund</translation>
+    </message>
+    <message>
+        <source>When enabled and logged in, DuckStation will scan for achievements when starting a game, and track your progress.</source>
+        <translation>Gdy opcja jest włączona i zalogujesz się na konto, DuckStation sprawdzi dostępność osiągnięć przy uruchamianiu gry i będzie śledzić Twoje postępy.</translation>
     </message>
     <message>
         <source>Test Unpromoted Achievements</source>
@@ -1067,14 +1081,6 @@ Ta sesja rozpocznie się w trybie offline.</translation>
         <translation>Ustawienia interfejsu</translation>
     </message>
     <message>
-        <source>Show Frame Number</source>
-        <translation>Pokazuj numer klatki</translation>
-    </message>
-    <message>
-        <source>Rich Presence Monitor</source>
-        <translation>Monitor Rich Presence</translation>
-    </message>
-    <message>
         <source>Test Achievements Offline Mode</source>
         <translation>Testuj tryb offline osiągnięć</translation>
     </message>
@@ -1095,6 +1101,22 @@ Ta sesja rozpocznie się w trybie offline.</translation>
         <translation> sektorów</translation>
     </message>
     <message>
+        <source>Emulation Settings</source>
+        <translation>Ustawienia emulacji</translation>
+    </message>
+    <message>
+        <source>Save State Compression:</source>
+        <translation>Kompresja zapisów stanu:</translation>
+    </message>
+    <message>
+        <source>Pause On Start</source>
+        <translation>Wstrzymaj przy uruchamianiu</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>Włączaj łatki PGXP automatycznie</translation>
+    </message>
+    <message>
         <source>Physical Disc Drive Speed:</source>
         <translation>Prędkość napędu fizycznego:</translation>
     </message>
@@ -1109,6 +1131,10 @@ Ta sesja rozpocznie się w trybie offline.</translation>
     <message>
         <source>Ignore Physical Disc Drive Subcode</source>
         <translation>Ignoruj subkanał napędu fizycznego</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>Zezwalaj na uruchamianie bez danych podkanału</translation>
     </message>
     <message>
         <source>Web Cache</source>
@@ -1175,14 +1201,6 @@ Ta sesja rozpocznie się w trybie offline.</translation>
         <translation>Pokazuje pasek menu debugowania z dodatkowymi statystykami i opcjami.</translation>
     </message>
     <message>
-        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
-        <translation>Zawsze wyświetla bieżący ciąg Rich Presence RetroAchievements w obszarze wskaźników.</translation>
-    </message>
-    <message>
-        <source>Shows the number of the current frame in the top-right corner of the display.</source>
-        <translation>Pokazuje numer bieżącej klatki w prawym górnym rogu ekranu.</translation>
-    </message>
-    <message>
         <source>Readahead Sectors</source>
         <translation>Liczba sektorów odczytywanych z wyprzedzeniem</translation>
     </message>
@@ -1201,6 +1219,30 @@ Ta sesja rozpocznie się w trybie offline.</translation>
     <message>
         <source>Physical Disc Drive Speed</source>
         <translation>Prędkość napędu fizycznego</translation>
+    </message>
+    <message>
+        <source>Save State Compression</source>
+        <translation>Kompresja zapisów stanu</translation>
+    </message>
+    <message>
+        <source>Reduces the size of save states by compressing the data before saving.</source>
+        <translation>Zmniejsza rozmiar zapisów stanu, kompresując dane przed zapisem.</translation>
+    </message>
+    <message>
+        <source>Pauses the emulator when a game is started.</source>
+        <translation>Wstrzymuje emulator po uruchomieniu gry.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Zaznaczone</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <translation>Automatycznie włącza dostępne łatki gier przeznaczone dla PGXP, gdy PGXP jest włączone.</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>Pozwala uruchamiać gry zabezpieczone przez LibCrypt bez wymaganych danych podkanału, np. pliku SBI. Te gry nie będą działać poprawnie.</translation>
     </message>
     <message>
         <source>8x</source>
@@ -1382,6 +1424,14 @@ Ta sesja rozpocznie się w trybie offline.</translation>
         <translation>Wymusza tryb analogowy kontrolera po uruchomieniu lub ponownym uruchomieniu gry.</translation>
     </message>
     <message>
+        <source>Emulate Dual Analog (SCPH-1180)</source>
+        <translation>Emuluj Dual Analog (SCPH-1180)</translation>
+    </message>
+    <message>
+        <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
+        <translation>Emuluje oryginalny kontroler Dual Analog, który nie ma trybu konfiguracji ani wibracji dostępnych w kontrolerze DualShock. Gry nie mogą przełączać ani blokować trybu analogowego, ani korzystać z wibracji.</translation>
+    </message>
+    <message>
         <source>Use Left Analog for D-Pad in Digital Mode</source>
         <translation>Używaj lewej gałki analogowej do sterowania krzyżakiem w trybie cyfrowym</translation>
     </message>
@@ -1531,14 +1581,6 @@ Ta sesja rozpocznie się w trybie offline.</translation>
     <message>
         <source>R2</source>
         <translation>R2</translation>
-    </message>
-    <message>
-        <source>L3</source>
-        <translation>L3</translation>
-    </message>
-    <message>
-        <source>R3</source>
-        <translation>R3</translation>
     </message>
     <message>
         <source>Left Stick Left</source>
@@ -1888,6 +1930,16 @@ Ta sesja rozpocznie się w trybie offline.</translation>
         <translation>Głośność przy przyspieszeniu</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <comment>settings_cd_audio_volume</comment>
+        <translation>Głośność dźwięku z CD</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <comment>settings_summary_cd_audio_volume</comment>
+        <translation>Reguluje głośność dźwięku CD-DA i XA z płyty CD-ROM w stosunku do pozostałych dźwięków gry.</translation>
+    </message>
+    <message>
         <source>Auto-Hide Touchscreen Controller</source>
         <comment>settings_auto_hide_touchscreen_controller</comment>
         <translation>Automatycznie ukrywaj kontroler dotykowy</translation>
@@ -1966,6 +2018,11 @@ Ta sesja rozpocznie się w trybie offline.</translation>
         <source>Show Frame Times</source>
         <comment>settings_show_frame_times</comment>
         <translation>Pokazuj czasy klatek</translation>
+    </message>
+    <message>
+        <source>Shows a visual history of frame times in the top-right corner of the display.</source>
+        <comment>settings_summary_show_frame_times</comment>
+        <translation>Wyświetla wykres ostatnich czasów klatek w prawym górnym rogu ekranu.</translation>
     </message>
     <message>
         <source>Please wait…</source>
@@ -3281,11 +3338,6 @@ Bieżące powiązanie: %s</translation>
         <translation>Wyłącz wszystkie</translation>
     </message>
     <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>Niedostępne, gdy aktywny jest tryb hardcore RetroAchievements.</translation>
-    </message>
-    <message>
         <source>Add</source>
         <comment>cheat_codes_add</comment>
         <translation>Dodaj</translation>
@@ -3554,76 +3606,6 @@ Bieżące powiązanie: %s</translation>
         <source>Synthwave</source>
         <comment>settings_theme_entries[17]</comment>
         <translation>Synthwave</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>Brak (podwójna prędkość)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>2x (poczwórna prędkość)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>3x (prędkość x6)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>4x (prędkość x8)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>5x (prędkość x10)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>6x (prędkość x12)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>Maksimum (bezpieczniejsze)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>Brak (standardowa prędkość)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>Maksimum (bezpieczniejsze)</translation>
     </message>
     <message>
         <source>Emulation</source>
@@ -4016,11 +3998,6 @@ Bieżące powiązanie: %s</translation>
         <translation>Pokazuje wskaźniki podczas działania poza normalnymi parametrami (np. szybkiego przewijania).</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <comment>settings_summary_show_frame_times</comment>
-        <translation>Pokazuje wizualną historię czasów klatek w lewym górnym rogu wyświetlacza.</translation>
-    </message>
-    <message>
         <source>Show Frame Number</source>
         <comment>settings_show_frame_number</comment>
         <translation>Pokazuj numer klatki</translation>
@@ -4174,6 +4151,11 @@ Bieżące powiązanie: %s</translation>
         <source>Are you sure you want to delete %s? This cannot be undone.</source>
         <comment>local_game_storage_delete_confirm</comment>
         <translation>Czy na pewno chcesz usunąć %s? Nie można tego cofnąć.</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <comment>settings_category_audio_surround</comment>
+        <translation>Dekodowanie dźwięku przestrzennego</translation>
     </message>
     <message>
         <source>On-Screen Messages</source>
@@ -4609,6 +4591,11 @@ Bieżące powiązanie: %s</translation>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
         <comment>settings_summary_show_inputs</comment>
         <translation>Pokazuje stan kontrolera w lewym dolnym rogu wyświetlacza.</translation>
+    </message>
+    <message>
+        <source>Move Screen</source>
+        <comment>touchscreen_controller_move_screen</comment>
+        <translation>Przesuń ekran</translation>
     </message>
     <message>
         <source>Move Left</source>
@@ -5871,9 +5858,79 @@ Czy na pewno chcesz kontynuować?</translation>
         <translation>Wyłącza wszystkie łatki obecnie włączone dla tej gry.</translation>
     </message>
     <message>
+        <source>Compatibility Patches</source>
+        <comment>patch_codes_compatibility_patches</comment>
+        <translation>Łatki zgodności</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <comment>patch_codes_compatibility_patches_automatic</comment>
+        <translation>Te łatki włączają się automatycznie w razie potrzeby.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <comment>patch_codes_compatibility_patches_manual</comment>
+        <translation>Automatyczne włączanie jest wyłączone, więc te łatki trzeba włączyć ręcznie.</translation>
+    </message>
+    <message>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>Autor: %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>Ulepszone renderowanie panoramiczne %1$s</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>Proporcje obrazu %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>Ulepszone renderowanie panoramiczne</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>Włączane przez PGXP</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>Włączane przez bufor głębi PGXP</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>Włącza %1$s pamięci RAM</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>Włącza %1$s pamięci VRAM</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>Podkręcanie do %1$d%%</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>Włącza zachowywanie precyzji projekcji PGXP</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>Włącza skalowanie limitu oczekiwania na wygaszanie pionowe</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>Ograniczenie w trybie Hardcore</translation>
     </message>
     <message>
         <source>Search codes</source>
@@ -6109,6 +6166,46 @@ Czy na pewno chcesz kontynuować?</translation>
         <source>When enabled, the minimum supported output latency will be used for the host API.</source>
         <comment>settings_summary_output_latency_minimal</comment>
         <translation>Jeśli ta opcja jest włączona, w interfejsie API gospodarza będzie używane minimalne obsługiwane opóźnienie wyjściowe.</translation>
+    </message>
+    <message>
+        <source>Speaker Layout</source>
+        <comment>settings_surround_mode</comment>
+        <translation>Układ głośników</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <comment>settings_summary_surround_mode</comment>
+        <translation>Dekoduje dźwięk przestrzenny zakodowany matrycowo w sygnale stereo, aby odtworzyć go przez głośniki w układzie kwadrofonicznym lub 5.1.</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <comment>settings_surround_lfe</comment>
+        <translation>Włącz kanał LFE</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <comment>settings_summary_surround_lfe</comment>
+        <translation>Przesyła niskie częstotliwości do kanału LFE (subwoofera).</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <comment>settings_surround_rear_ambience</comment>
+        <translation>Kieruj dźwięki otoczenia do tylnych kanałów</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <comment>settings_summary_surround_rear_ambience</comment>
+        <translation>Kieruje rozproszoną składową dźwięku stereo do tylnych głośników.</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <comment>settings_surround_multiband</comment>
+        <translation>Kierowanie dźwięku według pasma</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <comment>settings_summary_surround_multiband</comment>
+        <translation>Kieruje niskie, średnie i wysokie częstotliwości niezależnie, by lepiej rozdzielać dźwięki odtwarzane równocześnie.</translation>
     </message>
     <message>
         <source>Sequence Length</source>
@@ -6701,6 +6798,16 @@ Gry z wieloma ścieżkami w formacie bin wymagają do uruchomienia pliku arkusza
         <translation>Wybiera skalę rozdzielczości, która zostanie zastosowana do końcowego obrazu. 1x spowoduje zmniejszenie rozdzielczości do oryginalnej rozdzielczości konsoli.</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <comment>settings_async_texture_loading</comment>
+        <translation>Wczytuj tekstury zastępcze asynchronicznie</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <comment>settings_summary_async_texture_loading</comment>
+        <translation>Wczytuje tekstury zastępcze w tle, dzięki czemu gra rzadziej się zacina. Oryginalna tekstura jest widoczna jeszcze przez kilka klatek, aż wczyta się tekstura zastępcza.</translation>
+    </message>
+    <message>
         <source>Enable Texture Dumping</source>
         <comment>settings_enable_texture_dumping</comment>
         <translation>Włącz zrzucanie tekstur</translation>
@@ -6984,6 +7091,16 @@ Gry z wieloma ścieżkami w formacie bin wymagają do uruchomienia pliku arkusza
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>Włącza wyjątki związane z wyrównaniem adresów i magistralą. Nie jest potrzebne w żadnych znanych grach.</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <comment>settings_pgxp_enable_patches</comment>
+        <translation>Włączaj łatki PGXP automatycznie</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <comment>settings_summary_pgxp_enable_patches</comment>
+        <translation>Automatycznie włącza dostępne łatki gier przeznaczone dla PGXP, gdy PGXP jest włączone.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -8876,6 +8993,34 @@ Czy chcesz go teraz zaimportować?</translation>
         <translation>Maksymalne opóźnienie: 0 ms (0 ms rozciągania + 0 ms bufora + 0 ms wyjścia)</translation>
     </message>
     <message>
+        <source>CD Audio Volume:</source>
+        <translation>Głośność dźwięku z CD:</translation>
+    </message>
+    <message>
+        <source>Reset CD Audio Volume</source>
+        <translation>Zresetuj głośność dźwięku z CD</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>Dekodowanie dźwięku przestrzennego</translation>
+    </message>
+    <message>
+        <source>Speaker Layout:</source>
+        <translation>Układ głośników:</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <translation>Włącz kanał LFE</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>Kieruj dźwięki otoczenia do tylnych kanałów</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <translation>Kierowanie dźwięku według pasma</translation>
+    </message>
+    <message>
         <source>Sequence Length:</source>
         <translation>Długość sekwencji:</translation>
     </message>
@@ -9034,6 +9179,34 @@ Czy chcesz go teraz zaimportować?</translation>
     <message>
         <source>Checked</source>
         <translation>Zaznaczone</translation>
+    </message>
+    <message>
+        <source>CD Audio Volume</source>
+        <translation>Głośność dźwięku z CD</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>Reguluje głośność dźwięku CD-DA i XA z płyty CD-ROM w stosunku do pozostałych dźwięków gry.</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Wyłączone</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
+        <translation>Dekoduje dźwięk przestrzenny zakodowany matrycowo w sygnale stereo i odtwarza go bez dodatkowego opóźnienia przez głośniki w układzie kwadrofonicznym lub 5.1. W grach bez zakodowanego dźwięku przestrzennego dźwięk będzie dobiegał głównie z przednich głośników.</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel. Not needed if your receiver already redirects bass from the main speakers.</source>
+        <translation>Przesyła niskie częstotliwości do kanału LFE (subwoofera). Ta opcja jest zbędna, jeśli amplituner już przekierowuje bas z głośników głównych.</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers at a reduced volume, for a more enveloping sound with music.</source>
+        <translation>Kieruje rozproszoną składową dźwięku stereo do tylnych głośników z mniejszą głośnością, aby muzyka brzmiała bardziej przestrzennie.</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, so that simultaneous sounds in different directions are separated slightly better, at the cost of a less stable image for ambient sounds.</source>
+        <translation>Kieruje niskie, średnie i wysokie częstotliwości niezależnie. Dzięki temu nieco lepiej rozdziela równoczesne dźwięki dochodzące z różnych kierunków, kosztem mniej stabilnej sceny dla dźwięków otoczenia.</translation>
     </message>
     <message>
         <source>Enables the quick seeking algorithm in the time-stretch routine. Reduces CPU usage at a minor cost to audio quality.</source>
@@ -9533,12 +9706,20 @@ Zrzut może być uszkodzony lub płyta jest porysowana.</translation>
         <translation>Sterownik:</translation>
     </message>
     <message>
+        <source>Video Capture</source>
+        <translation>Nagrywanie obrazu</translation>
+    </message>
+    <message>
         <source>Container:</source>
         <translation>Format:</translation>
     </message>
     <message>
         <source>Codec:</source>
         <translation>Kodek:</translation>
+    </message>
+    <message>
+        <source>Audio Capture</source>
+        <translation>Nagrywanie dźwięku</translation>
     </message>
     <message>
         <source>Bitrate:</source>
@@ -9822,6 +10003,19 @@ Próba użycia tego kodu nie zadziała zgodnie z oczekiwaniami. Czy chcesz konty
         <translation>Automatyczne (początek klatki)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n poprawka do gry wymaga więcej pamięci RAM/VRAM, niż jest zainstalowane.</numerusform>
+            <numerusform>%n poprawki do gry wymagają więcej pamięci RAM/VRAM, niż jest zainstalowane.</numerusform>
+            <numerusform>%n poprawek do gry wymaga więcej pamięci RAM/VRAM, niż jest zainstalowane.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>Uruchom grę ponownie, aby je włączyć.</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -9932,20 +10126,8 @@ Próba użycia tego kodu nie zadziała zgodnie z oczekiwaniami. Czy chcesz konty
         <translation>Tryb wykonywania:</translation>
     </message>
     <message>
-        <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>Włącz kontrolę szybkości zegara (zmiana taktowania)</translation>
-    </message>
-    <message>
-        <source>100% (33.87MHz)</source>
-        <translation>100% (33.87MHz)</translation>
-    </message>
-    <message>
         <source>Scale Idle Timeout</source>
         <translation>Skaluj limit czasu oczekiwania na wygaszanie pionowe</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>Maksimum (bezpieczniejsze)</translation>
     </message>
     <message>
         <source>Switch to Next Disc on Stop</source>
@@ -9960,6 +10142,10 @@ Próba użycia tego kodu nie zadziała zgodnie z oczekiwaniami. Czy chcesz konty
         <translation>Zainstalowana pamięć RAM:</translation>
     </message>
     <message>
+        <source>Enable Overclock</source>
+        <translation>Włącz podkręcanie taktowania</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
         <translation>Emulacja napędu CD-ROM</translation>
     </message>
@@ -9972,52 +10158,12 @@ Próba użycia tego kodu nie zadziała zgodnie z oczekiwaniami. Czy chcesz konty
         <translation>Brak (podwójna prędkość)</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (poczwórna prędkość)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (prędkość x6)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (prędkość x8)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (prędkość x10)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (prędkość x12)</translation>
-    </message>
-    <message>
         <source>Seek Speedup:</source>
         <translation>Przyspieszenie wyszukiwania danych:</translation>
     </message>
     <message>
         <source>None (Normal Speed)</source>
         <translation>Brak (standardowa prędkość)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
     </message>
     <message>
         <source>Apply Image Patches</source>
@@ -10076,8 +10222,8 @@ Próba użycia tego kodu nie zadziała zgodnie z oczekiwaniami. Czy chcesz konty
         <translation>Określa sposób wykonywania instrukcji przez emulowany CPU.</translation>
     </message>
     <message>
-        <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>Wybór tej opcji ustawi taktowanie zegara na podaną poniżej wartość.</translation>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
     </message>
     <message>
         <source>Overclocking Percentage</source>
@@ -10086,10 +10232,6 @@ Próba użycia tego kodu nie zadziała zgodnie z oczekiwaniami. Czy chcesz konty
     <message>
         <source>100%</source>
         <translation>100%</translation>
-    </message>
-    <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <translation>Określa procent normalnej częstotliwości taktowania, z jaką będzie działać emulowany sprzęt.</translation>
     </message>
     <message>
         <source>Simulates stalls in the recompilers when the emulated CPU would have to fetch instructions into its cache. Makes games run closer to their console framerate, at a small cost to performance. Interpreter mode always simulates the instruction cache.</source>
@@ -10144,12 +10286,16 @@ Próba użycia tego kodu nie zadziała zgodnie z oczekiwaniami. Czy chcesz konty
         <translation>Zmienia ilość pamięci VRAM zainstalowanej w emulowanej konsoli. Gry komercyjne nie korzystają z dodatkowej pamięci VRAM. W trybie wymuszonym drugi bank VRAM staje się dostępny niezależnie od tego, czy gra go włącza.</translation>
     </message>
     <message>
-        <source>Automatically applies patches to disc images when they are present in the same directory. Currently only PPF patches are supported with this option.</source>
-        <translation>Automatycznie ładuje łatki znajdujące się w tym samym katalogu co gra. Obecnie wspierane są łatki w formacie PPF.</translation>
+        <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
+        <translation>Po włączeniu tej opcji emulowany sprzęt pracuje z wybranym procentem standardowej częstotliwości taktowania. Wartości poniżej 100% obniżają taktowanie konsoli.</translation>
     </message>
     <message>
-        <source>%1% (%2MHz)</source>
-        <translation>%1% (%2MHz)</translation>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
+        <translation>Określa częstotliwość taktowania emulowanego sprzętu jako procent wartości standardowej. Wybierz gotowe ustawienie lub wpisz dowolną wartość od 10% do 1000%.</translation>
+    </message>
+    <message>
+        <source>Automatically applies patches to disc images when they are present in the same directory. Currently only PPF patches are supported with this option.</source>
+        <translation>Automatycznie ładuje łatki znajdujące się w tym samym katalogu co gra. Obecnie wspierane są łatki w formacie PPF.</translation>
     </message>
 </context>
 <context>
@@ -10173,10 +10319,6 @@ Próba użycia tego kodu nie zadziała zgodnie z oczekiwaniami. Czy chcesz konty
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>Typ kontrolera</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>Powiązania</translation>
@@ -12352,14 +12494,6 @@ Ten plik może mieć kilka gigabajtów, więc pamiętaj o zużyciu dysku SSD.</t
         <translation>Załaduj urządzenia z zapisów stanu</translation>
     </message>
     <message>
-        <source>Pause On Start</source>
-        <translation>Wstrzymaj na starcie</translation>
-    </message>
-    <message>
-        <source>Save State Compression</source>
-        <translation>Kompresja zapisu stanu</translation>
-    </message>
-    <message>
         <source>Display Active Start Offset</source>
         <translation>Przesunięcie początku aktywnego obszaru obrazu</translation>
     </message>
@@ -12430,10 +12564,6 @@ Ten plik może mieć kilka gigabajtów, więc pamiętaj o zużyciu dysku SSD.</t
     <message>
         <source>CD-ROM SubQ Skew</source>
         <translation>Przesunięcie SubQ CD-ROM</translation>
-    </message>
-    <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>Zezwól na start bez pliku SBI</translation>
     </message>
     <message>
         <source>Enable GDB Server</source>
@@ -12648,22 +12778,6 @@ Kliknięcie przycisku Resetuj przywróci numer seryjny do wartości odczytanej z
         <translation>Normalna prędkość:</translation>
     </message>
     <message>
-        <source>%</source>
-        <translation>%</translation>
-    </message>
-    <message>
-        <source>Reset Normal Speed</source>
-        <translation>Zresetuj normalną prędkość</translation>
-    </message>
-    <message>
-        <source>Reset Fast Forward Speed</source>
-        <translation>Zresetuj prędkość szybkiego przewijania</translation>
-    </message>
-    <message>
-        <source>Reset Turbo Speed</source>
-        <translation>Zresetuj prędkość turbo</translation>
-    </message>
-    <message>
         <source>Rewind</source>
         <translation>Przewijanie do tyłu</translation>
     </message>
@@ -12726,14 +12840,6 @@ Kliknięcie przycisku Resetuj przywróci numer seryjny do wartości odczytanej z
     <message>
         <source>Enable for Analog Input</source>
         <translation>Włącz dla wejścia analogowego</translation>
-    </message>
-    <message>
-        <source>N/A</source>
-        <translation>Nie dotyczy</translation>
-    </message>
-    <message>
-        <source>% (Normal Speed)</source>
-        <translation>% (normalna prędkość)</translation>
     </message>
     <message>
         <source>Emulation Speed</source>
@@ -12804,6 +12910,10 @@ Kliknięcie przycisku Resetuj przywróci numer seryjny do wartości odczytanej z
         <translation>Czeka na odświeżenie ekranu przed wyświetleniem każdej klatki. Zapobiega to rozrywaniu obrazu, przy którym górna i dolna część ekranu pokazują różne klatki. &lt;strong&gt;Pozostaw tę opcję włączoną, jeśli masz ekran z GSync/FreeSync, ponieważ w przeciwnym razie nadal może występować rozrywanie obrazu.&lt;/strong&gt;</translation>
     </message>
     <message>
+        <source>100% (Normal Speed)</source>
+        <translation>100% (normalna prędkość)</translation>
+    </message>
+    <message>
         <source>Runs the game very slightly faster or slower so its frame rate exactly matches your display&apos;s refresh rate. With VSync on, this gives the smoothest motion, but the game may run up to 1% faster than it should. It has no effect if the two rates are too far apart. &lt;strong&gt;Turn this off if you have a GSync/FreeSync display, since the display already changes its refresh rate to match the game.&lt;/strong&gt;</source>
         <translation>Uruchamia grę nieznacznie szybciej lub wolniej, aby jej liczba klatek na sekundę dokładnie odpowiadała częstotliwości odświeżania ekranu. Przy włączonym VSync zapewnia to największą płynność ruchu, ale gra może działać nawet o 1% szybciej niż powinna. Nie ma to żadnego efektu, jeśli obie częstotliwości zbytnio się różnią. &lt;strong&gt;Wyłącz tę opcję, jeśli masz ekran z GSync/FreeSync, ponieważ ekran już dostosowuje częstotliwość odświeżania do gry.&lt;/strong&gt;</translation>
     </message>
@@ -12870,14 +12980,6 @@ Kliknięcie przycisku Resetuj przywróci numer seryjny do wartości odczytanej z
     <message>
         <source>Simulates the system ahead of time and rolls back/replays to reduce input lag. Very high system requirements.</source>
         <translation>Symuluje system z wyprzedzeniem, a następnie cofa jego stan i ponownie wykonuje emulację, aby zmniejszyć opóźnienie wejściowe. Bardzo wysokie wymagania sprzętowe.</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [Unlimited]</source>
-        <translation>Użyj globalnych ustawień [bez limitu]</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [%1%]</source>
-        <translation>Użyj globalnego ustawienia [%1%]</translation>
     </message>
     <message>
         <source>Unlimited</source>
@@ -13042,20 +13144,8 @@ Kliknięcie przycisku Resetuj przywróci numer seryjny do wartości odczytanej z
         <translation>2x</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (poczwórna prędkość)</translation>
-    </message>
-    <message>
         <source>3 Frames</source>
         <translation>3 klatki</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (prędkość x6)</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
@@ -13070,20 +13160,8 @@ Kliknięcie przycisku Resetuj przywróci numer seryjny do wartości odczytanej z
         <translation>4x</translation>
     </message>
     <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (prędkość x8)</translation>
-    </message>
-    <message>
         <source>5 Frames</source>
         <translation>5 klatek</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (prędkość x10)</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -13092,14 +13170,6 @@ Kliknięcie przycisku Resetuj przywróci numer seryjny do wartości odczytanej z
     <message>
         <source>6 Frames</source>
         <translation>6 klatek</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (prędkość x12)</translation>
     </message>
     <message>
         <source>6x (for 1440p)</source>
@@ -13168,10 +13238,6 @@ Kliknięcie przycisku Resetuj przywróci numer seryjny do wartości odczytanej z
     <message>
         <source>All Time: {}</source>
         <translation>Łącznie: {}</translation>
-    </message>
-    <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>Zezwól na start bez pliku SBI</translation>
     </message>
     <message>
         <source>Apply</source>
@@ -13961,6 +14027,14 @@ Błąd:</translation>
         <translation>Cały postęp niepromowanych osiągnięć w bieżącej grze zostanie usunięty. Tej operacji nie można cofnąć.</translation>
     </message>
     <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>Zezwalaj na uruchamianie bez danych podkanału</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>Pozwala uruchamiać gry zabezpieczone przez LibCrypt bez wymaganych danych podkanału, np. pliku SBI. Te gry nie będą działać poprawnie.</translation>
+    </message>
+    <message>
         <source>An error occurred while deleting empty game settings:
 {}</source>
         <translation>Wystąpił błąd podczas usuwania pustych ustawień dla gry:
@@ -13989,6 +14063,10 @@ Błąd:</translation>
         <translation>Automatyczne mapowanie nie powiodło się</translation>
     </message>
     <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>Automatyczne włączanie jest wyłączone, więc te łatki trzeba włączyć ręcznie.</translation>
+    </message>
+    <message>
         <source>BIOS Images</source>
         <translation>Obrazy BIOS-u</translation>
     </message>
@@ -14013,8 +14091,16 @@ Błąd:</translation>
         <translation>Wyczyść</translation>
     </message>
     <message>
+        <source>Compatibility Patches</source>
+        <translation>Łatki zgodności</translation>
+    </message>
+    <message>
         <source>Contributor List</source>
         <translation>Lista współautorów</translation>
+    </message>
+    <message>
+        <source>Controls how wide a window is searched for the best position to join sequences.</source>
+        <translation>Określa szerokość okna, w którym szukane jest najlepsze miejsce łączenia sekwencji.</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -14025,12 +14111,20 @@ Błąd:</translation>
         <translation>Stwórz nowy...</translation>
     </message>
     <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <translation>Dekoduje dźwięk przestrzenny zakodowany matrycowo w sygnale stereo, aby odtworzyć go przez głośniki w układzie kwadrofonicznym lub 5.1.</translation>
+    </message>
+    <message>
         <source>Deinterlacing Mode</source>
         <translation>Tryb usuwania przeplotu</translation>
     </message>
     <message>
         <source>Depth Clear Threshold</source>
         <translation>Próg czyszczenia głębi</translation>
+    </message>
+    <message>
+        <source>Determines how long individual sequences are. Longer sequences can improve quality but increase latency.</source>
+        <translation>Określa długość poszczególnych sekwencji. Dłuższe sekwencje mogą poprawić jakość, ale zwiększają opóźnienie.</translation>
     </message>
     <message>
         <source>Determines how the game list is displayed.</source>
@@ -14061,6 +14155,10 @@ Błąd:</translation>
         <translation>Wyłącz na wielokątach 2D</translation>
     </message>
     <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>Wyświetla na liście tylko tytuł gry zamiast tytułu i informacji o grze.</translation>
+    </message>
+    <message>
         <source>DuckStation is a free simulator/emulator of the Sony PlayStation(TM) console, focusing on playability, speed, and long-term maintainability.</source>
         <translation>DuckStation to darmowy symulator/emulator konsoli Sony PlayStation(TM), skupiający się na grywalności, prędkości i długotrwałym wsparciu.</translation>
     </message>
@@ -14069,8 +14167,16 @@ Błąd:</translation>
         <translation>Włącz cheaty</translation>
     </message>
     <message>
+        <source>Enable LFE Channel</source>
+        <translation>Włącz kanał LFE</translation>
+    </message>
+    <message>
         <source>Enable/Disable the Player LED on DualSense controllers.</source>
         <translation>Włącz/wyłącz diodę LED gracza w kontrolerach DualSense.</translation>
+    </message>
+    <message>
+        <source>Enables an anti-aliasing filter used by the pitch transposer.</source>
+        <translation>Włącza filtr antyaliasingowy używany przez układ zmiany wysokości dźwięku.</translation>
     </message>
     <message>
         <source>Enables the older, less accurate MDEC decoding routines. May be required for old replacement backgrounds to match/load.</source>
@@ -14185,6 +14291,10 @@ Błąd:</translation>
         <translation>Wczytaj stan globalny</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Wczytuj tekstury zastępcze asynchronicznie</translation>
+    </message>
+    <message>
         <source>Load Resume State</source>
         <translation>Wczytaj zapis wznowienia</translation>
     </message>
@@ -14195,6 +14305,10 @@ Błąd:</translation>
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <translation>Ładuje wszystkie podmienione tekstury do pamięci RAM, ograniczając zacinanie się podczas gry.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
+        <translation>Wczytuje tekstury zastępcze w tle, dzięki czemu gra rzadziej się zacina.</translation>
     </message>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay.</source>
@@ -14325,6 +14439,10 @@ Błąd:</translation>
         <translation>Przesuwa moduł cieniujący niżej w łańcuchu i stosuje go później.</translation>
     </message>
     <message>
+        <source>Multi-Band Steering</source>
+        <translation>Kierowanie dźwięku według pasma</translation>
+    </message>
+    <message>
         <source>Multitap</source>
         <translation>Multitap</translation>
     </message>
@@ -14375,14 +14493,6 @@ Błąd:</translation>
     <message>
         <source>No, resume the game.</source>
         <translation>Nie, wznów grę.</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <translation>Brak (podwójna prędkość)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <translation>Brak (standardowa prędkość)</translation>
     </message>
     <message>
         <source>Normalize Depth Scale</source>
@@ -14445,6 +14555,10 @@ Błąd:</translation>
         <translation>Zmiana taktowania (w procentach)</translation>
     </message>
     <message>
+        <source>Overlap</source>
+        <translation>Nakładanie sekwencji</translation>
+    </message>
+    <message>
         <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
         <translation>Nakłada lub zastępuje zwykły rysunek trójkąta widokiem szkieletowym/liniowym.</translation>
     </message>
@@ -14472,6 +14586,10 @@ Błąd:</translation>
     <message>
         <source>Reduce Idle Frame Rate</source>
         <translation>Zmniejsz liczbę klatek na sekundę przy nieaktywności</translation>
+    </message>
+    <message>
+        <source>Reduces CPU usage of time stretching at a minor cost to audio quality.</source>
+        <translation>Zmniejsza użycie procesora podczas rozciągania czasu kosztem nieco niższej jakości dźwięku.</translation>
     </message>
     <message>
         <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
@@ -14638,6 +14756,10 @@ Błąd:</translation>
         <translation>Szukaj na redump.info</translation>
     </message>
     <message>
+        <source>Seek Window</source>
+        <translation>Okno wyszukiwania</translation>
+    </message>
+    <message>
         <source>Select BIOS Image</source>
         <translation>Wybierz obraz BIOS</translation>
     </message>
@@ -14694,8 +14816,24 @@ Błąd:</translation>
         <translation>Wybiera miejsce wyświetlania komunikatów na ekranie.</translation>
     </message>
     <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>Kieruj dźwięki otoczenia do tylnych kanałów</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <translation>Przesyła niskie częstotliwości do kanału LFE (subwoofera).</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <translation>Kieruje rozproszoną składową dźwięku stereo do tylnych głośników.</translation>
+    </message>
+    <message>
         <source>Sequence</source>
         <translation>Sekwencja</translation>
+    </message>
+    <message>
+        <source>Sequence Length</source>
+        <translation>Długość sekwencji</translation>
     </message>
     <message>
         <source>Serial (*)</source>
@@ -14818,6 +14956,14 @@ Błąd:</translation>
         <translation>Sortuje listę cheatów alfabetycznie według nazwy kodu.</translation>
     </message>
     <message>
+        <source>Speaker Layout</source>
+        <translation>Układ głośników</translation>
+    </message>
+    <message>
+        <source>Specifies how long consecutive sequences are overlapped when mixed back together.</source>
+        <translation>Określa, jak długo kolejne sekwencje nakładają się na siebie przy ponownym miksowaniu.</translation>
+    </message>
+    <message>
         <source>Start Download</source>
         <translation>Rozpocznij pobieranie</translation>
     </message>
@@ -14828,6 +14974,10 @@ Błąd:</translation>
     <message>
         <source>Starts the application in Big Picture Mode instead of the desktop interface.</source>
         <translation>Uruchamia aplikację w trybie Big Picture zamiast w interfejsie pulpitu.</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <translation>Kieruje niskie, średnie i wysokie częstotliwości niezależnie, by lepiej rozdzielać dźwięki odtwarzane równocześnie.</translation>
     </message>
     <message>
         <source>Stop</source>
@@ -14844,6 +14994,10 @@ Błąd:</translation>
     <message>
         <source>Support for controllers that use the XInput protocol. XInput should only be used if you are using a XInput wrapper library.</source>
         <translation>Obsługa kontrolerów korzystających z protokołu XInput. XInput powinno być używane tylko w przypadku korzystania z biblioteki opakowującej XInput.</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>Dekodowanie dźwięku przestrzennego</translation>
     </message>
     <message>
         <source>Swap Gamepad Confirm/Cancel Buttons</source>
@@ -14890,8 +15044,16 @@ Błąd:</translation>
         <translation>Motyw</translation>
     </message>
     <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>Te łatki włączają się automatycznie w razie potrzeby.</translation>
+    </message>
+    <message>
         <source>This game was not scanned by DuckStation. Some functionality is not available.</source>
         <translation>Ta gra nie została przeskanowana przez DuckStation. Niektóre funkcje są niedostępne.</translation>
+    </message>
+    <message>
+        <source>Time Stretching</source>
+        <translation>Rozciąganie czasu</translation>
     </message>
     <message>
         <source>Title (*)</source>
@@ -14954,6 +15116,10 @@ Błąd:</translation>
         <translation>Skaluje renderowanie gry według określonego mnożnika.</translation>
     </message>
     <message>
+        <source>Use Anti-Aliasing Filter</source>
+        <translation>Użyj filtra antyaliasingowego</translation>
+    </message>
+    <message>
         <source>Use OSD Scale</source>
         <translation>Używaj skali OSD</translation>
     </message>
@@ -14964,6 +15130,10 @@ Błąd:</translation>
     <message>
         <source>Use Per-Game Input Sources</source>
         <translation>Używaj źródeł wejścia dla poszczególnych gier</translation>
+    </message>
+    <message>
+        <source>Use Quick Seek</source>
+        <translation>Użyj szybkiego wyszukiwania</translation>
     </message>
     <message>
         <source>Use Separate Disc Settings</source>
@@ -15132,10 +15302,6 @@ Czy chcesz usunąć ten zapis stanu i mimo to uruchomić grę?</translation>
     <message>
         <source>Advanced Rendering Options</source>
         <translation>Zaawansowane opcje renderowania</translation>
-    </message>
-    <message>
-        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
-        <translation>Umożliwia kontynuowanie uruchamiania nawet bez wymaganego pliku SBI. Te gry nie będą działać poprawnie.</translation>
     </message>
     <message>
         <source>Alpha Blending</source>
@@ -15514,10 +15680,6 @@ Tej operacji nie można cofnąć.</translation>
         <translation>Obszar wyświetlania</translation>
     </message>
     <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>Wyświetla na liście tylko tytuł gry zamiast tytułu i numeru seryjnego/nazwy pliku.</translation>
-    </message>
-    <message>
         <source>Dithering</source>
         <translation>Dithering</translation>
     </message>
@@ -15892,10 +16054,6 @@ Sprawdź nazwę użytkownika i hasło, a następnie spróbuj ponownie.</translat
     <message>
         <source>Macro {}</source>
         <translation>Makro {}</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>Maksimum (bezpieczniejsze)</translation>
     </message>
     <message>
         <source>Maximum Read Speedup Cycles</source>
@@ -17518,6 +17676,10 @@ Czy chcesz teraz włączyć kody cheat?</translation>
 %1</translation>
     </message>
     <message>
+        <source>No cheats are available for this game.</source>
+        <translation>Dla tej gry nie są dostępne żadne kody.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>Pliki kodów PCSXR (*.cht);;Wszystkie pliki (*.*)</translation>
     </message>
@@ -18429,8 +18591,96 @@ Skanowanie rekursywne zajmuje więcej czasu, ale identyfikuje pliki w podkatalog
 <context>
     <name>GamePatchDetailsWidget</name>
     <message>
-        <source>Enabled</source>
-        <translation>Włączone</translation>
+        <source>Enhanced %1 Widescreen Rendering</source>
+        <translation>Ulepszone renderowanie panoramiczne w formacie %1</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
+        <translation>Włącza się automatycznie, gdy renderowanie panoramiczne jest włączone, a format obrazu to %1.</translation>
+    </message>
+    <message>
+        <source>%1 Aspect Ratio</source>
+        <translation>Format obrazu %1</translation>
+    </message>
+    <message>
+        <source>Sets the aspect ratio to %1 when enabled.</source>
+        <translation>Po włączeniu łatki ustawia format obrazu na %1.</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <translation>Ulepszone renderowanie panoramiczne</translation>
+    </message>
+    <message>
+        <source>Disables built-in widescreen rendering when enabled.</source>
+        <translation>Po włączeniu łatki wyłącza wbudowane renderowanie panoramiczne.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <translation>Włączane przez PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when PGXP geometry correction is enabled.</source>
+        <translation>Włącza się automatycznie po włączeniu korekcji geometrii PGXP.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>Włączane przez bufor głębi PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>Włączane automatycznie, gdy włączony jest bufor głębi PGXP.</translation>
+    </message>
+    <message>
+        <source>Enables %1 RAM</source>
+        <translation>Włącza %1 RAM</translation>
+    </message>
+    <message>
+        <source>Increases the console RAM size when enabled.</source>
+        <translation>Po włączeniu łatki zwiększa ilość pamięci RAM konsoli.</translation>
+    </message>
+    <message>
+        <source>Enables %1 VRAM</source>
+        <translation>Włącza %1 VRAM</translation>
+    </message>
+    <message>
+        <source>Increases the video RAM size when enabled.</source>
+        <translation>Po włączeniu łatki zwiększa ilość pamięci wideo.</translation>
+    </message>
+    <message>
+        <source>%1% Overclock</source>
+        <translation>Taktowanie zwiększone do %1%</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
+        <translation>Po włączeniu łatki zwiększa taktowanie emulowanego procesora, o ile podkręcanie nie jest już ustawione.</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <translation>Włącza zachowywanie precyzji projekcji PGXP</translation>
+    </message>
+    <message>
+        <source>Enables PGXP preserve projection floating point precision when enabled.</source>
+        <translation>Po włączeniu łatki zachowuje precyzję obliczeń zmiennoprzecinkowych używanych w projekcji PGXP.</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <translation>Włącza skalowanie limitu oczekiwania na wygaszanie pionowe</translation>
+    </message>
+    <message>
+        <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
+        <translation>Po włączeniu łatki przyspiesza pętle oczekiwania i skaluje limit czasu oczekiwania na wygaszanie pionowe.</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <translation>Ograniczenie w trybie Hardcore</translation>
+    </message>
+    <message>
+        <source>This patch cannot be used in RetroAchievements hardcore mode.</source>
+        <translation>Tej łatki nie można używać w trybie Hardcore RetroAchievements.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1</source>
+        <translation>&lt;strong&gt;Autor: &lt;/strong&gt;%1</translation>
     </message>
     <message>
         <source>Edit Patch</source>
@@ -18441,24 +18691,12 @@ Skanowanie rekursywne zajmuje więcej czasu, ale identyfikuje pliki w podkatalog
         <translation>Usuń łatkę</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Autor: &lt;/span&gt;Autor łatki&lt;/p&gt;&lt;p&gt;Opis znajdowałby się tutaj&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Patch Title</source>
-        <translation>Tytuł łatki</translation>
-    </message>
-    <message>
-        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;Autor: &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
-    </message>
-    <message>
         <source>Unknown</source>
         <translation>Nieznany</translation>
     </message>
     <message>
-        <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;Niedozwolone w trybie hardcore RetroAchievements.&lt;/strong&gt;</translation>
+        <source>This patch is enabled automatically when it is needed.</source>
+        <translation>Ta łatka włącza się automatycznie w razie potrzeby.</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -18486,6 +18724,18 @@ Skanowanie rekursywne zajmuje więcej czasu, ale identyfikuje pliki w podkatalog
     <message>
         <source>No patches are available for this game.</source>
         <translation>Dla tej gry nie są dostępne żadne łatki.</translation>
+    </message>
+    <message>
+        <source>Compatibility Patches</source>
+        <translation>Łatki zgodności</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>Te łatki włączają się automatycznie w razie potrzeby.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>Automatyczne włączanie jest wyłączone, więc te łatki trzeba włączyć ręcznie.</translation>
     </message>
 </context>
 <context>
@@ -19054,6 +19304,10 @@ Skanowanie rekursywne zajmuje więcej czasu, ale identyfikuje pliki w podkatalog
         <translation>Włącz pamięć podręczną tekstur</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Wczytuj tekstury zastępcze asynchronicznie</translation>
+    </message>
+    <message>
         <source>Enable Texture Replacement</source>
         <translation>Włącz zastępowanie tekstur</translation>
     </message>
@@ -19308,6 +19562,10 @@ Skanowanie rekursywne zajmuje więcej czasu, ale identyfikuje pliki w podkatalog
     <message>
         <source>Uses screen-space vertex positions to obtain precise positions, instead of tracking memory accesses. Can provide PGXP compatibility for some games, but &lt;strong&gt;generally provides no benefit.&lt;/strong&gt; Automatic enables it only for games that require it according to the game database.</source>
         <translation>Używa pozycji wierzchołków w przestrzeni ekranu do uzyskania precyzyjnych pozycji zamiast śledzenia dostępów do pamięci. Może zapewnić zgodność z PGXP w niektórych grach, ale &lt;strong&gt;zazwyczaj nie daje żadnych korzyści.&lt;/strong&gt; Ustawienie automatyczne włącza tę opcję tylko w grach, które według bazy danych jej wymagają.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <translation>Wczytuje tekstury zastępcze w tle, dzięki czemu gra rzadziej się zacina. Oryginalna tekstura jest widoczna jeszcze przez kilka klatek, aż wczyta się tekstura zastępcza.</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -20034,6 +20292,10 @@ Skanowanie rekursywne zajmuje więcej czasu, ale identyfikuje pliki w podkatalog
         <translation>Przełącz przycinanie modulacji tekstur</translation>
     </message>
     <message>
+        <source>Cycle Wireframe Mode</source>
+        <translation>Przełączaj tryby modelu szkieletowego</translation>
+    </message>
+    <message>
         <source>Record Single Frame GPU Trace</source>
         <translation>Nagraj ślad GPU dla pojedynczej klatki</translation>
     </message>
@@ -20522,6 +20784,10 @@ Kliknij z klawiszem Shift, aby ustawić wiele powiązań.</translation>
     <message>
         <source>Right-click to remove binding.</source>
         <translation>Kliknij prawym przyciskiem, aby usunąć powiązanie.</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>Nieprzypisane</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -21880,6 +22146,10 @@ Kliknij z klawiszem Shift, aby ustawić wiele powiązań.</translation>
     <message>
         <source>Removes the disc from the emulated system.</source>
         <translation>Usuwa płytę z emulowanego systemu.</translation>
+    </message>
+    <message>
+        <source>Dump SPU Voices (Media Capture)</source>
+        <translation>Zrzucaj głosy SPU (nagrywanie multimediów)</translation>
     </message>
     <message>
         <source>Takes a screenshot of the current content.</source>
@@ -23982,6 +24252,10 @@ Błąd: {1}</translation>
         <translation>Przycinanie modulacji tekstur jest teraz wyłączone.</translation>
     </message>
     <message>
+        <source>Wireframe rendering set to {}.</source>
+        <translation>Renderowanie szkieletowe ustawiono na {}.</translation>
+    </message>
+    <message>
         <source>Volume: {}%</source>
         <translation>Głośność: {}%</translation>
     </message>
@@ -24241,6 +24515,10 @@ Błąd: {1}</translation>
         <translation>Pokaż ustawienia</translation>
     </message>
     <message>
+        <source>Show Frame Number</source>
+        <translation>Pokazuj numer klatki</translation>
+    </message>
+    <message>
         <source>Display Scale</source>
         <translation>Skala wyświetlania</translation>
     </message>
@@ -24356,6 +24634,10 @@ Błąd: {1}</translation>
         <source>Shows a summary of current settings in the bottom-right corner of the display.</source>
         <translation>Pokazuje podsumowanie bieżących ustawień w prawym dolnym rogu ekranu.</translation>
     </message>
+    <message>
+        <source>Shows the number of the current frame in the top-right corner of the display.</source>
+        <translation>Pokazuje numer bieżącej klatki w prawym górnym rogu ekranu.</translation>
+    </message>
 </context>
 <context>
     <name>Pad</name>
@@ -24368,36 +24650,28 @@ Błąd: {1}</translation>
         <translation>Pozostawiono podłączone urządzenie {0}.</translation>
     </message>
     <message>
-        <source>Memory card {} present in save state but not in system.</source>
-        <translation>Karta pamięci {} jest obecna w zapisie stanu, ale nie w systemie.</translation>
+        <source>Card {}: Not in system, creating temporary card.</source>
+        <translation>Karta {}: brak karty w systemie. Tworzenie karty tymczasowej.</translation>
     </message>
     <message>
-        <source>Creating temporary card.</source>
-        <translation>Tworzenie tymczasowej karty.</translation>
+        <source>Card {}: Not in system, ignoring card.</source>
+        <translation>Karta {}: brak karty w systemie. Pomijanie karty.</translation>
     </message>
     <message>
-        <source>Memory card {} from save state does not match current card data.</source>
-        <translation>Karta pamięci {} z zapisu stanu nie pasuje do bieżących danych karty.</translation>
+        <source>Card {}: Data does not match, simulating replugging.</source>
+        <translation>Karta {}: dane się nie zgadzają. Symulowanie ponownego włożenia karty.</translation>
     </message>
     <message>
-        <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>Symulowanie ponownego podłączenia. Gra może tego nie obsługiwać.</translation>
+        <source>Card {}: Not in save state, removing card.</source>
+        <translation>Karta {}: brak karty w zapisie stanu. Usuwanie karty.</translation>
     </message>
     <message>
-        <source>Ignoring card.</source>
-        <translation>Ignorowanie karty.</translation>
+        <source>Card {}: Not in save state, replugging card.</source>
+        <translation>Karta {}: brak karty w zapisie stanu. Ponowne wkładanie karty.</translation>
     </message>
     <message>
-        <source>Memory card {} present in system but not in save state.</source>
-        <translation>Karta pamięci {} jest obecna w systemie, ale nie w zapisie stanu.</translation>
-    </message>
-    <message>
-        <source>Removing card.</source>
-        <translation>Usuwanie karty.</translation>
-    </message>
-    <message>
-        <source>Replugging card.</source>
-        <translation>Ponowne podłączanie karty.</translation>
+        <source>Memory cards changed by save state.</source>
+        <translation>Zapis stanu zmienił karty pamięci.</translation>
     </message>
 </context>
 <context>
@@ -24548,12 +24822,20 @@ Błąd: {1}</translation>
         <translation> kl.</translation>
     </message>
     <message>
+        <source>Restore Defaults</source>
+        <translation>Przywróć ustawienia domyślne</translation>
+    </message>
+    <message>
         <source>Subframes</source>
         <translation>Podklatki</translation>
     </message>
     <message>
         <source>Presents additional frames between each frame the console renders, which post-processing shaders can use for effects such as black frame insertion. Automatic presents as many subframes as the display&apos;s refresh rate allows, but only when a shader that uses them is active. Set to 0 to disable subframes if they cause problems with a shader.</source>
         <translation>Wyświetla dodatkowe klatki między klatkami renderowanymi przez konsolę. Shadery przetwarzania końcowego mogą ich używać do efektów takich jak wstawianie czarnych klatek. Ustawienie automatyczne wyświetla tyle podklatek, na ile pozwala częstotliwość odświeżania ekranu, ale tylko wtedy, gdy aktywny jest shader, który z nich korzysta. Ustaw 0, aby wyłączyć podklatki, jeśli powodują problemy z shaderem.</translation>
+    </message>
+    <message>
+        <source>Options for %1</source>
+        <translation>Opcje dla %1</translation>
     </message>
     <message>
         <source>Clear Shader Stages</source>
@@ -26227,6 +26509,76 @@ Czy chcesz utworzyć ten katalog?</translation>
         <translation>Włącz na portach 1 i 2</translation>
     </message>
     <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Maksimum (bezpieczniejsze)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Brak (podwójna prędkość)</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>2x (poczwórna prędkość)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>3x (prędkość x6)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>4x (prędkość x8)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>5x (prędkość x10)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>6x (prędkość x12)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Maksimum (bezpieczniejsze)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Brak (standardowa prędkość)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>2x</translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>3x</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>4x</translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>5x</translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>6x</translation>
+    </message>
+    <message>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>Bez kompresji</translation>
@@ -26335,6 +26687,21 @@ Czy chcesz utworzyć ten katalog?</translation>
         <source>Time Stretch</source>
         <comment>AudioStretchMode</comment>
         <translation>Rozciąganie czasu</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Quadraphonic</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Kwadrofoniczny</translation>
+    </message>
+    <message>
+        <source>Surround (5.1)</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Przestrzenny (5.1)</translation>
     </message>
 </context>
 <context>
@@ -26801,8 +27168,8 @@ Czy chcesz kontynuować?</translation>
         <translation>Ustawienia</translation>
     </message>
     <message>
-        <source>Enable Achievements</source>
-        <translation>Włącz osiągnięcia</translation>
+        <source>Enable Achievement Tracking</source>
+        <translation>Włącz śledzenie osiągnięć</translation>
     </message>
     <message>
         <source>Enable Hardcore Mode</source>
@@ -27169,6 +27536,18 @@ Nazwa pliku SBI musi odpowiadać nazwie obrazu płyty.</translation>
         <comment>Taint</comment>
         <translation>Rozszerzona pamięć VRAM</translation>
     </message>
+    <message>
+        <source>RAM changed to {}.</source>
+        <translation>Zmieniono rozmiar pamięci RAM na {}.</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>Zmieniono rozmiar pamięci VRAM na {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>Zmieniono rozmiar pamięci.</translation>
+    </message>
     <message numerus="yes">
         <source>You cannot pause until another %n second(s) have passed.</source>
         <translation>
@@ -27180,18 +27559,6 @@ Nazwa pliku SBI musi odpowiadać nazwie obrazu płyty.</translation>
     <message>
         <source>This save state was created with a different console region, and may be unstable.</source>
         <translation>Ten zapis stanu utworzono z innym regionem konsoli i może być niestabilny.</translation>
-    </message>
-    <message>
-        <source>CPU Overclock Changed</source>
-        <translation>Zmieniono przetaktowanie CPU.</translation>
-    </message>
-    <message>
-        <source>The save state does not match the current configuration.
-Save State: {0}%
-Configuration: {1}%</source>
-        <translation>Zapis stanu nie pasuje do bieżącej konfiguracji.
-Zapis stanu: {0}%
-Konfiguracja: {1}%</translation>
     </message>
     <message>
         <source>Unknown BIOS</source>
@@ -27266,12 +27633,16 @@ Używanie bieżącego obrazu płyty CD może spowodować niestabilność.</trans
         <translation>Nie udało się ponownie włączyć wygaszacza ekranu.</translation>
     </message>
     <message>
-        <source>Memory Card Slot {}</source>
-        <translation>Gniazdo karty pamięci {}</translation>
+        <source>Slot {}: {}</source>
+        <translation>Gniazdo {}: {}</translation>
     </message>
     <message>
-        <source>Card changed to {}.</source>
-        <translation>Zmieniono kartę na {}.</translation>
+        <source>Memory cards changed.</source>
+        <translation>Karty pamięci zostały zmienione.</translation>
+    </message>
+    <message>
+        <source>Memory Card Slot {}</source>
+        <translation>Gniazdo karty pamięci {}</translation>
     </message>
     <message>
         <source>Physical Disc</source>
@@ -27316,6 +27687,18 @@ Używanie bieżącego obrazu płyty CD może spowodować niestabilność.</trans
     <message>
         <source>No disc found for serial {}.</source>
         <translation>Nie znaleziono płyty o numerze seryjnym {}.</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>Rozmiar pamięci RAM zostanie zmieniony na {}.</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>Rozmiar pamięci VRAM zostanie zmieniony na {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>Zmiany rozmiaru pamięci zostaną zastosowane po zresetowaniu gry.</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.
@@ -27394,6 +27777,10 @@ Aby usunąć wszelkie skutki, musisz zapisać grę na karcie pamięci i zresetow
     <message>
         <source>Mute CD-ROM audio disabled.</source>
         <translation>Wyłączono wyciszenie dźwięku CD-ROM.</translation>
+    </message>
+    <message>
+        <source>CD-ROM audio volume reset.</source>
+        <translation>Przywrócono domyślną głośność dźwięku z CD-ROM-u.</translation>
     </message>
     <message>
         <source>VRAM write texture replacements disabled.</source>

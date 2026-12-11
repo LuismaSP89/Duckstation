@@ -58,6 +58,8 @@
 
 #ifdef __linux__
 #include "util/x11_tools.h"
+
+#include <fontconfig/fontconfig.h>
 #endif
 
 #include "scmversion/scmversion.h"
@@ -320,6 +322,18 @@ bool QtHost::EarlyProcessStartup()
   icon_theme_search_paths.emplace_back(u":/standard-icons"_s);
   QIcon::setThemeSearchPaths(icon_theme_search_paths);
   QIcon::setThemeName("monochrome");
+
+#ifdef __linux__
+  // Qt's fontconfig database only registers the default instance of application variable fonts, so bold text gets
+  // synthetically emboldened. Registering it with fontconfig before Qt populates its database exposes the named
+  // instances (Medium, SemiBold, Bold, etc), matching Windows.
+  if (const std::string path = Path::Combine(EmuFolders::Resources, "fonts/Roboto-VariableFont_wdth,wght.ttf");
+      !FcConfigAppFontAddFile(nullptr, reinterpret_cast<const FcChar8*>(path.c_str())))
+  {
+    WARNING_LOG("FcConfigAppFontAddFile() failed for Roboto font.");
+  }
+#endif
+
   return true;
 }
 
@@ -3548,7 +3562,9 @@ int main(int argc, char* argv[])
 #ifdef __linux__
   // Qt detects auto-repeat by looking for the press after a release in its event queue, which isn't reliable, as the
   // press may not have been read yet. Missed detections send spurious release/press pairs while a key is held.
-  if (const auto* x11_app = qGuiApp->nativeInterface<QNativeInterface::QX11Application>())
+  // The offscreen platform also provides the X11 interface, but without a connection.
+  if (const auto* x11_app = qGuiApp->nativeInterface<QNativeInterface::QX11Application>();
+      x11_app && x11_app->connection())
   {
     if (Error error; !X11Tools::EnableDetectableAutoRepeat(x11_app->connection(), &error))
       std::fprintf(stderr, "Failed to enable detectable auto repeat: %s\n", error.GetDescription().c_str());

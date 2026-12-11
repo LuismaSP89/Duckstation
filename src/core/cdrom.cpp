@@ -59,15 +59,13 @@ enum : u32
   MODE1_HEADER_SIZE = CDImage::MODE1_HEADER_SIZE,
   MODE2_HEADER_SIZE = CDImage::MODE2_HEADER_SIZE,
   SUBQ_SECTOR_SKEW = 2,
-  XA_ADPCM_SAMPLES_PER_SECTOR_4BIT = 4032, // 28 words * 8 nibbles per word * 18 chunks
-  XA_ADPCM_SAMPLES_PER_SECTOR_8BIT = 2016, // 28 words * 4 bytes per word * 18 chunks
   PRNG_SEED = 0x4B435544u,
 
   PARAM_FIFO_SIZE = 16,
   RESPONSE_FIFO_SIZE = 16,
   DATA_FIFO_SIZE = RAW_SECTOR_OUTPUT_SIZE,
   NUM_SECTOR_BUFFERS = 8,
-  AUDIO_FIFO_SIZE = 44100 * 2,
+  AUDIO_FIFO_SIZE = 65536, // Power of two so the FIFO wraps with a mask. ~1.5 seconds at 44100hz.
   AUDIO_FIFO_LOW_WATERMARK = 10,
 
   INIT_TICKS = 4000000,
@@ -248,61 +246,6 @@ union RequestRegister
   BitField<u8, bool, 7, 1> BFRD;
 };
 
-struct XASubHeader
-{
-  u8 file_number;
-  u8 channel_number;
-
-  union Submode
-  {
-    u8 bits;
-    BitField<u8, bool, 0, 1> eor;
-    BitField<u8, bool, 1, 1> video;
-    BitField<u8, bool, 2, 1> audio;
-    BitField<u8, bool, 3, 1> data;
-    BitField<u8, bool, 4, 1> trigger;
-    BitField<u8, bool, 5, 1> form2;
-    BitField<u8, bool, 6, 1> realtime;
-    BitField<u8, bool, 7, 1> eof;
-  } submode;
-
-  union Codinginfo
-  {
-    u8 bits;
-
-    BitField<u8, bool, 0, 1> mono_stereo;
-    BitField<u8, bool, 2, 1> sample_rate;
-    BitField<u8, bool, 4, 1> bits_per_sample;
-    BitField<u8, bool, 6, 1> emphasis;
-
-    ALWAYS_INLINE bool IsStereo() const { return mono_stereo; }
-    ALWAYS_INLINE bool IsHalfSampleRate() const { return sample_rate; }
-    ALWAYS_INLINE bool Is8BitADPCM() const { return bits_per_sample; }
-    u32 GetSamplesPerSector() const
-    {
-      return bits_per_sample ? XA_ADPCM_SAMPLES_PER_SECTOR_8BIT : XA_ADPCM_SAMPLES_PER_SECTOR_4BIT;
-    }
-  } codinginfo;
-};
-
-union XA_ADPCMBlockHeader
-{
-  u8 bits;
-
-  BitField<u8, u8, 0, 4> shift;
-  BitField<u8, u8, 4, 4> filter;
-
-  // For both 4bit and 8bit ADPCM, reserved shift values 13..15 will act same as shift=9).
-  u8 GetShift() const
-  {
-    const u8 shift_value = shift;
-    return (shift_value > 12) ? 9 : shift_value;
-  }
-
-  u8 GetFilter() const { return filter; }
-};
-static_assert(sizeof(XA_ADPCMBlockHeader) == 1, "XA-ADPCM block header is one byte");
-
 } // namespace
 
 static const char* GetCommandName(Command command);
@@ -324,9 +267,6 @@ static bool HasPendingCommand();
 static bool HasPendingInterrupt();
 static bool HasPendingAsyncInterrupt();
 static void AddCDAudioFrame(s16 left, s16 right);
-
-static s32 ApplyVolume(s16 sample, u8 volume);
-static s16 SaturateVolume(s32 volume);
 
 static void SetInterrupt(Interrupt interrupt);
 static void SetAsyncInterrupt(Interrupt interrupt);
@@ -399,8 +339,6 @@ static void ClearSectorBuffers();
 static void CheckForSectorBufferReadComplete();
 
 // Decodes XA-ADPCM samples in an audio sector. Stereo samples are interleaved with left first.
-template<bool IS_STEREO, bool IS_8BIT>
-static void DecodeXAADPCMChunks(const u8* chunk_ptr, s16* samples);
 template<bool STEREO>
 static void ResampleXAADPCM(const s16* frames_in, u32 num_frames_in);
 template<bool STEREO>
@@ -759,7 +697,7 @@ bool CDROM::DoState(StateWrapper& sw)
 {
   sw.Do(&s_state.command);
   sw.DoEx(&s_state.command_second_response, 53, Command::None);
-  sw.Do(&s_state.drive_state);
+  sw.Do(&s_state.drive_state, DriveState::ChangingSpeedOrTOCRead);
   sw.Do(&s_state.status.bits);
   sw.Do(&s_state.secondary_status.bits);
   sw.Do(&s_state.mode.bits);
@@ -830,8 +768,8 @@ bool CDROM::DoState(StateWrapper& sw)
   sw.Do(&s_state.next_cd_audio_volume_matrix);
   sw.Do(&s_state.xa_last_samples);
   sw.Do(&s_state.xa_resample_ring_buffer);
-  sw.Do(&s_state.xa_resample_p);
-  sw.Do(&s_state.xa_resample_sixstep);
+  sw.DoClamped(&s_state.xa_resample_p, u8(0), u8(XA_RESAMPLE_RING_BUFFER_SIZE - 1));
+  sw.DoClamped(&s_state.xa_resample_sixstep, u8(1), u8(6));
   sw.Do(&s_state.param_fifo);
   sw.Do(&s_state.response_fifo);
   sw.Do(&s_state.async_response_fifo);
@@ -848,13 +786,18 @@ bool CDROM::DoState(StateWrapper& sw)
     sw.Do(&old_fifo_size);
     sw.SkipBytes(old_fifo_size);
 
-    sw.Do(&s_state.current_read_sector_buffer);
-    sw.Do(&s_state.current_write_sector_buffer);
+    sw.DoClamped(&s_state.current_read_sector_buffer, 0u, NUM_SECTOR_BUFFERS - 1u);
+    sw.DoClamped(&s_state.current_write_sector_buffer, 0u, NUM_SECTOR_BUFFERS - 1u);
     for (SectorBuffer& sb : s_state.sector_buffers)
     {
       sw.DoArray(sb.data.data(), sb.data.size());
       sw.Do(&sb.size);
       sb.position = 0;
+      if (sb.size > RAW_SECTOR_OUTPUT_SIZE) [[unlikely]]
+      {
+        ERROR_LOG("Invalid sector buffer size in save state: {}", sb.size);
+        return false;
+      }
     }
 
     // Try to transplant the old "data fifo" into the current sector buffer's read position.
@@ -871,13 +814,18 @@ bool CDROM::DoState(StateWrapper& sw)
   }
   else
   {
-    sw.Do(&s_state.current_read_sector_buffer);
-    sw.Do(&s_state.current_write_sector_buffer);
+    sw.DoClamped(&s_state.current_read_sector_buffer, 0u, NUM_SECTOR_BUFFERS - 1u);
+    sw.DoClamped(&s_state.current_write_sector_buffer, 0u, NUM_SECTOR_BUFFERS - 1u);
 
     for (SectorBuffer& sb : s_state.sector_buffers)
     {
       sw.Do(&sb.size);
       sw.Do(&sb.position);
+      if (sb.size > RAW_SECTOR_OUTPUT_SIZE || sb.position > sb.size) [[unlikely]]
+      {
+        ERROR_LOG("Invalid sector buffer size/position in save state: {}/{}", sb.size, sb.position);
+        return false;
+      }
 
       // We're never going to access data that has already been read out, so skip saving it.
       if (sb.position < sb.size)
@@ -1938,7 +1886,7 @@ void CDROM::BeginCommand(Command command)
     // behavior is not correct. So, let's use a heuristic; if the number of parameters of the "old" command is
     // greater than the "new" command, empty the FIFO, which will return the error when the command executes.
     // Otherwise, override the command with the new one.
-    if (command <= Command::ValidCommandCount && s_state.command <= Command::ValidCommandCount &&
+    if (command < Command::ValidCommandCount && s_state.command < Command::ValidCommandCount &&
         s_command_info[static_cast<size_t>(s_state.command)].min_parameters >
           s_command_info[static_cast<size_t>(command)].min_parameters)
     {
@@ -3825,92 +3773,24 @@ ALWAYS_INLINE_RELEASE void CDROM::ProcessDataSector(const u8* raw_sector, const 
   SetAsyncInterrupt(Interrupt::DataReady);
 }
 
-std::tuple<s16, s16> CDROM::GetAudioFrame()
+void CDROM::GetAudioFrame(GSVector2i* frame)
 {
-  const u32 frame = s_state.audio_fifo.IsEmpty() ? 0u : s_state.audio_fifo.Pop();
-  const s16 left = static_cast<s16>(Truncate16(frame));
-  const s16 right = static_cast<s16>(Truncate16(frame >> 16));
-  const s16 left_out = SaturateVolume(ApplyVolume(left, s_state.cd_audio_volume_matrix[0][0]) +
-                                      ApplyVolume(right, s_state.cd_audio_volume_matrix[1][0]));
-  const s16 right_out = SaturateVolume(ApplyVolume(left, s_state.cd_audio_volume_matrix[0][1]) +
-                                       ApplyVolume(right, s_state.cd_audio_volume_matrix[1][1]));
-  return std::tuple<s16, s16>(left_out, right_out);
+  GSVector4i samples = GSVector4i::zero();
+  if (!s_state.audio_fifo.IsEmpty())
+  {
+    samples = GSVector4i::load32(&s_state.audio_fifo.Peek());
+    s_state.audio_fifo.RemoveOne();
+  }
+
+  // {L * [0][0], L * [0][1], R * [1][0], R * [1][1]} >> 7, then sum the left and right halves and saturate.
+  const GSVector4i products =
+    samples.s16to32().xxyy().mul32l(GSVector4i::load32(s_state.cd_audio_volume_matrix.data()).u8to32()).sra32<7>();
+  *frame = products.xy().add32(products.zw()).ps32().s16to32();
 }
 
 void CDROM::AddCDAudioFrame(s16 left, s16 right)
 {
   s_state.audio_fifo.Push(ZeroExtend32(static_cast<u16>(left)) | (ZeroExtend32(static_cast<u16>(right)) << 16));
-}
-
-s32 CDROM::ApplyVolume(s16 sample, u8 volume)
-{
-  return s32(sample) * static_cast<s32>(ZeroExtend32(volume)) >> 7;
-}
-
-s16 CDROM::SaturateVolume(s32 volume)
-{
-  return static_cast<s16>((volume < -0x8000) ? -0x8000 : ((volume > 0x7FFF) ? 0x7FFF : volume));
-}
-
-template<bool IS_STEREO, bool IS_8BIT>
-void CDROM::DecodeXAADPCMChunks(const u8* chunk_ptr, s16* samples)
-{
-  static constexpr std::array<s8, 16> filter_table_pos = {{0, 60, 115, 98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
-  static constexpr std::array<s8, 16> filter_table_neg = {{0, 0, -52, -55, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
-
-  // The data layout is annoying here. Each word of data is interleaved with the other blocks, requiring multiple
-  // passes to decode the whole chunk.
-  constexpr u32 NUM_CHUNKS = 18;
-  constexpr u32 CHUNK_SIZE_IN_BYTES = 128;
-  constexpr u32 WORDS_PER_CHUNK = 28;
-  constexpr u32 SAMPLES_PER_CHUNK = WORDS_PER_CHUNK * (IS_8BIT ? 4 : 8);
-  constexpr u32 NUM_BLOCKS = IS_8BIT ? 4 : 8;
-  constexpr u32 WORDS_PER_BLOCK = 28;
-
-  for (u32 i = 0; i < NUM_CHUNKS; i++)
-  {
-    const u8* headers_ptr = chunk_ptr + 4;
-    const u8* words_ptr = chunk_ptr + 16;
-
-    for (u32 block = 0; block < NUM_BLOCKS; block++)
-    {
-      const XA_ADPCMBlockHeader block_header{headers_ptr[block]};
-      const u8 shift = block_header.GetShift();
-      const u8 filter = block_header.GetFilter();
-      const s32 filter_pos = filter_table_pos[filter];
-      const s32 filter_neg = filter_table_neg[filter];
-
-      s16* out_samples_ptr =
-        IS_STEREO ? &samples[(block / 2) * (WORDS_PER_BLOCK * 2) + (block % 2)] : &samples[block * WORDS_PER_BLOCK];
-      constexpr u32 out_samples_increment = IS_STEREO ? 2 : 1;
-
-      for (u32 word = 0; word < 28; word++)
-      {
-        // NOTE: assumes LE
-        u32 word_data;
-        std::memcpy(&word_data, &words_ptr[word * sizeof(u32)], sizeof(word_data));
-
-        // extract nibble from block
-        const u32 nibble = IS_8BIT ? ((word_data >> (block * 8)) & 0xFF) : ((word_data >> (block * 4)) & 0x0F);
-        const s16 sample = static_cast<s16>(Truncate16(nibble << (IS_8BIT ? 8 : 12))) >> shift;
-
-        // mix in previous values
-        s32* prev = IS_STEREO ? &s_state.xa_last_samples[(block & 1) * 2] : &s_state.xa_last_samples[0];
-        const s32 interp_sample = std::clamp<s32>(
-          static_cast<s32>(sample) + ((prev[0] * filter_pos) >> 6) + ((prev[1] * filter_neg) >> 6), -32768, 32767);
-
-        // update previous values
-        prev[1] = prev[0];
-        prev[0] = interp_sample;
-
-        *out_samples_ptr = static_cast<s16>(interp_sample);
-        out_samples_ptr += out_samples_increment;
-      }
-    }
-
-    samples += SAMPLES_PER_CHUNK;
-    chunk_ptr += CHUNK_SIZE_IN_BYTES;
-  }
 }
 
 template<bool STEREO>
@@ -4069,20 +3949,20 @@ ALWAYS_INLINE_RELEASE void CDROM::ProcessXAADPCMSector(const u8* raw_sector, con
   if (s_state.last_sector_subheader.codinginfo.Is8BitADPCM())
   {
     if (s_state.last_sector_subheader.codinginfo.IsStereo())
-      DecodeXAADPCMChunks<true, true>(xa_block_start, sample_buffer.data());
+      DecodeXAADPCMChunks<true, true>(xa_block_start, sample_buffer.data(), s_state.xa_last_samples.data());
     else
-      DecodeXAADPCMChunks<false, true>(xa_block_start, sample_buffer.data());
+      DecodeXAADPCMChunks<false, true>(xa_block_start, sample_buffer.data(), s_state.xa_last_samples.data());
   }
   else
   {
     if (s_state.last_sector_subheader.codinginfo.IsStereo())
-      DecodeXAADPCMChunks<true, false>(xa_block_start, sample_buffer.data());
+      DecodeXAADPCMChunks<true, false>(xa_block_start, sample_buffer.data(), s_state.xa_last_samples.data());
     else
-      DecodeXAADPCMChunks<false, false>(xa_block_start, sample_buffer.data());
+      DecodeXAADPCMChunks<false, false>(xa_block_start, sample_buffer.data(), s_state.xa_last_samples.data());
   }
 
   // Only send to SPU if we're not muted.
-  if (s_state.muted || s_state.adpcm_muted || g_settings.cdrom_mute_cd_audio)
+  if (s_state.muted || s_state.adpcm_muted)
     return;
 
   if (s_state.last_sector_subheader.codinginfo.IsStereo())
@@ -4180,7 +4060,7 @@ ALWAYS_INLINE_RELEASE void CDROM::ProcessCDDASector(const u8* raw_sector, const 
   }
 
   // Apply volume when pushing sectors to SPU.
-  if (s_state.muted || s_state.cdda_auto_pause_pending || g_settings.cdrom_mute_cd_audio)
+  if (s_state.muted || s_state.cdda_auto_pause_pending)
     return;
 
   SPU::GeneratePendingSamples();

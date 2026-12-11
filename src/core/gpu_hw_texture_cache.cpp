@@ -783,6 +783,16 @@ bool GPUTextureCache::DoState(StateWrapper& sw, bool skip)
           return false;
         }
 
+        // Drop writes that would index pages or VRAM out of bounds.
+        static constexpr GSVector4i vram_rect = GSVector4i::cxpr(0, 0, VRAM_WIDTH, VRAM_2MB_HEIGHT);
+        if (vrw->active_rect.rempty() || vrw->write_rect.rempty() || !vram_rect.rcontains(vrw->active_rect) ||
+            !vram_rect.rcontains(vrw->write_rect)) [[unlikely]]
+        {
+          WARNING_LOG("Dropping invalid VRAM write {} in save state", vrw->active_rect);
+          delete vrw;
+          continue;
+        }
+
         if (i == last_vram_write_index)
           s_state.last_vram_write = vrw;
 
@@ -3641,6 +3651,32 @@ GPUTextureCache::VRAMReplacementName GPUTextureCache::GetVRAMWriteHash(u32 width
 {
   const XXH128_hash_t hash = XXH3_128bits(pixels, width * height * sizeof(u16));
   return {hash.low64, hash.high64};
+}
+
+std::string GPUTextureCache::GetVRAMWriteReplacementName(u32 width, u32 height, const void* pixels)
+{
+  return fmt::format("vram-write-{}", GetVRAMWriteHash(width, height, pixels).ToString());
+}
+
+std::string GPUTextureCache::GetTextureUploadReplacementName(GPUTextureMode mode, u32 width, u32 height,
+                                                             const void* pixels, std::span<const u16> palette,
+                                                             u32 pal_max)
+{
+  const TextureReplacementName name = {
+    .src_hash = XXH3_64bits(pixels, width * height * sizeof(u16)),
+    .pal_hash = palette.empty() ? 0 : HashPartialPalette(palette.data(), 0, static_cast<u32>(palette.size()) - 1),
+    .src_width = Truncate16(width),
+    .src_height = Truncate16(height),
+    .type = TextureReplacementType::TextureFromVRAMWrite,
+    .texture_mode = static_cast<u8>(mode),
+    .offset_x = 0,
+    .offset_y = 0,
+    .width = Truncate16(ApplyTextureModeShift(mode, width)),
+    .height = Truncate16(height),
+    .pal_min = 0,
+    .pal_max = Truncate8(pal_max),
+  };
+  return std::string(name.ToString().view());
 }
 
 std::string GPUTextureCache::GetVRAMWriteDumpPath(const VRAMReplacementName& name)

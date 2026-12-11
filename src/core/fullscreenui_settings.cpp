@@ -292,6 +292,7 @@ struct SettingsLocals
   std::vector<std::string> fullscreen_mode_list_cache;
   Cheats::CodeInfoList game_patch_list;
   std::vector<std::string> enabled_game_patch_cache;
+  bool compatibility_patches_expanded = false;
   Cheats::CodeInfoList game_cheats_list;
   std::vector<std::string> enabled_game_cheat_cache;
   std::vector<std::string_view> game_cheat_groups;
@@ -2410,6 +2411,7 @@ void FullscreenUI::SwitchToGameSettings(const GameList::Entry* entry, SettingsPa
     s_settings_locals.game_settings_entry->dbentry, s_settings_locals.game_settings_entry->serial, false);
   PopulateImageTrackList();
   PopulatePatchesAndCheatsList();
+  s_settings_locals.compatibility_patches_expanded = false;
   PopulatePostProcessingChain(*s_settings_locals.game_settings_interface,
                               PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME);
   // Memory state size depends on the running system, so has to be queried on the core thread.
@@ -2780,7 +2782,7 @@ void FullscreenUI::DrawSettingsWindow()
       std::make_pair(ICON_PF_LEFT_TRIGGER_LT ICON_PF_RIGHT_TRIGGER_RT, FSUI_VSTR("Scroll Page")),
       std::make_pair(ICON_PF_XBOX_DPAD_LEFT_RIGHT, FSUI_VSTR("Change Page")),
       std::make_pair(ICON_PF_XBOX_DPAD_UP_DOWN, FSUI_VSTR("Navigate")),
-      is_split_window ? std::make_pair(ICON_PF_BUTTON_Y, FSUI_VSTR("Clear Binding")) :
+      is_split_window ? std::make_pair(ICON_PF_BUTTON_X, FSUI_VSTR("Clear Binding")) :
                         std::pair<const char*, std::string_view>(),
       std::make_pair(ICON_PF_BUTTON_A, FSUI_VSTR("Select")), std::make_pair(ICON_PF_BUTTON_B, FSUI_VSTR("Back"))});
   }
@@ -3606,7 +3608,7 @@ void FullscreenUI::DrawGameListSettingsPage()
                         GameList::UI_SECTION_NAME, GameList::SETTING_KEY_COVER_TITLES, GameList::DEFAULT_COVER_TITLES);
     settings_changed |= DrawToggleSetting(
       bsi, FSUI_ICONVSTR(ICON_FA_TEXT_SLASH, "List Compact Mode"),
-      FSUI_VSTR("Displays only the game title in the list, instead of the title and serial/file name."),
+      FSUI_VSTR("Displays only the game title in the list, instead of the title and game information."),
       GameList::UI_SECTION_NAME, "GameListCompactMode", true);
 
     // Need to queue because we have the settings lock...
@@ -5249,7 +5251,7 @@ void FullscreenUI::DrawGraphicsSettingsPage()
   DrawEnumSetting(bsi, FSUI_ICONVSTR(ICON_PF_PICTURE, "GPU Renderer"),
                   FSUI_VSTR("Selects the backend to use for rendering the console/game visuals."),
                   Settings::GPU_SECTION_NAME, "Renderer", Settings::DEFAULT_GPU_RENDERER, &Settings::ParseRendererName,
-                  &Settings::GetRendererName, &Settings::GetRendererDisplayName, GPURenderer::Count);
+                  &Settings::GetRendererName, &Settings::GetRendererDisplayName, GPURenderer::VisibleCount);
 
   const GPURenderer renderer =
     Settings::ParseRendererName(GetEffectiveTinyStringSetting(bsi, Settings::GPU_SECTION_NAME, "Renderer",
@@ -6297,6 +6299,10 @@ void FullscreenUI::DrawAudioSettingsPage()
                       FSUI_VSTR("Controls the volume of the audio played on the host when fast forwarding."),
                       Settings::AUDIO_SECTION_NAME, "FastForwardVolume", 100, 0, 200, "%d%%");
   DrawIntRangeSetting(
+    bsi, FSUI_ICONVSTR(ICON_FA_MUSIC, "CD Audio Volume"),
+    FSUI_VSTR("Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game's audio."),
+    Settings::CDROM_SECTION_NAME, "CDAudioVolume", 100, 0, 200, "%d%%");
+  DrawIntRangeSetting(
     bsi, FSUI_ICONVSTR(ICON_FA_VOLUME_LOW, "Menu Volume"),
     FSUI_VSTR("Controls the volume of sound effects played by the Big Picture UI and achievement notifications."),
     Settings::AUDIO_SECTION_NAME, "SoundEffectVolume", 100, 0, 200, "%d%%");
@@ -6320,6 +6326,7 @@ void FullscreenUI::DrawAudioSettingsPage()
                   Settings::AUDIO_SECTION_NAME, "StretchMode", AudioStreamParameters::DEFAULT_STRETCH_MODE,
                   &CoreAudioStream::ParseStretchMode, &CoreAudioStream::GetStretchModeName,
                   &CoreAudioStream::GetStretchModeDisplayName, AudioStretchMode::Count);
+
   DrawIntRangeSetting(bsi, FSUI_ICONVSTR(ICON_FA_BUCKET, "Buffer Size"),
                       FSUI_VSTR("Determines the amount of audio buffered before being pulled by the host API."),
                       Settings::AUDIO_SECTION_NAME, "BufferMS", AudioStreamParameters::DEFAULT_BUFFER_MS, 10, 500,
@@ -6338,6 +6345,58 @@ void FullscreenUI::DrawAudioSettingsPage()
                     FSUI_VSTR("When enabled, the minimum supported output latency will be used for the host API."),
                     Settings::AUDIO_SECTION_NAME, "OutputLatencyMinimal",
                     AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MINIMAL);
+
+  MenuHeading(FSUI_VSTR("Surround Decoding"));
+
+  DrawEnumSetting(bsi, FSUI_ICONVSTR(ICON_FA_EAR_LISTEN, "Speaker Layout"),
+                  FSUI_VSTR("Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers."),
+                  Settings::AUDIO_SECTION_NAME, "SurroundMode", AudioStreamParameters::DEFAULT_SURROUND_MODE,
+                  &AudioMatrixDecoder::ParseMode, &AudioMatrixDecoder::GetModeName,
+                  &AudioMatrixDecoder::GetModeDisplayName, AudioSurroundMode::Count);
+  const bool surround_enabled =
+    (AudioMatrixDecoder::ParseMode(GetEffectiveTinyStringSetting(bsi, Settings::AUDIO_SECTION_NAME, "SurroundMode"))
+       .value_or(AudioStreamParameters::DEFAULT_SURROUND_MODE) != AudioSurroundMode::Disabled);
+  DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_DRUM, "Enable LFE Channel"),
+                    FSUI_VSTR("Sends low frequencies to the LFE (subwoofer) channel."), Settings::AUDIO_SECTION_NAME,
+                    "SurroundLFE", AudioStreamParameters::DEFAULT_SURROUND_LFE, surround_enabled);
+  DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_WIND, "Send Ambience to Rear Channels"),
+                    FSUI_VSTR("Sends the diffuse stereo component of the audio to the rear speakers."),
+                    Settings::AUDIO_SECTION_NAME, "SurroundRearAmbience",
+                    AudioStreamParameters::DEFAULT_SURROUND_REAR_AMBIENCE, surround_enabled);
+  DrawToggleSetting(
+    bsi, FSUI_ICONVSTR(ICON_FA_CHART_SIMPLE, "Multi-Band Steering"),
+    FSUI_VSTR("Steers low, mid and high frequencies separately, to better separate simultaneous sounds."),
+    Settings::AUDIO_SECTION_NAME, "SurroundMultiBand", AudioStreamParameters::DEFAULT_SURROUND_MULTIBAND,
+    surround_enabled);
+
+  MenuHeading(FSUI_VSTR("Time Stretching"));
+
+  const bool time_stretch_enabled =
+    (CoreAudioStream::ParseStretchMode(GetEffectiveTinyStringSetting(bsi, Settings::AUDIO_SECTION_NAME, "StretchMode"))
+       .value_or(AudioStreamParameters::DEFAULT_STRETCH_MODE) == AudioStretchMode::TimeStretch);
+  DrawIntRangeSetting(
+    bsi, FSUI_ICONVSTR(ICON_FA_RULER, "Sequence Length"),
+    FSUI_VSTR(
+      "Determines how long individual sequences are. Longer sequences can improve quality but increase latency."),
+    Settings::AUDIO_SECTION_NAME, "StretchSequenceLengthMS", AudioStreamParameters::DEFAULT_STRETCH_SEQUENCE_LENGTH, 20,
+    100, FSUI_CSTR("%d ms"), time_stretch_enabled);
+  DrawIntRangeSetting(bsi, FSUI_ICONVSTR(ICON_FA_MAGNIFYING_GLASS, "Seek Window"),
+                      FSUI_VSTR("Controls how wide a window is searched for the best position to join sequences."),
+                      Settings::AUDIO_SECTION_NAME, "StretchSeekWindowMS",
+                      AudioStreamParameters::DEFAULT_STRETCH_SEEKWINDOW, 10, 30, FSUI_CSTR("%d ms"),
+                      time_stretch_enabled);
+  DrawIntRangeSetting(bsi, FSUI_ICONVSTR(ICON_FA_LAYER_GROUP, "Overlap"),
+                      FSUI_VSTR("Specifies how long consecutive sequences are overlapped when mixed back together."),
+                      Settings::AUDIO_SECTION_NAME, "StretchOverlapMS", AudioStreamParameters::DEFAULT_STRETCH_OVERLAP,
+                      5, 15, FSUI_CSTR("%d ms"), time_stretch_enabled);
+  DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_BOLT, "Use Quick Seek"),
+                    FSUI_VSTR("Reduces CPU usage of time stretching at a minor cost to audio quality."),
+                    Settings::AUDIO_SECTION_NAME, "StretchUseQuickSeek",
+                    AudioStreamParameters::DEFAULT_STRETCH_USE_QUICKSEEK, time_stretch_enabled);
+  DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_FILTER, "Use Anti-Aliasing Filter"),
+                    FSUI_VSTR("Enables an anti-aliasing filter used by the pitch transposer."),
+                    Settings::AUDIO_SECTION_NAME, "StretchUseAAFilter",
+                    AudioStreamParameters::DEFAULT_STRETCH_USE_AA_FILTER, time_stretch_enabled);
 
   EndMenuButtons();
 }
@@ -6992,8 +7051,10 @@ void FullscreenUI::DrawAdvancedSettingsPage()
                     Settings::CDROM_SECTION_NAME, "RegionCheck", false);
 
   DrawToggleSetting(
-    bsi, FSUI_VSTR("Allow Booting Without SBI File"),
-    FSUI_VSTR("Allows booting to continue even without a required SBI file. These games will not run correctly."),
+    bsi, FSUI_VSTR("Allow Booting Without Subchannel"),
+    FSUI_VSTR(
+      "Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These "
+      "games will not run correctly."),
     Settings::CDROM_SECTION_NAME, "AllowBootingWithoutSBIFile", false);
 
   EndMenuButtons();
@@ -7013,7 +7074,7 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
   ResetFocusHere();
 
   static constexpr auto draw_code = [](SettingsInterface* bsi, const char* section, const Cheats::CodeInfo& ci,
-                                       std::vector<std::string>& enable_list, bool cheats) {
+                                       std::vector<std::string>& enable_list, bool cheats, bool toggle_enabled) {
     const auto enable_it = std::find(enable_list.begin(), enable_list.end(), ci.name);
 
     SmallString title;
@@ -7162,7 +7223,7 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
     }
     else
     {
-      const bool changed = ToggleButton(title.c_str(), ci.description.c_str(), &state);
+      const bool changed = ToggleButton(title.c_str(), ci.description.c_str(), &state, toggle_enabled);
       if (changed)
       {
         if (state)
@@ -7243,7 +7304,7 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
           if (ci.GetNameParentPart() != group)
             continue;
 
-          draw_code(bsi, section, ci, enable_list, true);
+          draw_code(bsi, section, ci, enable_list, true, true);
         }
       }
     }
@@ -7263,10 +7324,45 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
     }
     else
     {
-      MenuHeading(FSUI_VSTR("Game Patches"));
+      // PGXP patches are normally enabled automatically, so they're tucked away in a collapsed section at the bottom.
+      static constexpr auto is_pgxp_patch = [](const Cheats::CodeInfo& ci) {
+        return (ci.enable_with_pgxp || ci.enable_with_pgxp_depth);
+      };
 
-      for (const Cheats::CodeInfo& ci : code_list)
-        draw_code(bsi, section, ci, enable_list, false);
+      if (!std::ranges::all_of(code_list, is_pgxp_patch))
+      {
+        MenuHeading(FSUI_VSTR("Game Patches"));
+
+        for (const Cheats::CodeInfo& ci : code_list)
+        {
+          if (!is_pgxp_patch(ci))
+            draw_code(bsi, section, ci, enable_list, false, true);
+        }
+      }
+
+      if (std::ranges::any_of(code_list, is_pgxp_patch))
+      {
+        bool& expanded = s_settings_locals.compatibility_patches_expanded;
+        if (MenuHeadingButton(FSUI_VSTR("Compatibility Patches"), expanded ? ICON_FA_CHEVRON_UP : ICON_FA_CHEVRON_DOWN))
+        {
+          expanded = !expanded;
+        }
+
+        if (expanded)
+        {
+          const bool automatic = GetEffectiveBoolSetting(bsi, Settings::GPU_SECTION_NAME, "PGXPEnablePatches", true);
+          MenuButtonWithoutSummary(
+            automatic ? FSUI_VSTR("These patches are enabled automatically when needed.") :
+                        FSUI_VSTR("Automatic enabling is turned off, so these patches must be enabled manually."),
+            false);
+
+          for (const Cheats::CodeInfo& ci : code_list)
+          {
+            if (is_pgxp_patch(ci))
+              draw_code(bsi, section, ci, enable_list, false, !automatic);
+          }
+        }
+      }
     }
   }
 

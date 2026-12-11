@@ -10,6 +10,7 @@
 class StateWrapper;
 
 class CoreAudioStream;
+class MediaCapture;
 
 namespace SPU {
 
@@ -25,6 +26,7 @@ void CPUClockChanged();
 void Shutdown();
 void Reset();
 bool DoState(StateWrapper& sw);
+bool DoMemoryState(StateWrapper& sw);
 
 u16 ReadRegister(u32 offset);
 void WriteRegister(u32 offset, u16 value);
@@ -34,6 +36,13 @@ void DMAWrite(const u32* words, u32 word_count);
 
 // Render statistics debug window.
 void DrawDebugStateWindow(float scale);
+
+/// Switches to the slower execution path when the VU meter or voice dumping is active.
+void UpdateDebugEnabled();
+
+/// Starts/stops dumping individual voices alongside media capture, if enabled.
+void OnMediaCaptureStarted(const MediaCapture* cap);
+void OnMediaCaptureStopped();
 
 // Executes the SPU, generating any pending samples.
 void GeneratePendingSamples();

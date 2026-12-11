@@ -425,6 +425,10 @@ void Settings::Load(const SettingsInterface& si, const SettingsInterface& contro
   Serialize(loader);
 
   gpu_sprite_nearest_coverage = false; // runtime-only, set by the game database
+
+  // Mute is applied through the volume, the hotkey restores it from the config.
+  if (cdrom_mute_cd_audio)
+    cdrom_cd_audio_volume = 0;
 }
 
 void Settings::LoadPGXPSettings(const SettingsInterface& si)
@@ -658,6 +662,7 @@ void Settings::Serialize(SettingsAccessor& intf)
   BOOL_SETTING(cdrom_load_image_to_ram, CDROM_SECTION_NAME, "LoadImageToRAM", false);
   BOOL_SETTING(cdrom_load_image_patches, CDROM_SECTION_NAME, "LoadImagePatches", false);
   BOOL_SETTING(cdrom_mute_cd_audio, CDROM_SECTION_NAME, "MuteCDAudio", false);
+  INT_SETTING(cdrom_cd_audio_volume, CDROM_SECTION_NAME, "CDAudioVolume", 100, 0, 200);
   BOOL_SETTING(cdrom_auto_disc_change, CDROM_SECTION_NAME, "AutoDiscChange", false);
   INT_SETTING(cdrom_read_speedup, CDROM_SECTION_NAME, "ReadSpeedup", 1);
   INT_SETTING(cdrom_seek_speedup, CDROM_SECTION_NAME, "SeekSpeedup", 1);
@@ -689,6 +694,14 @@ void Settings::Serialize(SettingsAccessor& intf)
                AudioStreamParameters::DEFAULT_STRETCH_USE_QUICKSEEK);
   BOOL_SETTING(audio_stream_parameters.stretch_use_aa_filter, AUDIO_SECTION_NAME, "StretchUseAAFilter",
                AudioStreamParameters::DEFAULT_STRETCH_USE_AA_FILTER);
+  ENUM_SETTING(audio_stream_parameters.surround_mode, AUDIO_SECTION_NAME, "SurroundMode",
+               AudioStreamParameters::DEFAULT_SURROUND_MODE, &AudioMatrixDecoder::ParseMode);
+  BOOL_SETTING(audio_stream_parameters.surround_lfe, AUDIO_SECTION_NAME, "SurroundLFE",
+               AudioStreamParameters::DEFAULT_SURROUND_LFE);
+  BOOL_SETTING(audio_stream_parameters.surround_rear_ambience, AUDIO_SECTION_NAME, "SurroundRearAmbience",
+               AudioStreamParameters::DEFAULT_SURROUND_REAR_AMBIENCE);
+  BOOL_SETTING(audio_stream_parameters.surround_multiband, AUDIO_SECTION_NAME, "SurroundMultiBand",
+               AudioStreamParameters::DEFAULT_SURROUND_MULTIBAND);
   INT_SETTING(audio_output_volume, AUDIO_SECTION_NAME, "OutputVolume", 100);
   INT_SETTING(audio_fast_forward_volume, AUDIO_SECTION_NAME, "FastForwardVolume", 100);
   INT_SETTING(audio_sound_effect_volume, AUDIO_SECTION_NAME, "SoundEffectVolume", 100);
@@ -1075,6 +1088,7 @@ void Settings::ApplySettingRestrictions()
     cdrom_read_speedup = 1;
     cdrom_seek_speedup = 1;
     cdrom_mute_cd_audio = false;
+    cdrom_cd_audio_volume = 100;
     cdrom_region_check = false;
     cdrom_subq_skew = false;
     cdrom_mechacon_version = DEFAULT_CDROM_MECHACON_VERSION;
@@ -1597,7 +1611,7 @@ static constexpr const std::array s_gpu_renderer_names = {
 #ifdef ENABLE_OPENGL
   "OpenGL",
 #endif
-  "Software",
+  "Software",  "Null",
 };
 static constexpr const std::array s_gpu_renderer_display_names = {
   TRANSLATE_DISAMBIG_NOOP("Settings", "Automatic", "GPURenderer"),
@@ -1615,6 +1629,7 @@ static constexpr const std::array s_gpu_renderer_display_names = {
   TRANSLATE_DISAMBIG_NOOP("Settings", "OpenGL", "GPURenderer"),
 #endif
   TRANSLATE_DISAMBIG_NOOP("Settings", "Software", "GPURenderer"),
+  "Null",
 };
 
 std::optional<GPURenderer> Settings::ParseRendererName(std::string_view str)

@@ -114,6 +114,15 @@ void InputBindingWidget::setHideDeviceName(bool hide)
   updateTextAndToolTip();
 }
 
+void InputBindingWidget::setShowUnboundText(bool show)
+{
+  if (m_show_unbound_text == show)
+    return;
+
+  m_show_unbound_text = show;
+  updateTextAndToolTip();
+}
+
 void InputBindingWidget::updateElidedText()
 {
   // https://github.com/qt/qtbase/blob/5dbb3b358950726447765e4fea7feb040a303860/src/widgets/styles/qcommonstyle.cpp#L4867
@@ -146,7 +155,7 @@ void InputBindingWidget::updateTextAndToolTip()
   if (m_bindings.empty())
   {
     m_full_text.clear();
-    setText(QString());
+    setText(m_show_unbound_text ? tr("Unbound") : QString());
     setToolTip(QStringLiteral("%1:\n\n%2\n\n%3").arg(m_display_name, tr("No binding set."), tr(help_text)));
   }
   else
@@ -200,6 +209,15 @@ void InputBindingWidget::updateTextAndToolTip()
                  .arg(bindings_qstr)
                  .arg(tr(help_text))
                  .arg(tr(help_clear_text)));
+  }
+
+  // Dim unbound buttons. Dynamic property changes need a re-polish for the stylesheet to pick them up.
+  const bool unbound = (m_bindings.empty() && m_show_unbound_text);
+  if (property("class").isValid() != unbound)
+  {
+    setProperty("class", unbound ? QVariant(u"unbound"_s) : QVariant());
+    style()->unpolish(this);
+    style()->polish(this);
   }
 }
 

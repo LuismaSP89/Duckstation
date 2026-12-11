@@ -70,9 +70,10 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
   if (!m_dialog->isPerGameSettings())
     connect(m_ui.renderer, &QComboBox::currentIndexChanged, this, &GraphicsSettingsWidget::warnAboutRendererChange);
 
-  SettingWidgetBinder::BindWidgetToEnumSetting(
-    sif, m_ui.renderer, Settings::GPU_SECTION_NAME, "Renderer", &Settings::ParseRendererName,
-    &Settings::GetRendererName, &Settings::GetRendererDisplayName, Settings::DEFAULT_GPU_RENDERER, GPURenderer::Count);
+  SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.renderer, Settings::GPU_SECTION_NAME, "Renderer",
+                                               &Settings::ParseRendererName, &Settings::GetRendererName,
+                                               &Settings::GetRendererDisplayName, Settings::DEFAULT_GPU_RENDERER,
+                                               GPURenderer::VisibleCount);
   if (!m_dialog->hasGameTrait(GameDatabase::Trait::DisableUpscaling))
     populateAndConnectUpscalingModes();
   SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.textureFiltering, Settings::GPU_SECTION_NAME, "TextureFilter",
@@ -312,7 +313,7 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
   }
   else
   {
-    m_ui.tabTextureReplacementsLayout->removeWidget(m_ui.texturesDirectoryGroup);
+    m_ui.textureReplacementSectionCardLayout->removeWidget(m_ui.texturesDirectoryGroup);
     delete m_ui.texturesDirectoryGroup;
     m_ui.texturesDirectoryGroup = nullptr;
     m_ui.texturesDirectoryBrowse = nullptr;

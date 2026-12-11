@@ -39,7 +39,6 @@
 #include <QtWidgets/QMenu>
 #include <QtWidgets/QMenuBar>
 #include <QtWidgets/QMessageBox>
-#include <QtWidgets/QScrollBar>
 #include <QtWidgets/QSlider>
 #include <QtWidgets/QStatusBar>
 #include <QtWidgets/QStyle>
@@ -192,14 +191,19 @@ void QtUtils::SetColumnWidthsForTreeView(QTreeView* view, const std::initializer
 
 bool QtUtils::DrawItemViewPlaceholderText(QAbstractItemView* view, const QString& text)
 {
-  if (!view->model() || view->model()->rowCount(view->rootIndex()) > 0)
+  QAbstractItemModel* const model = view->model();
+  if (!model || model->rowCount(view->rootIndex()) > 0)
     return false;
 
-  QWidget* const viewport = view->viewport();
-  QPainter painter(viewport);
-  painter.setPen(viewport->palette().color(QPalette::PlaceholderText));
-  painter.drawText(viewport->rect().adjusted(16, 16, -16, -16), Qt::AlignCenter | Qt::TextWordWrap, text);
+  PaintItemViewPlaceholderText(view->viewport(), text);
   return true;
+}
+
+void QtUtils::PaintItemViewPlaceholderText(QWidget* view, const QString& text)
+{
+  QPainter painter(view);
+  painter.setPen(view->palette().color(QPalette::PlaceholderText));
+  painter.drawText(view->rect().adjusted(16, 16, -16, -16), Qt::AlignCenter | Qt::TextWordWrap, text);
 }
 
 void QtUtils::OpenURL(QWidget* parent, const QUrl& qurl)
@@ -296,6 +300,15 @@ void QtUtils::SetWidgetFontForInheritedSetting(QWidget* widget, bool inherited)
     new_font.setItalic(inherited);
     widget->setFont(new_font);
   }
+}
+
+void QtUtils::RepolishWidget(QWidget* widget)
+{
+  widget->style()->unpolish(widget);
+  widget->style()->polish(widget);
+
+  QEvent style_change(QEvent::StyleChange);
+  QCoreApplication::sendEvent(widget, &style_change);
 }
 
 void QtUtils::BindLabelToSlider(QSlider* slider, QLabel* label, float range /*= 1.0f*/,
@@ -801,10 +814,20 @@ void QtUtils::CenterWindowRelativeToParent(QWidget* window, const QWidget* paren
                                    QGuiApplication::primaryScreen()->availableGeometry();
   const QPoint parent_center_pos = parent_geometry.center();
 
-  QRect window_geometry = window->geometry();
+  QRect window_geometry = window->frameGeometry();
   window_geometry.moveCenter(parent_center_pos);
 
-  window->setGeometry(window_geometry);
+  // A window larger than its parent can end up with its title bar off the top or left of the screen, where it can't be
+  // moved, resized or closed. Keep the frame's top-left corner on the screen.
+  if (const QScreen* screen = QGuiApplication::screenAt(parent_center_pos))
+  {
+    const QRect screen_geometry = screen->availableGeometry();
+    window_geometry.moveTo(std::max(window_geometry.x(), screen_geometry.x()),
+                           std::max(window_geometry.y(), screen_geometry.y()));
+  }
+
+  // move() positions the frame, unlike setGeometry().
+  window->move(window_geometry.topLeft());
 }
 
 void QtUtils::SetIsMaskForMonochromeMenuBarActionIcons(QMenu* const menu)

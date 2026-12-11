@@ -19,8 +19,11 @@
 
 #include <mmdeviceapi.h> // must be included before functiondiscoverykeys_devpkey.h
 
+#include <ks.h> // must be included before ksmedia.h
+
 #include <devpkey.h>
 #include <functiondiscoverykeys_devpkey.h>
+#include <ksmedia.h>
 #include <propsys.h>
 #include <wrl/client.h>
 #include <xaudio2.h>
@@ -37,7 +40,7 @@ public:
   XAudio2AudioStream(AudioStreamSource* source, u32 channels);
   ~XAudio2AudioStream() override;
 
-  bool Initialize(u32 sample_rate, u32 channels, u32 output_latency_frames, bool output_latency_minimal,
+  bool Initialize(u32 sample_rate, AudioChannelLayout layout, u32 output_latency_frames, bool output_latency_minimal,
                   std::string_view device_name, bool auto_start, Error* error);
 
   bool Start(Error* error) override;
@@ -96,10 +99,12 @@ XAudio2AudioStream::~XAudio2AudioStream()
   m_xaudio2.Reset();
 }
 
-bool XAudio2AudioStream::Initialize(u32 sample_rate, u32 channels, u32 output_latency_frames,
+bool XAudio2AudioStream::Initialize(u32 sample_rate, AudioChannelLayout layout, u32 output_latency_frames,
                                     bool output_latency_minimal, std::string_view device_name, bool auto_start,
                                     Error* error)
 {
+  const u32 channels = GetChannelCount(layout);
+
   if (!m_library.IsOpen() && !m_library.Open(XAUDIO2_DLL_A, error))
     return false;
 
@@ -147,16 +152,26 @@ bool XAudio2AudioStream::Initialize(u32 sample_rate, u32 channels, u32 output_la
     }
   }
 
-  WAVEFORMATEX wfx = {};
-  wfx.wFormatTag = WAVE_FORMAT_PCM;
-  wfx.nChannels = static_cast<WORD>(channels);
-  wfx.nSamplesPerSec = sample_rate;
-  wfx.wBitsPerSample = 16;
-  wfx.nBlockAlign = static_cast<WORD>((channels * 16) / 8);
-  wfx.nAvgBytesPerSec = sample_rate * wfx.nBlockAlign;
-  wfx.cbSize = 0;
+  static constexpr std::array<DWORD, static_cast<size_t>(AudioChannelLayout::Count)> channel_mask_mapping = {
+    KSAUDIO_SPEAKER_STEREO,                       // Stereo
+    KSAUDIO_SPEAKER_QUAD,                         // Quadraphonic
+    KSAUDIO_SPEAKER_QUAD | SPEAKER_LOW_FREQUENCY, // QuadraphonicLFE
+    KSAUDIO_SPEAKER_5POINT1,                      // Surround51
+  };
 
-  hr = m_xaudio2->CreateSourceVoice(&m_source_voice, &wfx, 0, 1.0f, this);
+  WAVEFORMATEXTENSIBLE wfx = {};
+  wfx.Format.wFormatTag = WAVE_FORMAT_EXTENSIBLE;
+  wfx.Format.nChannels = static_cast<WORD>(channels);
+  wfx.Format.nSamplesPerSec = sample_rate;
+  wfx.Format.wBitsPerSample = 16;
+  wfx.Format.nBlockAlign = static_cast<WORD>((channels * 16) / 8);
+  wfx.Format.nAvgBytesPerSec = sample_rate * wfx.Format.nBlockAlign;
+  wfx.Format.cbSize = sizeof(WAVEFORMATEXTENSIBLE) - sizeof(WAVEFORMATEX);
+  wfx.Samples.wValidBitsPerSample = 16;
+  wfx.dwChannelMask = channel_mask_mapping[static_cast<size_t>(layout)];
+  wfx.SubFormat = KSDATAFORMAT_SUBTYPE_PCM;
+
+  hr = m_xaudio2->CreateSourceVoice(&m_source_voice, &wfx.Format, 0, 1.0f, this);
   if (FAILED(hr))
   {
     Error::SetHResult(error, "IXAudio2::CreateSourceVoice() failed: ", hr);
@@ -299,12 +314,12 @@ std::vector<AudioStream::DeviceInfo> AudioStream::GetXAudio2OutputDevices(u32 sa
 }
 
 std::unique_ptr<AudioStream>
-AudioStream::CreateXAudio2AudioStream(u32 sample_rate, u32 channels, u32 output_latency_frames,
+AudioStream::CreateXAudio2AudioStream(u32 sample_rate, AudioChannelLayout layout, u32 output_latency_frames,
                                       bool output_latency_minimal, std::string_view device_name,
                                       AudioStreamSource* source, bool auto_start, Error* error)
 {
-  std::unique_ptr<XAudio2AudioStream> stream = std::make_unique<XAudio2AudioStream>(source, channels);
-  if (!stream->Initialize(sample_rate, channels, output_latency_frames, output_latency_minimal, device_name, auto_start,
+  std::unique_ptr<XAudio2AudioStream> stream = std::make_unique<XAudio2AudioStream>(source, GetChannelCount(layout));
+  if (!stream->Initialize(sample_rate, layout, output_latency_frames, output_latency_minimal, device_name, auto_start,
                           error))
   {
     stream.reset();

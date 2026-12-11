@@ -162,10 +162,6 @@ Vil du aktivere hardcore-modus?</translation>
         <translation>Innstillinger</translation>
     </message>
     <message>
-        <source>Enable Achievements</source>
-        <translation>Aktiver prestasjoner</translation>
-    </message>
-    <message>
         <source>Enable Hardcore Mode</source>
         <translation>Aktiver hardcore-modus</translation>
     </message>
@@ -180,6 +176,10 @@ Vil du aktivere hardcore-modus?</translation>
     <message>
         <source>Track Unpromoted Achievements</source>
         <translation>Spor uoffisielle prestasjoner</translation>
+    </message>
+    <message>
+        <source>Enable Achievement Tracking</source>
+        <translation>Aktiver sporing av prestasjoner</translation>
     </message>
     <message>
         <source>Prefetch Badges</source>
@@ -212,6 +212,10 @@ Vil du aktivere hardcore-modus?</translation>
     <message>
         <source>Show Leaderboard Trackers</source>
         <translation>Vis resultatlistetellere</translation>
+    </message>
+    <message>
+        <source>Rich Presence Monitor</source>
+        <translation>Overvåking av detaljert aktivitetsstatus</translation>
     </message>
     <message>
         <source>Enable Sound Effects</source>
@@ -262,8 +266,8 @@ Vil du aktivere hardcore-modus?</translation>
         <translation>Ikke avmerket</translation>
     </message>
     <message>
-        <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <translation>Når dette er aktivert og du er logget inn, søker DuckStation etter prestasjoner ved oppstart.</translation>
+        <source>When enabled and logged in, DuckStation will scan for achievements when starting a game, and track your progress.</source>
+        <translation>Når funksjonen er aktivert og du er logget inn, ser DuckStation etter prestasjoner ved spillstart og følger fremdriften din.</translation>
     </message>
     <message>
         <source>&quot;Challenge&quot; mode for achievements, including leaderboard tracking. Disables save state, cheats, and slowdown functions.</source>
@@ -406,6 +410,10 @@ Vil du aktivere hardcore-modus?</translation>
         <translation>Viser et sprettoppvarsel på valgt sted når fremdriften mot en målbar prestasjon endres.</translation>
     </message>
     <message>
+        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
+        <translation>Viser alltid den gjeldende teksten for detaljert aktivitetsstatus fra RetroAchievements i indikatorområdet.</translation>
+    </message>
+    <message>
         <source>Use OSD Scale</source>
         <translation>Bruk OSD-skalering</translation>
     </message>
@@ -422,10 +430,16 @@ Vil du aktivere hardcore-modus?</translation>
         <translation>Hardcore-modus aktiveres først når spillet startes på nytt. Vil du starte spillet på nytt nå?</translation>
     </message>
     <message>
-        <source>Logged in as %1
-Token generated %2</source>
-        <translation>Logget inn som %1
-Token opprettet %2</translation>
+        <source>Logged in as %1</source>
+        <translation>Logget inn som %1</translation>
+    </message>
+    <message>
+        <source>Token generated %1</source>
+        <translation>Tilgangstoken opprettet: %1</translation>
+    </message>
+    <message>
+        <source>Create an account or log in to use RetroAchievements.</source>
+        <translation>Opprett en konto eller logg inn for å bruke RetroAchievements.</translation>
     </message>
     <message>
         <source>Not Logged In.</source>
@@ -1057,14 +1071,6 @@ Denne økten starter i frakoblet modus.</translation>
         <translation>Vis feilsøkingsmeny</translation>
     </message>
     <message>
-        <source>Show Frame Number</source>
-        <translation>Vis bildenummer</translation>
-    </message>
-    <message>
-        <source>Rich Presence Monitor</source>
-        <translation>Overvåking av detaljert aktivitetsstatus</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration</source>
         <translation>Aktiver RAIntegration</translation>
     </message>
@@ -1081,6 +1087,22 @@ Denne økten starter i frakoblet modus.</translation>
         <translation> sektorer</translation>
     </message>
     <message>
+        <source>Emulation Settings</source>
+        <translation>Emuleringsinnstillinger</translation>
+    </message>
+    <message>
+        <source>Save State Compression:</source>
+        <translation>Komprimering av lagringstilstander:</translation>
+    </message>
+    <message>
+        <source>Pause On Start</source>
+        <translation>Sett på pause ved oppstart</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>Aktiver PGXP-spillrettelser automatisk</translation>
+    </message>
+    <message>
         <source>Physical Disc Drive Speed:</source>
         <translation>Hastighet for fysisk diskstasjon:</translation>
     </message>
@@ -1095,6 +1117,10 @@ Denne økten starter i frakoblet modus.</translation>
     <message>
         <source>Ignore Physical Disc Drive Subcode</source>
         <translation>Ignorer underkanal fra fysisk diskstasjon</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>Tillat oppstart uten underkanaldata</translation>
     </message>
     <message>
         <source>Web Cache</source>
@@ -1157,14 +1183,6 @@ Denne økten starter i frakoblet modus.</translation>
         <translation>Viser en feilsøkingsmenylinje med tilleggsstatistikk og hurtiginnstillinger.</translation>
     </message>
     <message>
-        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
-        <translation>Viser alltid den gjeldende teksten for detaljert aktivitetsstatus fra RetroAchievements i indikatorområdet.</translation>
-    </message>
-    <message>
-        <source>Shows the number of the current frame in the top-right corner of the display.</source>
-        <translation>Viser nummeret til gjeldende bilde øverst til høyre på skjermen.</translation>
-    </message>
-    <message>
         <source>Readahead Sectors</source>
         <translation>Antall sektorer som leses på forhånd</translation>
     </message>
@@ -1182,6 +1200,30 @@ Denne økten starter i frakoblet modus.</translation>
     <message>
         <source>Physical Disc Drive Speed</source>
         <translation>Hastighet for fysisk diskstasjon</translation>
+    </message>
+    <message>
+        <source>Save State Compression</source>
+        <translation>Komprimering av lagringstilstander</translation>
+    </message>
+    <message>
+        <source>Reduces the size of save states by compressing the data before saving.</source>
+        <translation>Reduserer størrelsen på lagringstilstander ved å komprimere dataene før lagring.</translation>
+    </message>
+    <message>
+        <source>Pauses the emulator when a game is started.</source>
+        <translation>Setter emulatoren på pause når et spill startes.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Avmerket</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <translation>Aktiverer tilgjengelige spillrettelser for PGXP automatisk når PGXP er slått på.</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>Tillater oppstart av LibCrypt-beskyttede spill uten de nødvendige underkanaldataene, for eksempel fra en SBI-fil. Spillene vil ikke fungere som de skal.</translation>
     </message>
     <message>
         <source>8x</source>
@@ -1367,6 +1409,14 @@ Denne økten starter i frakoblet modus.</translation>
         <translation>Tvinger kontrolleren til analog modus når spillet startes eller startes på nytt.</translation>
     </message>
     <message>
+        <source>Emulate Dual Analog (SCPH-1180)</source>
+        <translation>Emuler Dual Analog (SCPH-1180)</translation>
+    </message>
+    <message>
+        <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
+        <translation>Emulerer den opprinnelige Dual Analog-kontrolleren, som mangler konfigurasjonsmodusen og vibrasjonen til DualShock. Spill kan ikke bytte eller låse analog modus eller bruke vibrasjon.</translation>
+    </message>
+    <message>
         <source>Use Left Analog for D-Pad in Digital Mode</source>
         <translation>Bruk venstre analogspak som styrekors i digital modus</translation>
     </message>
@@ -1516,14 +1566,6 @@ Denne økten starter i frakoblet modus.</translation>
     <message>
         <source>R2</source>
         <translation>R2</translation>
-    </message>
-    <message>
-        <source>L3</source>
-        <translation>L3</translation>
-    </message>
-    <message>
-        <source>R3</source>
-        <translation>R3</translation>
     </message>
     <message>
         <source>Left Stick Left</source>
@@ -2221,11 +2263,6 @@ Denne økten starter i frakoblet modus.</translation>
         <source>Show Frame Times</source>
         <comment>settings_show_frame_times</comment>
         <translation>Vis bildetider</translation>
-    </message>
-    <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <comment>settings_summary_show_frame_times</comment>
-        <translation>Viser en grafisk historikk over bildetider øverst til venstre på skjermen.</translation>
     </message>
     <message>
         <source>Show Frame Number</source>
@@ -3487,6 +3524,61 @@ Gjeldende tilordning: %s</translation>
         <source>Rewind</source>
         <comment>emulation_menu_rewind</comment>
         <translation>Tilbakespoling</translation>
+    </message>
+    <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>Forbedret bredskjermgjengivelse i %1$s</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>Sideforhold %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>Forbedret bredskjermgjengivelse</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>Aktiveres av PGXP</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>Aktiveres av PGXP-dybdebufferen</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>Aktiverer %1$s RAM</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>Aktiverer %1$s VRAM</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>%1$d%% overklokking</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>Aktiverer bevaring av PGXP-projeksjonspresisjon</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>Aktiverer skalering av tidsgrensen for venting på vertikal blanking</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>Begrenset i Hardcore-modus</translation>
     </message>
     <message>
         <source>Renderer, resolution, display and screenshots</source>
@@ -6210,6 +6302,31 @@ Spill med flere spor i bin-format krever et CUE-ark (.cue) for å starte.</trans
         <translation>Sveip for høyre spak</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <comment>settings_cd_audio_volume</comment>
+        <translation>Volum for CD-lyd</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <comment>settings_summary_cd_audio_volume</comment>
+        <translation>Justerer volumet på CD-DA- og XA-lyd fra CD-ROM-en i forhold til resten av spilllyden.</translation>
+    </message>
+    <message>
+        <source>Shows a visual history of frame times in the top-right corner of the display.</source>
+        <comment>settings_summary_show_frame_times</comment>
+        <translation>Viser en visuell historikk over bildetider øverst til høyre på skjermen.</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <comment>settings_category_audio_surround</comment>
+        <translation>Surrounddekoding</translation>
+    </message>
+    <message>
+        <source>Move Screen</source>
+        <comment>touchscreen_controller_move_screen</comment>
+        <translation>Flytt skjermen</translation>
+    </message>
+    <message>
         <source>%1$s triggers %2$s</source>
         <comment>edit_macro_button_summary</comment>
         <translation>%1$s utløser %2$s</translation>
@@ -6418,9 +6535,59 @@ Spill med flere spor i bin-format krever et CUE-ark (.cue) for å starte.</trans
         <translation>Flytt ned</translation>
     </message>
     <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>Utilgjengelig mens hardcore-modus for RetroAchievements er aktiv.</translation>
+        <source>Compatibility Patches</source>
+        <comment>patch_codes_compatibility_patches</comment>
+        <translation>Kompatibilitetsrettelser</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <comment>patch_codes_compatibility_patches_automatic</comment>
+        <translation>Disse rettelsene aktiveres automatisk ved behov.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <comment>patch_codes_compatibility_patches_manual</comment>
+        <translation>Automatisk aktivering er slått av, så disse rettelsene må aktiveres manuelt.</translation>
+    </message>
+    <message>
+        <source>Speaker Layout</source>
+        <comment>settings_surround_mode</comment>
+        <translation>Høyttaleroppsett</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <comment>settings_summary_surround_mode</comment>
+        <translation>Dekoder matrisekodet surroundlyd fra stereoutgangen til kvadrofoniske høyttalere eller 5.1-høyttalere.</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <comment>settings_surround_lfe</comment>
+        <translation>Aktiver LFE-kanal</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <comment>settings_summary_surround_lfe</comment>
+        <translation>Sender lave frekvenser til LFE-kanalen (subwooferen).</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <comment>settings_surround_rear_ambience</comment>
+        <translation>Send romlyd til bakkanalene</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <comment>settings_summary_surround_rear_ambience</comment>
+        <translation>Sender den diffuse stereokomponenten av lyden til bakhøyttalerne.</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <comment>settings_surround_multiband</comment>
+        <translation>Styring i flere frekvensbånd</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <comment>settings_summary_surround_multiband</comment>
+        <translation>Styrer lave, midtre og høye frekvenser hver for seg for å skille samtidige lyder bedre.</translation>
     </message>
     <message>
         <source>Macro 5</source>
@@ -7518,6 +7685,16 @@ Vil du importere en nå?</translation>
         <translation>Laster alle erstatningsteksturer inn i RAM og reduserer hakking under kjøring.</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <comment>settings_async_texture_loading</comment>
+        <translation>Last inn erstatningsteksturer asynkront</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <comment>settings_summary_async_texture_loading</comment>
+        <translation>Laster inn erstatningsteksturer i bakgrunnen, slik at spillet hakker mindre. Den opprinnelige teksturen vises i noen bilder til erstatningen er lastet inn.</translation>
+    </message>
+    <message>
         <source>Enable Texture Dumping</source>
         <comment>settings_enable_texture_dumping</comment>
         <translation>Aktiver teksturdumping</translation>
@@ -8020,6 +8197,16 @@ Vil du importere en nå?</translation>
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>Aktiverer unntak ved feiljusterte adresser og bussfeil. Ikke nødvendig for noen kjente spill.</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <comment>settings_pgxp_enable_patches</comment>
+        <translation>Aktiver PGXP-spillrettelser automatisk</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <comment>settings_summary_pgxp_enable_patches</comment>
+        <translation>Aktiverer tilgjengelige spillrettelser for PGXP automatisk når PGXP er slått på.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -8562,76 +8749,6 @@ Vil du importere en nå?</translation>
         <translation>Akselerometer: roter til høyre (Z)</translation>
     </message>
     <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>Ingen (dobbel hastighet)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>2x (firedobbel hastighet)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>3x (6x hastighet)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>4x (8x hastighet)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>5x (10x hastighet)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>6x (12x hastighet)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>Maksimum (tryggere)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>Ingen (normal hastighet)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>Maksimum (tryggere)</translation>
-    </message>
-    <message>
         <source>Automatic</source>
         <comment>settings_gpu_resolution_scale_entries[0]</comment>
         <translation>Automatisk</translation>
@@ -8779,6 +8896,14 @@ Vil du importere en nå?</translation>
         <translation>Tilbakestill volum ved hurtigspoling</translation>
     </message>
     <message>
+        <source>CD Audio Volume:</source>
+        <translation>Volum for CD-lyd:</translation>
+    </message>
+    <message>
+        <source>Reset CD Audio Volume</source>
+        <translation>Tilbakestill volumet for CD-lyd</translation>
+    </message>
+    <message>
         <source>Menu Volume:</source>
         <translation>Menyvolum:</translation>
     </message>
@@ -8837,6 +8962,26 @@ Vil du importere en nå?</translation>
     <message>
         <source>Maximum Latency: 0 ms (0 ms stretch + 0 ms buffer + 0 ms output)</source>
         <translation>Maksimal forsinkelse: 0 ms (0 ms strekking + 0 ms buffer + 0 ms utgang)</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>Surrounddekoding</translation>
+    </message>
+    <message>
+        <source>Speaker Layout:</source>
+        <translation>Høyttaleroppsett:</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <translation>Aktiver LFE-kanal</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>Send romlyd til bakkanalene</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <translation>Styring i flere frekvensbånd</translation>
     </message>
     <message>
         <source>Time Stretching</source>
@@ -8947,6 +9092,14 @@ Vil du importere en nå?</translation>
         <translation>Styrer volumet på lydeffekter fra Big Picture-grensesnittet og prestasjonsvarsler.</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>Volum for CD-lyd</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>Justerer volumet på CD-DA- og XA-lyd fra CD-ROM-en i forhold til resten av spilllyden.</translation>
+    </message>
+    <message>
         <source>Prevents the game from producing any audible sound.</source>
         <translation>Hindrer spillet i å produsere hørbar lyd.</translation>
     </message>
@@ -8961,6 +9114,26 @@ Vil du importere en nå?</translation>
     <message>
         <source>When running outside of 100% speed, adjusts the tempo on audio instead of dropping frames. Produces much nicer fast forward/slowdown audio at a small cost to performance.</source>
         <translation>Justerer lydtempoet i stedet for å hoppe over lydrammer når hastigheten avviker fra 100%. Gir mye bedre lyd ved hurtigspoling eller redusert hastighet, med et lite ytelsestap.</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Deaktivert</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
+        <translation>Dekoder matrisekodet surroundlyd fra stereoutgangen til kvadrofoniske høyttalere eller 5.1-høyttalere uten ekstra forsinkelse. I spill uten surroundkoding kommer lyden hovedsakelig fra fronthøyttalerne.</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel. Not needed if your receiver already redirects bass from the main speakers.</source>
+        <translation>Sender lave frekvenser til LFE-kanalen (subwooferen). Dette trengs ikke hvis receiveren allerede omdirigerer bassen fra hovedhøyttalerne.</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers at a reduced volume, for a more enveloping sound with music.</source>
+        <translation>Sender den diffuse stereokomponenten til bakhøyttalerne med lavere volum, slik at musikken høres mer omsluttende ut.</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, so that simultaneous sounds in different directions are separated slightly better, at the cost of a less stable image for ambient sounds.</source>
+        <translation>Styrer lave, midtre og høye frekvenser hver for seg. Det skiller samtidige lyder fra ulike retninger litt bedre, men gjør lydbildet mindre stabilt for omgivelseslyder.</translation>
     </message>
     <message>
         <source>Reset Volume</source>
@@ -9499,12 +9672,20 @@ Avbildningen kan være skadet, eller den fysiske platen kan være ripete.</trans
         <translation>Opptakssystem:</translation>
     </message>
     <message>
+        <source>Video Capture</source>
+        <translation>Videoopptak</translation>
+    </message>
+    <message>
         <source>Container:</source>
         <translation>Beholderformat:</translation>
     </message>
     <message>
         <source>Codec:</source>
         <translation>Kodek:</translation>
+    </message>
+    <message>
+        <source>Audio Capture</source>
+        <translation>Lydopptak</translation>
     </message>
     <message>
         <source>Bitrate:</source>
@@ -9788,6 +9969,18 @@ Denne juksekoden vil ikke fungere som forventet. Vil du fortsette?</translation>
         <translation>Automatisk (bildestart)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n spillrettelse krever mer RAM/VRAM enn det som er installert.</numerusform>
+            <numerusform>%n spillrettelser krever mer RAM/VRAM enn det som er installert.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>Start spillet på nytt for å aktivere dem.</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -9882,6 +10075,10 @@ Denne juksekoden vil ikke fungere som forventet. Vil du fortsette?</translation>
         <translation>Hurtigspol minnekorttilgang</translation>
     </message>
     <message>
+        <source>Enable Overclock</source>
+        <translation>Aktiver overklokking</translation>
+    </message>
+    <message>
         <source>Fast Forward Boot</source>
         <translation>Hurtigspol oppstart</translation>
     </message>
@@ -9896,14 +10093,6 @@ Denne juksekoden vil ikke fungere som forventet. Vil du fortsette?</translation>
     <message>
         <source>Execution Mode:</source>
         <translation>Utførelsesmodus:</translation>
-    </message>
-    <message>
-        <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>Aktiver klokkefrekvensstyring (overklokking/underklokking)</translation>
-    </message>
-    <message>
-        <source>100% (33.87MHz)</source>
-        <translation>100% (33.87MHz)</translation>
     </message>
     <message>
         <source>Enable Recompiler ICache</source>
@@ -9926,56 +10115,12 @@ Denne juksekoden vil ikke fungere som forventet. Vil du fortsette?</translation>
         <translation>Ingen (dobbel hastighet)</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (firedobbel hastighet)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6x hastighet)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8x hastighet)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10x hastighet)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12x hastighet)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>Maksimum (tryggere)</translation>
-    </message>
-    <message>
         <source>Seek Speedup:</source>
         <translation>Søkeakselerasjon:</translation>
     </message>
     <message>
         <source>None (Normal Speed)</source>
         <translation>Ingen (normal hastighet)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
     </message>
     <message>
         <source>Preload Image to RAM</source>
@@ -10042,6 +10187,18 @@ Denne juksekoden vil ikke fungere som forventet. Vil du fortsette?</translation>
         <translation>Utførelsesmodus</translation>
     </message>
     <message>
+        <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
+        <translation>Når dette er aktivert, kjører den emulerte maskinvaren på den valgte prosentandelen av normal klokkefrekvens. Verdier under 100 % senker klokkefrekvensen til konsollen.</translation>
+    </message>
+    <message>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
+        <translation>Angir hvor stor prosentandel av normal klokkefrekvens den emulerte maskinvaren skal kjøre på. Velg en forhåndsinnstilling, eller skriv inn en verdi fra 10 % til 1000 %.</translation>
+    </message>
+    <message>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
+    </message>
+    <message>
         <source>Installed RAM</source>
         <translation>Installert RAM</translation>
     </message>
@@ -10050,20 +10207,12 @@ Denne juksekoden vil ikke fungere som forventet. Vil du fortsette?</translation>
         <translation>Bestemmer hvordan den emulerte CPU-en utfører instruksjoner.</translation>
     </message>
     <message>
-        <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>Når dette alternativet er valgt, brukes klokkefrekvensen angitt nedenfor.</translation>
-    </message>
-    <message>
         <source>Overclocking Percentage</source>
         <translation>Overklokkingsprosent</translation>
     </message>
     <message>
         <source>100%</source>
         <translation>100%</translation>
-    </message>
-    <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <translation>Velger hvor mange prosent av normal klokkefrekvens den emulerte maskinvaren skal kjøre med.</translation>
     </message>
     <message>
         <source>Simulates stalls in the recompilers when the emulated CPU would have to fetch instructions into its cache. Makes games run closer to their console framerate, at a small cost to performance. Interpreter mode always simulates the instruction cache.</source>
@@ -10109,10 +10258,6 @@ Denne juksekoden vil ikke fungere som forventet. Vil du fortsette?</translation>
         <source>CPU Overclocking Warning</source>
         <translation>Advarsel om CPU-overklokking</translation>
     </message>
-    <message>
-        <source>%1% (%2MHz)</source>
-        <translation>%1% (%2MHz)</translation>
-    </message>
 </context>
 <context>
     <name>Controller</name>
@@ -10135,10 +10280,6 @@ Denne juksekoden vil ikke fungere som forventet. Vil du fortsette?</translation>
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>Kontrollertype</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>Tilordninger</translation>
@@ -12306,14 +12447,6 @@ Denne filen kan bli flere gigabyte stor, så vær oppmerksom på SSD-slitasje.</
         <translation>Last enheter fra lagringstilstander</translation>
     </message>
     <message>
-        <source>Pause On Start</source>
-        <translation>Sett på pause ved oppstart</translation>
-    </message>
-    <message>
-        <source>Save State Compression</source>
-        <translation>Komprimering av lagringstilstander</translation>
-    </message>
-    <message>
         <source>Display Active Start Offset</source>
         <translation>Startforskyvning for aktivt visningsområde</translation>
     </message>
@@ -12384,10 +12517,6 @@ Denne filen kan bli flere gigabyte stor, så vær oppmerksom på SSD-slitasje.</
     <message>
         <source>CD-ROM SubQ Skew</source>
         <translation>CD-ROM SubQ-forskyvning</translation>
-    </message>
-    <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>Tillat oppstart uten SBI-fil</translation>
     </message>
     <message>
         <source>Enable GDB Server</source>
@@ -12550,24 +12679,8 @@ Klikk på Tilbakestill for å gjenopprette serienummeret som ble lest fra platea
         <translation>Turbohastighet:</translation>
     </message>
     <message>
-        <source>%</source>
-        <translation>%</translation>
-    </message>
-    <message>
         <source>Unlimited</source>
         <translation>Ubegrenset</translation>
-    </message>
-    <message>
-        <source>Reset Normal Speed</source>
-        <translation>Tilbakestill normal hastighet</translation>
-    </message>
-    <message>
-        <source>Reset Fast Forward Speed</source>
-        <translation>Tilbakestill hurtigspolingshastighet</translation>
-    </message>
-    <message>
-        <source>Reset Turbo Speed</source>
-        <translation>Tilbakestill turbohastighet</translation>
     </message>
     <message>
         <source>Latency Control</source>
@@ -12686,20 +12799,8 @@ Klikk på Tilbakestill for å gjenopprette serienummeret som ble lest fra platea
         <translation>Aktiver for analoge inndata</translation>
     </message>
     <message>
-        <source>Use Global Setting [Unlimited]</source>
-        <translation>Bruk global innstilling [Ubegrenset]</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [%1%]</source>
-        <translation>Bruk global innstilling [%1%]</translation>
-    </message>
-    <message>
-        <source>N/A</source>
-        <translation>Ikke tilgjengelig</translation>
-    </message>
-    <message>
-        <source>% (Normal Speed)</source>
-        <translation>% (normal hastighet)</translation>
+        <source>100% (Normal Speed)</source>
+        <translation>100 % (normal hastighet)</translation>
     </message>
     <message>
         <source>Emulation Speed</source>
@@ -13086,20 +13187,8 @@ Klikk på Tilbakestill for å gjenopprette serienummeret som ble lest fra platea
         <translation>2x</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (firedobbel hastighet)</translation>
-    </message>
-    <message>
         <source>3 Frames</source>
         <translation>3 bilder</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6x hastighet)</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
@@ -13114,20 +13203,8 @@ Klikk på Tilbakestill for å gjenopprette serienummeret som ble lest fra platea
         <translation>4x</translation>
     </message>
     <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8x hastighet)</translation>
-    </message>
-    <message>
         <source>5 Frames</source>
         <translation>5 bilder</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10x hastighet)</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -13136,14 +13213,6 @@ Klikk på Tilbakestill for å gjenopprette serienummeret som ble lest fra platea
     <message>
         <source>6 Frames</source>
         <translation>6 bilder</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12x hastighet)</translation>
     </message>
     <message>
         <source>6x (for 1440p)</source>
@@ -13252,14 +13321,6 @@ Vil du slette lagringstilstanden og starte spillet likevel?</translation>
     <message>
         <source>All Time: {}</source>
         <translation>Totalt: {}</translation>
-    </message>
-    <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>Tillat oppstart uten SBI-fil</translation>
-    </message>
-    <message>
-        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
-        <translation>Lar oppstarten fortsette selv uten en påkrevd SBI-fil. Disse spillene vil ikke fungere riktig.</translation>
     </message>
     <message>
         <source>Alpha Blending</source>
@@ -14104,10 +14165,6 @@ Denne handlingen kan ikke angres.</translation>
     <message>
         <source>Display Area</source>
         <translation>Visningsområde</translation>
-    </message>
-    <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>Viser bare spilltittelen i listen, i stedet for tittel og serienummer/filnavn.</translation>
     </message>
     <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
@@ -15160,10 +15217,6 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Får spill til å kjøre nærmere konsollens bildefrekvens, med en liten ytelseskostnad.</translation>
     </message>
     <message>
-        <source>Maximum (Safer)</source>
-        <translation>Maksimum (tryggere)</translation>
-    </message>
-    <message>
         <source>Maximum Read Speedup Cycles</source>
         <translation>Maksimalt antall sykluser for leseakselerasjon</translation>
     </message>
@@ -15346,14 +15399,6 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
     <message>
         <source>None</source>
         <translation>Ingen</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <translation>Ingen (dobbel hastighet)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <translation>Ingen (normal hastighet)</translation>
     </message>
     <message>
         <source>Normalize Depth Scale</source>
@@ -15616,8 +15661,60 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Bevar projeksjonspresisjon</translation>
     </message>
     <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>Tillat oppstart uten underkanaldata</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>Tillater oppstart av LibCrypt-beskyttede spill uten de nødvendige underkanaldataene, for eksempel fra en SBI-fil. Spillene vil ikke fungere som de skal.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>Automatisk aktivering er slått av, så disse rettelsene må aktiveres manuelt.</translation>
+    </message>
+    <message>
+        <source>Compatibility Patches</source>
+        <translation>Kompatibilitetsrettelser</translation>
+    </message>
+    <message>
+        <source>Controls how wide a window is searched for the best position to join sequences.</source>
+        <translation>Bestemmer bredden på søkevinduet der det søkes etter det beste punktet for å skjøte sammen sekvenser.</translation>
+    </message>
+    <message>
         <source>Copy</source>
         <translation>Kopier</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <translation>Dekoder matrisekodet surroundlyd fra stereoutgangen til kvadrofoniske høyttalere eller 5.1-høyttalere.</translation>
+    </message>
+    <message>
+        <source>Determines how long individual sequences are. Longer sequences can improve quality but increase latency.</source>
+        <translation>Bestemmer lengden på hver sekvens. Lengre sekvenser kan gi bedre kvalitet, men øker forsinkelsen.</translation>
+    </message>
+    <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>Viser bare spilltittelen i listen, i stedet for tittelen og spillinformasjonen.</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <translation>Aktiver LFE-kanal</translation>
+    </message>
+    <message>
+        <source>Enables an anti-aliasing filter used by the pitch transposer.</source>
+        <translation>Aktiverer anti-aliasing-filteret som brukes ved endring av tonehøyden.</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Last inn erstatningsteksturer asynkront</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
+        <translation>Laster inn erstatningsteksturer i bakgrunnen, slik at spillet hakker mindre.</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <translation>Styring i flere frekvensbånd</translation>
     </message>
     <message>
         <source>Mute On Focus Loss</source>
@@ -15626,6 +15723,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
     <message>
         <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
         <translation>Demper lyden når du minimerer vinduet eller bytter til et annet program, og slår lyden på igjen når du bytter tilbake.</translation>
+    </message>
+    <message>
+        <source>Overlap</source>
+        <translation>Overlapping</translation>
     </message>
     <message>
         <source>Press To Toggle</source>
@@ -15698,6 +15799,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
     <message>
         <source>Reduce Input Latency</source>
         <translation>Reduser inndataforsinkelse</translation>
+    </message>
+    <message>
+        <source>Reduces CPU usage of time stretching at a minor cost to audio quality.</source>
+        <translation>Reduserer CPU-bruken ved tidsstrekking på bekostning av litt lydkvalitet.</translation>
     </message>
     <message>
         <source>Reduces &quot;wobbly&quot; polygons by attempting to preserve the fractional component through memory transfers.</source>
@@ -16056,6 +16161,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Søkeakselerasjon</translation>
     </message>
     <message>
+        <source>Seek Window</source>
+        <translation>Søkevindu</translation>
+    </message>
+    <message>
         <source>Select</source>
         <translation>Velg</translation>
     </message>
@@ -16162,6 +16271,22 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
     <message>
         <source>Selects which location on the screen messages are displayed.</source>
         <translation>Velger hvor på skjermen meldinger vises.</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>Send romlyd til bakkanalene</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <translation>Sender lave frekvenser til LFE-kanalen (subwooferen).</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <translation>Sender den diffuse stereokomponenten av lyden til bakhøyttalerne.</translation>
+    </message>
+    <message>
+        <source>Sequence Length</source>
+        <translation>Sekvenslengde</translation>
     </message>
     <message>
         <source>Serial</source>
@@ -16464,6 +16589,14 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Lydeffekter</translation>
     </message>
     <message>
+        <source>Speaker Layout</source>
+        <translation>Høyttaleroppsett</translation>
+    </message>
+    <message>
+        <source>Specifies how long consecutive sequences are overlapped when mixed back together.</source>
+        <translation>Angir hvor lenge påfølgende sekvenser overlapper når de blandes sammen igjen.</translation>
+    </message>
+    <message>
         <source>Specifies the amount of buffer time added, which reduces the additional sleep time introduced.</source>
         <translation>Angir hvor mye buffertid som legges til, og reduserer dermed den ekstra ventetiden som innføres.</translation>
     </message>
@@ -16536,6 +16669,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Starter programmet i Big Picture-modus i stedet for skrivebordsgrensesnittet.</translation>
     </message>
     <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <translation>Styrer lave, midtre og høye frekvenser hver for seg for å skille samtidige lyder bedre.</translation>
+    </message>
+    <message>
         <source>Step {} of {}</source>
         <translation>Trinn {} av {}</translation>
     </message>
@@ -16562,6 +16699,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
     <message>
         <source>Support for controllers that use the XInput protocol. XInput should only be used if you are using a XInput wrapper library.</source>
         <translation>Støtte for kontrollere som bruker XInput-protokollen. XInput bør bare brukes hvis du bruker et XInput-innpakningsbibliotek.</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>Surrounddekoding</translation>
     </message>
     <message>
         <source>Swap Gamepad Confirm/Cancel Buttons</source>
@@ -16644,12 +16785,20 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Tema</translation>
     </message>
     <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>Disse rettelsene aktiveres automatisk ved behov.</translation>
+    </message>
+    <message>
         <source>This game was not scanned by DuckStation. Some functionality is not available.</source>
         <translation>Dette spillet ble ikke skannet av DuckStation. Enkelte funksjoner er ikke tilgjengelige.</translation>
     </message>
     <message>
         <source>Threaded Rendering</source>
         <translation>Gjengivelse i egen tråd</translation>
+    </message>
+    <message>
+        <source>Time Stretching</source>
+        <translation>Tidsstrekking</translation>
     </message>
     <message>
         <source>Title</source>
@@ -16756,6 +16905,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Oppskalerer spillets gjengivelse med den angitte faktoren.</translation>
     </message>
     <message>
+        <source>Use Anti-Aliasing Filter</source>
+        <translation>Bruk anti-aliasing-filter</translation>
+    </message>
+    <message>
         <source>Use Blit Swap Chain</source>
         <translation>Bruk blit-byttekjede</translation>
     </message>
@@ -16782,6 +16935,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
     <message>
         <source>Use Per-Game Input Sources</source>
         <translation>Bruk spillspesifikke inndatakilder</translation>
+    </message>
+    <message>
+        <source>Use Quick Seek</source>
+        <translation>Bruk hurtigsøk</translation>
     </message>
     <message>
         <source>Use Separate Disc Settings</source>
@@ -17438,6 +17595,10 @@ Vil du aktivere juksekoder nå?</translation>
     <message>
         <source>From Text...</source>
         <translation>Fra tekst...</translation>
+    </message>
+    <message>
+        <source>No cheats are available for this game.</source>
+        <translation>Ingen juksekoder er tilgjengelige for dette spillet.</translation>
     </message>
     <message>
         <source>PCSXR/Libretro Cheat Files (*.cht *.txt);;All Files (*.*)</source>
@@ -18373,8 +18534,96 @@ Rekursiv skanning tar lengre tid, men finner filer i undermapper.</translation>
 <context>
     <name>GamePatchDetailsWidget</name>
     <message>
-        <source>Enabled</source>
-        <translation>Aktivert</translation>
+        <source>Enhanced %1 Widescreen Rendering</source>
+        <translation>Forbedret bredskjermgjengivelse i %1</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
+        <translation>Aktiveres automatisk når bredskjermgjengivelse er slått på og sideforholdet er %1.</translation>
+    </message>
+    <message>
+        <source>%1 Aspect Ratio</source>
+        <translation>Sideforhold %1</translation>
+    </message>
+    <message>
+        <source>Sets the aspect ratio to %1 when enabled.</source>
+        <translation>Setter sideforholdet til %1 når spillrettelsen er aktivert.</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <translation>Forbedret bredskjermgjengivelse</translation>
+    </message>
+    <message>
+        <source>Disables built-in widescreen rendering when enabled.</source>
+        <translation>Slår av innebygd bredskjermgjengivelse når spillrettelsen er aktivert.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <translation>Aktiveres av PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when PGXP geometry correction is enabled.</source>
+        <translation>Aktiveres automatisk når PGXP-geometrikorrigering er slått på.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>Aktiveres av PGXP-dybdebufferen</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>Aktiveres automatisk når PGXP-dybdebufferen er aktivert.</translation>
+    </message>
+    <message>
+        <source>Enables %1 RAM</source>
+        <translation>Aktiverer %1 RAM</translation>
+    </message>
+    <message>
+        <source>Increases the console RAM size when enabled.</source>
+        <translation>Øker mengden RAM i konsollen når spillrettelsen er aktivert.</translation>
+    </message>
+    <message>
+        <source>Enables %1 VRAM</source>
+        <translation>Aktiverer %1 VRAM</translation>
+    </message>
+    <message>
+        <source>Increases the video RAM size when enabled.</source>
+        <translation>Øker mengden videominne når spillrettelsen er aktivert.</translation>
+    </message>
+    <message>
+        <source>%1% Overclock</source>
+        <translation>Overklokking til %1 %</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
+        <translation>Overklokker den emulerte prosessoren når spillrettelsen er aktivert, med mindre overklokking allerede er angitt.</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <translation>Aktiverer bevaring av PGXP-projeksjonspresisjon</translation>
+    </message>
+    <message>
+        <source>Enables PGXP preserve projection floating point precision when enabled.</source>
+        <translation>Bevarer flyttallspresisjonen ved PGXP-projeksjon når spillrettelsen er aktivert.</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <translation>Aktiverer skalering av tidsgrensen for venting på vertikal blanking</translation>
+    </message>
+    <message>
+        <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
+        <translation>Fremskynder venteløkker og skalerer tidsgrensen for venting på vertikal blanking når spillrettelsen er aktivert.</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <translation>Begrenset i Hardcore-modus</translation>
+    </message>
+    <message>
+        <source>This patch cannot be used in RetroAchievements hardcore mode.</source>
+        <translation>Denne spillrettelsen kan ikke brukes i Hardcore-modus i RetroAchievements.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1</source>
+        <translation>&lt;strong&gt;Forfatter: &lt;/strong&gt;%1</translation>
     </message>
     <message>
         <source>Edit Patch</source>
@@ -18385,24 +18634,12 @@ Rekursiv skanning tar lengre tid, men finner filer i undermapper.</translation>
         <translation>Fjern spillrettelse</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Opphavsperson: &lt;/span&gt;Rettelsens opphavsperson&lt;/p&gt;&lt;p&gt;Beskrivelsen kommer her&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Patch Title</source>
-        <translation>Tittel på spillrettelse</translation>
-    </message>
-    <message>
-        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;Opphavsperson: &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
-    </message>
-    <message>
         <source>Unknown</source>
         <translation>Ukjent</translation>
     </message>
     <message>
-        <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;Ikke tillatt i RetroAchievements-hardcore-modus.&lt;/strong&gt;</translation>
+        <source>This patch is enabled automatically when it is needed.</source>
+        <translation>Denne rettelsen aktiveres automatisk ved behov.</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -18430,6 +18667,18 @@ Rekursiv skanning tar lengre tid, men finner filer i undermapper.</translation>
     <message>
         <source>No patches are available for this game.</source>
         <translation>Ingen spillrettelser er tilgjengelige for dette spillet.</translation>
+    </message>
+    <message>
+        <source>Compatibility Patches</source>
+        <translation>Kompatibilitetsrettelser</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>Disse rettelsene aktiveres automatisk ved behov.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>Automatisk aktivering er slått av, så disse rettelsene må aktiveres manuelt.</translation>
     </message>
 </context>
 <context>
@@ -18916,6 +19165,10 @@ Rekursiv skanning tar lengre tid, men finner filer i undermapper.</translation>
         <translation>Forhåndslast teksturerstatninger</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Last inn erstatningsteksturer asynkront</translation>
+    </message>
+    <message>
         <source>Enable Texture Replacement</source>
         <translation>Aktiver teksturerstatning</translation>
     </message>
@@ -19398,6 +19651,10 @@ Rekursiv skanning tar lengre tid, men finner filer i undermapper.</translation>
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <translation>Laster alle erstatningsteksturer til RAM og reduserer hakking under kjøring.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <translation>Laster inn erstatningsteksturer i bakgrunnen, slik at spillet hakker mindre. Den opprinnelige teksturen vises i noen bilder til erstatningen er lastet inn.</translation>
     </message>
     <message>
         <source>Enable Texture Replacements</source>
@@ -19958,6 +20215,10 @@ Rekursiv skanning tar lengre tid, men finner filer i undermapper.</translation>
         <translation>Slå beskjæring ved teksturmodulering av/på</translation>
     </message>
     <message>
+        <source>Cycle Wireframe Mode</source>
+        <translation>Bytt mellom trådrammemoduser</translation>
+    </message>
+    <message>
         <source>Toggle Post-Processing</source>
         <translation>Slå etterbehandling av/på</translation>
     </message>
@@ -20454,6 +20715,10 @@ Shift-klikk for å angi flere tilordninger.</translation>
     <message>
         <source>Right-click to remove binding.</source>
         <translation>Høyreklikk for å fjerne tilordningen.</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>Ikke tilordnet</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -21615,6 +21880,10 @@ Shift-klikk for å angi flere tilordninger.</translation>
     <message>
         <source>Dump VRAM to CPU Copies</source>
         <translation>Dump kopier fra VRAM til CPU</translation>
+    </message>
+    <message>
+        <source>Dump SPU Voices (Media Capture)</source>
+        <translation>Lagre SPU-stemmer til filer (medieopptak)</translation>
     </message>
     <message>
         <source>Enable &amp;Safe Mode</source>
@@ -23902,6 +24171,10 @@ Feil: {1}</translation>
         <translation>Beskjæring ved teksturmodulering er nå deaktivert.</translation>
     </message>
     <message>
+        <source>Wireframe rendering set to {}.</source>
+        <translation>Trådrammegjengivelse er satt til {}.</translation>
+    </message>
+    <message>
         <source>Volume: Muted</source>
         <translation>Volum: dempet</translation>
     </message>
@@ -24169,6 +24442,10 @@ Feil: {1}</translation>
         <translation>Vis innstillinger</translation>
     </message>
     <message>
+        <source>Show Frame Number</source>
+        <translation>Vis bildenummer</translation>
+    </message>
+    <message>
         <source>Display Scale</source>
         <translation>Visningsskalering</translation>
     </message>
@@ -24284,6 +24561,10 @@ Feil: {1}</translation>
         <source>Shows a summary of current settings in the bottom-right corner of the display.</source>
         <translation>Viser et sammendrag av gjeldende innstillinger nederst til høyre på skjermen.</translation>
     </message>
+    <message>
+        <source>Shows the number of the current frame in the top-right corner of the display.</source>
+        <translation>Viser nummeret på det gjeldende bildet øverst til høyre på skjermen.</translation>
+    </message>
 </context>
 <context>
     <name>Pad</name>
@@ -24296,36 +24577,28 @@ Feil: {1}</translation>
         <translation>Lar {0} være tilkoblet.</translation>
     </message>
     <message>
-        <source>Memory card {} present in save state but not in system.</source>
-        <translation>Minnekort {} finnes i lagringstilstanden, men ikke i systemet.</translation>
+        <source>Card {}: Not in system, creating temporary card.</source>
+        <translation>Kort {}: Finnes ikke i systemet. Oppretter et midlertidig kort.</translation>
     </message>
     <message>
-        <source>Creating temporary card.</source>
-        <translation>Oppretter midlertidig kort.</translation>
+        <source>Card {}: Not in system, ignoring card.</source>
+        <translation>Kort {}: Finnes ikke i systemet. Ignorerer kortet.</translation>
     </message>
     <message>
-        <source>Memory card {} from save state does not match current card data.</source>
-        <translation>Minnekort {} fra lagringstilstanden samsvarer ikke med de gjeldende kortdataene.</translation>
+        <source>Card {}: Data does not match, simulating replugging.</source>
+        <translation>Kort {}: Dataene samsvarer ikke. Simulerer at kortet tas ut og settes inn igjen.</translation>
     </message>
     <message>
-        <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>Simulerer frakobling og tilkobling. Spillet kan kanskje ikke håndtere dette.</translation>
+        <source>Card {}: Not in save state, removing card.</source>
+        <translation>Kort {}: Finnes ikke i lagringstilstanden. Fjerner kortet.</translation>
     </message>
     <message>
-        <source>Ignoring card.</source>
-        <translation>Ignorerer kortet.</translation>
+        <source>Card {}: Not in save state, replugging card.</source>
+        <translation>Kort {}: Finnes ikke i lagringstilstanden. Setter inn kortet på nytt.</translation>
     </message>
     <message>
-        <source>Memory card {} present in system but not in save state.</source>
-        <translation>Minnekort {} finnes i systemet, men ikke i lagringstilstanden.</translation>
-    </message>
-    <message>
-        <source>Removing card.</source>
-        <translation>Fjerner kortet.</translation>
-    </message>
-    <message>
-        <source>Replugging card.</source>
-        <translation>Kobler kortet fra og til igjen.</translation>
+        <source>Memory cards changed by save state.</source>
+        <translation>Lagringstilstanden endret minnekortene.</translation>
     </message>
 </context>
 <context>
@@ -24476,12 +24749,20 @@ Feil: {1}</translation>
         <translation> bilder</translation>
     </message>
     <message>
+        <source>Restore Defaults</source>
+        <translation>Gjenopprett standardinnstillinger</translation>
+    </message>
+    <message>
         <source>Subframes</source>
         <translation>Underbilder</translation>
     </message>
     <message>
         <source>Presents additional frames between each frame the console renders, which post-processing shaders can use for effects such as black frame insertion. Automatic presents as many subframes as the display&apos;s refresh rate allows, but only when a shader that uses them is active. Set to 0 to disable subframes if they cause problems with a shader.</source>
         <translation>Viser ekstra bilder mellom hvert bilde konsollen gjengir. Etterbehandlingsshadere kan bruke disse til effekter som innsetting av svarte bilder. Automatisk viser så mange underbilder som skjermens oppdateringsfrekvens tillater, men bare når en shader som bruker dem er aktiv. Sett verdien til 0 for å deaktivere underbilder hvis de forårsaker problemer med en shader.</translation>
+    </message>
+    <message>
+        <source>Options for %1</source>
+        <translation>Innstillinger for %1</translation>
     </message>
     <message>
         <source>Clear Shader Stages</source>
@@ -26170,6 +26451,76 @@ Vil du opprette denne mappen?</translation>
         <translation>Aktiver på port 1 og 2</translation>
     </message>
     <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Maksimum (tryggere)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Ingen (dobbel hastighet)</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>2x (firedobbel hastighet)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>3x (6 ganger normal hastighet)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>4x (8 ganger normal hastighet)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>5x (10 ganger normal hastighet)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>6x (12 ganger normal hastighet)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Maksimum (tryggere)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Ingen (normal hastighet)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>2x</translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>3x</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>4x</translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>5x</translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>6x</translation>
+    </message>
+    <message>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>Ukomprimert</translation>
@@ -26263,6 +26614,21 @@ Vil du opprette denne mappen?</translation>
         <source>Time Stretch (Tempo Change, Best Sound)</source>
         <comment>AudioStretchMode</comment>
         <translation>Tidsstrekking (tempoendring, best lyd)</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Quadraphonic</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Kvadrofoni</translation>
+    </message>
+    <message>
+        <source>Surround (5.1)</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Surround (5.1)</translation>
     </message>
 </context>
 <context>
@@ -26777,8 +27143,8 @@ Vil du fortsette?</translation>
         <translation>Innstillinger</translation>
     </message>
     <message>
-        <source>Enable Achievements</source>
-        <translation>Aktiver prestasjoner</translation>
+        <source>Enable Achievement Tracking</source>
+        <translation>Aktiver sporing av prestasjoner</translation>
     </message>
     <message>
         <source>Enable Hardcore Mode</source>
@@ -27060,18 +27426,6 @@ Vil du fortsette?</translation>
         <translation>Denne lagringstilstanden ble opprettet med en annen BIOS. Dette kan føre til stabilitetsproblemer.</translation>
     </message>
     <message>
-        <source>CPU Overclock Changed</source>
-        <translation>CPU-overklokking endret</translation>
-    </message>
-    <message>
-        <source>The save state does not match the current configuration.
-Save State: {0}%
-Configuration: {1}%</source>
-        <translation>Lagringstilstanden samsvarer ikke med det gjeldende oppsettet.
-Lagringstilstand: {0}%
-Oppsett: {1}%</translation>
-    </message>
-    <message>
         <source>System is not in correct state.</source>
         <translation>Systemet er ikke i riktig tilstand.</translation>
     </message>
@@ -27162,10 +27516,6 @@ Bruker gjeldende CD-avbildning. Dette kan føre til ustabilitet.</translation>
         <translation>Minnekortplass {}</translation>
     </message>
     <message>
-        <source>Card changed to {}.</source>
-        <translation>Kort byttet til {}.</translation>
-    </message>
-    <message>
         <source>No valid game is running.</source>
         <translation>Intet gyldig spill kjører.</translation>
     </message>
@@ -27216,8 +27566,28 @@ SBI-filen må ha samme navn som plateavbildningen.</translation>
         <translation>Utvidet VRAM</translation>
     </message>
     <message>
+        <source>RAM changed to {}.</source>
+        <translation>RAM er endret til {}.</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>VRAM er endret til {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>Minnestørrelsen er endret.</translation>
+    </message>
+    <message>
         <source>Unknown BIOS</source>
         <translation>Ukjent BIOS</translation>
+    </message>
+    <message>
+        <source>Slot {}: {}</source>
+        <translation>Spor {}: {}</translation>
+    </message>
+    <message>
+        <source>Memory cards changed.</source>
+        <translation>Minnekortene er endret.</translation>
     </message>
     <message>
         <source>Physical Disc</source>
@@ -27230,6 +27600,18 @@ SBI-filen må ha samme navn som plateavbildningen.</translation>
     <message>
         <source>No disc found for serial {}.</source>
         <translation>Fant ingen plate med serienummer {}.</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>RAM vil bli endret til {}.</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>VRAM vil bli endret til {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>Endringer i minnestørrelsen tas i bruk når spillet tilbakestilles.</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.
@@ -27316,6 +27698,10 @@ Du må lagre til et minnekort og tilbakestille spillet for å fjerne virkningene
     <message>
         <source>Mute CD-ROM audio disabled.</source>
         <translation>Demping av CD-ROM-lyd deaktivert.</translation>
+    </message>
+    <message>
+        <source>CD-ROM audio volume reset.</source>
+        <translation>Volumet for CD-ROM-lyd er tilbakestilt.</translation>
     </message>
     <message>
         <source>VRAM write texture replacements disabled.</source>

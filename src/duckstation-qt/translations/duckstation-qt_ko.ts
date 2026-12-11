@@ -142,10 +142,6 @@ Do you want to enable hardcore mode?</source>
 <context>
     <name>AchievementSettingsWidget</name>
     <message>
-        <source>Enable Achievements</source>
-        <translation>도전 과제 활성화</translation>
-    </message>
-    <message>
         <source>Track Unpromoted Achievements</source>
         <translation>미승격 도전 과제 추적</translation>
     </message>
@@ -187,6 +183,10 @@ Do you want to enable hardcore mode?</source>
         <translation>알림 위치 :</translation>
     </message>
     <message>
+        <source>Enable Achievement Tracking</source>
+        <translation>도전 과제 추적 활성화</translation>
+    </message>
+    <message>
         <source>Notification Size:</source>
         <translation>알림 크기 :</translation>
     </message>
@@ -215,6 +215,10 @@ Do you want to enable hardcore mode?</source>
     <message>
         <source>Indicator Size:</source>
         <translation>표시기 크기 :</translation>
+    </message>
+    <message>
+        <source>Rich Presence Monitor</source>
+        <translation>리치 프레즌스 모니터</translation>
     </message>
     <message>
         <source>Login...</source>
@@ -251,10 +255,6 @@ Do you want to enable hardcore mode?</source>
     <message>
         <source>Unchecked</source>
         <translation>선택 안 함</translation>
-    </message>
-    <message>
-        <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <translation>이 기능을 활성화하고 로그인하면 DuckStation이 시작 시, 도전 과제를 검색합니다.</translation>
     </message>
     <message>
         <source>Test Unpromoted Achievements</source>
@@ -295,6 +295,10 @@ Do you want to enable hardcore mode?</source>
     <message>
         <source> seconds</source>
         <translation> 초</translation>
+    </message>
+    <message>
+        <source>When enabled and logged in, DuckStation will scan for achievements when starting a game, and track your progress.</source>
+        <translation>이 기능을 활성화한 상태에서 로그인하면 DuckStation이 게임을 시작할 때 도전 과제를 확인하고 진행 상황을 추적합니다.</translation>
     </message>
     <message>
         <source>Checked</source>
@@ -406,6 +410,10 @@ Do you want to enable hardcore mode?</source>
         <translation>측정형 도전 과제의 진행 상황이 변경되면 선택한 위치에 팝업을 표시합니다.</translation>
     </message>
     <message>
+        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
+        <translation>RetroAchievements의 현재 리치 프레즌스 문구를 표시 영역에 항상 표시합니다.</translation>
+    </message>
+    <message>
         <source>Use OSD Scale</source>
         <translation>OSD 크기 사용</translation>
     </message>
@@ -422,10 +430,16 @@ Do you want to enable hardcore mode?</source>
         <translation>게임을 다시 시작할 때까지 하드코어 모드가 활성화되지 않습니다. 지금 게임을 다시 시작하시겠습니까?</translation>
     </message>
     <message>
-        <source>Logged in as %1
-Token generated %2</source>
-        <translation>%1(으)로 로그인됨
-토큰 생성: %2</translation>
+        <source>Logged in as %1</source>
+        <translation>%1 계정으로 로그인됨</translation>
+    </message>
+    <message>
+        <source>Token generated %1</source>
+        <translation>토큰 생성 시각: %1</translation>
+    </message>
+    <message>
+        <source>Create an account or log in to use RetroAchievements.</source>
+        <translation>RetroAchievements를 사용하려면 계정을 만들거나 로그인하세요.</translation>
     </message>
     <message>
         <source>Logout</source>
@@ -1030,14 +1044,6 @@ Error: {}</source>
         <translation>인터페이스 설정</translation>
     </message>
     <message>
-        <source>Show Frame Number</source>
-        <translation>프레임 번호 표시</translation>
-    </message>
-    <message>
-        <source>Rich Presence Monitor</source>
-        <translation>리치 프레즌스 모니터</translation>
-    </message>
-    <message>
         <source>Test Achievements Offline Mode</source>
         <translation>도전 과제 오프라인 모드 테스트</translation>
     </message>
@@ -1058,6 +1064,22 @@ Error: {}</source>
         <translation> 섹터</translation>
     </message>
     <message>
+        <source>Emulation Settings</source>
+        <translation>에뮬레이션 설정</translation>
+    </message>
+    <message>
+        <source>Save State Compression:</source>
+        <translation>저장 상태 압축:</translation>
+    </message>
+    <message>
+        <source>Pause On Start</source>
+        <translation>시작 시 일시 정지</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>PGXP 패치 자동 활성화</translation>
+    </message>
+    <message>
         <source>Physical Disc Drive Speed:</source>
         <translation>실제 디스크 드라이브 속도:</translation>
     </message>
@@ -1072,6 +1094,10 @@ Error: {}</source>
     <message>
         <source>Ignore Physical Disc Drive Subcode</source>
         <translation>실제 디스크 드라이브 서브코드 무시</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>서브채널 데이터 없이 부팅 허용</translation>
     </message>
     <message>
         <source>Web Cache</source>
@@ -1154,14 +1180,6 @@ Error: {}</source>
         <translation>추가 통계 및 빠른 설정이 포함된 디버그 메뉴 표시줄을 표시합니다.</translation>
     </message>
     <message>
-        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
-        <translation>항상 표시기 영역에 현재 RetroAchievements 리치 프레즌스 문자열을 표시합니다.</translation>
-    </message>
-    <message>
-        <source>Shows the number of the current frame in the top-right corner of the display.</source>
-        <translation>화면 오른쪽 상단에 현재 프레임 번호를 표시합니다.</translation>
-    </message>
-    <message>
         <source>Readahead Sectors</source>
         <translation>미리 읽을 섹터 수</translation>
     </message>
@@ -1178,6 +1196,30 @@ Error: {}</source>
     <message>
         <source>Physical Disc Drive Speed</source>
         <translation>실제 디스크 드라이브 속도</translation>
+    </message>
+    <message>
+        <source>Save State Compression</source>
+        <translation>저장 상태 압축</translation>
+    </message>
+    <message>
+        <source>Reduces the size of save states by compressing the data before saving.</source>
+        <translation>저장 전에 데이터를 압축하여 저장 상태의 크기를 줄입니다.</translation>
+    </message>
+    <message>
+        <source>Pauses the emulator when a game is started.</source>
+        <translation>게임이 시작되면 에뮬레이터를 일시 정지합니다.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>선택됨</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <translation>PGXP가 켜져 있고 해당 게임용 PGXP 패치가 있으면 자동으로 활성화합니다.</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>SBI 파일과 같은 필수 서브채널 데이터 없이도 libcrypt로 보호된 게임을 부팅할 수 있게 합니다. 이러한 게임은 정상적으로 실행되지 않습니다.</translation>
     </message>
     <message>
         <source>8x</source>
@@ -1309,6 +1351,14 @@ Error: {}</source>
     <message>
         <source>Forces the controller to analog mode when the game is started/restarted.</source>
         <translation>게임을 시작하거나 다시 시작할 때 컨트롤러를 아날로그 모드로 강제합니다.</translation>
+    </message>
+    <message>
+        <source>Emulate Dual Analog (SCPH-1180)</source>
+        <translation>듀얼 아날로그 컨트롤러(SCPH-1180) 에뮬레이션</translation>
+    </message>
+    <message>
+        <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
+        <translation>초기형 듀얼 아날로그 컨트롤러를 에뮬레이션합니다. DualShock과 달리 설정 모드와 진동 기능이 없습니다. 게임에서 아날로그 모드를 전환하거나 고정할 수 없으며, 진동도 사용할 수 없습니다.</translation>
     </message>
     <message>
         <source>Disable Simultaneous Opposing Cardinal Directions</source>
@@ -1601,14 +1651,6 @@ Error: {}</source>
         <source>R2</source>
         <translation>R2</translation>
     </message>
-    <message>
-        <source>L3</source>
-        <translation>L3</translation>
-    </message>
-    <message>
-        <source>R3</source>
-        <translation>R3</translation>
-    </message>
 </context>
 <context>
     <name>Android</name>
@@ -1865,6 +1907,16 @@ Error: {}</source>
         <translation>빨리 감기 음량</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <comment>settings_cd_audio_volume</comment>
+        <translation>CD 오디오 음량</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <comment>settings_summary_cd_audio_volume</comment>
+        <translation>게임의 다른 소리를 기준으로 CD-ROM의 CD-DA 및 XA 오디오 음량을 조절합니다.</translation>
+    </message>
+    <message>
         <source>Auto-Hide Touchscreen Controller</source>
         <comment>settings_auto_hide_touchscreen_controller</comment>
         <translation>터치스크린 컨트롤러 자동 숨기기</translation>
@@ -1943,6 +1995,11 @@ Error: {}</source>
         <source>Show Frame Times</source>
         <comment>settings_show_frame_times</comment>
         <translation>프레임 시간 표시</translation>
+    </message>
+    <message>
+        <source>Shows a visual history of frame times in the top-right corner of the display.</source>
+        <comment>settings_summary_show_frame_times</comment>
+        <translation>화면 오른쪽 위에 프레임 시간의 변화를 그래프로 표시합니다.</translation>
     </message>
     <message>
         <source>Please wait…</source>
@@ -3240,11 +3297,6 @@ Current Binding: %s</source>
         <translation>모두 비활성화</translation>
     </message>
     <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>RetroAchievements 하드코어 모드가 활성화되어 있으면 사용할 수 없습니다.</translation>
-    </message>
-    <message>
         <source>Add</source>
         <comment>cheat_codes_add</comment>
         <translation>추가</translation>
@@ -3513,76 +3565,6 @@ Current Binding: %s</source>
         <source>Synthwave</source>
         <comment>settings_theme_entries[17]</comment>
         <translation>신스웨이브</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>없음(2배속)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>2배(4배속)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>3배(6배속)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>4배(8배속)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>5배(10배속)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>6배(12배속)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>최대(더 안전함)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>없음(정상 속도)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2배</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3배</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4배</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5배</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6배</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>최대(더 안전함)</translation>
     </message>
     <message>
         <source>Emulation</source>
@@ -3975,11 +3957,6 @@ Current Binding: %s</source>
         <translation>일반적인 실행 조건을 벗어날 때(예: 빨리 감기) 표시기를 표시합니다.</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <comment>settings_summary_show_frame_times</comment>
-        <translation>디스플레이의 왼쪽 상단 모서리에 프레임 시간의 시각적 기록을 표시합니다.</translation>
-    </message>
-    <message>
         <source>Show Frame Number</source>
         <comment>settings_show_frame_number</comment>
         <translation>프레임 번호 표시</translation>
@@ -4133,6 +4110,11 @@ Current Binding: %s</source>
         <source>Are you sure you want to delete %s? This cannot be undone.</source>
         <comment>local_game_storage_delete_confirm</comment>
         <translation>%s 파일을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <comment>settings_category_audio_surround</comment>
+        <translation>서라운드 디코딩</translation>
     </message>
     <message>
         <source>On-Screen Messages</source>
@@ -4564,6 +4546,11 @@ Current Binding: %s</source>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
         <comment>settings_summary_show_inputs</comment>
         <translation>화면 왼쪽 하단에 시스템의 현재 컨트롤러 상태를 표시합니다.</translation>
+    </message>
+    <message>
+        <source>Move Screen</source>
+        <comment>touchscreen_controller_move_screen</comment>
+        <translation>게임 화면 이동</translation>
     </message>
     <message>
         <source>Move Left</source>
@@ -5818,9 +5805,79 @@ Are you sure you want to continue?</source>
         <translation>이 게임에 현재 활성화된 모든 패치를 비활성화합니다.</translation>
     </message>
     <message>
+        <source>Compatibility Patches</source>
+        <comment>patch_codes_compatibility_patches</comment>
+        <translation>호환성 패치</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <comment>patch_codes_compatibility_patches_automatic</comment>
+        <translation>필요할 때 이 패치가 자동으로 활성화됩니다.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <comment>patch_codes_compatibility_patches_manual</comment>
+        <translation>자동 활성화가 꺼져 있으므로 이 패치를 수동으로 활성화해야 합니다.</translation>
+    </message>
+    <message>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>작성자: %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>향상된 %1$s 와이드스크린 렌더링</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>%1$s 화면 비율</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>향상된 와이드스크린 렌더링</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>PGXP와 연동</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>PGXP 심도 버퍼와 연동</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>%1$s RAM 활성화</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>%1$s VRAM 활성화</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>%1$d%% 오버클록</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>PGXP 투영 정밀도 유지 활성화</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>유휴 시간 초과 조정 활성화</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>하드코어 모드에서 제한됨</translation>
     </message>
     <message>
         <source>Search codes</source>
@@ -6056,6 +6113,46 @@ Are you sure you want to continue?</source>
         <source>When enabled, the minimum supported output latency will be used for the host API.</source>
         <comment>settings_summary_output_latency_minimal</comment>
         <translation>활성화하면 호스트 API에 지원되는 최소 출력 지연 시간이 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>Speaker Layout</source>
+        <comment>settings_surround_mode</comment>
+        <translation>스피커 구성</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <comment>settings_summary_surround_mode</comment>
+        <translation>스테레오 출력에 매트릭스 방식으로 인코딩된 서라운드 신호를 디코딩해 4채널 또는 5.1채널 스피커로 출력합니다.</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <comment>settings_surround_lfe</comment>
+        <translation>LFE 채널 활성화</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <comment>settings_summary_surround_lfe</comment>
+        <translation>저주파 성분을 LFE(서브우퍼) 채널로 보냅니다.</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <comment>settings_surround_rear_ambience</comment>
+        <translation>환경음 성분을 후방 채널로 보내기</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <comment>settings_summary_surround_rear_ambience</comment>
+        <translation>스테레오 오디오의 확산 성분을 후방 스피커로 보냅니다.</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <comment>settings_surround_multiband</comment>
+        <translation>주파수 대역별 방향 제어</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <comment>settings_summary_surround_multiband</comment>
+        <translation>저음, 중음, 고음의 방향을 각각 제어하여 동시에 나는 소리를 더 잘 분리합니다.</translation>
     </message>
     <message>
         <source>Sequence Length</source>
@@ -6644,6 +6741,16 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <translation>최종 이미지에 적용할 해상도 배율을 선택합니다. 1배를 선택하면 원래 콘솔 해상도로 다운샘플링됩니다.</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <comment>settings_async_texture_loading</comment>
+        <translation>대체 텍스처 비동기 불러오기</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <comment>settings_summary_async_texture_loading</comment>
+        <translation>대체 텍스처를 백그라운드에서 불러와 실행 중 끊김을 줄입니다. 대체 텍스처를 불러오는 동안 몇 프레임은 원래 텍스처로 표시됩니다.</translation>
+    </message>
+    <message>
         <source>Enable Texture Dumping</source>
         <comment>settings_enable_texture_dumping</comment>
         <translation>텍스처 덤핑 활성화</translation>
@@ -6927,6 +7034,16 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>정렬 예외와 버스 예외를 활성화합니다. 이 기능이 필요한 것으로 알려진 게임은 없습니다.</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <comment>settings_pgxp_enable_patches</comment>
+        <translation>PGXP 패치 자동 활성화</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <comment>settings_summary_pgxp_enable_patches</comment>
+        <translation>PGXP가 켜져 있고 해당 게임용 PGXP 패치가 있으면 자동으로 활성화합니다.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -8805,6 +8922,34 @@ Would you like to import one now?</source>
         <translation>최대 대기 시간: 0밀리초 (스트레치 0밀리초 + 버퍼 0밀리초 + 출력 0밀리초)</translation>
     </message>
     <message>
+        <source>CD Audio Volume:</source>
+        <translation>CD 오디오 음량:</translation>
+    </message>
+    <message>
+        <source>Reset CD Audio Volume</source>
+        <translation>CD 오디오 음량 초기화</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>서라운드 디코딩</translation>
+    </message>
+    <message>
+        <source>Speaker Layout:</source>
+        <translation>스피커 구성:</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <translation>LFE 채널 활성화</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>환경음 성분을 후방 채널로 보내기</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <translation>주파수 대역별 방향 제어</translation>
+    </message>
+    <message>
         <source>Sequence Length:</source>
         <translation>시퀀스 길이 :</translation>
     </message>
@@ -8957,8 +9102,36 @@ Would you like to import one now?</source>
         <translation>이 기능이 활성화되면 호스트 API에 대해 지원되는 최소 출력 지연 시간이 사용됩니다.</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>CD 오디오 음량</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>게임의 다른 소리를 기준으로 CD-ROM의 CD-DA 및 XA 오디오 음량을 조절합니다.</translation>
+    </message>
+    <message>
         <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
         <translation>CD-ROM에서 CD-DA 및 XA 음향을 모두 강제 음소거합니다. 일부 게임에서 배경 음악을 비활성화하는데 사용할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>비활성화</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
+        <translation>스테레오 출력에 매트릭스 방식으로 인코딩된 서라운드 신호를 디코딩해 지연을 늘리지 않고 4채널 또는 5.1채널 스피커로 출력합니다. 서라운드 신호를 인코딩하지 않은 게임의 소리는 주로 전방 스피커에서 재생됩니다.</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel. Not needed if your receiver already redirects bass from the main speakers.</source>
+        <translation>저주파 성분을 LFE(서브우퍼) 채널로 보냅니다. 리시버가 이미 메인 스피커의 저음을 서브우퍼로 보내고 있다면 필요하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers at a reduced volume, for a more enveloping sound with music.</source>
+        <translation>스테레오 오디오의 확산 성분을 낮은 음량으로 후방 스피커에 보내 음악을 들을 때 더 풍부한 공간감을 제공합니다.</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, so that simultaneous sounds in different directions are separated slightly better, at the cost of a less stable image for ambient sounds.</source>
+        <translation>저음, 중음, 고음의 방향을 각각 제어하여 서로 다른 방향에서 동시에 나는 소리를 조금 더 잘 분리하지만, 환경음의 음상은 덜 안정적일 수 있습니다.</translation>
     </message>
     <message>
         <source>Stretch Sequence Length</source>
@@ -9477,12 +9650,20 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
         <translation>백엔드 :</translation>
     </message>
     <message>
+        <source>Video Capture</source>
+        <translation>영상 녹화</translation>
+    </message>
+    <message>
         <source>Container:</source>
         <translation>컨테이너 :</translation>
     </message>
     <message>
         <source>Codec:</source>
         <translation>코덱 :</translation>
+    </message>
+    <message>
+        <source>Audio Capture</source>
+        <translation>오디오 녹음</translation>
     </message>
     <message>
         <source>Bitrate:</source>
@@ -9766,6 +9947,17 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>자동 (프레임 시작)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n개의 게임 패치에 현재 설치된 용량보다 많은 RAM/VRAM이 필요합니다.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>활성화하려면 게임을 다시 시작하세요.</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -9868,8 +10060,8 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>실행 모드 :</translation>
     </message>
     <message>
-        <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>클럭 속도 제어 활성화(오버클럭/언더클럭)</translation>
+        <source>Enable Overclock</source>
+        <translation>오버클럭 활성화</translation>
     </message>
     <message>
         <source>Enable Recompiler ICache</source>
@@ -9892,26 +10084,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>없음(2배속)</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2배(4배속)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3배(6배속)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>4배(8배속)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5배(10배속)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6배(12배속)</translation>
-    </message>
-    <message>
         <source>Apply Image Patches</source>
         <translation>이미지 패치 적용</translation>
     </message>
@@ -9928,36 +10100,8 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>설치된 RAM:</translation>
     </message>
     <message>
-        <source>100% (33.87MHz)</source>
-        <translation>100% (33.87MHz)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>최대(더 안전함)</translation>
-    </message>
-    <message>
         <source>None (Normal Speed)</source>
         <translation>없음(정상 속도)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <translation>2배</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3배</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <translation>4배</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5배</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6배</translation>
     </message>
     <message>
         <source>Unchecked</source>
@@ -10016,8 +10160,16 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>에뮬레이트된 CPU가 명령을 실행하는 방식을 결정합니다.</translation>
     </message>
     <message>
-        <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>이 옵션을 선택하면 아래에 설정된 클럭 속도가 사용됩니다.</translation>
+        <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
+        <translation>활성화하면 에뮬레이션되는 하드웨어가 선택한 비율의 클럭으로 작동합니다. 100% 미만을 지정하면 콘솔이 기본 클럭보다 낮은 속도로 작동합니다.</translation>
+    </message>
+    <message>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
+        <translation>에뮬레이션되는 하드웨어의 동작 클럭을 기본 클럭에 대한 백분율로 지정합니다. 사전 설정을 선택하거나 10%에서 1000% 사이의 값을 입력하세요.</translation>
+    </message>
+    <message>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
     </message>
     <message>
         <source>Overclocking Percentage</source>
@@ -10026,10 +10178,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>100%</source>
         <translation>100%</translation>
-    </message>
-    <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <translation>에뮬레이트된 하드웨어가 실행될 정상 클럭 속도의 배율을 선택합니다.</translation>
     </message>
     <message>
         <source>Simulates stalls in the recompilers when the emulated CPU would have to fetch instructions into its cache. Makes games run closer to their console framerate, at a small cost to performance. Interpreter mode always simulates the instruction cache.</source>
@@ -10083,10 +10231,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <source>Changes the amount of VRAM installed in the emulated console. Retail games do not use extra VRAM. Forced makes the second VRAM bank accessible regardless of the game enabling it or not.</source>
         <translation>에뮬레이션된 콘솔에 설치된 VRAM 용량을 변경합니다. 정식 게임은 추가 VRAM을 사용하지 않습니다. 강제 모드는 게임에서 활성화했는지와 관계없이 두 번째 VRAM 뱅크에 접근할 수 있게 합니다.</translation>
     </message>
-    <message>
-        <source>%1% (%2MHz)</source>
-        <translation>%1%(%2MHz)</translation>
-    </message>
 </context>
 <context>
     <name>Controller</name>
@@ -10109,10 +10253,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>컨트롤러 유형</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>할당</translation>
@@ -12282,14 +12422,6 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>상태 저장에서 장치 불러오기</translation>
     </message>
     <message>
-        <source>Pause On Start</source>
-        <translation>시작 시 일시 중지</translation>
-    </message>
-    <message>
-        <source>Save State Compression</source>
-        <translation>상태 압축 저장</translation>
-    </message>
-    <message>
         <source>Display Active Start Offset</source>
         <translation>디스플레이 활성 영역 시작 오프셋</translation>
     </message>
@@ -12360,10 +12492,6 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     <message>
         <source>CD-ROM SubQ Skew</source>
         <translation>CD-ROM SubQ 왜곡</translation>
-    </message>
-    <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>SBI 파일 없이 부팅 허용</translation>
     </message>
     <message>
         <source>Enable GDB Server</source>
@@ -12578,22 +12706,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>일반 속도:</translation>
     </message>
     <message>
-        <source>%</source>
-        <translation>%</translation>
-    </message>
-    <message>
-        <source>Reset Normal Speed</source>
-        <translation>일반 속도 초기화</translation>
-    </message>
-    <message>
-        <source>Reset Fast Forward Speed</source>
-        <translation>빨리 감기 속도 초기화</translation>
-    </message>
-    <message>
-        <source>Reset Turbo Speed</source>
-        <translation>터보 속도 초기화</translation>
-    </message>
-    <message>
         <source>Rewind</source>
         <translation>되감기</translation>
     </message>
@@ -12662,14 +12774,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>선행 실행</translation>
     </message>
     <message>
-        <source>N/A</source>
-        <translation>해당 없음</translation>
-    </message>
-    <message>
-        <source>% (Normal Speed)</source>
-        <translation>% (일반 속도)</translation>
-    </message>
-    <message>
         <source>Emulation Speed</source>
         <translation>에뮬레이션 속도</translation>
     </message>
@@ -12734,6 +12838,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>디스플레이가 새로 고쳐질 때까지 기다렸다가 각 프레임을 표시합니다. 화면 위쪽과 아래쪽에 서로 다른 프레임이 표시되는 티어링 현상을 방지합니다. &lt;strong&gt;GSync/FreeSync 디스플레이에서도 이 설정을 켜 두세요. 그렇지 않으면 티어링이 발생할 수 있습니다.&lt;/strong&gt;</translation>
     </message>
     <message>
+        <source>100% (Normal Speed)</source>
+        <translation>100%(일반 속도)</translation>
+    </message>
+    <message>
         <source>Runs the game very slightly faster or slower so its frame rate exactly matches your display&apos;s refresh rate. With VSync on, this gives the smoothest motion, but the game may run up to 1% faster than it should. It has no effect if the two rates are too far apart. &lt;strong&gt;Turn this off if you have a GSync/FreeSync display, since the display already changes its refresh rate to match the game.&lt;/strong&gt;</source>
         <translation>게임의 프레임 속도가 디스플레이의 주사율과 정확히 일치하도록 게임을 아주 조금 빠르게 또는 느리게 실행합니다. VSync가 켜져 있으면 가장 부드러운 움직임을 제공하지만, 게임이 원래보다 최대 1% 빠르게 실행될 수 있습니다. 두 값의 차이가 너무 크면 효과가 없습니다. &lt;strong&gt;GSync/FreeSync 디스플레이는 이미 게임에 맞춰 주사율을 변경하므로 이 설정을 끄세요.&lt;/strong&gt;</translation>
     </message>
@@ -12796,14 +12904,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
         <translation>아날로그 입력이 변경될 때 런어헤드를 활성화하며, 시스템 요구 사항이 크게 증가합니다.</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [Unlimited]</source>
-        <translation>전체 설정 사용[무제한]</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [%1%]</source>
-        <translation>전체 설정 사용[%1%]</translation>
     </message>
     <message>
         <source>Unlimited</source>
@@ -12968,20 +13068,8 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>2배</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2배(4배속)</translation>
-    </message>
-    <message>
         <source>3 Frames</source>
         <translation>3프레임</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3배</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3배(6배속)</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
@@ -12996,20 +13084,8 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>4배</translation>
     </message>
     <message>
-        <source>4x (8x Speed)</source>
-        <translation>4배(8배속)</translation>
-    </message>
-    <message>
         <source>5 Frames</source>
         <translation>5프레임</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5배</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5배(10배속)</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -13018,14 +13094,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>6 Frames</source>
         <translation>6프레임</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6배</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6배(12배속)</translation>
     </message>
     <message>
         <source>6x (for 1440p)</source>
@@ -13140,10 +13208,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>총 시간 : {}</translation>
     </message>
     <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>SBI 파일 없이 부팅 허용</translation>
-    </message>
-    <message>
         <source>Applies changes to the displayed framebuffer partway through a frame. Needed for split-screen effects in some games, but causes tearing in others.</source>
         <translation>프레임이 표시되는 도중에 표시 중인 프레임버퍼의 변경 사항을 반영합니다. 일부 게임의 분할 화면 효과에 필요하지만, 다른 게임에서는 화면 찢어짐을 유발합니다.</translation>
     </message>
@@ -13226,6 +13290,10 @@ You cannot undo this action.</source>
     <message>
         <source>Automatic based on window size</source>
         <translation>창 크기에 따라 자동 설정</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>자동 활성화가 꺼져 있으므로 이 패치를 수동으로 활성화해야 합니다.</translation>
     </message>
     <message>
         <source>Automatic mapping completed for {}.</source>
@@ -13393,6 +13461,10 @@ You cannot undo this action.</source>
         <translation>메뉴 닫기</translation>
     </message>
     <message>
+        <source>Compatibility Patches</source>
+        <translation>호환성 패치</translation>
+    </message>
+    <message>
         <source>Configuration</source>
         <translation>설정</translation>
     </message>
@@ -13435,6 +13507,10 @@ You cannot undo this action.</source>
     <message>
         <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients.</source>
         <translation>에뮬레이트된 GPU에 디더링이 적용되는 방식을 제어합니다. 트루컬러는 디더링을 비활성화하고 가장 보기 좋은 그라데이션을 생성합니다.</translation>
+    </message>
+    <message>
+        <source>Controls how wide a window is searched for the best position to join sequences.</source>
+        <translation>시퀀스를 잇기에 가장 적합한 위치를 찾을 때 탐색할 구간의 폭을 조절합니다.</translation>
     </message>
     <message>
         <source>Controls the volume of the audio played on the host when fast forwarding.</source>
@@ -13518,6 +13594,10 @@ You cannot undo this action.</source>
         <translation>디버그 설정</translation>
     </message>
     <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <translation>스테레오 출력에 매트릭스 방식으로 인코딩된 서라운드 신호를 디코딩해 4채널 또는 5.1채널 스피커로 출력합니다.</translation>
+    </message>
+    <message>
         <source>Default</source>
         <translation>기본값</translation>
     </message>
@@ -13572,6 +13652,10 @@ You cannot undo this action.</source>
     <message>
         <source>Determines how large the on-screen messages and monitor are.</source>
         <translation>화면 메시지와 성능 표시의 크기를 결정합니다.</translation>
+    </message>
+    <message>
+        <source>Determines how long individual sequences are. Longer sequences can improve quality but increase latency.</source>
+        <translation>개별 시퀀스의 길이를 설정합니다. 시퀀스가 길면 음질이 좋아질 수 있지만 지연이 늘어납니다.</translation>
     </message>
     <message>
         <source>Determines how much button pressure is ignored before activating the macro.</source>
@@ -13666,6 +13750,10 @@ You cannot undo this action.</source>
         <translation>디스코드 서버</translation>
     </message>
     <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>목록에 게임 제목과 정보를 표시하는 대신 제목만 표시합니다.</translation>
+    </message>
+    <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
         <translation>도전 과제 잠금 해제 및 순위표 제출과 같은 이벤트에 대한 팝업 메시지를 표시합니다.</translation>
     </message>
@@ -13738,6 +13826,10 @@ You cannot undo this action.</source>
         <translation>호스트의 렌더러 API에서 지원하는 경우, GPU 기반 유효성 검사를 활성화합니다. 개발자 전용입니다.</translation>
     </message>
     <message>
+        <source>Enable LFE Channel</source>
+        <translation>LFE 채널 활성화</translation>
+    </message>
+    <message>
         <source>Enable Overclocking</source>
         <translation>오버클럭 활성화</translation>
     </message>
@@ -13804,6 +13896,10 @@ You cannot undo this action.</source>
     <message>
         <source>Enable/Disable the Player LED on DualSense controllers.</source>
         <translation>듀얼센스 컨트롤러의 플레이어 LED를 활성화/비활성화합니다.</translation>
+    </message>
+    <message>
+        <source>Enables an anti-aliasing filter used by the pitch transposer.</source>
+        <translation>음정 변환에 사용하는 앤티앨리어싱 필터를 활성화합니다.</translation>
     </message>
     <message>
         <source>Enables caching of guest textures, required for texture replacement.</source>
@@ -14036,8 +14132,16 @@ Error was:</source>
         <translation>사전 설정 불러오기</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>대체 텍스처 비동기 불러오기</translation>
+    </message>
+    <message>
         <source>Loading Game List...</source>
         <translation>게임 목록 불러오는 중...</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
+        <translation>대체 텍스처를 백그라운드에서 불러와 실행 중 끊김을 줄입니다.</translation>
     </message>
     <message>
         <source>Log File Timestamps</source>
@@ -14100,6 +14204,10 @@ Please check your username and password, and try again.</source>
         <translation>커서 이동</translation>
     </message>
     <message>
+        <source>Multi-Band Steering</source>
+        <translation>주파수 대역별 방향 제어</translation>
+    </message>
+    <message>
         <source>Mute On Focus Loss</source>
         <translation>포커스를 잃으면 음소거</translation>
     </message>
@@ -14145,6 +14253,10 @@ Please check your username and password, and try again.</source>
         <translation>너비가 이 값 이상인 프레임버퍼 업로드만 필터링합니다. 텍스처 데이터가 필터링되지 않도록 하려면 이 값을 늘리세요.</translation>
     </message>
     <message>
+        <source>Overlap</source>
+        <translation>겹침</translation>
+    </message>
+    <message>
         <source>PGXP Depth Buffer</source>
         <translation>PGXP 심도 버퍼</translation>
     </message>
@@ -14163,6 +14275,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Reduce Idle Frame Rate</source>
         <translation>비활성 상태에서 프레임 속도 낮추기</translation>
+    </message>
+    <message>
+        <source>Reduces CPU usage of time stretching at a minor cost to audio quality.</source>
+        <translation>음질이 약간 저하되는 대신 시간 스트레칭에 드는 CPU 사용량을 줄입니다.</translation>
     </message>
     <message>
         <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
@@ -14265,6 +14381,10 @@ Please check your username and password, and try again.</source>
         <translation>스크린샷 크기</translation>
     </message>
     <message>
+        <source>Seek Window</source>
+        <translation>탐색 구간</translation>
+    </message>
+    <message>
         <source>Select</source>
         <translation>선택</translation>
     </message>
@@ -14299,6 +14419,22 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Selects the type of emulated controller for this port.</source>
         <translation>이 포트에 대한 에뮬레이션된 컨트롤러 유형을 선택합니다.</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>환경음 성분을 후방 채널로 보내기</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <translation>저주파 성분을 LFE(서브우퍼) 채널로 보냅니다.</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <translation>스테레오 오디오의 확산 성분을 후방 스피커로 보냅니다.</translation>
+    </message>
+    <message>
+        <source>Sequence Length</source>
+        <translation>시퀀스 길이</translation>
     </message>
     <message>
         <source>Set Cover Image</source>
@@ -14369,6 +14505,14 @@ Please check your username and password, and try again.</source>
         <translation>코드 이름에 따라 치트 목록을 알파벳순으로 정렬합니다.</translation>
     </message>
     <message>
+        <source>Speaker Layout</source>
+        <translation>스피커 구성</translation>
+    </message>
+    <message>
+        <source>Specifies how long consecutive sequences are overlapped when mixed back together.</source>
+        <translation>연속된 시퀀스를 다시 섞어 이을 때 서로 겹치는 시간을 설정합니다.</translation>
+    </message>
+    <message>
         <source>Sprite Texture Filtering</source>
         <translation>스프라이트 텍스처 필터링</translation>
     </message>
@@ -14389,6 +14533,10 @@ Please check your username and password, and try again.</source>
         <translation>시작: {}</translation>
     </message>
     <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <translation>저음, 중음, 고음의 방향을 각각 제어하여 동시에 나는 소리를 더 잘 분리합니다.</translation>
+    </message>
+    <message>
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
         <translation>오버클럭 중 수직 귀선을 기다리다가 게임이 시간 초과되는 것을 방지합니다.</translation>
     </message>
@@ -14401,12 +14549,24 @@ Please check your username and password, and try again.</source>
         <translation>서브프레임</translation>
     </message>
     <message>
+        <source>Surround Decoding</source>
+        <translation>서라운드 디코딩</translation>
+    </message>
+    <message>
         <source>Textures Directory</source>
         <translation>텍스처 디렉터리</translation>
     </message>
     <message>
         <source>The unlock state for &apos;{}&apos; will be removed. This cannot be undone.</source>
         <translation>&apos;{}&apos;의 잠금 해제 상태가 제거됩니다. 이 작업은 되돌릴 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>필요할 때 이 패치가 자동으로 활성화됩니다.</translation>
+    </message>
+    <message>
+        <source>Time Stretching</source>
+        <translation>시간 스트레칭</translation>
     </message>
     <message>
         <source>Toggle Case</source>
@@ -14429,8 +14589,16 @@ Please check your username and password, and try again.</source>
         <translation>그룹 해제됨</translation>
     </message>
     <message>
+        <source>Use Anti-Aliasing Filter</source>
+        <translation>앤티앨리어싱 필터 사용</translation>
+    </message>
+    <message>
         <source>Use Old MDEC Routines</source>
         <translation>기존 MDEC 루틴 사용</translation>
+    </message>
+    <message>
+        <source>Use Quick Seek</source>
+        <translation>빠른 탐색 사용</translation>
     </message>
     <message>
         <source>Use Separate Disc Settings</source>
@@ -14525,10 +14693,6 @@ Please check your username and password, and try again.</source>
         <translation>현재 게임의 모든 미승격 도전 과제 진행 상황이 삭제됩니다. 이 작업은 되돌릴 수 없습니다.</translation>
     </message>
     <message>
-        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
-        <translation>필수 SBI 파일 없이도 부팅을 계속할 수 있습니다. 이러한 게임은 제대로 실행되지 않습니다.</translation>
-    </message>
-    <message>
         <source>Alpha Blending</source>
         <translation>알파 블렌딩</translation>
     </message>
@@ -14611,10 +14775,6 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Display Area</source>
         <translation>화면 영역</translation>
-    </message>
-    <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>제목과 일련번호/파일 이름 대신 게임 타이틀만 목록에 표시됩니다.</translation>
     </message>
     <message>
         <source>Dithering</source>
@@ -15059,14 +15219,6 @@ Please check your username and password, and try again.</source>
     <message>
         <source>No, resume the game.</source>
         <translation>아니요, 게임을 재개하세요.</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <translation>없음(2배속)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <translation>없음(정상 속도)</translation>
     </message>
     <message>
         <source>Not Configured</source>
@@ -15863,10 +16015,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>매크로 {}</translation>
     </message>
     <message>
-        <source>Maximum (Safer)</source>
-        <translation>최대(더 안전함)</translation>
-    </message>
-    <message>
         <source>Message Location</source>
         <translation>메시지 위치</translation>
     </message>
@@ -16109,6 +16257,14 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>%d Frames</source>
         <translation>%d프레임</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>서브채널 데이터 없이 부팅 허용</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>SBI 파일과 같은 필수 서브채널 데이터 없이도 libcrypt로 보호된 게임을 부팅할 수 있게 합니다. 이러한 게임은 정상적으로 실행되지 않습니다.</translation>
     </message>
     <message>
         <source>Apply</source>
@@ -17444,6 +17600,10 @@ Do you want to enable cheats now?</source>
         <translation>&apos;%1&apos;이라는 코드를 삭제하고 있습니다. 이 작업은 취소할 수 없습니다. 정말 이 코드를 삭제하시겠습니까?</translation>
     </message>
     <message>
+        <source>No cheats are available for this game.</source>
+        <translation>이 게임에 사용할 수 있는 치트가 없습니다.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>PCSXR 치트 파일 (*.cht);;모든 파일 (*.*)</translation>
     </message>
@@ -18367,12 +18527,96 @@ Scanning recursively takes more time, but will identify files in subdirectories.
 <context>
     <name>GamePatchDetailsWidget</name>
     <message>
-        <source>Patch Title</source>
-        <translation>패치 제목</translation>
+        <source>Enhanced %1 Widescreen Rendering</source>
+        <translation>향상된 %1 와이드스크린 렌더링</translation>
     </message>
     <message>
-        <source>Enabled</source>
-        <translation>활성화됨</translation>
+        <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
+        <translation>와이드스크린 렌더링이 켜져 있고 종횡비가 %1일 때 자동으로 활성화됩니다.</translation>
+    </message>
+    <message>
+        <source>%1 Aspect Ratio</source>
+        <translation>%1 종횡비</translation>
+    </message>
+    <message>
+        <source>Sets the aspect ratio to %1 when enabled.</source>
+        <translation>활성화하면 종횡비를 %1로 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <translation>향상된 와이드스크린 렌더링</translation>
+    </message>
+    <message>
+        <source>Disables built-in widescreen rendering when enabled.</source>
+        <translation>활성화하면 내장 와이드스크린 렌더링이 비활성화됩니다.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <translation>PGXP와 연동</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when PGXP geometry correction is enabled.</source>
+        <translation>PGXP 기하학 보정이 켜지면 자동으로 활성화됩니다.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>PGXP 심도 버퍼와 연동</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>PGXP 심도 버퍼가 활성화되면 자동으로 활성화됩니다.</translation>
+    </message>
+    <message>
+        <source>Enables %1 RAM</source>
+        <translation>RAM을 %1로 확장</translation>
+    </message>
+    <message>
+        <source>Increases the console RAM size when enabled.</source>
+        <translation>활성화하면 콘솔의 RAM 용량이 늘어납니다.</translation>
+    </message>
+    <message>
+        <source>Enables %1 VRAM</source>
+        <translation>VRAM을 %1로 확장</translation>
+    </message>
+    <message>
+        <source>Increases the video RAM size when enabled.</source>
+        <translation>활성화하면 비디오 RAM 용량이 늘어납니다.</translation>
+    </message>
+    <message>
+        <source>%1% Overclock</source>
+        <translation>%1%로 오버클럭</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
+        <translation>활성화하면 에뮬레이션되는 CPU를 오버클럭합니다. 이미 오버클럭이 설정되어 있으면 기존 설정을 유지합니다.</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <translation>PGXP 투영 정밀도 유지 활성화</translation>
+    </message>
+    <message>
+        <source>Enables PGXP preserve projection floating point precision when enabled.</source>
+        <translation>활성화하면 PGXP가 투영 계산의 부동 소수점 정밀도를 유지합니다.</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <translation>유휴 대기 시간 조정 활성화</translation>
+    </message>
+    <message>
+        <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
+        <translation>활성화하면 유휴 루프 빨리 감기와 유휴 대기 시간 조정 기능을 사용합니다.</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <translation>하드코어 모드에서 제한됨</translation>
+    </message>
+    <message>
+        <source>This patch cannot be used in RetroAchievements hardcore mode.</source>
+        <translation>RetroAchievements 하드코어 모드에서는 이 패치를 사용할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1</source>
+        <translation>&lt;strong&gt;제작자: &lt;/strong&gt;%1</translation>
     </message>
     <message>
         <source>Edit Patch</source>
@@ -18383,20 +18627,12 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>패치 제거</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;작성자: &lt;/span&gt;패치 작성자&lt;/p&gt;&lt;p&gt;설명은 여기에&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;작성자 : &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
-    </message>
-    <message>
         <source>Unknown</source>
         <translation>알 수 없음</translation>
     </message>
     <message>
-        <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;레트로어치브먼트 하드코어 모드에서는 허용되지 않습니다.&lt;/strong&gt;</translation>
+        <source>This patch is enabled automatically when it is needed.</source>
+        <translation>이 패치는 필요할 때 자동으로 활성화됩니다.</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -18424,6 +18660,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>No patches are available for this game.</source>
         <translation>이 게임에 사용할 수 있는 패치가 없습니다.</translation>
+    </message>
+    <message>
+        <source>Compatibility Patches</source>
+        <translation>호환성 패치</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>필요할 때 이 패치가 자동으로 활성화됩니다.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>자동 활성화가 꺼져 있으므로 이 패치를 수동으로 활성화해야 합니다.</translation>
     </message>
 </context>
 <context>
@@ -19013,6 +19261,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>심도 배율 정규화:</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>대체 텍스처 비동기 불러오기</translation>
+    </message>
+    <message>
         <source>More Options</source>
         <translation>추가 옵션</translation>
     </message>
@@ -19484,6 +19736,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Uses screen-space vertex positions to obtain precise positions, instead of tracking memory accesses. Can provide PGXP compatibility for some games, but &lt;strong&gt;generally provides no benefit.&lt;/strong&gt; Automatic enables it only for games that require it according to the game database.</source>
         <translation>메모리 접근을 추적하는 대신 화면 공간의 정점 위치를 사용하여 정밀한 위치를 구합니다. 일부 게임에서 PGXP 호환성을 제공할 수 있지만 &lt;strong&gt;일반적으로는 이점이 없습니다.&lt;/strong&gt; 자동으로 설정하면 게임 데이터베이스에 따라 필요한 게임에서만 활성화합니다.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <translation>대체 텍스처를 백그라운드에서 불러와 실행 중 끊김을 줄입니다. 대체 텍스처를 불러오는 동안 몇 프레임은 원래 텍스처로 표시됩니다.</translation>
     </message>
     <message>
         <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
@@ -19978,6 +20234,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>텍스처 변조 자르기 전환</translation>
     </message>
     <message>
+        <source>Cycle Wireframe Mode</source>
+        <translation>와이어프레임 모드 순환 전환</translation>
+    </message>
+    <message>
         <source>Freecam Toggle</source>
         <translation>프리캠 전환</translation>
     </message>
@@ -20438,6 +20698,10 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
     <message>
         <source>Right-click to remove binding.</source>
         <translation>할당을 제거하려면 마우스 오른쪽 버튼을 클릭하세요.</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>할당되지 않음</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -21562,6 +21826,10 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
     <message>
         <source>Removes the disc from the emulated system.</source>
         <translation>에뮬레이션된 시스템에서 디스크를 꺼냅니다.</translation>
+    </message>
+    <message>
+        <source>Dump SPU Voices (Media Capture)</source>
+        <translation>SPU 보이스 덤프(미디어 캡처)</translation>
     </message>
     <message>
         <source>Takes a screenshot of the current content.</source>
@@ -23884,6 +24152,10 @@ Error: {1}</source>
         <translation>텍스처 변조 자르기가 비활성화되었습니다.</translation>
     </message>
     <message>
+        <source>Wireframe rendering set to {}.</source>
+        <translation>와이어프레임 렌더링 설정: {}.</translation>
+    </message>
+    <message>
         <source>PGXP CPU mode is now enabled.</source>
         <translation>이제 PGXP CPU 모드가 활성화되었습니다.</translation>
     </message>
@@ -24159,6 +24431,10 @@ Error: {1}</source>
         <translation>설정 표시</translation>
     </message>
     <message>
+        <source>Show Frame Number</source>
+        <translation>프레임 번호 표시</translation>
+    </message>
+    <message>
         <source>Display Scale</source>
         <translation>디스플레이 배율</translation>
     </message>
@@ -24274,6 +24550,10 @@ Error: {1}</source>
         <source>Shows a summary of current settings in the bottom-right corner of the display.</source>
         <translation>화면 오른쪽 하단에 현재 설정 요약을 표시합니다.</translation>
     </message>
+    <message>
+        <source>Shows the number of the current frame in the top-right corner of the display.</source>
+        <translation>화면 오른쪽 위에 현재 프레임 번호를 표시합니다.</translation>
+    </message>
 </context>
 <context>
     <name>Pad</name>
@@ -24286,36 +24566,28 @@ Error: {1}</source>
         <translation>{0} 연결을 유지합니다.</translation>
     </message>
     <message>
-        <source>Memory card {} present in save state but not in system.</source>
-        <translation>저장 상태에는 메모리 카드 {}이(가) 있지만 시스템에는 없습니다.</translation>
+        <source>Card {}: Not in system, creating temporary card.</source>
+        <translation>카드 {}: 콘솔에 카드가 없어 임시 카드를 만듭니다.</translation>
     </message>
     <message>
-        <source>Creating temporary card.</source>
-        <translation>임시 카드를 만드는 중입니다.</translation>
+        <source>Card {}: Not in system, ignoring card.</source>
+        <translation>카드 {}: 콘솔에 카드가 없어 무시합니다.</translation>
     </message>
     <message>
-        <source>Memory card {} from save state does not match current card data.</source>
-        <translation>저장 상태의 메모리 카드 {}이(가) 현재 카드 데이터와 일치하지 않습니다.</translation>
+        <source>Card {}: Data does not match, simulating replugging.</source>
+        <translation>카드 {}: 데이터가 일치하지 않아 카드를 뺐다가 다시 꽂는 동작을 시뮬레이션합니다.</translation>
     </message>
     <message>
-        <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>카드를 다시 연결하는 것을 시뮬레이션합니다. 게임에서 이를 처리하지 못할 수 있습니다.</translation>
+        <source>Card {}: Not in save state, removing card.</source>
+        <translation>카드 {}: 저장 상태에 카드가 없어 제거합니다.</translation>
     </message>
     <message>
-        <source>Ignoring card.</source>
-        <translation>카드를 무시합니다.</translation>
+        <source>Card {}: Not in save state, replugging card.</source>
+        <translation>카드 {}: 저장 상태에 카드가 없어 다시 꽂습니다.</translation>
     </message>
     <message>
-        <source>Memory card {} present in system but not in save state.</source>
-        <translation>시스템에는 메모리 카드 {}이(가) 있지만 저장 상태에는 없습니다.</translation>
-    </message>
-    <message>
-        <source>Removing card.</source>
-        <translation>카드를 제거하는 중입니다.</translation>
-    </message>
-    <message>
-        <source>Replugging card.</source>
-        <translation>카드를 다시 연결하는 중입니다.</translation>
+        <source>Memory cards changed by save state.</source>
+        <translation>저장 상태를 불러오면서 메모리 카드가 변경되었습니다.</translation>
     </message>
 </context>
 <context>
@@ -24468,12 +24740,20 @@ Error: {1}</source>
         <translation> 프레임</translation>
     </message>
     <message>
+        <source>Restore Defaults</source>
+        <translation>기본값으로 되돌리기</translation>
+    </message>
+    <message>
         <source>Subframes</source>
         <translation>서브프레임</translation>
     </message>
     <message>
         <source>Presents additional frames between each frame the console renders, which post-processing shaders can use for effects such as black frame insertion. Automatic presents as many subframes as the display&apos;s refresh rate allows, but only when a shader that uses them is active. Set to 0 to disable subframes if they cause problems with a shader.</source>
         <translation>콘솔이 렌더링하는 각 프레임 사이에 추가 프레임을 표시하여 후처리 셰이더에서 검은 프레임 삽입 등의 효과에 사용할 수 있게 합니다. 자동으로 설정하면 서브프레임을 사용하는 셰이더가 활성화된 경우에만 디스플레이 주사율이 허용하는 만큼의 서브프레임을 표시합니다. 셰이더에 문제가 발생하면 0으로 설정하여 서브프레임을 비활성화하세요.</translation>
+    </message>
+    <message>
+        <source>Options for %1</source>
+        <translation>%1 옵션</translation>
     </message>
     <message>
         <source>Clear Shader Stages</source>
@@ -26162,6 +26442,76 @@ Do you want to create this directory?</source>
         <translation>포트1/2 활성화</translation>
     </message>
     <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>최대(더 안전함)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>없음(2배속)</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>2배(4배속)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>3배(6배속)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>4배(8배속)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>5배(10배속)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>6배(12배속)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>최대(더 안전함)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>없음(정상 속도)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>2배</translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>3배</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>4배</translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>5배</translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>6배</translation>
+    </message>
+    <message>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>압축되지 않음</translation>
@@ -26276,6 +26626,21 @@ Do you want to create this directory?</source>
         <source>Time Stretch</source>
         <comment>AudioStretchMode</comment>
         <translation>타임 스트레치</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>스테레오</translation>
+    </message>
+    <message>
+        <source>Quadraphonic</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>4채널</translation>
+    </message>
+    <message>
+        <source>Surround (5.1)</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>서라운드 (5.1)</translation>
     </message>
 </context>
 <context>
@@ -26739,10 +27104,6 @@ Do you want to continue?</source>
         <translation>설정</translation>
     </message>
     <message>
-        <source>Enable Achievements</source>
-        <translation>도전 과제 활성화</translation>
-    </message>
-    <message>
         <source>Enable Hardcore Mode</source>
         <translation>하드코어 모드 활성화</translation>
     </message>
@@ -26753,6 +27114,10 @@ Do you want to continue?</source>
     <message>
         <source>Login...</source>
         <translation>로그인...</translation>
+    </message>
+    <message>
+        <source>Enable Achievement Tracking</source>
+        <translation>도전 과제 추적 활성화</translation>
     </message>
     <message>
         <source>Choose the interface DuckStation should show when it starts. Desktop Mode is designed for mouse and keyboard use, while Big Picture Mode is optimized for navigation with a controller on a TV.
@@ -27107,18 +27472,6 @@ SBI 파일 이름은 디스크 이미지의 이름과 일치해야 합니다.</t
         <translation>이 저장 상태는 다른 콘솔 지역 설정으로 생성되었으며, 불안정할 수 있습니다.</translation>
     </message>
     <message>
-        <source>CPU Overclock Changed</source>
-        <translation>CPU 오버클럭이 변경되었습니다.</translation>
-    </message>
-    <message>
-        <source>The save state does not match the current configuration.
-Save State: {0}%
-Configuration: {1}%</source>
-        <translation>저장 상태가 현재 구성과 일치하지 않습니다.
-저장 상태: {0}%
-구성: {1}%</translation>
-    </message>
-    <message>
         <source>Runahead Disabled</source>
         <translation>선행 실행 비활성화됨</translation>
     </message>
@@ -27199,20 +27552,48 @@ Using current CD image, this may result in instability.</source>
         <translation>화면 보호기 사용을 허용하지 못했습니다</translation>
     </message>
     <message>
-        <source>Memory Card Slot {}</source>
-        <translation>메모리 카드 슬롯 {}</translation>
+        <source>Slot {}: {}</source>
+        <translation>슬롯 {}: {}</translation>
     </message>
     <message>
-        <source>Card changed to {}.</source>
-        <translation>카드가 {}(으)로 변경되었습니다.</translation>
+        <source>Memory cards changed.</source>
+        <translation>메모리 카드가 변경되었습니다.</translation>
+    </message>
+    <message>
+        <source>Memory Card Slot {}</source>
+        <translation>메모리 카드 슬롯 {}</translation>
     </message>
     <message>
         <source>Physical Disc</source>
         <translation>실제 디스크</translation>
     </message>
     <message>
+        <source>RAM changed to {}.</source>
+        <translation>RAM이 {}(으)로 변경되었습니다.</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>VRAM이 {}(으)로 변경되었습니다.</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>메모리 크기가 변경되었습니다.</translation>
+    </message>
+    <message>
         <source>No valid game is running.</source>
         <translation>유효한 게임이 실행되고 있지 않습니다.</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>RAM이 {}(으)로 변경됩니다.</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>VRAM이 {}(으)로 변경됩니다.</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>메모리 크기 변경 사항은 게임을 리셋하면 적용됩니다.</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.
@@ -27287,6 +27668,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
     <message>
         <source>Mute CD-ROM audio disabled.</source>
         <translation>CD-ROM 오디오 음소거가 비활성화되었습니다.</translation>
+    </message>
+    <message>
+        <source>CD-ROM audio volume reset.</source>
+        <translation>CD-ROM 오디오 음량이 초기화되었습니다.</translation>
     </message>
     <message>
         <source>VRAM write texture replacements disabled.</source>

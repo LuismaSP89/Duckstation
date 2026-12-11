@@ -186,10 +186,11 @@ static void AppendCheatToList(CodeInfoList* dst, CodeInfo code);
 
 static bool ShouldLoadDatabaseCheats();
 static std::optional<DisplayAspectRatio> GetWantedAspectRatio();
+static bool HasRequiredMemorySize(const CheatCode& code);
 static bool AreAnyPatchesEnabled();
 static void ReloadEnabledLists();
 static u32 EnablePatches(const CheatCodeList& patches, const EnableCodeList& enable_list, const char* section,
-                         bool hc_mode_active);
+                         bool hc_mode_active, u32* insufficient_memory_count);
 static bool EnableWidescreenPatch(const CheatCodeList& patches, bool hc_mode_active, const DisplayAspectRatio& ar);
 static void UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verbose_if_changed,
                               bool show_disabled_codes);
@@ -237,6 +238,7 @@ struct Locals
 
   u32 active_patch_count = 0;
   u32 active_cheat_count = 0;
+  u32 insufficient_memory_patch_count = 0;
   bool patches_enabled = false;
   bool cheats_enabled = false;
   bool has_widescreen_patch = false;
@@ -690,6 +692,8 @@ std::string Cheats::FormatCodeForFile(const CodeInfo& code)
     fmt::format_to(appender, "DisallowForAchievements = true\n");
   if (code.enable_with_pgxp)
     fmt::format_to(appender, "EnableWithPGXP = true\n");
+  if (code.enable_with_pgxp_depth)
+    fmt::format_to(appender, "EnableWithPGXPDepth = true\n");
 
   // remove trailing whitespace
   std::string_view code_body = code.body;
@@ -915,6 +919,19 @@ std::optional<DisplayAspectRatio> Cheats::GetWantedAspectRatio()
   return (ar.IsValid() && ar != DisplayAspectRatio{4, 3}) ? std::optional<DisplayAspectRatio>(ar) : std::nullopt;
 }
 
+bool Cheats::HasRequiredMemorySize(const CheatCode& code)
+{
+  // Nothing to check before the system starts: RAM/VRAM is allocated on boot taking patch overrides into account.
+  if (!System::IsValid())
+    return true;
+
+  const CodeMetadata& metadata = code.GetMetadata();
+  const std::optional<CPURAMSize>& ram_size = metadata.override_ram_size;
+  const std::optional<GPUVRAMSize>& vram_size = metadata.override_vram_size;
+  return ((!ram_size.has_value() || g_bus.ram_size >= Settings::GetCPURAMSizeBytes(ram_size.value())) &&
+          (!vram_size.has_value() || vram_size.value() == GPUVRAMSize::Default || GPU::Is2MBVRAMEnabled()));
+}
+
 bool Cheats::AreAnyPatchesEnabled()
 {
   if (g_settings.disable_all_enhancements)
@@ -953,7 +970,7 @@ void Cheats::ReloadEnabledLists()
 }
 
 u32 Cheats::EnablePatches(const CheatCodeList& patches, const EnableCodeList& enable_list, const char* section,
-                          bool hc_mode_active)
+                          bool hc_mode_active, u32* insufficient_memory_count)
 {
   u32 count = 0;
   for (const std::unique_ptr<CheatCode>& p : patches)
@@ -968,6 +985,18 @@ u32 Cheats::EnablePatches(const CheatCodeList& patches, const EnableCodeList& en
 
     if (std::find(enable_list.begin(), enable_list.end(), p->GetName()) == enable_list.end())
       continue;
+
+    // don't load patches that need more RAM/VRAM than is installed
+    if (insufficient_memory_count && !HasRequiredMemorySize(*p))
+    {
+      const CodeMetadata& metadata = p->GetMetadata();
+      WARNING_LOG("Patch needs {} RAM and {} VRAM, not enabling until reset: {}",
+                  Settings::GetCPURAMSizeName(metadata.override_ram_size.value_or(CPURAMSize::Default)),
+                  Settings::GetGPUVRAMSizeName(metadata.override_vram_size.value_or(GPUVRAMSize::Default)),
+                  p->GetName());
+      (*insufficient_memory_count)++;
+      continue;
+    }
 
     INFO_LOG("Enabled code from {}: {}", section, p->GetName());
 
@@ -1164,11 +1193,13 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verb
     ReloadEnabledLists();
 
   const size_t prev_count = s_locals.frame_end_codes.size() + s_locals.vblank_end_codes.size();
+  const u32 prev_insufficient_memory_patch_count = s_locals.insufficient_memory_patch_count;
   s_locals.frame_end_codes.clear();
   s_locals.vblank_end_codes.clear();
 
   s_locals.active_patch_count = 0;
   s_locals.active_cheat_count = 0;
+  s_locals.insufficient_memory_patch_count = 0;
 
   const bool hc_mode_active = Achievements::IsHardcoreModeActive();
 
@@ -1178,12 +1209,14 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verb
     s_locals.has_widescreen_patch =
       wanted_ar.has_value() && EnableWidescreenPatch(s_locals.patch_codes, hc_mode_active, wanted_ar.value());
 
-    // Patches that fix games under PGXP are enabled whenever PGXP is.
+    // Patches that fix games under PGXP are enabled whenever PGXP is, or only with the depth buffer.
     if (g_settings.UsingPGXPPatches())
     {
+      const bool using_depth_buffer = g_settings.gpu_pgxp_depth_buffer;
       for (const std::unique_ptr<CheatCode>& p : s_locals.patch_codes)
       {
-        if (p->GetMetadata().enable_with_pgxp &&
+        const CodeMetadata& md = p->GetMetadata();
+        if ((md.enable_with_pgxp || (using_depth_buffer && md.enable_with_pgxp_depth)) &&
             std::ranges::find(s_locals.enabled_patches, p->GetName()) == s_locals.enabled_patches.end())
         {
           INFO_LOG("Enabling PGXP patch: {}", p->GetName());
@@ -1191,10 +1224,10 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verb
         }
       }
     }
-    s_locals.active_patch_count =
-      EnablePatches(s_locals.patch_codes, s_locals.enabled_patches, PATCHES_CONFIG_SECTION, hc_mode_active);
+    s_locals.active_patch_count = EnablePatches(s_locals.patch_codes, s_locals.enabled_patches, PATCHES_CONFIG_SECTION,
+                                                hc_mode_active, &s_locals.insufficient_memory_patch_count);
     s_locals.active_cheat_count = AreCheatsEnabled() ? EnablePatches(s_locals.cheat_codes, s_locals.enabled_cheats,
-                                                                     CHEATS_CONFIG_SECTION, hc_mode_active) :
+                                                                     CHEATS_CONFIG_SECTION, hc_mode_active, nullptr) :
                                                        0;
   }
 
@@ -1203,8 +1236,22 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verb
   // Display message on first boot when we load patches.
   // Except when it's just GameDB.
   const size_t new_count = s_locals.frame_end_codes.size() + s_locals.vblank_end_codes.size();
-  if (verbose || (verbose_if_changed && prev_count != new_count))
+  const bool changed =
+    (prev_count != new_count || prev_insufficient_memory_patch_count != s_locals.insufficient_memory_patch_count);
+  if (verbose || (verbose_if_changed && changed))
   {
+    if (s_locals.insufficient_memory_patch_count > 0)
+    {
+      Host::AddIconOSDMessage(OSDMessageType::Warning, "PatchesInsufficientMemory", ICON_EMOJI_WARNING,
+                              TRANSLATE_PLURAL_STR("Cheats", "%n game patches need more RAM/VRAM than is installed.",
+                                                   "OSD Message", s_locals.insufficient_memory_patch_count),
+                              TRANSLATE_STR("Cheats", "Restart the game to enable them."));
+    }
+    else
+    {
+      Host::RemoveKeyedOSDMessage("PatchesInsufficientMemory");
+    }
+
     if (s_locals.active_patch_count > 0)
     {
       System::SetTaint(System::Taint::Patches);
@@ -1223,8 +1270,11 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verb
     else if (s_locals.active_patch_count == 0)
     {
       Host::RemoveKeyedOSDMessage("LoadCheats");
-      Host::AddIconOSDMessage(OSDMessageType::Info, "LoadCheats", ICON_FA_BANDAGE,
-                              TRANSLATE_STR("Cheats", "No cheats/patches are found or enabled."));
+      if (s_locals.insufficient_memory_patch_count == 0)
+      {
+        Host::AddIconOSDMessage(OSDMessageType::Info, "LoadCheats", ICON_FA_BANDAGE,
+                                TRANSLATE_STR("Cheats", "No cheats/patches are found or enabled."));
+      }
     }
   }
 
@@ -1877,6 +1927,10 @@ bool Cheats::ParseSettingOverride(CodeMetadata* metadata, const std::string_view
   else if (key == "EnableWithPGXP")
   {
     metadata->enable_with_pgxp = StringUtil::FromChars<bool>(value).value_or(false);
+  }
+  else if (key == "EnableWithPGXPDepth")
+  {
+    metadata->enable_with_pgxp_depth = StringUtil::FromChars<bool>(value).value_or(false);
   }
   else
   {

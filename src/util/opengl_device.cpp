@@ -752,15 +752,19 @@ std::string OpenGLDevice::GetDriverInfo() const
 
 void OpenGLDevice::FlushCommands()
 {
-  glFlush();
   EndTimestampQuery();
+  glFlush();
+  if (m_gpu_timing_enabled)
+    StartTimestampQuery();
   TrimTexturePool();
 }
 
 void OpenGLDevice::WaitForGPUIdle()
 {
-  glFinish();
   EndTimestampQuery();
+  glFinish();
+  if (m_gpu_timing_enabled)
+    StartTimestampQuery();
   TrimTexturePool();
 }
 
@@ -1031,7 +1035,14 @@ void OpenGLDevice::PopTimestampQuery()
 
     u64 result = 0;
     GetQueryObjectui64v(m_timestamp_queries[m_read_timestamp_query], GL_QUERY_RESULT, &result);
-    m_accumulated_gpu_time += static_cast<float>(static_cast<double>(result) / 1000000.0);
+
+    // Ignore obviously bogus results from broken drivers (e.g. negative wraparound on Adreno).
+    static constexpr u64 MAX_SANE_QUERY_TIME_NS = 1000000000ull; // 1 second
+    if (result <= MAX_SANE_QUERY_TIME_NS) [[likely]]
+      m_accumulated_gpu_time += static_cast<float>(static_cast<double>(result) / 1000000.0);
+    else
+      DEV_LOG("Discarding bogus GPU timer query result {}", result);
+
     m_read_timestamp_query = (m_read_timestamp_query + 1) % NUM_TIMESTAMP_QUERIES;
     m_waiting_timestamp_queries--;
   }
@@ -1236,7 +1247,7 @@ void OpenGLDevice::Dispatch(u32 threads_x, u32 threads_y, u32 threads_z, u32 gro
                             u32 group_size_z)
 {
   DebugAssert(m_current_pipeline && !m_current_pipeline->GetVAO());
-  const bool image_output = m_current_pipeline->GetLayout() == GPUPipeline::Layout::ComputeImageOutput;
+  const bool image_output = m_current_pipeline->GetLayout() == GPUPipeline::Layout::ComputePostProcessing;
   if (image_output)
   {
     DebugAssert(m_bind_render_targets_as_images);

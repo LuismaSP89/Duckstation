@@ -142,10 +142,6 @@ Do you want to enable hardcore mode?</source>
 <context>
     <name>AchievementSettingsWidget</name>
     <message>
-        <source>Enable Achievements</source>
-        <translation>実績を有効にする</translation>
-    </message>
-    <message>
         <source>Show Leaderboard Trackers</source>
         <translation>リーダーボードトラッカーを表示する</translation>
     </message>
@@ -176,6 +172,10 @@ Do you want to enable hardcore mode?</source>
     <message>
         <source>Enable Encore Mode</source>
         <translation>アンコールモードを有効にする</translation>
+    </message>
+    <message>
+        <source>Enable Achievement Tracking</source>
+        <translation>実績の進捗を記録する</translation>
     </message>
     <message>
         <source>Prefetch Badges</source>
@@ -230,6 +230,10 @@ Do you want to enable hardcore mode?</source>
         <translation>インジケーターのサイズ:</translation>
     </message>
     <message>
+        <source>Rich Presence Monitor</source>
+        <translation>リッチプレゼンスモニター</translation>
+    </message>
+    <message>
         <source>Show Achievement Notifications</source>
         <translation>実績通知を表示する</translation>
     </message>
@@ -248,10 +252,6 @@ Do you want to enable hardcore mode?</source>
     <message>
         <source>Unchecked</source>
         <translation>チェックなし</translation>
-    </message>
-    <message>
-        <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <translation>有効にしてログインすると、DuckStation は起動時に実績を検索します。</translation>
     </message>
     <message>
         <source>Displays popup messages on events such as achievement unlocks and game completion.</source>
@@ -362,6 +362,10 @@ Do you want to enable hardcore mode?</source>
         <translation>進捗度が測定される実績の進捗が変化したとき、選択した位置にポップアップを表示します。</translation>
     </message>
     <message>
+        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
+        <translation>RetroAchievements の現在のリッチプレゼンステキストをインジケーター領域に常に表示します。</translation>
+    </message>
+    <message>
         <source>Use OSD Scale</source>
         <translation>OSD スケールを使用</translation>
     </message>
@@ -378,10 +382,16 @@ Do you want to enable hardcore mode?</source>
         <translation>ゲームを再起動するまでハードコアモードは有効になりません。今すぐゲームを再起動しますか？</translation>
     </message>
     <message>
-        <source>Logged in as %1
-Token generated %2</source>
-        <translation>%1 としてログイン中
-トークン生成日時: %2</translation>
+        <source>Logged in as %1</source>
+        <translation>%1 としてログイン中</translation>
+    </message>
+    <message>
+        <source>Token generated %1</source>
+        <translation>トークンの発行日時: %1</translation>
+    </message>
+    <message>
+        <source>Create an account or log in to use RetroAchievements.</source>
+        <translation>RetroAchievements を使用するには、アカウントを作成するかログインしてください。</translation>
     </message>
     <message>
         <source>When enabled, each session will behave as if no achievements have been unlocked.</source>
@@ -402,6 +412,10 @@ Token generated %2</source>
     <message>
         <source> seconds</source>
         <translation> 秒</translation>
+    </message>
+    <message>
+        <source>When enabled and logged in, DuckStation will scan for achievements when starting a game, and track your progress.</source>
+        <translation>有効にしてログインすると、DuckStation はゲームの起動時に実績を確認し、達成状況を記録します。</translation>
     </message>
     <message>
         <source>Test Unpromoted Achievements</source>
@@ -1040,14 +1054,6 @@ This session will start in offline mode.</source>
         <translation>インターフェース設定</translation>
     </message>
     <message>
-        <source>Show Frame Number</source>
-        <translation>フレーム番号を表示</translation>
-    </message>
-    <message>
-        <source>Rich Presence Monitor</source>
-        <translation>リッチプレゼンスモニター</translation>
-    </message>
-    <message>
         <source>Test Achievements Offline Mode</source>
         <translation>実績のオフラインモードをテスト</translation>
     </message>
@@ -1068,6 +1074,22 @@ This session will start in offline mode.</source>
         <translation> セクター</translation>
     </message>
     <message>
+        <source>Emulation Settings</source>
+        <translation>エミュレーション設定</translation>
+    </message>
+    <message>
+        <source>Save State Compression:</source>
+        <translation>ステートセーブの圧縮:</translation>
+    </message>
+    <message>
+        <source>Pause On Start</source>
+        <translation>起動時に一時停止</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>PGXP パッチを自動で有効にする</translation>
+    </message>
+    <message>
         <source>Physical Disc Drive Speed:</source>
         <translation>物理ディスクドライブの速度:</translation>
     </message>
@@ -1082,6 +1104,10 @@ This session will start in offline mode.</source>
     <message>
         <source>Ignore Physical Disc Drive Subcode</source>
         <translation>物理ディスクドライブのサブコードを無視</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>サブチャンネルデータなしでの起動を許可</translation>
     </message>
     <message>
         <source>Web Cache</source>
@@ -1140,14 +1166,6 @@ This session will start in offline mode.</source>
         <translation>追加の統計とクイック設定を含むデバッグメニューバーを表示します。</translation>
     </message>
     <message>
-        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
-        <translation>現在のRetroAchievementsリッチプレゼンス文字列を常にインジケーター領域に表示します。</translation>
-    </message>
-    <message>
-        <source>Shows the number of the current frame in the top-right corner of the display.</source>
-        <translation>現在のフレーム番号を画面右上に表示します。</translation>
-    </message>
-    <message>
         <source>Readahead Sectors</source>
         <translation>先読みセクター数</translation>
     </message>
@@ -1164,6 +1182,30 @@ This session will start in offline mode.</source>
     <message>
         <source>Physical Disc Drive Speed</source>
         <translation>物理ディスクドライブの速度</translation>
+    </message>
+    <message>
+        <source>Save State Compression</source>
+        <translation>ステートセーブの圧縮</translation>
+    </message>
+    <message>
+        <source>Reduces the size of save states by compressing the data before saving.</source>
+        <translation>保存前にデータを圧縮して、ステートセーブのサイズを縮小します。</translation>
+    </message>
+    <message>
+        <source>Pauses the emulator when a game is started.</source>
+        <translation>ゲームの起動時にエミュレーターを一時停止します。</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>オン</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <translation>PGXP が有効で、対応するゲームパッチがある場合、そのパッチを自動的に有効にします。</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>SBI ファイルなどに含まれる必要なサブチャンネルデータがなくても、libcrypt で保護されたゲームを起動できるようにします。これらのゲームは正常に動作しません。</translation>
     </message>
     <message>
         <source>8x</source>
@@ -1353,6 +1395,14 @@ This session will start in offline mode.</source>
         <translation>ゲームの開始時または再起動時に、コントローラーを強制的にアナログモードにします。</translation>
     </message>
     <message>
+        <source>Emulate Dual Analog (SCPH-1180)</source>
+        <translation>デュアルアナログコントローラ（SCPH-1180）をエミュレート</translation>
+    </message>
+    <message>
+        <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
+        <translation>初代デュアルアナログコントローラをエミュレートします。DUALSHOCK と異なり、設定モードと振動機能はありません。ゲームからアナログモードの切り替えや固定、振動機能の使用はできません。</translation>
+    </message>
+    <message>
         <source>Use Left Analog for D-Pad in Digital Mode</source>
         <translation>デジタルモードで左アナログスティックを方向キーとして使用</translation>
     </message>
@@ -1502,14 +1552,6 @@ This session will start in offline mode.</source>
     <message>
         <source>R2</source>
         <translation>R2</translation>
-    </message>
-    <message>
-        <source>L3</source>
-        <translation>L3</translation>
-    </message>
-    <message>
-        <source>R3</source>
-        <translation>R3</translation>
     </message>
     <message>
         <source>Left Stick Left</source>
@@ -1859,6 +1901,16 @@ This session will start in offline mode.</source>
         <translation>早送り時の音量</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <comment>settings_cd_audio_volume</comment>
+        <translation>CD オーディオの音量</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <comment>settings_summary_cd_audio_volume</comment>
+        <translation>ゲーム内のほかの音を基準に、CD-ROM の CD-DA および XA オーディオの音量を調整します。</translation>
+    </message>
+    <message>
         <source>Auto-Hide Touchscreen Controller</source>
         <comment>settings_auto_hide_touchscreen_controller</comment>
         <translation>タッチスクリーンコントローラを自動的に隠す</translation>
@@ -1937,6 +1989,11 @@ This session will start in offline mode.</source>
         <source>Show Frame Times</source>
         <comment>settings_show_frame_times</comment>
         <translation>フレーム時間を表示</translation>
+    </message>
+    <message>
+        <source>Shows a visual history of frame times in the top-right corner of the display.</source>
+        <comment>settings_summary_show_frame_times</comment>
+        <translation>画面右上にフレーム時間の推移をグラフで表示します。</translation>
     </message>
     <message>
         <source>Please wait…</source>
@@ -3234,11 +3291,6 @@ Current Binding: %s</source>
         <translation>すべて無効化</translation>
     </message>
     <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>RetroAchievements のハードコアモード中は利用できません。</translation>
-    </message>
-    <message>
         <source>Add</source>
         <comment>cheat_codes_add</comment>
         <translation>追加</translation>
@@ -3507,76 +3559,6 @@ Current Binding: %s</source>
         <source>Synthwave</source>
         <comment>settings_theme_entries[17]</comment>
         <translation>シンセウェーブ</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>なし (実機通り、倍速)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>2x (4倍速)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>3x (6倍速)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>4x (8倍速)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>5x (10倍速)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>6x (12倍速)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>最大 (より安全)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>なし (実機通り)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>最大 (より安全)</translation>
     </message>
     <message>
         <source>Emulation</source>
@@ -3969,11 +3951,6 @@ Current Binding: %s</source>
         <translation>通常とは異なる動作時（早送りなど）にインジケータを表示します。</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <comment>settings_summary_show_frame_times</comment>
-        <translation>ディスプレイの左上にフレーム時間の履歴を視覚的に表示します。</translation>
-    </message>
-    <message>
         <source>Show Frame Number</source>
         <comment>settings_show_frame_number</comment>
         <translation>フレーム番号を表示</translation>
@@ -4127,6 +4104,11 @@ Current Binding: %s</source>
         <source>Are you sure you want to delete %s? This cannot be undone.</source>
         <comment>local_game_storage_delete_confirm</comment>
         <translation>%s を削除してもよろしいですか？この操作は取り消せません。</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <comment>settings_category_audio_surround</comment>
+        <translation>サラウンドデコード</translation>
     </message>
     <message>
         <source>On-Screen Messages</source>
@@ -4558,6 +4540,11 @@ Current Binding: %s</source>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
         <comment>settings_summary_show_inputs</comment>
         <translation>ディスプレイの左下隅にシステムの現在のコントローラーの状態を表示します。</translation>
+    </message>
+    <message>
+        <source>Move Screen</source>
+        <comment>touchscreen_controller_move_screen</comment>
+        <translation>ゲーム画面を移動</translation>
     </message>
     <message>
         <source>Move Left</source>
@@ -5812,9 +5799,79 @@ Are you sure you want to continue?</source>
         <translation>このゲームで現在有効なすべてのパッチを無効にします。</translation>
     </message>
     <message>
+        <source>Compatibility Patches</source>
+        <comment>patch_codes_compatibility_patches</comment>
+        <translation>互換性パッチ</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <comment>patch_codes_compatibility_patches_automatic</comment>
+        <translation>これらのパッチは必要に応じて自動的に有効になります。</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <comment>patch_codes_compatibility_patches_manual</comment>
+        <translation>自動有効化がオフになっているため、これらのパッチは手動で有効にする必要があります。</translation>
+    </message>
+    <message>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>作者: %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>%1$s ワイドスクリーンレンダリング強化</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>アスペクト比 %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>ワイドスクリーンレンダリング強化</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>PGXP と連動</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>PGXP 深度バッファーと連動</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>RAM を %1$s に拡張</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>VRAM を %1$s に拡張</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>%1$d%% オーバークロック</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>PGXP の投影精度維持を有効化</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>アイドルタイムアウトの調整を有効化</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>ハードコアモードで制限</translation>
     </message>
     <message>
         <source>Search codes</source>
@@ -6050,6 +6107,46 @@ Are you sure you want to continue?</source>
         <source>When enabled, the minimum supported output latency will be used for the host API.</source>
         <comment>settings_summary_output_latency_minimal</comment>
         <translation>有効にすると、ホスト API が対応する最小の出力遅延を使用します。</translation>
+    </message>
+    <message>
+        <source>Speaker Layout</source>
+        <comment>settings_surround_mode</comment>
+        <translation>スピーカー構成</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <comment>settings_summary_surround_mode</comment>
+        <translation>ステレオ出力にマトリックス方式で符号化されたサラウンド信号を復号し、4 チャンネルまたは 5.1 チャンネルのスピーカーに出力します。</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <comment>settings_surround_lfe</comment>
+        <translation>LFE チャンネルを有効にする</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <comment>settings_summary_surround_lfe</comment>
+        <translation>低域を LFE（サブウーファー）チャンネルに送ります。</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <comment>settings_surround_rear_ambience</comment>
+        <translation>環境音成分をリアチャンネルに送る</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <comment>settings_summary_surround_rear_ambience</comment>
+        <translation>ステレオ音声の拡散成分をリアスピーカーに送ります。</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <comment>settings_surround_multiband</comment>
+        <translation>周波数帯域別の方向振り分け</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <comment>settings_summary_surround_multiband</comment>
+        <translation>低域・中域・高域を個別に振り分け、同時に鳴る音をより明瞭に分離します。</translation>
     </message>
     <message>
         <source>Sequence Length</source>
@@ -6638,6 +6735,16 @@ bin 形式のマルチトラックゲームを起動するには、キューシ�
         <translation>最終画像に適用される解像度のスケールを選択します。1xは元のコンソールの解像度にダウンサンプリングします。</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <comment>settings_async_texture_loading</comment>
+        <translation>置換テクスチャを非同期で読み込む</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <comment>settings_summary_async_texture_loading</comment>
+        <translation>置換テクスチャをバックグラウンドで読み込み、実行時のスタッタリングを軽減します。読み込みが完了するまでの数フレームは、元のテクスチャが表示されます。</translation>
+    </message>
+    <message>
         <source>Enable Texture Dumping</source>
         <comment>settings_enable_texture_dumping</comment>
         <translation>テクスチャダンプを有効化</translation>
@@ -6921,6 +7028,16 @@ bin 形式のマルチトラックゲームを起動するには、キューシ�
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>アライメント例外とバス例外を有効にします。現在知られているゲームでは必要ありません。</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <comment>settings_pgxp_enable_patches</comment>
+        <translation>PGXP パッチを自動で有効にする</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <comment>settings_summary_pgxp_enable_patches</comment>
+        <translation>PGXP が有効で、対応するゲームパッチがある場合、そのパッチを自動的に有効にします。</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -8807,6 +8924,34 @@ Would you like to import one now?</source>
         <translation>最大遅延: 0 ms (ストレッチ 0 ms + バッファ 0 ms + 出力 0 ms)</translation>
     </message>
     <message>
+        <source>CD Audio Volume:</source>
+        <translation>CD オーディオの音量:</translation>
+    </message>
+    <message>
+        <source>Reset CD Audio Volume</source>
+        <translation>CD オーディオの音量をリセット</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>サラウンドデコード</translation>
+    </message>
+    <message>
+        <source>Speaker Layout:</source>
+        <translation>スピーカー構成:</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <translation>LFE チャンネルを有効にする</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>環境音成分をリアチャンネルに送る</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <translation>周波数帯域別の方向振り分け</translation>
+    </message>
+    <message>
         <source>Sequence Length:</source>
         <translation>シーケンス長さ:</translation>
     </message>
@@ -8911,8 +9056,36 @@ Would you like to import one now?</source>
         <translation>ビッグピクチャー UI と実績通知で再生される効果音の音量を調整します。</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>CD オーディオの音量</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>ゲーム内のほかの音を基準に、CD-ROM の CD-DA および XA オーディオの音量を調整します。</translation>
+    </message>
+    <message>
         <source>Prevents the game from producing any audible sound.</source>
         <translation>ゲームの音声を一切出力しないようにします。</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>無効</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
+        <translation>ステレオ出力にマトリックス方式で符号化されたサラウンド信号を復号し、遅延を増やさずに 4 チャンネルまたは 5.1 チャンネルのスピーカーに出力します。サラウンド信号を符号化していないゲームの音声は、主にフロントスピーカーから出力されます。</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel. Not needed if your receiver already redirects bass from the main speakers.</source>
+        <translation>低域を LFE（サブウーファー）チャンネルに送ります。AV レシーバーですでにメインスピーカーの低域をサブウーファーに振り分けている場合は不要です。</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers at a reduced volume, for a more enveloping sound with music.</source>
+        <translation>ステレオ音声の拡散成分を音量を下げてリアスピーカーに送り、音楽に包まれるような効果を高めます。</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, so that simultaneous sounds in different directions are separated slightly better, at the cost of a less stable image for ambient sounds.</source>
+        <translation>低域・中域・高域を個別に振り分けることで、異なる方向から同時に鳴る音をやや分離しやすくしますが、環境音の音像は安定しにくくなります。</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -9466,12 +9639,20 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
         <translation>バックエンド:</translation>
     </message>
     <message>
+        <source>Video Capture</source>
+        <translation>映像キャプチャー</translation>
+    </message>
+    <message>
         <source>Container:</source>
         <translation>コンテナー:</translation>
     </message>
     <message>
         <source>Codec:</source>
         <translation>コーデック:</translation>
+    </message>
+    <message>
+        <source>Audio Capture</source>
+        <translation>音声キャプチャー</translation>
     </message>
     <message>
         <source>Bitrate:</source>
@@ -9755,6 +9936,17 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>自動 (フレーム開始時)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n 個のゲームパッチには、現在搭載されている量よりも多くの RAM/VRAM が必要です。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>有効にするにはゲームを再起動してください。</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -9857,14 +10049,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>実行モード:</translation>
     </message>
     <message>
-        <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>クロック速度制御を有効にする (オーバークロック/アンダークロック)</translation>
-    </message>
-    <message>
-        <source>100% (33.87MHz)</source>
-        <translation>100% (33.87MHz)</translation>
-    </message>
-    <message>
         <source>Enable Recompiler ICache</source>
         <translation>リコンパイラの命令キャッシュを有効にする</translation>
     </message>
@@ -9885,30 +10069,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>なし (実機通り、倍速)</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (4倍速)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6倍速)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8倍速)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10倍速)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12倍速)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>最大 (より安全)</translation>
-    </message>
-    <message>
         <source>Switch to Next Disc on Stop</source>
         <translation>停止時に次のディスクへ切り替え</translation>
     </message>
@@ -9921,32 +10081,16 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>搭載 RAM:</translation>
     </message>
     <message>
+        <source>Enable Overclock</source>
+        <translation>オーバークロックを有効にする</translation>
+    </message>
+    <message>
         <source>Seek Speedup:</source>
         <translation>シーク高速化:</translation>
     </message>
     <message>
         <source>None (Normal Speed)</source>
         <translation>なし (実機通り)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
     </message>
     <message>
         <source>Unchecked</source>
@@ -10009,8 +10153,16 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>エミュレートされた CPU が命令を実行する方法を決定します。</translation>
     </message>
     <message>
-        <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>このオプションを選択すると、以下に設定されているクロック速度が使用されます。</translation>
+        <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
+        <translation>有効にすると、エミュレートするハードウェアは通常のクロック周波数に対して指定した割合の周波数で動作します。100% 未満では、通常よりも低いクロック周波数で動作します。</translation>
+    </message>
+    <message>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
+        <translation>エミュレートするハードウェアの動作クロックを、通常のクロック周波数に対する割合で指定します。プリセットを選ぶか、10% から 1000% までの任意の値を入力してください。</translation>
+    </message>
+    <message>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
     </message>
     <message>
         <source>Overclocking Percentage</source>
@@ -10019,10 +10171,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>100%</source>
         <translation>100%</translation>
-    </message>
-    <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <translation>エミュレートされたハードウェアが実行される通常のクロック速度のパーセンテージを選択します。</translation>
     </message>
     <message>
         <source>Simulates stalls in the recompilers when the emulated CPU would have to fetch instructions into its cache. Makes games run closer to their console framerate, at a small cost to performance. Interpreter mode always simulates the instruction cache.</source>
@@ -10072,10 +10220,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <source>Changes the amount of VRAM installed in the emulated console. Retail games do not use extra VRAM. Forced makes the second VRAM bank accessible regardless of the game enabling it or not.</source>
         <translation>エミュレートされた本体に搭載する VRAM の容量を変更します。市販ゲームは追加 VRAM を使用しません。強制モードでは、ゲームが有効にするかどうかにかかわらず 2 つ目の VRAM バンクを利用できます。</translation>
     </message>
-    <message>
-        <source>%1% (%2MHz)</source>
-        <translation>%1% (%2MHz)</translation>
-    </message>
 </context>
 <context>
     <name>Controller</name>
@@ -10098,10 +10242,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>コントローラータイプ</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>割り当て</translation>
@@ -12262,14 +12402,6 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>ステートセーブからデバイスを読み込む</translation>
     </message>
     <message>
-        <source>Pause On Start</source>
-        <translation>開始時に一時停止にする</translation>
-    </message>
-    <message>
-        <source>Save State Compression</source>
-        <translation>ステートセーブの圧縮</translation>
-    </message>
-    <message>
         <source>Display Active Start Offset</source>
         <translation>表示開始オフセット (左端/オーバースキャン用)</translation>
     </message>
@@ -12340,10 +12472,6 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     <message>
         <source>CD-ROM SubQ Skew</source>
         <translation>CD-ROM SubQ スキュー</translation>
-    </message>
-    <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>SBI ファイルなしでの起動を許可する</translation>
     </message>
     <message>
         <source>Enable GDB Server</source>
@@ -12558,22 +12686,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>通常速度:</translation>
     </message>
     <message>
-        <source>%</source>
-        <translation>%</translation>
-    </message>
-    <message>
-        <source>Reset Normal Speed</source>
-        <translation>通常速度をリセット</translation>
-    </message>
-    <message>
-        <source>Reset Fast Forward Speed</source>
-        <translation>早送り速度をリセット</translation>
-    </message>
-    <message>
-        <source>Reset Turbo Speed</source>
-        <translation>ターボ速度をリセット</translation>
-    </message>
-    <message>
         <source>Rewind</source>
         <translation>巻き戻し</translation>
     </message>
@@ -12640,22 +12752,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Runahead</source>
         <translation>先行実行</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [Unlimited]</source>
-        <translation>グローバル設定を使用 [無制限]</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [%1%]</source>
-        <translation>グローバル設定を使用 [%1%]</translation>
-    </message>
-    <message>
-        <source>N/A</source>
-        <translation>なし</translation>
-    </message>
-    <message>
-        <source>% (Normal Speed)</source>
-        <translation>% (通常速度)</translation>
     </message>
     <message>
         <source>Emulation Speed</source>
@@ -12728,6 +12824,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Checked</source>
         <translation>オン</translation>
+    </message>
+    <message>
+        <source>100% (Normal Speed)</source>
+        <translation>100%（通常速度）</translation>
     </message>
     <message>
         <source>Reduces input latency by delaying the start of frame until closer to the presentation time. This may cause dropped frames on slower systems with higher frame time variance, if the buffer size is not sufficient.</source>
@@ -12949,20 +13049,8 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>2x</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (4倍速)</translation>
-    </message>
-    <message>
         <source>3 Frames</source>
         <translation>3 フレーム</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6倍速)</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
@@ -12977,20 +13065,8 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>4x</translation>
     </message>
     <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8倍速)</translation>
-    </message>
-    <message>
         <source>5 Frames</source>
         <translation>5 フレーム</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10倍速)</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -12999,14 +13075,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>6 Frames</source>
         <translation>6 フレーム</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12倍速)</translation>
     </message>
     <message>
         <source>6x (for 1440p)</source>
@@ -13075,10 +13143,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>All unpromoted achievement progress for the current game will be removed. This cannot be undone.</source>
         <translation>現在のゲームの未昇格の実績の進行状況がすべて削除されます。この操作は取り消せません。</translation>
-    </message>
-    <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>SBI ファイルなしでの起動を許可する</translation>
     </message>
     <message>
         <source>Applies changes to the displayed framebuffer partway through a frame. Needed for split-screen effects in some games, but causes tearing in others.</source>
@@ -13151,6 +13215,10 @@ You cannot undo this action.</source>
     <message>
         <source>Automatic based on window size</source>
         <translation>自動 (ウィンドウサイズから算出)</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>自動有効化がオフになっているため、これらのパッチは手動で有効にする必要があります。</translation>
     </message>
     <message>
         <source>Automatic mapping completed for {}.</source>
@@ -13365,6 +13433,10 @@ You cannot undo this action.</source>
         <translation>メニューを閉じる</translation>
     </message>
     <message>
+        <source>Compatibility Patches</source>
+        <translation>互換性パッチ</translation>
+    </message>
+    <message>
         <source>Configuration</source>
         <translation>設定</translation>
     </message>
@@ -13391,6 +13463,10 @@ You cannot undo this action.</source>
     <message>
         <source>Controls</source>
         <translation>コントロール</translation>
+    </message>
+    <message>
+        <source>Controls how wide a window is searched for the best position to join sequences.</source>
+        <translation>シーケンスをつなぐ最適な位置を探す範囲の幅を調整します。</translation>
     </message>
     <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
@@ -13457,6 +13533,10 @@ You cannot undo this action.</source>
         <translation>デバッグ設定</translation>
     </message>
     <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <translation>ステレオ出力にマトリックス方式で符号化されたサラウンド信号を復号し、4 チャンネルまたは 5.1 チャンネルのスピーカーに出力します。</translation>
+    </message>
+    <message>
         <source>Default</source>
         <translation>デフォルト</translation>
     </message>
@@ -13507,6 +13587,10 @@ You cannot undo this action.</source>
     <message>
         <source>Determines how long error messages are displayed on screen.</source>
         <translation>エラーメッセージを画面に表示する時間を設定します。</translation>
+    </message>
+    <message>
+        <source>Determines how long individual sequences are. Longer sequences can improve quality but increase latency.</source>
+        <translation>各シーケンスの長さを設定します。長くすると音質が向上する場合がありますが、遅延が増えます。</translation>
     </message>
     <message>
         <source>Determines how long informational messages are displayed on screen.</source>
@@ -13613,6 +13697,10 @@ You cannot undo this action.</source>
         <translation>Discord サーバー</translation>
     </message>
     <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>一覧にゲームのタイトルと情報を表示する代わりに、タイトルのみを表示します。</translation>
+    </message>
+    <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
         <translation>実績の解除やリーダーボードへのスコア送信などのイベント時に、ポップアップメッセージを表示します。</translation>
     </message>
@@ -13689,6 +13777,10 @@ You cannot undo this action.</source>
         <translation>高速起動を有効化</translation>
     </message>
     <message>
+        <source>Enable LFE Channel</source>
+        <translation>LFE チャンネルを有効にする</translation>
+    </message>
+    <message>
         <source>Enable Overclocking</source>
         <translation>オーバークロックを有効化</translation>
     </message>
@@ -13751,6 +13843,10 @@ You cannot undo this action.</source>
     <message>
         <source>Enables an additional three controller slots on each port. Not supported in all games.</source>
         <translation>各ポートにコントローラースロットを 3 つ追加します。すべてのゲームでサポートされるわけではありません。</translation>
+    </message>
+    <message>
+        <source>Enables an anti-aliasing filter used by the pitch transposer.</source>
+        <translation>ピッチ変換処理でアンチエイリアスフィルターを使用します。</translation>
     </message>
     <message>
         <source>Enables the replacement of background textures in supported games.</source>
@@ -14035,6 +14131,10 @@ Error was:</source>
         <translation>ステートセーブからデバイスを読み込む</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>置換テクスチャを非同期で読み込む</translation>
+    </message>
+    <message>
         <source>Load Resume State</source>
         <translation>ステートセーブからの再開</translation>
     </message>
@@ -14049,6 +14149,10 @@ Error was:</source>
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <translation>すべての置換テクスチャをRAMにロードし、実行時のスタッタリングを軽減します。</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
+        <translation>置換テクスチャをバックグラウンドで読み込み、実行時のスタッタリングを軽減します。</translation>
     </message>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay.</source>
@@ -14121,10 +14225,6 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Makes games run closer to their console framerate, at a small cost to performance.</source>
         <translation>わずかなパフォーマンス低下と引き換えに、ゲームを実機のフレームレートに近づけます。</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>最大 (より安全)</translation>
     </message>
     <message>
         <source>Maximum Read Speedup Cycles</source>
@@ -14235,10 +14335,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>高度なレンダリングオプション</translation>
     </message>
     <message>
-        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
-        <translation>必要な SBI ファイルがなくても起動を続行できるようにします。これらのゲームは正常に動作しません。</translation>
-    </message>
-    <message>
         <source>Alpha Blending</source>
         <translation>アルファブレンディング</translation>
     </message>
@@ -14301,6 +14397,14 @@ You cannot undo this action.</source>
     <message>
         <source>Attempts to detect one pixel high/wide lines that rely on non-upscaled rasterization behavior, filling in gaps introduced by upscaling.</source>
         <translation>アップスケールされていないラスタライズ動作に依存し高さ1ピクセル/幅1ピクセルのラインを検出することを試みることで、アップスケールによって生じるギャップを埋めます。</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>サブチャンネルデータなしでの起動を許可</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>SBI ファイルなどに含まれる必要なサブチャンネルデータがなくても、libcrypt で保護されたゲームを起動できるようにします。これらのゲームは正常に動作しません。</translation>
     </message>
     <message>
         <source>Automatic Mapping Failed</source>
@@ -14515,10 +14619,6 @@ You cannot undo this action.</source>
         <translation>表示領域</translation>
     </message>
     <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>リストにタイトルとシリアル/ファイル名ではなく、ゲームタイトルのみを表示します。</translation>
-    </message>
-    <message>
         <source>DuckStation is a free simulator/emulator of the Sony PlayStation(TM) console, focusing on playability, speed, and long-term maintainability.</source>
         <translation>DuckStation は、プレイのしやすさ、速度、長期的な保守性に重点を置いた、Sony PlayStation(TM) コンソールの無料シミュレーター/エミュレーターです。</translation>
     </message>
@@ -14623,6 +14723,10 @@ You cannot undo this action.</source>
         <translation>Midnight Amber</translation>
     </message>
     <message>
+        <source>Multi-Band Steering</source>
+        <translation>周波数帯域別の方向振り分け</translation>
+    </message>
+    <message>
         <source>Mute Game Audio</source>
         <translation>ゲーム音声をミュート</translation>
     </message>
@@ -14683,6 +14787,10 @@ You cannot undo this action.</source>
         <translation>未設定</translation>
     </message>
     <message>
+        <source>Overlap</source>
+        <translation>オーバーラップ</translation>
+    </message>
+    <message>
         <source>PGXP Depth Buffer</source>
         <translation>PGXP深度バッファ</translation>
     </message>
@@ -14701,6 +14809,10 @@ You cannot undo this action.</source>
     <message>
         <source>Reduce Idle Frame Rate</source>
         <translation>非アクティブ時にフレームレートを下げる</translation>
+    </message>
+    <message>
+        <source>Reduces CPU usage of time stretching at a minor cost to audio quality.</source>
+        <translation>音質がわずかに低下しますが、タイムストレッチ処理の CPU 負荷が軽減されます。</translation>
     </message>
     <message>
         <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
@@ -14843,12 +14955,32 @@ You cannot undo this action.</source>
         <translation>スクリーンショットのファイル名形式</translation>
     </message>
     <message>
+        <source>Seek Window</source>
+        <translation>シークウィンドウ</translation>
+    </message>
+    <message>
         <source>Select Button</source>
         <translation>ボタンを選択</translation>
     </message>
     <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>環境音成分をリアチャンネルに送る</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <translation>低域を LFE（サブウーファー）チャンネルに送ります。</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <translation>ステレオ音声の拡散成分をリアスピーカーに送ります。</translation>
+    </message>
+    <message>
         <source>Sequence</source>
         <translation>シーケンス</translation>
+    </message>
+    <message>
+        <source>Sequence Length</source>
+        <translation>シーケンス長</translation>
     </message>
     <message>
         <source>Settings reset to default.</source>
@@ -14911,12 +15043,28 @@ You cannot undo this action.</source>
         <translation>2D オブジェクト上の拡大テクスチャのブロック感を滑らかにします。</translation>
     </message>
     <message>
+        <source>Speaker Layout</source>
+        <translation>スピーカー構成</translation>
+    </message>
+    <message>
+        <source>Specifies how long consecutive sequences are overlapped when mixed back together.</source>
+        <translation>連続するシーケンスをミックスしてつなぐときに、重ねる長さを指定します。</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <translation>低域・中域・高域を個別に振り分け、同時に鳴る音をより明瞭に分離します。</translation>
+    </message>
+    <message>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
         <source>Subframes</source>
         <translation>サブフレーム</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>サラウンドデコード</translation>
     </message>
     <message>
         <source>Synthwave</source>
@@ -14951,8 +15099,16 @@ Any current setting values will be overwritten.</source>
         <translation>テーマ</translation>
     </message>
     <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>これらのパッチは必要に応じて自動的に有効になります。</translation>
+    </message>
+    <message>
         <source>This game was not scanned by DuckStation. Some functionality is not available.</source>
         <translation>このゲームは DuckStation でスキャンされていません。一部の機能は使用できません。</translation>
+    </message>
+    <message>
+        <source>Time Stretching</source>
+        <translation>タイムストレッチ</translation>
     </message>
     <message>
         <source>Toggles the macro when the button is pressed, instead of held.</source>
@@ -14979,6 +15135,10 @@ Any current setting values will be overwritten.</source>
         <translation>トリガー</translation>
     </message>
     <message>
+        <source>Use Anti-Aliasing Filter</source>
+        <translation>アンチエイリアスフィルターを使用</translation>
+    </message>
+    <message>
         <source>Use OSD Scale</source>
         <translation>OSD スケールを使用</translation>
     </message>
@@ -14993,6 +15153,10 @@ Any current setting values will be overwritten.</source>
     <message>
         <source>Use Per-Game Input Sources</source>
         <translation>ゲームごとの入力ソースを使用</translation>
+    </message>
+    <message>
+        <source>Use Quick Seek</source>
+        <translation>クイックシークを使用</translation>
     </message>
     <message>
         <source>Use Separate Disc Settings</source>
@@ -15577,14 +15741,6 @@ Do you want to {1} anyway?</source>
     <message>
         <source>None</source>
         <translation>なし</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <translation>なし (実機通り、倍速)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <translation>なし (実機通り)</translation>
     </message>
     <message>
         <source>Not Logged In</source>
@@ -17413,6 +17569,10 @@ Do you want to enable cheats now?</source>
 %1</translation>
     </message>
     <message>
+        <source>No cheats are available for this game.</source>
+        <translation>このゲームで使用できるチートはありません。</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>PCSXR チートファイル (*.cht);;すべてのファイル (*.*)</translation>
     </message>
@@ -18324,8 +18484,96 @@ Scanning recursively takes more time, but will identify files in subdirectories.
 <context>
     <name>GamePatchDetailsWidget</name>
     <message>
-        <source>Enabled</source>
-        <translation>有効</translation>
+        <source>Enhanced %1 Widescreen Rendering</source>
+        <translation>ワイドスクリーンレンダリング強化（%1）</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
+        <translation>ワイドスクリーンレンダリングが有効で、アスペクト比が %1 の場合に自動で有効になります。</translation>
+    </message>
+    <message>
+        <source>%1 Aspect Ratio</source>
+        <translation>アスペクト比 %1</translation>
+    </message>
+    <message>
+        <source>Sets the aspect ratio to %1 when enabled.</source>
+        <translation>有効にすると、アスペクト比を %1 に設定します。</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <translation>ワイドスクリーンレンダリング強化</translation>
+    </message>
+    <message>
+        <source>Disables built-in widescreen rendering when enabled.</source>
+        <translation>有効にすると、標準のワイドスクリーンレンダリングを無効にします。</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <translation>PGXP と連動</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when PGXP geometry correction is enabled.</source>
+        <translation>PGXP ジオメトリ補正が有効なときに自動で有効になります。</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>PGXP 深度バッファーと連動</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>PGXP 深度バッファーが有効な場合、自動的に有効になります。</translation>
+    </message>
+    <message>
+        <source>Enables %1 RAM</source>
+        <translation>RAM を %1 に拡張</translation>
+    </message>
+    <message>
+        <source>Increases the console RAM size when enabled.</source>
+        <translation>有効にすると、本体の RAM 容量を増やします。</translation>
+    </message>
+    <message>
+        <source>Enables %1 VRAM</source>
+        <translation>VRAM を %1 に拡張</translation>
+    </message>
+    <message>
+        <source>Increases the video RAM size when enabled.</source>
+        <translation>有効にすると、VRAM の容量を増やします。</translation>
+    </message>
+    <message>
+        <source>%1% Overclock</source>
+        <translation>%1% にオーバークロック</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
+        <translation>有効にすると、エミュレートする CPU をオーバークロックします。すでにオーバークロックが設定されている場合は、その設定を維持します。</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <translation>PGXP の投影精度維持を有効化</translation>
+    </message>
+    <message>
+        <source>Enables PGXP preserve projection floating point precision when enabled.</source>
+        <translation>有効にすると、PGXP の投影計算で浮動小数点精度を維持します。</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <translation>アイドルタイムアウトの調整を有効化</translation>
+    </message>
+    <message>
+        <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
+        <translation>有効にすると、アイドルループの早送りとアイドルタイムアウトの調整が有効になります。</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <translation>ハードコアモードで制限</translation>
+    </message>
+    <message>
+        <source>This patch cannot be used in RetroAchievements hardcore mode.</source>
+        <translation>このパッチは RetroAchievements のハードコアモードでは使用できません。</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1</source>
+        <translation>&lt;strong&gt;作者: &lt;/strong&gt;%1</translation>
     </message>
     <message>
         <source>Edit Patch</source>
@@ -18336,24 +18584,12 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>パッチを削除</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;作者: &lt;/span&gt;パッチの作者&lt;/p&gt;&lt;p&gt;ここに説明が表示されます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Patch Title</source>
-        <translation>パッチのタイトル</translation>
-    </message>
-    <message>
-        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;作者: &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
-    </message>
-    <message>
         <source>Unknown</source>
         <translation>不明</translation>
     </message>
     <message>
-        <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;RetroAchievements のハードコアモードでは使用できません。&lt;/strong&gt;</translation>
+        <source>This patch is enabled automatically when it is needed.</source>
+        <translation>このパッチは必要に応じて自動的に有効になります。</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -18381,6 +18617,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>No patches are available for this game.</source>
         <translation>このゲームで利用できるパッチはありません。</translation>
+    </message>
+    <message>
+        <source>Compatibility Patches</source>
+        <translation>互換性パッチ</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>これらのパッチは必要に応じて自動的に有効になります。</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>自動有効化がオフになっているため、これらのパッチは手動で有効にする必要があります。</translation>
     </message>
 </context>
 <context>
@@ -18933,6 +19181,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>テクスチャキャッシュを有効化</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>置換テクスチャを非同期で読み込む</translation>
+    </message>
+    <message>
         <source>Enable Texture Replacement</source>
         <translation>テクスチャ置換を有効化</translation>
     </message>
@@ -19371,6 +19623,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <translation>すべての置換テクスチャをRAMにロードし、実行時のスタッタリングを軽減します。</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <translation>置換テクスチャをバックグラウンドで読み込み、実行時のスタッタリングを軽減します。読み込みが完了するまでの数フレームは、元のテクスチャが表示されます。</translation>
     </message>
     <message>
         <source>Enable Texture Replacements</source>
@@ -19993,6 +20249,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>テクスチャ変調の切り詰めを切り替え</translation>
     </message>
     <message>
+        <source>Cycle Wireframe Mode</source>
+        <translation>ワイヤーフレームモードを順に切り替える</translation>
+    </message>
+    <message>
         <source>Record Single Frame GPU Trace</source>
         <translation>単一フレームの GPU トレースを記録</translation>
     </message>
@@ -20393,6 +20653,10 @@ Shift+クリックで複数のバインドを設定します。</translation>
     <message>
         <source>Right-click to remove binding.</source>
         <translation>右クリックでバインドを削除します。</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>未割り当て</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -21497,6 +21761,10 @@ Shift+クリックで複数のバインドを設定します。</translation>
     <message>
         <source>&amp;Debugging</source>
         <translation>デバッグ(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Dump SPU Voices (Media Capture)</source>
+        <translation>SPU の各ボイスをダンプ（メディアキャプチャ）</translation>
     </message>
     <message>
         <source>Enable &amp;Safe Mode</source>
@@ -23827,6 +24095,10 @@ Error: {1}</source>
         <translation>テクスチャ変調クロッピングを無効にしました。</translation>
     </message>
     <message>
+        <source>Wireframe rendering set to {}.</source>
+        <translation>ワイヤーフレームレンダリングを「{}」に設定しました。</translation>
+    </message>
+    <message>
         <source>Volume: {}%</source>
         <translation>音量: {}%</translation>
     </message>
@@ -24106,6 +24378,10 @@ Error: {1}</source>
         <translation>設定を表示</translation>
     </message>
     <message>
+        <source>Show Frame Number</source>
+        <translation>フレーム番号を表示</translation>
+    </message>
+    <message>
         <source>Display Scale</source>
         <translation>表示倍率</translation>
     </message>
@@ -24221,6 +24497,10 @@ Error: {1}</source>
         <source>Shows a summary of current settings in the bottom-right corner of the display.</source>
         <translation>ディスプレイの右下に現在の設定の概要を表示します。</translation>
     </message>
+    <message>
+        <source>Shows the number of the current frame in the top-right corner of the display.</source>
+        <translation>現在のフレーム番号を画面右上に表示します。</translation>
+    </message>
 </context>
 <context>
     <name>Pad</name>
@@ -24233,36 +24513,28 @@ Error: {1}</source>
         <translation>{0} を接続したままにします。</translation>
     </message>
     <message>
-        <source>Memory card {} present in save state but not in system.</source>
-        <translation>セーブステートにはメモリーカード {} がありますが、現在のシステムにはありません。</translation>
+        <source>Card {}: Not in system, creating temporary card.</source>
+        <translation>カード {}: 本体にないため、一時カードを作成します。</translation>
     </message>
     <message>
-        <source>Creating temporary card.</source>
-        <translation>一時的なカードを作成します。</translation>
+        <source>Card {}: Not in system, ignoring card.</source>
+        <translation>カード {}: 本体にないため、このカードを無視します。</translation>
     </message>
     <message>
-        <source>Memory card {} from save state does not match current card data.</source>
-        <translation>セーブステートのメモリーカード {} は現在のカードデータと一致しません。</translation>
+        <source>Card {}: Data does not match, simulating replugging.</source>
+        <translation>カード {}: データが一致しないため、カードの抜き差しをシミュレートします。</translation>
     </message>
     <message>
-        <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>カードの再挿入をエミュレートします。ゲームが正しく処理できない場合があります。</translation>
+        <source>Card {}: Not in save state, removing card.</source>
+        <translation>カード {}: セーブステートにないため、カードを取り外します。</translation>
     </message>
     <message>
-        <source>Ignoring card.</source>
-        <translation>カードを無視します。</translation>
+        <source>Card {}: Not in save state, replugging card.</source>
+        <translation>カード {}: セーブステートにないため、カードを差し直します。</translation>
     </message>
     <message>
-        <source>Memory card {} present in system but not in save state.</source>
-        <translation>現在のシステムにはメモリーカード {} がありますが、セーブステートにはありません。</translation>
-    </message>
-    <message>
-        <source>Removing card.</source>
-        <translation>カードを取り外します。</translation>
-    </message>
-    <message>
-        <source>Replugging card.</source>
-        <translation>カードを再挿入します。</translation>
+        <source>Memory cards changed by save state.</source>
+        <translation>ステートロードによりメモリーカードが変更されました。</translation>
     </message>
 </context>
 <context>
@@ -24413,12 +24685,20 @@ Error: {1}</source>
         <translation> フレーム</translation>
     </message>
     <message>
+        <source>Restore Defaults</source>
+        <translation>デフォルトに戻す</translation>
+    </message>
+    <message>
         <source>Subframes</source>
         <translation>サブフレーム</translation>
     </message>
     <message>
         <source>Presents additional frames between each frame the console renders, which post-processing shaders can use for effects such as black frame insertion. Automatic presents as many subframes as the display&apos;s refresh rate allows, but only when a shader that uses them is active. Set to 0 to disable subframes if they cause problems with a shader.</source>
         <translation>本体が描画する各フレームの間に追加フレームを表示し、後処理シェーダーが黒フレーム挿入などの効果に利用できるようにします。「自動」では、サブフレームを利用するシェーダーが有効な場合にのみ、ディスプレイのリフレッシュレートで許容される数のサブフレームを表示します。シェーダーで問題が発生する場合は、0に設定してサブフレームを無効にしてください。</translation>
+    </message>
+    <message>
+        <source>Options for %1</source>
+        <translation>%1 のオプション</translation>
     </message>
     <message>
         <source>Clear Shader Stages</source>
@@ -26092,6 +26372,76 @@ Do you want to create this directory?</source>
         <translation>ポート1および2で有効にする</translation>
     </message>
     <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>最大 (より安全)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>なし (実機通り、倍速)</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>2x (4倍速)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>3x (6倍速)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>4x (8倍速)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>5x (10倍速)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>6x (12倍速)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>最大 (より安全)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>なし (実機通り)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>2 倍</translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>3 倍</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>4 倍</translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>5 倍</translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>6 倍</translation>
+    </message>
+    <message>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>非圧縮</translation>
@@ -26200,6 +26550,21 @@ Do you want to create this directory?</source>
         <source>Time Stretch</source>
         <comment>AudioStretchMode</comment>
         <translation>タイムストレッチ</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>ステレオ</translation>
+    </message>
+    <message>
+        <source>Quadraphonic</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>4 チャンネル</translation>
+    </message>
+    <message>
+        <source>Surround (5.1)</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>サラウンド (5.1)</translation>
     </message>
 </context>
 <context>
@@ -26646,10 +27011,6 @@ Do you want to continue?</source>
         <translation>設定</translation>
     </message>
     <message>
-        <source>Enable Achievements</source>
-        <translation>実績を有効にする</translation>
-    </message>
-    <message>
         <source>Enable Hardcore Mode</source>
         <translation>ハードコアモードを有効にする</translation>
     </message>
@@ -26668,6 +27029,10 @@ Do you want to continue?</source>
     <message>
         <source>Login...</source>
         <translation>ログイン...</translation>
+    </message>
+    <message>
+        <source>Enable Achievement Tracking</source>
+        <translation>実績の進捗を記録する</translation>
     </message>
     <message>
         <source>Choose the interface DuckStation should show when it starts. Desktop Mode is designed for mouse and keyboard use, while Big Picture Mode is optimized for navigation with a controller on a TV.
@@ -26972,6 +27337,18 @@ Token generated %2</source>
         <comment>Taint</comment>
         <translation>拡張 VRAM</translation>
     </message>
+    <message>
+        <source>RAM changed to {}.</source>
+        <translation>RAM を {} に変更しました。</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>VRAM を {} に変更しました。</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>メモリーサイズを変更しました。</translation>
+    </message>
     <message numerus="yes">
         <source>You cannot pause until another %n second(s) have passed.</source>
         <translation>
@@ -27001,18 +27378,6 @@ SBIファイルの追加方法についてはREADMEを確認してください�
     <message>
         <source>This save state was created with a different console region, and may be unstable.</source>
         <translation>このセーブステートは異なる本体地域の設定で作成されたため、動作が不安定になる可能性があります。</translation>
-    </message>
-    <message>
-        <source>CPU Overclock Changed</source>
-        <translation>CPUオーバークロックの変更</translation>
-    </message>
-    <message>
-        <source>The save state does not match the current configuration.
-Save State: {0}%
-Configuration: {1}%</source>
-        <translation>ステートセーブが現在の設定と一致しません。
-ステートセーブ: {0}%
-現在の設定: {1}%</translation>
     </message>
     <message>
         <source>Unknown BIOS</source>
@@ -27087,12 +27452,16 @@ Using current CD image, this may result in instability.</source>
         <translation>スクリーンセーバーの許可に失敗しました</translation>
     </message>
     <message>
-        <source>Memory Card Slot {}</source>
-        <translation>メモリーカードスロット {}</translation>
+        <source>Slot {}: {}</source>
+        <translation>スロット {}: {}</translation>
     </message>
     <message>
-        <source>Card changed to {}.</source>
-        <translation>カードを{}に変更しました。</translation>
+        <source>Memory cards changed.</source>
+        <translation>メモリーカードが変更されました。</translation>
+    </message>
+    <message>
+        <source>Memory Card Slot {}</source>
+        <translation>メモリーカードスロット {}</translation>
     </message>
     <message>
         <source>Physical Disc</source>
@@ -27157,6 +27526,18 @@ SBIファイルの名前はディスクイメージの名前と一致させて�
     <message>
         <source>No disc found for serial {}.</source>
         <translation>シリアル{}のディスクが見つかりません。</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>RAM は {} に変更されます。</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>VRAM は {} に変更されます。</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>メモリーサイズの変更は、ゲームをリセットすると適用されます。</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.
@@ -27243,6 +27624,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
     <message>
         <source>Mute CD-ROM audio disabled.</source>
         <translation>CD-ROM音声のミュートが無効になりました。</translation>
+    </message>
+    <message>
+        <source>CD-ROM audio volume reset.</source>
+        <translation>CD-ROM オーディオの音量をリセットしました。</translation>
     </message>
     <message>
         <source>VRAM write texture replacements disabled.</source>

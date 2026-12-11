@@ -952,11 +952,7 @@ std::unique_ptr<GPUTextureBuffer> OpenGLDevice::CreateTextureBuffer(GPUTextureBu
   }
 
   const GLenum target = (use_ssbo ? GL_SHADER_STORAGE_BUFFER : GL_TEXTURE_BUFFER);
-
-  // Adreno reads stale texel buffer data from coherent persistent mappings when the GPU has caught up with the CPU
-  // between uploads (e.g. readbacks between writes). Explicit flushes work around it.
-  const bool coherent = (m_driver_type != GPUDriverType::QualcommProprietary);
-  std::unique_ptr<OpenGLStreamBuffer> buffer = OpenGLStreamBuffer::Create(target, buffer_size, error, coherent);
+  std::unique_ptr<OpenGLStreamBuffer> buffer = OpenGLStreamBuffer::Create(target, buffer_size, error);
   if (!buffer)
     return {};
   buffer->Unbind();
@@ -1103,6 +1099,9 @@ void OpenGLDownloadTexture::CopyFromTexture(u32 dst_x, u32 dst_y, GPUTexture* sr
   GetTransferSize(dst_x, dst_y, width, height, m_current_pitch, &copy_offset, &copy_size, &copy_rows);
   dev.GetStatistics().num_downloads++;
 
+  // Adreno returns garbage for time elapsed queries that span a readback, so split the query around it.
+  dev.EndTimestampQuery();
+
   GLint alignment;
   if (m_current_pitch & 1)
     alignment = 1;
@@ -1163,6 +1162,9 @@ void OpenGLDownloadTexture::CopyFromTexture(u32 dst_x, u32 dst_y, GPUTexture* sr
   }
 
   glPixelStorei(GL_PACK_ROW_LENGTH, 0);
+
+  if (dev.m_gpu_timing_enabled)
+    dev.StartTimestampQuery();
 }
 
 void OpenGLDownloadTexture::RecordShaderWrite()
