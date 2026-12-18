@@ -182,13 +182,6 @@ ALWAYS_INLINE_RELEASE static GSVector4i GetVRAMTransferBounds(u32 x, u32 y, u32 
   return ret;
 }
 
-/// Returns true if the below function should be applied.
-ALWAYS_INLINE bool ShouldTruncate32To16(const GPUBackendDrawCommand* cmd)
-{
-  return (!cmd->texture_enable && !cmd->shading_enable && !cmd->dither_enable &&
-          g_gpu_settings.gpu_dithering_mode == GPUDitheringMode::TrueColor);
-}
-
 /// Truncates a 32-bit colour to 16-bit.
 ALWAYS_INLINE u32 Truncate32To16(u32 color)
 {
@@ -310,6 +303,7 @@ bool GPU_HW::Initialize(bool upload_vram, Error* error)
   m_supports_dual_source_blend = features.dual_source_blend;
   m_supports_framebuffer_fetch = features.framebuffer_fetch;
   m_true_color = g_gpu_settings.IsUsingTrueColor();
+  m_truncate_color = (g_gpu_settings.gpu_dithering_mode == GPUDitheringMode::TrueColor);
   m_pgxp_depth_buffer = g_gpu_settings.UsingPGXPDepthBuffer();
   m_clamp_uvs = ShouldClampUVs(m_texture_filtering) || ShouldClampUVs(m_sprite_texture_filtering);
   m_compute_uv_range = m_clamp_uvs;
@@ -450,43 +444,25 @@ void GPU_HW::LoadState(const GPUBackendLoadStateCommand* cmd)
 
 bool GPU_HW::AllocateMemorySaveState(System::MemorySaveState& mss, Error* error)
 {
-  if (!g_gpu_settings.gpu_use_software_renderer_for_memory_states)
+  mss.vram_texture = g_gpu_device->FetchTexture(
+    m_vram_texture->GetWidth(), m_vram_texture->GetHeight(), 1, 1, m_vram_texture->GetSamples(),
+    m_vram_texture->IsMultisampled() ? GPUTexture::Type::RenderTarget : GPUTexture::Type::Texture,
+    GPUTextureFormat::RGBA8, GPUTexture::Flags::None, nullptr, 0, error);
+  if (!mss.vram_texture) [[unlikely]]
   {
-    mss.vram_texture = g_gpu_device->FetchTexture(
-      m_vram_texture->GetWidth(), m_vram_texture->GetHeight(), 1, 1, m_vram_texture->GetSamples(),
-      m_vram_texture->IsMultisampled() ? GPUTexture::Type::RenderTarget : GPUTexture::Type::Texture,
-      GPUTextureFormat::RGBA8, GPUTexture::Flags::None, nullptr, 0, error);
-    if (!mss.vram_texture) [[unlikely]]
-    {
-      Error::AddPrefix(error, "Failed to allocate VRAM texture for memory save state: ");
-      return false;
-    }
-
-    GL_OBJECT_NAME(mss.vram_texture, "Memory save state VRAM copy");
-  }
-  else
-  {
-    mss.vram_texture.reset();
+    Error::AddPrefix(error, "Failed to allocate VRAM texture for memory save state: ");
+    return false;
   }
 
-  static constexpr u32 MAX_TC_SIZE = 1024 * 1024;
-
-  u32 buffer_size = 0;
-  if (m_draw_with_software_renderer || m_use_texture_cache)
-    buffer_size += GetVRAMSizeInBytes();
-  if (m_draw_with_software_renderer)
-    buffer_size += sizeof(g_gpu_clut);
-  if (m_use_texture_cache)
-    buffer_size += MAX_TC_SIZE;
-
-  if (buffer_size > 0)
-    mss.gpu_state_data.resize(buffer_size);
-
+  GL_OBJECT_NAME(mss.vram_texture, "Memory save state VRAM copy");
   return true;
 }
 
 void GPU_HW::DoMemoryState(StateWrapper& sw, System::MemorySaveState& mss)
 {
+  // States without a VRAM texture are restored from the software renderer's copy of VRAM.
+  DebugAssert(mss.vram_texture || m_draw_with_software_renderer);
+
   if (sw.IsReading())
   {
     if (m_batch_vertex_ptr)
@@ -659,6 +635,7 @@ bool GPU_HW::UpdateSettings(const GPUSettings& old_settings, Error* error)
   m_downsample_mode = GetDownsampleMode(resolution_scale);
   m_wireframe_mode = g_gpu_settings.gpu_wireframe_mode;
   m_true_color = g_gpu_settings.IsUsingTrueColor();
+  m_truncate_color = (g_gpu_settings.gpu_dithering_mode == GPUDitheringMode::TrueColor);
   m_clamp_uvs = clamp_uvs;
   m_compute_uv_range = m_clamp_uvs;
   m_allow_sprite_mode = ShouldAllowSpriteMode(resolution_scale, m_texture_filtering, m_sprite_texture_filtering);
@@ -1653,15 +1630,25 @@ bool GPU_HW::CompilePipelines(Error* error)
     GPUPipeline::VertexAttribute::Make(1, GPUPipeline::VertexAttribute::Semantic::Color, 0,
                                        GPUPipeline::VertexAttribute::Type::UNorm8, 4, OFFSETOF(BatchVertex, color)),
     GPUPipeline::VertexAttribute::Make(2, GPUPipeline::VertexAttribute::Semantic::TexCoord, 0,
-                                       GPUPipeline::VertexAttribute::Type::UInt32, 1, OFFSETOF(BatchVertex, u)),
-    GPUPipeline::VertexAttribute::Make(3, GPUPipeline::VertexAttribute::Semantic::TexCoord, 1,
                                        GPUPipeline::VertexAttribute::Type::UInt32, 1, OFFSETOF(BatchVertex, texpage)),
+    GPUPipeline::VertexAttribute::Make(3, GPUPipeline::VertexAttribute::Semantic::TexCoord, 1,
+                                       GPUPipeline::VertexAttribute::Type::SInt16, 4, OFFSETOF(BatchVertex, u)),
+  };
+  static constexpr u32 NUM_BATCH_VERTEX_ATTRIBUTES = 2;
+
+  // With UV limits, uv_limits holds the limits instead of the texcoord offsets, so it is a separate attribute.
+  static constexpr GPUPipeline::VertexAttribute limits_vertex_attributes[] = {
+    GPUPipeline::VertexAttribute::Make(0, GPUPipeline::VertexAttribute::Semantic::Position, 0,
+                                       GPUPipeline::VertexAttribute::Type::Float, 4, OFFSETOF(BatchVertex, x)),
+    GPUPipeline::VertexAttribute::Make(1, GPUPipeline::VertexAttribute::Semantic::Color, 0,
+                                       GPUPipeline::VertexAttribute::Type::UNorm8, 4, OFFSETOF(BatchVertex, color)),
+    GPUPipeline::VertexAttribute::Make(2, GPUPipeline::VertexAttribute::Semantic::TexCoord, 0,
+                                       GPUPipeline::VertexAttribute::Type::UInt32, 1, OFFSETOF(BatchVertex, texpage)),
+    GPUPipeline::VertexAttribute::Make(3, GPUPipeline::VertexAttribute::Semantic::TexCoord, 1,
+                                       GPUPipeline::VertexAttribute::Type::SInt16, 2, OFFSETOF(BatchVertex, u)),
     GPUPipeline::VertexAttribute::Make(4, GPUPipeline::VertexAttribute::Semantic::TexCoord, 2,
                                        GPUPipeline::VertexAttribute::Type::UNorm8, 4, OFFSETOF(BatchVertex, uv_limits)),
   };
-  static constexpr u32 NUM_BATCH_VERTEX_ATTRIBUTES = 2;
-  static constexpr u32 NUM_BATCH_TEXTURED_VERTEX_ATTRIBUTES = 4;
-  static constexpr u32 NUM_BATCH_TEXTURED_LIMITS_VERTEX_ATTRIBUTES = 5;
 
   // Use the same the feedback loop layout even if we don't need it to avoid descriptor rebinds.
   // ROV is expensive, so we'll leave it off unless we absolutely need it.
@@ -1750,10 +1737,8 @@ bool GPU_HW::CompilePipelines(Error* error)
                 plconfig.layout = use_rov ? GPUPipeline::Layout::HWImageBatch : batch_pipeline_layout;
                 plconfig.input_layout.vertex_attributes =
                   textured ?
-                    (uv_limits ? std::span<const GPUPipeline::VertexAttribute>(
-                                   vertex_attributes, NUM_BATCH_TEXTURED_LIMITS_VERTEX_ATTRIBUTES) :
-                                 std::span<const GPUPipeline::VertexAttribute>(vertex_attributes,
-                                                                               NUM_BATCH_TEXTURED_VERTEX_ATTRIBUTES)) :
+                    (uv_limits ? std::span<const GPUPipeline::VertexAttribute>(limits_vertex_attributes) :
+                                 std::span<const GPUPipeline::VertexAttribute>(vertex_attributes)) :
                     std::span<const GPUPipeline::VertexAttribute>(vertex_attributes, NUM_BATCH_VERTEX_ATTRIBUTES);
 
                 plconfig.vertex_shader =
@@ -2694,6 +2679,11 @@ ALWAYS_INLINE_RELEASE void GPU_HW::DrawBatchVertices(BatchRenderMode render_mode
   }
 }
 
+ALWAYS_INLINE bool GPU_HW::ShouldTruncate32To16(const GPUBackendDrawCommand* cmd) const
+{
+  return m_truncate_color && !cmd->texture_enable && !cmd->shading_enable && !cmd->dither_enable;
+}
+
 ALWAYS_INLINE_RELEASE void GPU_HW::ComputeUVPartialDerivatives(const BatchVertex* vertices, float* dudx, float* dudy,
                                                                float* dvdx, float* dvdy, float* xy_area, s32* uv_area)
 {
@@ -2716,6 +2706,38 @@ ALWAYS_INLINE_RELEASE void GPU_HW::ComputeUVPartialDerivatives(const BatchVertex
   *xy_area = v12x * v23y - v12y * v23x;
   *uv_area = (vertices[1].u - vertices[0].u) * (vertices[2].v - vertices[0].v) -
              (vertices[2].u - vertices[0].u) * (vertices[1].v - vertices[0].v);
+}
+
+void GPU_HW::ComputeNativeTexCoordOffsets(BatchVertex* v0, BatchVertex* v1, BatchVertex* v2)
+{
+  // The PSX GPU interpolates texture coordinates from the left-most vertex, using steps with 12 fractional bits, which
+  // are truncated. The coordinates it reaches at the other vertices are therefore not exactly what was specified,
+  // and the error can push texels across rounding boundaries. Offset the coordinates at each vertex to where the PSX
+  // ends up, so that the PC GPU's interpolation lands on the same plane. Must match DrawTriangle() in the software
+  // renderer. Sorting the vertices is not needed, as the sign of the determinant cancels out.
+  const BatchVertex* tl = (v1->x <= v0->x) ? ((v2->x <= v1->x) ? v2 : v1) : ((v2->x < v0->x) ? v2 : v0);
+  const s32 x0 = static_cast<s32>(v0->x), y0 = static_cast<s32>(v0->y);
+  const s32 x1 = static_cast<s32>(v1->x), y1 = static_cast<s32>(v1->y);
+  const s32 x2 = static_cast<s32>(v2->x), y2 = static_cast<s32>(v2->y);
+  const s32 det = ((x1 - x0) * (y2 - y1)) - ((x2 - x1) * (y1 - y0));
+  if (det == 0)
+    return;
+
+  const s32 dudx = ((((v1->u - v0->u) * (y2 - y1)) - ((v2->u - v1->u) * (y1 - y0))) * 4096) / det;
+  const s32 dvdx = ((((v1->v - v0->v) * (y2 - y1)) - ((v2->v - v1->v) * (y1 - y0))) * 4096) / det;
+  const s32 dudy = ((((x1 - x0) * (v2->u - v1->u)) - ((x2 - x1) * (v1->u - v0->u))) * 4096) / det;
+  const s32 dvdy = ((((x1 - x0) * (v2->v - v1->v)) - ((x2 - x1) * (v1->v - v0->v))) * 4096) / det;
+  const s32 tlx = static_cast<s32>(tl->x), tly = static_cast<s32>(tl->y);
+  const s32 tlu = tl->u, tlv = tl->v;
+  for (BatchVertex* vert : {v0, v1, v2})
+  {
+    // Steps can be large for thin triangles, but the offsets are bounded by the vertex distance.
+    const s64 dx = static_cast<s32>(vert->x) - tlx;
+    const s64 dy = static_cast<s32>(vert->y) - tly;
+    const u16 u_offset = Truncate16(dudx * dx + dudy * dy - (vert->u - tlu) * 4096);
+    const u16 v_offset = Truncate16(dvdx * dx + dvdy * dy - (vert->v - tlv) * 4096);
+    vert->uv_limits = ZeroExtend32(u_offset) | (ZeroExtend32(v_offset) << 16);
+  }
 }
 
 ALWAYS_INLINE_RELEASE void GPU_HW::HandleFlippedQuadTextureCoordinates(const GPUBackendDrawCommand* cmd,
@@ -2962,7 +2984,8 @@ ALWAYS_INLINE_RELEASE bool GPU_HW::ExpandLineTriangles(BatchVertex* vertices)
   return true;
 }
 
-void GPU_HW::ComputePolygonUVLimits(const GPUBackendDrawCommand* cmd, BatchVertex* vertices, u32 num_vertices)
+void GPU_HW::ComputePolygonUVLimits(const GPUBackendDrawCommand* cmd, BatchVertex* vertices, u32 num_vertices,
+                                    bool clamp_uvs)
 {
   DebugAssert(num_vertices == 3 || num_vertices == 4);
 
@@ -2986,8 +3009,11 @@ void GPU_HW::ComputePolygonUVLimits(const GPUBackendDrawCommand* cmd, BatchVerte
   max_u = (min_u != max_u) ? (max_u - 1) : max_u;
   max_v = (min_v != max_v) ? (max_v - 1) : max_v;
 
-  for (u32 i = 0; i < num_vertices; i++)
-    vertices[i].SetUVLimits(min_u, max_u, min_v, max_v);
+  if (clamp_uvs)
+  {
+    for (u32 i = 0; i < num_vertices; i++)
+      vertices[i].SetUVLimits(min_u, max_u, min_v, max_v);
+  }
 
   if (ShouldCheckForTexPageOverlap())
     CheckForTexPageOverlap(cmd, GSVector4i(min).upl32(GSVector4i(max)).u16to32());
@@ -3333,7 +3359,8 @@ void GPU_HW::DrawSprite(const GPUBackendDrawRectangleCommand* cmd)
       const u32 min_v = std::min(tex_start_y, tex_bottom);
       const u32 max_u = std::max(tex_start_x, tex_right) - 1;
       const u32 max_v = std::max(tex_start_y, tex_bottom) - 1;
-      const u32 uv_limits = BatchVertex::PackUVLimits(min_u, max_u, min_v, max_v);
+      const u32 uv_limits =
+        ShouldClampUVs(m_sprite_texture_filtering) ? BatchVertex::PackUVLimits(min_u, max_u, min_v, max_v) : 0;
 
       if (cmd->texture_enable && ShouldCheckForTexPageOverlap())
       {
@@ -3398,7 +3425,7 @@ void GPU_HW::DrawPolygon(const GPUBackendDrawPolygonCommand* cmd)
     const GPUBackendDrawPolygonCommand::Vertex& vert = cmd->vertices[i];
     const GSVector2 vert_pos = GSVector2(GSVector2i::load<true>(&vert.x));
     vertices[i].Set(vert_pos.x, vert_pos.y, 0.0f, 1.0f, raw_texture ? UINT32_C(0x00808080) : vert.color, texpage,
-                    vert.texcoord, 0xFFFF0000u);
+                    vert.texcoord, 0);
   }
 
   GSVector4i clamped_draw_rect_012, clamped_draw_rect_123;
@@ -3433,7 +3460,7 @@ void GPU_HW::DrawPrecisePolygon(const GPUBackendDrawPrecisePolygonCommand* cmd)
   {
     const GPUBackendDrawPrecisePolygonCommand::Vertex& vert = cmd->vertices[i];
     vertices[i].Set(vert.x, vert.y, 0.0f, vert.w, raw_texture ? UINT32_C(0x00808080) : vert.color, texpage,
-                    vert.texcoord, 0xFFFF0000u);
+                    vert.texcoord, 0);
   }
 
   GSVector4i clamped_draw_rect_012, clamped_draw_rect_123;
@@ -3612,8 +3639,9 @@ ALWAYS_INLINE_RELEASE void GPU_HW::FinishPolygonDraw(const GPUBackendDrawCommand
   else if (m_allow_sprite_mode)
     SetBatchSpriteMode(cmd, is_precise ? !is_3d : IsPossibleSpritePolygon(vertices.data()));
 
+  const bool clamp_uvs = ShouldClampUVs(m_batch.sprite_mode ? m_sprite_texture_filtering : m_texture_filtering);
   if (cmd->texture_enable && m_compute_uv_range)
-    ComputePolygonUVLimits(cmd, vertices.data(), num_vertices);
+    ComputePolygonUVLimits(cmd, vertices.data(), num_vertices, clamp_uvs);
 
   AddDrawnRectangle(clamped_draw_rect_012);
 
@@ -3622,6 +3650,23 @@ ALWAYS_INLINE_RELEASE void GPU_HW::FinishPolygonDraw(const GPUBackendDrawCommand
       ExpandLineTriangles(vertices.data()))
   {
     return;
+  }
+
+  // Match the PSX's texture coordinate interpolation at native resolution. Each half of a quad is interpolated
+  // separately, so the shared vertices need to be duplicated if their offsets differ between the two halves.
+  BatchVertex second_tri_vertices[2];
+  bool split_quad = false;
+  if (m_resolution_scale == 1 && !clamp_uvs && cmd->texture_enable)
+  {
+    ComputeNativeTexCoordOffsets(&vertices[0], &vertices[1], &vertices[2]);
+    if (num_vertices == 4)
+    {
+      second_tri_vertices[0] = vertices[2];
+      second_tri_vertices[1] = vertices[1];
+      ComputeNativeTexCoordOffsets(&second_tri_vertices[0], &second_tri_vertices[1], &vertices[3]);
+      split_quad = (second_tri_vertices[0].uv_limits != vertices[2].uv_limits ||
+                    second_tri_vertices[1].uv_limits != vertices[1].uv_limits);
+    }
   }
 
   const u32 start_index = m_batch_vertex_count;
@@ -3638,20 +3683,24 @@ ALWAYS_INLINE_RELEASE void GPU_HW::FinishPolygonDraw(const GPUBackendDrawCommand
     AddDrawnRectangle(clamped_draw_rect_123);
 
     DebugAssert(m_batch_index_space >= 3);
-    *(m_batch_index_ptr++) = Truncate16(start_index + 2);
-    *(m_batch_index_ptr++) = Truncate16(start_index + 1);
+    *(m_batch_index_ptr++) = Truncate16(start_index + (split_quad ? 4 : 2));
+    *(m_batch_index_ptr++) = Truncate16(start_index + (split_quad ? 5 : 1));
     *(m_batch_index_ptr++) = Truncate16(start_index + 3);
     m_batch_index_count += 3;
     m_batch_index_space -= 3;
 
     // Fake depth must be written here rather than at vertex init time, because a flush could occur in between.
-    DebugAssert(m_batch_vertex_space >= 4);
+    const u32 num_quad_vertices = split_quad ? 6 : 4;
+    DebugAssert(m_batch_vertex_space >= num_quad_vertices);
     std::memcpy(m_batch_vertex_ptr, vertices.data(), sizeof(BatchVertex) * 4);
-    m_batch_vertex_ptr[0].z = m_batch_vertex_ptr[1].z = m_batch_vertex_ptr[2].z = m_batch_vertex_ptr[3].z =
-      GetCurrentNormalizedVertexDepth();
-    m_batch_vertex_ptr += 4;
-    m_batch_vertex_count += 4;
-    m_batch_vertex_space -= 4;
+    if (split_quad)
+      std::memcpy(m_batch_vertex_ptr + 4, second_tri_vertices, sizeof(second_tri_vertices));
+    const float depth = GetCurrentNormalizedVertexDepth();
+    for (u32 i = 0; i < num_quad_vertices; i++)
+      m_batch_vertex_ptr[i].z = depth;
+    m_batch_vertex_ptr += num_quad_vertices;
+    m_batch_vertex_count += Truncate16(num_quad_vertices);
+    m_batch_vertex_space -= Truncate16(num_quad_vertices);
   }
   else
   {
@@ -3827,7 +3876,7 @@ void GPU_HW::EnsureVertexBufferSpaceForCommand(const GPUBackendDrawCommand* cmd)
   {
     case VideoThreadCommandType::DrawPolygon:
     case VideoThreadCommandType::DrawPrecisePolygon:
-      required_vertices = 4; // assume quad, in case of expansion
+      required_vertices = 6; // assume quad with duplicated vertices, in case of expansion
       required_indices = 6;
       break;
     case VideoThreadCommandType::DrawRectangle:
@@ -4836,19 +4885,8 @@ void GPU_HW::UpdateDisplay(const GPUBackendUpdateDisplayCommand* cmd)
       VideoPresenter::SetDisplayTexture(postfx_output, postfx_output->GetRect());
     }
 
-    if (g_gpu_settings.display_24bit_chroma_smoothing)
-    {
-      if (VideoPresenter::ApplyChromaSmoothing())
-      {
-        if (interlaced)
-          VideoPresenter::Deinterlace(interlaced_field);
-      }
-    }
-    else
-    {
-      if (interlaced)
-        VideoPresenter::Deinterlace(interlaced_field);
-    }
+    if (VideoPresenter::ApplyFMVFilters(cmd) && interlaced)
+      VideoPresenter::Deinterlace(interlaced_field);
   }
 
   if (m_downsample_mode != GPUDownsampleMode::Disabled && !cmd->display_24bit)

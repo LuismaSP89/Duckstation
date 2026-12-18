@@ -136,6 +136,51 @@ TEST_P(CPUExecution, DoubleLoadDelayAcrossBlocks)
   }
 }
 
+TEST_P(CPUExecution, UnalignedLoadAfterLoadDelayAcrossBlocks)
+{
+  // Unaligned loads merge with a value that is still load delayed, which then never reaches the register. The base
+  // register does not get the load delayed value.
+  for (const bool taken : {false, true})
+  {
+    for (const bool right : {false, true})
+    {
+      for (const bool base : {false, true})
+      {
+        Program prog;
+        prog.LoadImmediate(Reg::T0, RAM_TEST_ADDR);
+        prog.LoadImmediate(Reg::T2, 0xAAAAAAAAu);
+        prog.Emit(sw(Reg::T2, 0, Reg::T0));
+        prog.LoadImmediate(Reg::T2, 0x11223344u);
+        prog.Emit(sw(Reg::T2, 4, Reg::T0));
+        prog.LoadImmediate(Reg::T2, RAM_TEST_ADDR + 16);
+        prog.Emit(sw(Reg::T2, 8, Reg::T0));
+        prog.Emit(sw(Reg::R0, 20, Reg::T0));
+        prog.LoadImmediate(Reg::T1, 0x12345678u);
+        prog.LoadImmediate(Reg::A2, taken ? 0x12345678u : 0u);
+
+        // Either way ends up at the instruction after the delay slot.
+        prog.Emit(beq(Reg::A2, Reg::T1, 4));
+        prog.Emit(base ? lw(Reg::T0, 8, Reg::T0) : lw(Reg::T1, 0, Reg::T0));
+        prog.Emit(right ? lwr(Reg::T1, 6, Reg::T0) : lwl(Reg::T1, 5, Reg::T0));
+        prog.Emit(addu(Reg::A0, Reg::T1, Reg::R0));
+        prog.Emit(addu(Reg::A1, Reg::T1, Reg::R0));
+        const u32 before = prog.StoreResult(Reg::A0);
+        const u32 after = prog.StoreResult(Reg::A1);
+
+        // Avoid falling back to the interpreter from recompiling the same address.
+        CPU::CodeCache::Reset();
+        prog.Run();
+
+        const u32 merged = base ? (right ? 0x12341122u : 0x33445678u) : (right ? 0xAAAA1122u : 0x3344AAAAu);
+        EXPECT_EQ(prog.Result(before), 0x12345678u)
+          << (right ? "lwr" : "lwl") << (base ? " base" : "") << (taken ? " taken" : " not taken");
+        EXPECT_EQ(prog.Result(after), merged)
+          << (right ? "lwr" : "lwl") << (base ? " base" : "") << (taken ? " taken" : " not taken");
+      }
+    }
+  }
+}
+
 TEST_P(CPUExecution, VWaitIdleLoopFastForwardKeepsTiming)
 {
   // The PSX SDK's v_wait() loop, with Vcount never reaching the target so that the countdown expires.
@@ -574,6 +619,40 @@ TEST_P(CPUExecution, CallStackLeafAfterOutOfLineBlocks)
   ASSERT_EQ(frames.size(), 2u);
   EXPECT_EQ(frames[1].address, CALLER + 8);
   EXPECT_EQ(frames[1].stack_pointer, SP);
+}
+
+TEST_P(CPUExecution, PCSXCommandGetRandom)
+{
+  static constexpr std::array<u32, 6> command = {0x444D4358u, 5, 24, 1, RAM_TEST_ADDR + 24, 8};
+
+  Program prog;
+  prog.LoadImmediate(Reg::T0, RAM_TEST_ADDR);
+  prog.Emit(lui(Reg::T1, 0x1F80));
+  for (u32 i = 0; i < command.size(); i++)
+  {
+    prog.LoadImmediate(Reg::T2, command[i]);
+    prog.Emit(sw(Reg::T2, static_cast<s16>(i * sizeof(u32)), Reg::T0));
+  }
+  prog.Emit(sw(Reg::R0, 24, Reg::T0));
+  prog.Emit(sw(Reg::R0, 28, Reg::T0));
+  prog.Emit(sw(Reg::T0, 0x20A4, Reg::T1));
+  prog.Emit(lw(Reg::T3, 12, Reg::T0));
+  prog.Emit(lw(Reg::T4, 24, Reg::T0));
+  prog.Emit(lw(Reg::T5, 28, Reg::T0));
+  prog.Emit(nop());
+  const u32 status = prog.StoreResult(Reg::T3);
+  const u32 low = prog.StoreResult(Reg::T4);
+  const u32 high = prog.StoreResult(Reg::T5);
+
+  prog.Run();
+  EXPECT_EQ(prog.Result(status), 0u);
+  const u64 first = (static_cast<u64>(prog.Result(high)) << 32) | prog.Result(low);
+  EXPECT_NE(first, 0u);
+
+  prog.Run();
+  EXPECT_EQ(prog.Result(status), 0u);
+  const u64 second = (static_cast<u64>(prog.Result(high)) << 32) | prog.Result(low);
+  EXPECT_NE(second, first);
 }
 
 INSTANTIATE_TEST_SUITE_P(ExecutionModes, CPUExecution, ::testing::ValuesIn(EXECUTION_MODES), GetExecutionModeTestName);
@@ -1431,7 +1510,7 @@ TEST_P(CPUMemoryExecution, Expanded16MBCodeUsesCodeCacheAfterStateLoad)
     SCOPED_TRACE(Settings::GetCPUFastmemModeName(mode));
     ResetMemory(CPURAMSize::Expanded16MB, mode);
     SetWindow(0xF88);
-    std::vector<u8> data(System::GetMaxSaveStateSize(false));
+    std::vector<u8> data(System::GetMaxSaveStateSize(false, false));
     StateWrapper save_sw(std::span<u8>(data), StateWrapper::Mode::Write, SAVE_STATE_VERSION);
     ASSERT_TRUE(Bus::DoState(save_sw));
     data.resize(save_sw.GetPosition());
@@ -1491,6 +1570,55 @@ TEST_P(CPUMemoryExecution, InlineScratchpadRAMFallbackGTETiming)
       ticks[prime_scratchpad] = TimingEvents::GetGlobalTickCounter() + CPU::GetPendingTicks() - before;
     }
     EXPECT_EQ(ticks[0], ticks[1]) << Settings::GetCPUFastmemModeName(mode);
+  }
+}
+
+TEST_P(CPUMemoryExecution, FastmemBackpatchesLaterAccessesWithSameBase)
+{
+  if (GetParam() != CPUExecutionMode::Recompiler)
+    GTEST_SKIP() << "Checks recompiler fastmem backpatches.";
+
+  using CPU::CodeCache::FastmemFaultFlags;
+  using CPU::CodeCache::GetFastmemFaultFlags;
+  for (const CPUFastmemMode mode : FASTMEM_MODES)
+  {
+    if (mode == CPUFastmemMode::Disabled)
+      continue;
+
+    for (const u32 address : {u32(CPU::SCRATCHPAD_ADDR), 0xBF801070u}) // I_STAT
+    {
+      SCOPED_TRACE(Settings::GetCPUFastmemModeName(mode));
+      SCOPED_TRACE(address);
+      ResetMemory(CPURAMSize::Default, mode);
+      g_settings.cpu_recompiler_memory_exceptions = false;
+      CPU::g_state.regs.r[8] = RAM_TEST_ADDR;
+      CPU::g_state.regs.r[9] = RAM_TEST_ADDR;
+
+      // Exit before the remaining accesses so only lookahead can have recorded faults for them.
+      Program prog;
+      prog.Emit(lw(Reg::T2, 4, Reg::T0));
+      prog.Emit(sb(Reg::R0, static_cast<s16>(ADDR_EXIT), Reg::AT));
+      prog.Emit(sw(Reg::T2, 0, Reg::T0));
+      prog.Emit(sw(Reg::T2, 0, Reg::T1));
+      prog.Emit(sw(Reg::T2, 0x1000, Reg::T0));
+      prog.Emit(lw(Reg::T0, 0, Reg::T1));
+      prog.Emit(lw(Reg::T2, 0, Reg::T0)); // Still uses the old base.
+      prog.Emit(lw(Reg::T2, 0, Reg::T0));
+      prog.Run();
+
+      CPU::g_state.regs.r[8] = address;
+      CPU::SetPC(PROGRAM_BASE);
+      CPU::Execute();
+
+      const FastmemFaultFlags expected =
+        address == CPU::SCRATCHPAD_ADDR ? FastmemFaultFlags::Scratchpad : FastmemFaultFlags::Other;
+      EXPECT_EQ(GetFastmemFaultFlags(PROGRAM_BASE + 4), expected);
+      EXPECT_EQ(GetFastmemFaultFlags(PROGRAM_BASE + 12), expected);
+      EXPECT_EQ(GetFastmemFaultFlags(PROGRAM_BASE + 16), FastmemFaultFlags::None);
+      EXPECT_EQ(GetFastmemFaultFlags(PROGRAM_BASE + 20), FastmemFaultFlags::None);
+      EXPECT_EQ(GetFastmemFaultFlags(PROGRAM_BASE + 28), expected);
+      EXPECT_EQ(GetFastmemFaultFlags(PROGRAM_BASE + 32), FastmemFaultFlags::None);
+    }
   }
 }
 

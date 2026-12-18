@@ -31,6 +31,7 @@ namespace {
 static constexpr u32 DATA_IN_FIFO_SIZE = 1024;
 static constexpr u32 DATA_OUT_FIFO_SIZE = 768;
 static constexpr u32 NUM_BLOCKS = 6;
+static constexpr u32 DMA_BLOCK_WORDS = 32;
 static constexpr TickCount TICKS_PER_BLOCK = 448;
 static constexpr u8 ACTIVE_FRAME_COUNT = 30;
 
@@ -241,6 +242,17 @@ bool MDEC::IsDecodingMacroblock()
   return (s_state.state == State::DecodingMacroblock);
 }
 
+std::pair<u8, u8> MDEC::GetQuantizationSteps()
+{
+  // Average the first horizontal and vertical AC steps. Scale zero uses a fixed step.
+  const u32 scale = s_state.current_q_scale;
+  const auto get_step = [scale](const std::array<u8, 64>& table) {
+    const u32 step = (scale != 0) ? ((scale * (table[1] + table[2]) + 8) / 16) : 2;
+    return static_cast<u8>(std::clamp(step, 1u, 255u));
+  };
+  return {get_step(s_state.iq_y), get_step(s_state.iq_uv)};
+}
+
 void MDEC::EndFrame()
 {
   s_state.active_frame_count = (s_state.active_frame_count > 0) ? (s_state.active_frame_count - 1) : 0;
@@ -351,9 +363,9 @@ void MDEC::SoftReset()
 
 void MDEC::ResetDecoder()
 {
+  // Leave current_q_scale alone, it's reloaded by each block, and used by GetQuantizationSteps().
   s_state.current_block = 0;
   s_state.current_coefficient = 64;
-  s_state.current_q_scale = 0;
 }
 
 void MDEC::UpdateStatus()
@@ -375,7 +387,11 @@ void MDEC::UpdateStatus()
   // we only want to send data out if we have some in the fifo
   const bool data_out_request = s_state.enable_dma_out && !s_state.data_out_fifo.IsEmpty();
   s_state.status.data_out_request = data_out_request;
-  DMA::SetRequest(DMA::Channel::MDECout, data_out_request);
+
+  // mono blocks are smaller than a DMA block, wait for enough of them unless there's no more coming
+  DMA::SetRequest(DMA::Channel::MDECout, data_out_request && (s_state.state == State::Idle ||
+                                                              s_state.status.data_output_depth > DataOutputDepth_8Bit ||
+                                                              s_state.data_out_fifo.GetSize() >= DMA_BLOCK_WORDS));
 }
 
 u32 MDEC::ReadDataRegister()
@@ -563,7 +579,8 @@ bool MDEC::HandleDecodeMacroblockCommand()
 bool MDEC::DecodeMonoMacroblock()
 {
   // TODO: This should guard the output not the input
-  if (!s_state.data_out_fifo.IsEmpty())
+  // Blocks are smaller than a DMA block, so keep going until there's enough for one.
+  if (s_state.data_out_fifo.GetSize() >= DMA_BLOCK_WORDS)
     return false;
 
   if (g_settings.mdec_use_old_routines) [[unlikely]]
@@ -587,7 +604,7 @@ bool MDEC::DecodeMonoMacroblock()
 
   YUVToMono(s_state.blocks[0]);
 
-  ScheduleBlockCopyOut(TICKS_PER_BLOCK * 6);
+  ScheduleBlockCopyOut(TICKS_PER_BLOCK);
 
 #if defined(_DEBUG) || defined(_DEVEL)
   s_state.total_blocks_decoded++;

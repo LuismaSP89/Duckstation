@@ -25,6 +25,7 @@ enum class WindowInfoPrerotation : u8;
 class GPUBackend;
 
 struct GPUSettings;
+struct GPUBackendUpdateDisplayCommand;
 
 namespace VideoPresenter {
 
@@ -32,6 +33,10 @@ const GSVector2i& GetVideoSize();
 GPUTexture* GetDisplayTexture();
 const GSVector4i& GetDisplayTextureRect();
 bool HasDisplayTexture();
+bool IsUsingIntegerScaling();
+
+/// Returns the format that the display pipelines render to.
+GPUTextureFormat GetPresentFormat();
 
 bool IsInitialized();
 bool Initialize(Error* error);
@@ -45,7 +50,7 @@ void SetDisplayParameters(const GSVector2i& video_size, const GSVector4i& video_
                           float display_pixel_aspect_ratio, bool display_24bit);
 void SetDisplayTexture(GPUTexture* texture, const GSVector4i& source_rect);
 bool Deinterlace(u32 field);
-bool ApplyChromaSmoothing();
+bool ApplyFMVFilters(const GPUBackendUpdateDisplayCommand* cmd);
 
 /// Helper function for computing the draw rectangle in a larger window.
 void CalculateDrawRect(const GSVector2i& window_size, bool apply_aspect_ratio, bool integer_scale, bool apply_crop,
@@ -54,9 +59,9 @@ void CalculateDrawRect(const GSVector2i& window_size, bool apply_aspect_ratio, b
 /// Helper function for computing screenshot bounds.
 GSVector2i CalculateScreenshotSize(DisplayScreenshotMode mode);
 
-/// Renders the display, optionally with postprocessing to the specified image.
-bool RenderScreenshotToBuffer(u32 width, u32 height, bool postfx, bool apply_aspect_ratio, Image* out_image,
-                              Error* error);
+/// Renders the display at the specified size, optionally with postprocessing, and copies crop_rect to the image.
+bool RenderScreenshotToBuffer(const GSVector2i& size, const GSVector4i& crop_rect, bool postfx, bool apply_aspect_ratio,
+                              Image* out_image, Error* error);
 
 /// Sends the current frame to media capture.
 void SendDisplayToMediaCapture(MediaCapture* cap);

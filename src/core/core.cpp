@@ -39,9 +39,6 @@
 #include "common/timer.h"
 
 #include "scmversion/scmversion.h"
-#if __has_include("scmversion/tag.h")
-#include "scmversion/tag.h"
-#endif
 
 #include "cpuinfo.h"
 #include "fmt/format.h"
@@ -56,8 +53,6 @@
 #include <ShlObj.h>
 #elifdef __APPLE__
 #include "common/cocoa_tools.h"
-#elifdef __linux__
-#include <sys/vfs.h>
 #endif
 
 LOG_CHANNEL(Core);
@@ -632,6 +627,25 @@ bool Core::PerformEarlyHardwareChecks(Error* error)
              "this from <a href=\"https://www.duckstation.org/\">www.duckstation.org</a>.");
   }
 #endif
+
+  // Must come after the SSE checks, the ARM64 build is the right suggestion regardless of which x64 build is running.
+#if defined(_WIN32)
+  USHORT process_machine, native_machine;
+  const bool is_arm64_host = (IsWow64Process2(GetCurrentProcess(), &process_machine, &native_machine) &&
+                              native_machine == IMAGE_FILE_MACHINE_ARM64);
+#elif defined(__linux__)
+  // Emulators fake /proc/cpuinfo and uname(), but not this file, which only exists on ARM64 kernels.
+  const bool is_arm64_host = FileSystem::FileExists("/sys/devices/system/cpu/cpu0/regs/identification/midr_el1");
+#else
+  constexpr bool is_arm64_host = false;
+#endif
+  if (is_arm64_host)
+  {
+    Error::SetStringFmt(
+      error, "You are running the <strong>x64 DuckStation executable</strong> on an ARM64 machine, which will "
+             "significantly reduce performance due to emulation.\nPlease download and switch to the ARM64 version.\n"
+             "You can download this from <a href=\"https://www.duckstation.org/\">www.duckstation.org</a>.");
+  }
 #endif
 
 #ifndef DYNAMIC_HOST_PAGE_SIZE
@@ -741,28 +755,6 @@ bool Core::ProcessStartup(Error* error)
   // the database/provide game icons. The refresh can happen in parallel with core init,
   // so we have to initialize it here.
   Achievements::ProcessStartup();
-
-#ifdef __linux__
-  // Running DuckStation out of /usr is not supported and makes no sense.
-  if (std::memcmp(EmuFolders::AppRoot.data(), "/usr/", 5) == 0)
-    return false;
-
-#if __has_include("scmversion/tag.h") && UPDATER_RELEASE_IS_OFFICIAL
-  // Official Linux builds are only distributed as AppImages. Repackaging them is not permitted.
-  if (EmuFolders::AppRoot.starts_with("/app/") || EmuFolders::AppRoot.starts_with("/snap/") ||
-      FileSystem::FileExists("/.flatpak-info") || std::getenv("FLATPAK_ID") || std::getenv("SNAP"))
-  {
-    return false;
-  }
-
-  if (const char* appimage_path = std::getenv("APPIMAGE"); !appimage_path || !FileSystem::FileExists(appimage_path))
-    return false;
-
-  // AppRoot should be on the runtime's FUSE mount.
-  if (struct statfs sfs; statfs(EmuFolders::AppRoot.c_str(), &sfs) != 0 || sfs.f_type != 0x65735546)
-    return false;
-#endif
-#endif
 
   return true;
 }

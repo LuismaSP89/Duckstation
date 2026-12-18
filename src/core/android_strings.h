@@ -384,6 +384,7 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Shows the current controller state of the sy
 TRANSLATE_DISAMBIG_NOOP("Android", "Edit Menu", "touchscreen_controller_edit_menu");
 TRANSLATE_DISAMBIG_NOOP("Android", "Change Opacity", "touchscreen_controller_change_opacity");
 TRANSLATE_DISAMBIG_NOOP("Android", "Resize Buttons", "touchscreen_controller_resize_buttons");
+TRANSLATE_DISAMBIG_NOOP("Android", "Tap a button to resize it.", "touchscreen_controller_resize_hint");
 TRANSLATE_DISAMBIG_NOOP("Android", "Move Screen", "touchscreen_controller_move_screen");
 TRANSLATE_DISAMBIG_NOOP("Android", "Move Left", "touchscreen_controller_nudge_left");
 TRANSLATE_DISAMBIG_NOOP("Android", "Move Right", "touchscreen_controller_nudge_right");
@@ -430,9 +431,8 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Change Disc", "emulation_menu_change_media")
 TRANSLATE_DISAMBIG_NOOP("Android", "Save Screenshot", "emulation_menu_save_screenshot");
 TRANSLATE_DISAMBIG_NOOP("Android", "Rewind", "emulation_menu_rewind");
 TRANSLATE_DISAMBIG_NOOP("Android", "Rewind Here", "emulation_menu_rewind_load");
-TRANSLATE_DISAMBIG_NOOP("Android", "State %1$d of %2$d", "emulation_menu_rewind_position");
 TRANSLATE_DISAMBIG_NOOP("Android", "-%1$s", "emulation_menu_rewind_seconds_behind");
-TRANSLATE_DISAMBIG_NOOP("Android", "Latest", "emulation_menu_rewind_latest");
+TRANSLATE_DISAMBIG_NOOP("Android", "Now", "emulation_menu_rewind_now");
 TRANSLATE_DISAMBIG_NOOP("Android", "No rewind states are available.", "emulation_menu_rewind_empty");
 TRANSLATE_DISAMBIG_NOOP("Android", "Screenshot unavailable", "emulation_menu_rewind_no_screenshot");
 TRANSLATE_DISAMBIG_NOOP("Android", "Rewind state screenshot", "emulation_menu_rewind_screenshot");
@@ -781,6 +781,10 @@ TRANSLATE_DISAMBIG_NOOP("Android", "%1$s Aspect Ratio", "patch_codes_effect_aspe
 TRANSLATE_DISAMBIG_NOOP("Android", "Enhanced Widescreen Rendering", "patch_codes_effect_widescreen");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enabled by PGXP", "patch_codes_effect_pgxp");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enabled by PGXP Depth Buffer", "patch_codes_effect_pgxp_depth");
+TRANSLATE_DISAMBIG_NOOP("Android", "Enabled by Widescreen", "patch_codes_effect_widescreen_enabled");
+TRANSLATE_DISAMBIG_NOOP("Android", "Requires Restart", "patch_codes_effect_requires_restart");
+//: Android plural quantities: one="%d patch"; other="%d patches"
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%d patches", "patch_codes_group_count");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enables %1$s RAM", "patch_codes_effect_ram_size");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enables %1$s VRAM", "patch_codes_effect_vram_size");
 TRANSLATE_DISAMBIG_NOOP("Android", "%1$d%% Overclock", "patch_codes_effect_overclock");
@@ -864,8 +868,8 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Pre-Frame Sleep", "settings_pre_frame_sleep"
 TRANSLATE_DISAMBIG_NOOP("Android", "Sleeps briefly before presenting each frame to reduce latency.", "settings_summary_pre_frame_sleep");
 TRANSLATE_DISAMBIG_NOOP("Android", "Pre-Frame Sleep Buffer", "settings_pre_frame_sleep_buffer");
 TRANSLATE_DISAMBIG_NOOP("Android", "Time to sleep before presenting each frame, in milliseconds.", "settings_summary_pre_frame_sleep_buffer");
-TRANSLATE_DISAMBIG_NOOP("Android", "Disable Mailbox Presentation", "settings_disable_mailbox_presentation");
-TRANSLATE_DISAMBIG_NOOP("Android", "Forces the use of FIFO over mailbox presentation, which may be needed for some drivers.", "settings_summary_disable_mailbox_presentation");
+TRANSLATE_DISAMBIG_NOOP("Android", "Mailbox Presentation", "settings_mailbox_presentation");
+TRANSLATE_DISAMBIG_NOOP("Android", "Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.", "settings_summary_mailbox_presentation");
 TRANSLATE_DISAMBIG_NOOP("Android", "Minimal Output Latency", "settings_output_latency_minimal");
 TRANSLATE_DISAMBIG_NOOP("Android", "When enabled, the minimum supported output latency will be used for the host API.", "settings_summary_output_latency_minimal");
 TRANSLATE_DISAMBIG_NOOP("Android", "Speaker Layout", "settings_surround_mode");
@@ -1178,6 +1182,8 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Force 4:3 For FMVs", "settings_force_4_3_for
 TRANSLATE_DISAMBIG_NOOP("Android", "Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.", "settings_summary_force_4_3_for_24_bit");
 TRANSLATE_DISAMBIG_NOOP("Android", "FMV Chroma Smoothing", "settings_chroma_smoothing_24_bit");
 TRANSLATE_DISAMBIG_NOOP("Android", "Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.", "settings_summary_chroma_smoothing_24_bit");
+TRANSLATE_DISAMBIG_NOOP("Android", "FMV Deblocking", "settings_deblocking_24_bit");
+TRANSLATE_DISAMBIG_NOOP("Android", "Reduces block edges and noise around outlines in supported 24-bit FMVs.", "settings_summary_deblocking_24_bit");
 TRANSLATE_DISAMBIG_NOOP("Android", "PGXP Geometry Correction", "settings_pgxp_enable");
 TRANSLATE_DISAMBIG_NOOP("Android", "Reduces \"wobbly\" polygons and \"warping\" textures that are common in PS1 games. Only works with the hardware renderers.", "settings_summary_pgxp_enable");
 TRANSLATE_DISAMBIG_NOOP("Android", "PGXP Depth Buffer", "settings_pgxp_depth_buffer");
@@ -1304,8 +1310,8 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Disable Vertex Lighting", "settings_disable_
 TRANSLATE_DISAMBIG_NOOP("Android", "Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.", "settings_summary_disable_vertex_lighting");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enable Recompiler Memory Exceptions", "settings_recompiler_memory_exceptions");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enables alignment and bus exceptions. Not needed for any known games.", "settings_summary_recompiler_memory_exceptions");
-TRANSLATE_DISAMBIG_NOOP("Android", "Auto-Enable PGXP Patches", "settings_pgxp_enable_patches");
-TRANSLATE_DISAMBIG_NOOP("Android", "Automatically enables game patches made for PGXP, when available and PGXP is turned on.", "settings_summary_pgxp_enable_patches");
+TRANSLATE_DISAMBIG_NOOP("Android", "Auto-Enable Patches", "settings_auto_enable_patches");
+TRANSLATE_DISAMBIG_NOOP("Android", "Automatically enables game patches made for enhancements such as PGXP and widescreen rendering.", "settings_summary_auto_enable_patches");
 TRANSLATE_DISAMBIG_NOOP("Android", "Depth Test Transparent Polygons", "settings_pgxp_transparent_depth_test");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.", "settings_summary_pgxp_transparent_depth_test");
 TRANSLATE_DISAMBIG_NOOP("Android", "Geometry Tolerance", "settings_pgxp_tolerance");
@@ -1442,38 +1448,10 @@ TRANSLATE_DISAMBIG_NOOP("Android", "8x SSAA", "settings_gpu_msaa_entries[6]");
 
 #if 0
 // Dummy string section. This is temporary until the changes in the Android branch are synchronized back to master.
-TRANSLATE_NOOP("Achievements", "Rewinding");
 TRANSLATE_NOOP("Achievements", "Offline Mode");
 TRANSLATE_NOOP("Achievements", "We were unable to connect to RetroAchievements.\nThis session will start in offline mode.");
 TRANSLATE_NOOP("Achievements", "Synchronizing Unlocks");
 TRANSLATE_PLURAL_NOOP("Achievements", "Synchronizing %n offline unlocks with the server.", "Synchronizing Unlocks");
 TRANSLATE_NOOP("Achievements", "No offline achievement data is available for this game.");
 TRANSLATE_NOOP("Achievements", "Failed to parse offline achievement data.");
-TRANSLATE_NOOP("AdvancedSettingsWidget", "Test Achievements Offline Mode");
-TRANSLATE_NOOP("AdvancedSettingsWidget", "Forces all server calls to fail, useful for testing offline mode.");
-TRANSLATE_NOOP("EmulationSettingsWidget", " MB");
-TRANSLATE_NOOP("EmulationSettingsWidget", "Saves state periodically so you can rewind any mistakes while playing.");
-TRANSLATE_NOOP("EmulationSettingsWidget", "How often a rewind state will be created. Higher frequencies have greater system requirements.");
-TRANSLATE_NOOP("EmulationSettingsWidget", "How much memory will be reserved for rewind states. Determines how far back you can rewind.");
-TRANSLATE_NOOP("EmulationSettingsWidget", "A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).");
-TRANSLATE_NOOP("EmulationSettingsWidget", "The rewind buffer is too small to hold a single state.");
-TRANSLATE_NOOP("EmulationSettingsWidget", "A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.");
-TRANSLATE_NOOP("FullscreenUI", "Change State");
-TRANSLATE_NOOP("FullscreenUI", "Fast Scroll");
-TRANSLATE_NOOP("FullscreenUI", "%d MB");
-TRANSLATE_NOOP("FullscreenUI", "How much memory will be reserved for rewind states. Determines how far back you can rewind.");
-TRANSLATE_NOOP("FullscreenUI", "No rewind states are available yet.");
-TRANSLATE_NOOP("FullscreenUI", "Rewind");
-TRANSLATE_NOOP("FullscreenUI", "Rewind Buffer Size");
-TRANSLATE_NOOP("FullscreenUI", "State {0} of {1} (frame {2})");
-TRANSLATE_NOOP("FullscreenUI", "The rewind buffer is too small to hold a single state.");
-TRANSLATE_NOOP("FullscreenUI", "Rewind states could not be allocated.");
-TRANSLATE_DISAMBIG_NOOP("GameList", "Automatic", "IconSource");
-TRANSLATE_NOOP("System", "Runahead Disabled");
-TRANSLATE_NOOP("System", "Failed to allocate runahead states: {}");
-TRANSLATE_NOOP("System", "Rewind Disabled");
-TRANSLATE_NOOP("System", "Failed to allocate rewind states: {}");
-TRANSLATE_NOOP("System", "Rewind buffer size is too small to hold a single save state.");
-TRANSLATE_NOOP("System", "Failed to load rewind state");
-TRANSLATE_NOOP("System", "Invalid rewind slot {}.");
 #endif

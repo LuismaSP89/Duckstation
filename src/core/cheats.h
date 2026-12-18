@@ -49,10 +49,13 @@ using CodeOptionList = std::vector<CodeOption>;
 struct CodeMetadata
 {
   std::string name;
+  std::vector<std::string> required_patches;
+  std::string exclusive_group;
   CodeType type = CodeType::Gameshark;
   CodeActivation activation = CodeActivation::EndFrame;
   std::optional<u32> override_cpu_overclock;
   std::optional<DisplayAspectRatio> override_aspect_ratio;
+  std::optional<ForceVideoTimingMode> override_video_timing;
   std::optional<CPURAMSize> override_ram_size;
   std::optional<GPUVRAMSize> override_vram_size;
   bool disable_widescreen_rendering : 1 = false;
@@ -61,6 +64,9 @@ struct CodeMetadata
   bool disallow_for_achievements : 1 = false;
   bool enable_with_pgxp : 1 = false;
   bool enable_with_pgxp_depth : 1 = false;
+  bool enable_with_widescreen : 1 = false;
+  bool hidden : 1 = false;
+  bool requires_restart : 1 = false;
   bool has_options : 1 = false; // unused in CodeInfo
 };
 
@@ -80,6 +86,12 @@ struct CodeInfo : CodeMetadata
 
   std::string_view GetNamePart() const;
   std::string_view GetNameParentPart() const;
+
+  /// Returns true if the patch has a key that enables it automatically. Such patches are listed in a separate section.
+  bool CanBeEnabledAutomatically() const
+  {
+    return (enable_with_pgxp || enable_with_pgxp_depth || enable_with_widescreen);
+  }
 
   bool HasOptionChoices() const { return (!options.empty()); }
   bool HasOptionRange() const { return (option_range_end > option_range_start); }
@@ -162,8 +174,11 @@ std::string FindChtFileContainingCode(const std::string_view serial, std::option
                                       const std::string_view name);
 
 /// Reloads cheats and game patches. The parameters control the degree to which data is reloaded.
-void ReloadCheats(bool reload_files, bool reload_enabled_list, bool verbose, bool verbose_if_changed,
-                  bool show_disabled_codes);
+void ReloadCheats(bool reload_files, bool reload_enabled_list, bool reload_restart_patches, bool verbose,
+                  bool verbose_if_changed, bool show_disabled_codes);
+
+/// Reloads enabled patches for a system reset, enabling or disabling patches that require a restart.
+void OnSystemReset();
 
 /// Releases all cheat-related state.
 void UnloadAll();

@@ -1,12 +1,5 @@
 # SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-# SPDX-License-Identifier: CC-BY-NC-ND-4.0 + Packaging Restriction
-#
-# NOTE: In addition to the terms of CC-BY-NC-ND-4.0, you may not use this file to create
-# packages or build recipes without explicit permission from the copyright holder.
-#
-# Unless otherwise specified, other files supporting the build system are covered under
-# the same terms.
-#
+# SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
 cmake_minimum_required(VERSION 3.19)
 project(duckstation C CXX)
@@ -64,6 +57,21 @@ endif()
 
 # We don't need exceptions, disable them to save a bit of code size.
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-exceptions -fno-rtti")
+
+# Hide symbols by default, the few that need to be exported are marked explicitly.
+set(CMAKE_C_VISIBILITY_PRESET hidden)
+set(CMAKE_CXX_VISIBILITY_PRESET hidden)
+
+# Let LTO devirtualize calls to classes with a single implementation, e.g. the CPU recompiler.
+if(COMPILER_CLANG AND CMAKE_INTERPROCEDURAL_OPTIMIZATION)
+  # Match the C++ split LTO setting in C objects. Clang leaves it off for Mach-O
+  # even with whole-program vtables enabled.
+  if(NOT APPLE)
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fsplit-lto-unit")
+  endif()
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fwhole-program-vtables")
+  set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fwhole-program-vtables")
+endif()
 
 # Rewrite paths in macros and debug info to fixed names, so that the output does not depend
 # on where the source and build directories are located. Helpful for reproducible builds.

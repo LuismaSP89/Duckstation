@@ -15,6 +15,7 @@
 #include "host.h"
 #include "imgui_overlays.h"
 #include "interrupt_controller.h"
+#include "mdec.h"
 #include "performance_counters.h"
 #include "settings.h"
 #include "system.h"
@@ -223,6 +224,8 @@ static void FillDrawCommand(GPUBackendDrawCommand* RESTRICT cmd, GPURenderComman
 
 static void AddDrawTriangleTicks(GSVector2i v1, GSVector2i v2, GSVector2i v3, bool shaded, bool textured,
                                  bool semitransparent);
+static TickCount GetQuadTextureCacheTicks(GSVector2i v0, GSVector2i v1, GSVector2i v2, GSVector2i v3, u16 t0, u16 t1,
+                                          u16 t2, u16 t3, bool semitransparent);
 static void AddDrawRectangleTicks(const GSVector4i rect, bool textured, bool semitransparent);
 static void AddDrawLineTicks(const GSVector4i rect, bool shaded, bool semitransparent);
 
@@ -353,6 +356,7 @@ struct Locals
 
   bool force_progressive_scan : 1 = false;
   bool console_is_pal : 1 = false;
+  bool double_crtc_clock : 1 = false;
   bool vblank_end_cheats_enabled : 1 = false;
 
   bool enable_2mb_vram = false;
@@ -417,6 +421,15 @@ struct Locals
   u32 vram_to_cpu_dump_id = 0;
 
   InlineFIFOQueue<u64, MAX_FIFO_SIZE> fifo;
+
+  // FMV frames in VRAM, most recent first. Two entries covers double buffering.
+  struct FMVUpload
+  {
+    GSVector4i rect;
+    u8 luma_step;
+    u8 chroma_step;
+  };
+  std::array<FMVUpload, 2> fmv_uploads = {};
 };
 } // namespace
 
@@ -566,6 +579,8 @@ void GPU::UpdateSettings(const Settings& old_settings)
       s_locals.console_is_pal != console_is_pal ||
       g_settings.gpu_force_video_timing != old_settings.gpu_force_video_timing)
   {
+    // Convert pending ticks at the old clock rate before changing the video timing.
+    SynchronizeCRTC();
     s_locals.console_is_pal = console_is_pal;
     UpdateCRTCConfig();
   }
@@ -644,6 +659,8 @@ std::pair<u32, u32> GPU::GetFullDisplayResolution()
 
 void GPU::Reset(bool clear_vram)
 {
+  s_locals.fmv_uploads = {};
+
   // Changes to the VRAM size setting take effect on reset.
   Set2MBVRAM(g_settings.gpu_vram_size != GPUVRAMSize::Default);
 
@@ -764,7 +781,11 @@ void GPU::ResetCRTCTiming(bool was_in_hblank)
 
 bool GPU::DoState(StateWrapper& sw)
 {
-  if (sw.IsWriting())
+  if (sw.IsReading())
+  {
+    s_locals.fmv_uploads = {};
+  }
+  else // if (sw.IsWriting())
   {
     // Need to ensure our copy of VRAM is good.
     ReadVRAM(0, 0, VRAM_WIDTH, Truncate16(GetVRAMHeight()));
@@ -1244,12 +1265,15 @@ TickCount GPU::GetCRTCFrequency()
 
 u64 GPU::GetCRTCSubTicksPerSystemTick()
 {
-  return s_locals.console_is_pal ? 709379 : 715909;
+  return (s_locals.console_is_pal ? u64(709379) : u64(715909)) << BoolToUInt8(s_locals.double_crtc_clock);
 }
 
 TickCount GPU::CRTCSubTicksToSystemTicks(u64 subticks)
 {
-  // convert to master clock, rounding up as we want to overshoot not undershoot
+  // Round up at both steps so an event never fires early, even one subtick past a boundary.
+  if (s_locals.double_crtc_clock) [[unlikely]]
+    subticks = (subticks + 1) / 2;
+
   // deliberately uses the if to enable optimization of the integer divide
   if (!s_locals.console_is_pal)
     return static_cast<TickCount>((subticks + (715909 - 1)) / 715909);
@@ -1448,6 +1472,9 @@ void GPU::UpdateCRTCConfig(u16 old_vram_width, u16 old_vram_height, u16 old_vert
   static constexpr std::array<u16, 8> dot_clock_dividers = {{10, 8, 5, 4, 7, 7, 7, 7}};
   CRTCState& cs = s_locals.crtc_state;
 
+  const ForceVideoTimingMode timing = g_settings.gpu_force_video_timing;
+  s_locals.double_crtc_clock = (timing == ForceVideoTimingMode::NTSC120 || timing == ForceVideoTimingMode::PAL100);
+
   cs.vertical_total = s_locals.GPUSTAT.pal_mode ? PAL_TOTAL_LINES : NTSC_TOTAL_LINES;
   u16 half_ticks_per_line = s_locals.GPUSTAT.pal_mode ? PAL_HALF_TICKS_PER_LINE : NTSC_HALF_TICKS_PER_LINE;
   cs.horizontal_total = half_ticks_per_line / 2;
@@ -1464,7 +1491,7 @@ void GPU::UpdateCRTCConfig(u16 old_vram_width, u16 old_vram_height, u16 old_vert
   cs.vertical_display_start = std::min<u16>(cs.regs.Y1, cs.vertical_total);
   cs.vertical_display_end = std::min<u16>(cs.regs.Y2, cs.vertical_total);
 
-  if (s_locals.GPUSTAT.pal_mode && g_settings.gpu_force_video_timing == ForceVideoTimingMode::NTSC)
+  if (s_locals.GPUSTAT.pal_mode && (timing == ForceVideoTimingMode::NTSC || timing == ForceVideoTimingMode::NTSC120))
   {
     // scale to NTSC parameters
     cs.horizontal_display_start = static_cast<u16>(
@@ -1480,7 +1507,8 @@ void GPU::UpdateCRTCConfig(u16 old_vram_width, u16 old_vram_height, u16 old_vert
     cs.vertical_total = NTSC_TOTAL_LINES;
     half_ticks_per_line = NTSC_HALF_TICKS_PER_LINE;
   }
-  else if (!s_locals.GPUSTAT.pal_mode && g_settings.gpu_force_video_timing == ForceVideoTimingMode::PAL)
+  else if (!s_locals.GPUSTAT.pal_mode &&
+           (timing == ForceVideoTimingMode::PAL || timing == ForceVideoTimingMode::PAL100))
   {
     // scale to PAL parameters
     cs.horizontal_display_start = static_cast<u16>(
@@ -2145,17 +2173,17 @@ void GPU::UpdateCommandTickEvent()
 
 u8 GPU::UpdateOrGetGPUBusyPct()
 {
+  // Keep both divisors constant so the per-frame check avoids an integer divide.
   const u32 frame_number = System::GetFrameNumber();
   if ((s_locals.GPUSTAT.pal_mode ? (frame_number % 50) : (frame_number % 60)) != 0) [[likely]]
     return s_locals.last_gpu_busy_pct;
 
-  const double busy_frac = static_cast<double>(s_locals.active_ticks_since_last_update) /
-                           (static_cast<double>(System::ScaleTicksToOverclock(System::MASTER_CLOCK)) *
-                            (ComputeVerticalFrequency() / (s_locals.GPUSTAT.pal_mode ? 50.0f : 60.0f)));
-  const double usage_pct = busy_frac * 100.0;
+  const u32 sample_frames = s_locals.GPUSTAT.pal_mode ? 50 : 60;
+  const double ticks_per_frame = static_cast<double>(s_locals.active_ticks_since_last_update) / sample_frames;
+  const double usage_pct = ComputeGPUBusyPercentage(ticks_per_frame, ComputeVerticalFrequency(),
+                                                    System::ScaleTicksToOverclock(System::MASTER_CLOCK));
 
-  DEBUG_LOG("PSX GPU Usage: {:.2f}% [{:.0f} cycles avg per frame]", usage_pct,
-            static_cast<double>(s_locals.active_ticks_since_last_update) / (s_locals.GPUSTAT.pal_mode ? 50.0f : 60.0f));
+  DEBUG_LOG("PSX GPU Usage: {:.2f}% [{:.0f} cycles avg per frame]", usage_pct, ticks_per_frame);
   s_locals.active_ticks_since_last_update = 0;
 
   s_locals.last_gpu_busy_pct = static_cast<u8>(std::min<double>(std::round(usage_pct), 100));
@@ -2216,8 +2244,7 @@ bool GPU::ConvertDisplayCoordinatesToBeamTicksAndLines(const GSVector2& display_
 
   const bool double_height =
     s_locals.GPUSTAT.vertical_interlace && (!s_locals.force_progressive_scan || s_locals.GPUSTAT.vertical_resolution);
-  *out_line = (static_cast<u32>(std::round(display_y)) >> BoolToUInt8(double_height)) +
-              s_locals.crtc_state.vertical_visible_start;
+  *out_line = (static_cast<u32>(display_y) >> BoolToUInt8(double_height)) + s_locals.crtc_state.vertical_visible_start;
   *out_tick = static_cast<u32>(System::ScaleTicksToOverclock(
     static_cast<TickCount>(std::round(display_x * static_cast<float>(s_locals.crtc_state.dot_clock_divider))) +
     s_locals.crtc_state.horizontal_visible_start));
@@ -2890,6 +2917,36 @@ void GPU::ReadVRAM(u16 x, u16 y, u16 width, u16 height)
 
 void GPU::UpdateVRAM(u16 x, u16 y, u16 width, u16 height, const void* data, bool set_mask, bool check_mask)
 {
+  if (g_settings.display_24bit_deblocking)
+  {
+    const GSVector4i rect(x, y, x + width, y + height);
+    for (Locals::FMVUpload& upload : s_locals.fmv_uploads)
+    {
+      if (upload.rect.rintersects(rect))
+        upload = {};
+    }
+
+    // FMVs are uploaded in strips which are one macroblock wide.
+    if (width == 24 && (height % 16) == 0 && s_locals.GPUSTAT.display_area_color_depth_24 && MDEC::IsActive())
+    {
+      // Don't merge with an adjacent framebuffer. Uses the uncropped width, since games upload the cropped columns too.
+      const s32 max_width = (2560 / s_locals.crtc_state.dot_clock_divider) * 3 / 2;
+      Locals::FMVUpload& last = s_locals.fmv_uploads[0];
+      if (last.rect.right == rect.left && last.rect.top == rect.top && last.rect.bottom == rect.bottom &&
+          last.rect.width() < max_width)
+      {
+        last.rect.right = rect.right;
+      }
+      else
+      {
+        const auto [luma_step, chroma_step] = MDEC::GetQuantizationSteps();
+        if (last.luma_step != 0)
+          s_locals.fmv_uploads[1] = last;
+        last = {rect, luma_step, chroma_step};
+      }
+    }
+  }
+
   const u32 num_words = width * height;
   GPUBackendUpdateVRAMCommand* cmd = GPUBackend::NewUpdateVRAMCommand(num_words);
   cmd->x = x;
@@ -2929,6 +2986,35 @@ void GPU::FillUpdateDisplayCommand(GPUBackendUpdateDisplayCommand* cmd)
   cmd->interlaced_display_interleaved = line_skip;
   cmd->interleaved_480i_mode = s_locals.GPUSTAT.InInterleaved480iMode();
   cmd->display_24bit = s_locals.GPUSTAT.display_area_color_depth_24;
+  cmd->fmv_luma_step = 0;
+
+  if (g_settings.display_24bit_deblocking && cmd->display_24bit && !line_skip)
+  {
+    const s32 skip_x = (cmd->display_vram_left - cmd->X) & VRAM_WIDTH_MASK;
+    for (const Locals::FMVUpload& upload : s_locals.fmv_uploads)
+    {
+      // Every three halfwords store two pixels. Ignore scanouts which start part-way through a pair.
+      const s32 offset_x = upload.rect.left - cmd->X;
+      const s32 left = offset_x / 3 * 2 - skip_x;
+      const s32 top = upload.rect.top - cmd->display_vram_top;
+      const s32 right = left + upload.rect.width() / 3 * 2;
+      const s32 bottom = top + upload.rect.height();
+      if (upload.luma_step == 0 || (offset_x % 3) != 0 || left >= cmd->display_vram_width || right <= 0 ||
+          top >= cmd->display_vram_height || bottom <= 0)
+      {
+        continue;
+      }
+
+      cmd->fmv_left = static_cast<s16>(left);
+      cmd->fmv_top = static_cast<s16>(top);
+      cmd->fmv_right = static_cast<s16>(right);
+      cmd->fmv_bottom = static_cast<s16>(bottom);
+      cmd->fmv_luma_step = upload.luma_step;
+      cmd->fmv_chroma_step = upload.chroma_step;
+      break;
+    }
+  }
+
   cmd->display_disabled = IsDisplayDisabled();
   cmd->partial_scanout = false;
   cmd->display_pixel_aspect_ratio = ComputePixelAspectRatio();
@@ -3488,6 +3574,92 @@ ALWAYS_INLINE_RELEASE void GPU::AddDrawTriangleTicks(GSVector2i v1, GSVector2i v
   AddCommandTicks((pixels * pixel_quarters + 3) / 4 + rows * row_ticks);
 }
 
+TickCount GPU::GetQuadTextureCacheTicks(GSVector2i v0, GSVector2i v1, GSVector2i v2, GSVector2i v3, u16 t0, u16 t1,
+                                        u16 t2, u16 t3, bool semitransparent)
+{
+  // Only sprites are modelled: axis-aligned quads whose texture coordinates follow the screen axes, flips and scaling
+  // allowed. Either edge 0-1 is horizontal and 0-2 vertical, or the other way around.
+  GSVector2i vx, vy;
+  u16 tx, ty;
+  if (v0.y == v1.y && v2.y == v3.y && v0.x == v2.x && v1.x == v3.x)
+  {
+    vx = v1, tx = t1;
+    vy = v2, ty = t2;
+  }
+  else if (v0.x == v1.x && v2.x == v3.x && v0.y == v2.y && v1.y == v3.y)
+  {
+    vx = v2, tx = t2;
+    vy = v1, ty = t1;
+  }
+  else
+  {
+    return 0;
+  }
+  if (((t0 ^ tx) & 0xFF00u) != 0 || ((t0 ^ ty) & 0x00FFu) != 0 || t3 != ((tx & 0x00FFu) | (ty & 0xFF00u)))
+    return 0;
+
+  const s32 dx = vx.x - v0.x, dy = vy.y - v0.y;
+  const GSVector4i rect = s_locals.clamped_drawing_area.rintersect(GSVector4i::xyxy(v0.min_s32(v3), v0.max_s32(v3)));
+  if (dx == 0 || dy == 0 || rect.rempty())
+    return 0;
+
+  // The 2KB cache has 256 direct-mapped entries of 8 bytes, which hold 16, 8 or 4 texels. They are arranged as
+  // blocks of 4x64 entries (64x64 texels at 4bpp, 32x64 at 8bpp) or 8x32 entries (32x32 texels at 15bpp).
+  const GPUTextureMode mode = s_locals.draw_mode_reg.texture_mode;
+  const u32 texel_shift = (mode == GPUTextureMode::Palette4Bit) ? 4 : ((mode == GPUTextureMode::Palette8Bit) ? 3 : 2);
+  const u32 block_columns = (texel_shift == 2) ? 8 : 4;
+  const u32 block_rows = (texel_shift == 2) ? 32 : 64;
+
+  // Texels sampled at the visible edges, interpolated from the vertices with the rasterizer's half-texel bias.
+  const s32 u0 = t0 & 0xFF, du = static_cast<s32>(tx & 0xFF) - u0, tv0 = t0 >> 8, dv = static_cast<s32>(ty >> 8) - tv0;
+  const s32 ua = ((2 * u0 + 1) * dx + 2 * (rect.left - v0.x) * du) / (2 * dx);
+  const s32 ub = ((2 * u0 + 1) * dx + 2 * (rect.right - 1 - v0.x) * du) / (2 * dx);
+  const s32 va = ((2 * tv0 + 1) * dy + 2 * (rect.top - v0.y) * dv) / (2 * dy);
+  const s32 vb = ((2 * tv0 + 1) * dy + 2 * (rect.bottom - 1 - v0.y) * dv) / (2 * dy);
+  const u32 u_min = static_cast<u32>(std::min(ua, ub)), u_max = static_cast<u32>(std::max(ua, ub));
+  const u32 v_min = static_cast<u32>(std::min(va, vb)), v_max = static_cast<u32>(std::max(va, vb));
+
+  // A texture window only keeps the unmasked bits that vary across the span. Those above the texel bits bound the
+  // entries in a row, and their low bits the cache slots the entries map to, which are fewer when the mask is sparse.
+  // At most one entry per pixel is sampled when the texture is shrunk, and only every other row when interlaced.
+  const GPUTextureWindow& window = s_locals.texture_window;
+  const u32 entry_bits = (window.and_x & ((1u << std::bit_width(u_min ^ u_max)) - 1)) >> texel_shift;
+  const u32 row_bits = window.and_y & ((1u << std::bit_width(v_min ^ v_max)) - 1);
+  const u32 drawn_width = static_cast<u32>(rect.width());
+  u32 drawn_height = static_cast<u32>(rect.height());
+  if (s_locals.GPUSTAT.SkipDrawingToActiveField())
+    drawn_height = std::max<u32>(drawn_height / 2, 1u);
+  const u32 span_x = (u_max >> texel_shift) - (u_min >> texel_shift) + 1;
+  const u32 span_y = v_max - v_min + 1;
+  const u32 entries_per_row = std::min({span_x, 1u << std::popcount(entry_bits), drawn_width});
+  const u32 texels_y = std::min(span_y, 1u << std::popcount(row_bits));
+  const u32 slot_columns =
+    std::min({entries_per_row, block_columns, 1u << std::popcount(entry_bits & (block_columns - 1))});
+  const u32 slot_rows = std::min({texels_y, block_rows, 1u << std::popcount(row_bits & (block_rows - 1))});
+
+  // A repeating window visits the same entries and rows more than once, and they miss again if they were evicted.
+  const u32 visited_per_row = std::max(
+    std::min((span_x << std::popcount(entry_bits)) >> std::bit_width(entry_bits), drawn_width), entries_per_row);
+  const u32 visited_y = std::max((span_y << std::popcount(row_bits)) >> std::bit_width(row_bits), texels_y);
+
+  // Sprites that fit in a cache block are assumed to be cached, as their misses depend on earlier draws. A taller
+  // sprite misses once per texture row, as repeated rows are consecutive and hit. A wider one also evicts its own
+  // entries, so repeated rows miss again in all but a cache row's worth of entries. That undershoots a little for most
+  // sprites, but the rows of each triangle are narrower than the sprite, and drawing too slowly is worse.
+  const u32 new_rows = std::min((texels_y > slot_rows) ? visited_y : texels_y, drawn_height);
+  u32 misses;
+  if (entries_per_row > slot_columns)
+    misses = visited_per_row * new_rows + (visited_per_row - slot_columns) * (drawn_height - new_rows);
+  else if (texels_y > slot_rows)
+    misses = entries_per_row * new_rows;
+  else
+    return 0;
+
+  // Measured on the v2 GPU: each miss adds about 10 cycles to the cached cost, or 12 when the framebuffer is read.
+  const bool semi = (semitransparent || s_locals.GPUSTAT.check_mask_before_draw);
+  return static_cast<TickCount>(misses * (semi ? 12 : 10));
+}
+
 ALWAYS_INLINE_RELEASE void GPU::AddDrawRectangleTicks(const GSVector4i rect, bool textured, bool semitransparent)
 {
   const GSVector4i clamped_rect = s_locals.clamped_drawing_area.rintersect(rect);
@@ -3695,11 +3867,20 @@ void GPU::HandleRenderPolygonCommand()
     // quads
     if (rc.quad_polygon)
     {
+      const GSVector2i v3 = GSVector2i::load<false>(&cmd->vertices[3].native_x);
+
+      // Texture cache misses of sprite quads, about half of which are in the first triangle.
+      const TickCount cache_ticks =
+        (textured && !first_tri_culled) ?
+          GetQuadTextureCacheTicks(v0, v1, v2, v3, cmd->vertices[0].texcoord, cmd->vertices[1].texcoord,
+                                   cmd->vertices[2].texcoord, cmd->vertices[3].texcoord, rc.transparency_enable) :
+          0;
+      AddCommandTicks(cache_ticks / 2);
+
       // The request is held until the first triangle is drawn, even if the second triangle is culled.
       if ((s_locals.pending_command_ticks - hold_start_ticks) > s_locals.max_run_ahead)
         s_locals.dreq_hold_ticks = s_locals.pending_command_ticks;
 
-      const GSVector2i v3 = GSVector2i::load<false>(&cmd->vertices[3].native_x);
       const GSVector4i draw_rect_123 = GSVector4i(min_pos_12.min_s32(v3))
                                          .upl64(GSVector4i(max_pos_12.max_s32(v3)))
                                          .add32(GSVector4i::cxpr(0, 0, 1, 1));
@@ -3730,6 +3911,7 @@ void GPU::HandleRenderPolygonCommand()
                              GSVector2i::load<false>(&cmd->vertices[1].native_x),
                              GSVector2i::load<false>(&cmd->vertices[3].native_x), rc.shading_enable, rc.texture_enable,
                              rc.transparency_enable);
+        AddCommandTicks(cache_ticks - cache_ticks / 2);
 
         // If first part was culled, move the second part to the first.
         if (first_tri_culled)
@@ -3795,11 +3977,20 @@ void GPU::HandleRenderPolygonCommand()
     // quads
     if (rc.quad_polygon)
     {
+      const GSVector2i v3 = GSVector2i::load<false>(&cmd->vertices[3].x);
+
+      // Texture cache misses of sprite quads, about half of which are in the first triangle.
+      const TickCount cache_ticks =
+        (textured && !first_tri_culled) ?
+          GetQuadTextureCacheTicks(v0, v1, v2, v3, cmd->vertices[0].texcoord, cmd->vertices[1].texcoord,
+                                   cmd->vertices[2].texcoord, cmd->vertices[3].texcoord, rc.transparency_enable) :
+          0;
+      AddCommandTicks(cache_ticks / 2);
+
       // The request is held until the first triangle is drawn, even if the second triangle is culled.
       if ((s_locals.pending_command_ticks - hold_start_ticks) > s_locals.max_run_ahead)
         s_locals.dreq_hold_ticks = s_locals.pending_command_ticks;
 
-      const GSVector2i v3 = GSVector2i::load<false>(&cmd->vertices[3].x);
       const GSVector4i draw_rect_123 = GSVector4i(min_pos_12.min_s32(v3))
                                          .upl64(GSVector4i(max_pos_12.max_s32(v3)))
                                          .add32(GSVector4i::cxpr(0, 0, 1, 1));
@@ -3826,6 +4017,7 @@ void GPU::HandleRenderPolygonCommand()
       else
       {
         AddDrawTriangleTicks(v2, v1, v3, rc.shading_enable, rc.texture_enable, rc.transparency_enable);
+        AddCommandTicks(cache_ticks - cache_ticks / 2);
 
         // If first part was culled, move the second part to the first.
         if (first_tri_culled)

@@ -319,6 +319,18 @@ static void resizeGameIcon(T& pm, int icon_size)
     QtUtils::ResizeSharpBilinear(pm, std::max(scaled_pm_width, scaled_pm_height), pm_width);
 }
 
+// Draws the favorite star, if any, at the bottom-right of an icon in the list view.
+static void drawFavoriteIconOverlay(QPainter* painter, const QModelIndex& index, const QRect& icon_rect)
+{
+  const QIcon star = qvariant_cast<QIcon>(index.data(GameListModel::FavoriteOverlayRole));
+  if (star.isNull())
+    return;
+
+  const int star_size = std::max(icon_rect.width() * 2 / 5, 10);
+  star.paint(painter,
+             QRect(icon_rect.bottomRight() - QPoint(star_size - 1, star_size - 1), QSize(star_size, star_size)));
+}
+
 static QString sizeToString(s64 size)
 {
   return (size >= 0) ? QtUtils::StringViewToQString(Host::FormatByteSize(static_cast<u64>(size))) :
@@ -327,6 +339,7 @@ static QString sizeToString(s64 size)
 
 GameListModel::GameListModel(GameListWidget* parent)
   : QAbstractTableModel(parent), m_device_pixel_ratio(parent->devicePixelRatio()),
+    m_favorite_icon(QtHost::GetResourceQPath("images/favorite-star.svg", true)),
     m_icon_pixmap_cache(MIN_COVER_CACHE_SIZE)
 {
   reloadSettings();
@@ -617,13 +630,14 @@ void GameListModel::loadOrGenerateIcon(const GameList::Entry* ge)
     };
     static constexpr auto finish_load = [](const std::span<const u8> data, std::string&& path, std::string&& serial,
                                            const QPointer<GameListModel>& list, int icon_size,
-                                           GameList::IconSource icon_source, qreal dpr, const TinyString& extension) {
+                                           GameList::IconSource icon_source, bool is_memory_card_icon, qreal dpr,
+                                           const TinyString& extension) {
       QImage image;
       if (!image.loadFromData(data.data(), static_cast<int>(data.size()), extension.c_str()))
         return;
 
       image.setDevicePixelRatio(dpr);
-      if (icon_source == GameList::IconSource::MemoryCard)
+      if (is_memory_card_icon)
       {
         resizeGameIcon(image, icon_size);
       }
@@ -678,21 +692,23 @@ void GameListModel::loadOrGenerateIcon(const GameList::Entry* ge)
             if (data.empty())
               return;
 
-            finish_load(data, std::move(path), std::move(serial), list, icon_size, icon_source, dpr, extension);
+            finish_load(data, std::move(path), std::move(serial), list, icon_size, icon_source, false, dpr,
+                        extension);
           });
       }
 
       if (result.status() == HTTPCache::LookupStatus::Hit)
-        finish_load(result.value(), std::move(path), std::move(serial), list, icon_size, icon_source, dpr, extension);
+        finish_load(result.value(), std::move(path), std::move(serial), list, icon_size, icon_source, false, dpr,
+                    extension);
     }
     else
     {
-      // load immediately
+      // load immediately, local files other than covers are memory card icons
       std::optional<DynamicHeapArray<u8>> data = FileSystem::ReadBinaryFile(cover_path.c_str());
       if (data.has_value())
       {
-        finish_load(data->cspan(), std::move(path), std::move(serial), list, icon_size, icon_source, dpr,
-                    TinyString(Path::GetExtension(cover_path)));
+        finish_load(data->cspan(), std::move(path), std::move(serial), list, icon_size, icon_source,
+                    icon_source != GameList::IconSource::Cover, dpr, TinyString(Path::GetExtension(cover_path)));
       }
     }
   });
@@ -862,6 +878,11 @@ const QPixmap& GameListModel::getCoverForEntry(const GameList::Entry* ge) const
   return pm->pixmap;
 }
 
+const QIcon& GameListModel::getFavoriteIcon() const
+{
+  return m_favorite_icon;
+}
+
 const QPixmap* GameListModel::lookupIconPixmapForEntry(const GameList::Entry* ge) const
 {
   if (m_icon_source == GameList::IconSource::None)
@@ -915,7 +936,8 @@ void GameListModel::setIconSource(GameList::IconSource source)
 
 bool GameListModel::hasMemoryCardIcons() const
 {
-  return (m_icon_source == GameList::IconSource::MemoryCard || m_icon_source == GameList::IconSource::Achievements);
+  return (m_icon_source == GameList::IconSource::Automatic || m_icon_source == GameList::IconSource::MemoryCard ||
+          m_icon_source == GameList::IconSource::Achievements);
 }
 
 QIcon GameListModel::getIconForGame(const QString& path)
@@ -1255,6 +1277,14 @@ QVariant GameListModel::data(const QModelIndex& index, int role) const
           return {};
       }
     }
+
+    case FavoriteOverlayRole:
+    {
+      if (index.column() != Column_Icon || !ge->IsFavorite())
+        return {};
+
+      return m_favorite_icon;
+    }
   }
 
   return {};
@@ -1304,10 +1334,20 @@ void GameListModel::refresh()
   endResetModel();
 }
 
-bool GameListModel::lessThan(const QModelIndex& left_index, const QModelIndex& right_index, int column) const
+bool GameListModel::lessThan(const QModelIndex& left_index, const QModelIndex& right_index, int column,
+                             bool favorites_first, Qt::SortOrder order) const
 {
   if (!left_index.isValid() || !right_index.isValid())
     return false;
+
+  const auto compare = [column, favorites_first, order](const GameList::Entry* left, const GameList::Entry* right) {
+    // The view sorts in descending order by swapping the arguments. Swap them back and let the comparison reverse the
+    // order instead, so that favorites stay at the top.
+    if (order == Qt::DescendingOrder)
+      return GameList::CompareEntryLessThan(right, left, static_cast<GameList::Column>(column), favorites_first, true);
+
+    return GameList::CompareEntryLessThan(left, right, static_cast<GameList::Column>(column), favorites_first, false);
+  };
 
   const size_t left_row = static_cast<u32>(left_index.row());
   const size_t right_row = static_cast<u32>(right_index.row());
@@ -1320,7 +1360,7 @@ bool GameListModel::lessThan(const QModelIndex& left_index, const QModelIndex& r
     if (!left || !right)
       return false;
 
-    return GameList::CompareEntryLessThan(left, right, static_cast<GameList::Column>(column));
+    return compare(left, right);
   }
   else
   {
@@ -1330,7 +1370,7 @@ bool GameListModel::lessThan(const QModelIndex& left_index, const QModelIndex& r
     if (!left || !right)
       return false;
 
-    return GameList::CompareEntryLessThan(left, right, static_cast<GameList::Column>(column));
+    return compare(left, right);
   }
 }
 
@@ -1365,10 +1405,23 @@ public:
 
   bool isMergingDiscSets() const { return m_merge_disc_sets; }
 
+  bool isShowingFavoritesFirst() const { return m_favorites_first; }
+
   void reloadSettings()
   {
     setMergeDiscSets(Core::GetBaseBoolSettingValue(GameList::UI_SECTION_NAME, GameList::SETTING_KEY_MERGE_DISC_SETS,
                                                    GameList::DEFAULT_MERGE_DISC_SETS));
+    setShowFavoritesFirst(Core::GetBaseBoolSettingValue(
+      GameList::UI_SECTION_NAME, GameList::SETTING_KEY_FAVORITES_FIRST, GameList::DEFAULT_FAVORITES_FIRST));
+  }
+
+  void setShowFavoritesFirst(bool enabled)
+  {
+    if (m_favorites_first == enabled)
+      return;
+
+    m_favorites_first = enabled;
+    invalidate();
   }
 
   void setMergeDiscSets(bool enabled)
@@ -1389,6 +1442,13 @@ public:
   {
     beginFilterChange();
     m_filter_region = region;
+    endFilterChange(Direction::Rows);
+  }
+
+  void setFilterCategory(u32 category)
+  {
+    beginFilterChange();
+    m_filter_category = category;
     endFilterChange(Direction::Rows);
   }
 
@@ -1426,6 +1486,9 @@ public:
     if (m_filter_region != DiscRegion::Count && entry->region != m_filter_region)
       return false;
 
+    if (m_filter_category != GameList::MAX_CATEGORIES && !entry->IsInCategory(m_filter_category))
+      return false;
+
     if (!m_filter_name.empty())
     {
       if (!((!entry->IsDiscSet() && StringUtil::ContainsNoCase(entry->path, m_filter_name)) ||
@@ -1442,15 +1505,17 @@ public:
 
   bool lessThan(const QModelIndex& source_left, const QModelIndex& source_right) const override
   {
-    return m_model->lessThan(source_left, source_right, source_left.column());
+    return m_model->lessThan(source_left, source_right, source_left.column(), m_favorites_first, sortOrder());
   }
 
 private:
   GameListModel* m_model;
   GameList::EntryType m_filter_type = GameList::EntryType::MaxCount;
   DiscRegion m_filter_region = DiscRegion::Count;
+  u32 m_filter_category = GameList::MAX_CATEGORIES;
   std::string m_filter_name;
   bool m_merge_disc_sets = true;
+  bool m_favorites_first = GameList::DEFAULT_FAVORITES_FIRST;
 };
 
 namespace {
@@ -1471,6 +1536,7 @@ public:
     // draw pixmap at center of item
     const QPoint p((r.width() - pix_size.width()) / 2, (r.height() - pix_size.height()) / 2);
     painter->drawPixmap(r.topLeft() + p, pix);
+    drawFavoriteIconOverlay(painter, index, QRect(r.topLeft() + p, pix_size));
   }
 };
 
@@ -1625,6 +1691,7 @@ public:
     // draw pixmap at center of item
     const QPoint p((r.width() - pix_size.width()) / 2, (r.height() - pix_size.height()) / 2);
     painter->drawPixmap(r.topLeft() + p, pix);
+    drawFavoriteIconOverlay(painter, index, QRect(r.topLeft() + p, pix_size));
   }
 
   bool setEntry(const GameList::Entry* entry, int source_row)
@@ -1744,6 +1811,15 @@ public:
     // draw pixmap at center of item
     const QPoint p((cover_size.width() - pix_size.width()) / 2, (cover_size.height() - pix_size.height()) / 2);
     painter->drawPixmap(option.rect.topLeft() + p, pix);
+
+    // favorite star in the top-right corner of the cover
+    if (ge->IsFavorite())
+    {
+      const int star_size = std::max(cover_size.width() / 8, 12);
+      const int margin = star_size / 4;
+      const QPoint star_pos(p.x() + pix_size.width() - star_size - margin, p.y() + margin);
+      m_model->getFavoriteIcon().paint(painter, QRect(option.rect.topLeft() + star_pos, QSize(star_size, star_size)));
+    }
 
     const bool show_caption = m_model->getShowCoverTitles();
     const bool show_selected = (option.state & QStyle::State_HasFocus && option.state & QStyle::State_Selected);
@@ -1878,6 +1954,10 @@ GameListWidget::GameListWidget(QWidget* parent, QAction* action_view_list, QActi
   connect(m_ui.filterRegion, &QComboBox::currentIndexChanged, this, [this](int index) {
     m_sort_model->setFilterRegion((index == 0) ? DiscRegion::Count : static_cast<DiscRegion>(index - 1));
   });
+  connect(m_ui.filterCategory, &QComboBox::currentIndexChanged, this, [this](int index) {
+    m_sort_model->setFilterCategory((index <= 0) ? GameList::MAX_CATEGORIES :
+                                                   m_ui.filterCategory->itemData(index).toUInt());
+  });
   connect(m_ui.searchText, &QLineEdit::textChanged, this,
           [this](const QString& text) { m_sort_model->setFilterName(text.toStdString()); });
   connect(m_ui.searchText, &QLineEdit::returnPressed, this, &GameListWidget::onSearchReturnPressed);
@@ -1898,6 +1978,7 @@ GameListWidget::GameListWidget(QWidget* parent, QAction* action_view_list, QActi
   connect(g_main_window, &MainWindow::themeChanged, this, &GameListWidget::onThemeChanged);
 
   action_merge_disc_sets->setChecked(m_sort_model->isMergingDiscSets());
+  updateCategoryFilter();
   action_show_localized_titles->setChecked(m_model->getShowLocalizedTitles());
   action_animate_list_icons->setChecked(m_list_view->isAnimatingGameIcons());
   populateIconSourceMenu(menu_icon_source);
@@ -1926,6 +2007,9 @@ void GameListWidget::reloadSettings()
   m_ui.mergeDiscSets->defaultAction()->setChecked(m_sort_model->isMergingDiscSets());
   m_ui.showLocalizedTitles->defaultAction()->setChecked(m_model->getShowLocalizedTitles());
   m_ui.showGridTitles->defaultAction()->setChecked(m_model->getShowCoverTitles());
+
+  // Big Picture can add categories.
+  updateCategoryFilter();
 
   const bool source_changed = (prev_icon_source != m_model->getIconSource());
   if (source_changed)
@@ -2117,6 +2201,7 @@ void GameListWidget::onRefreshProgress(const QString& status, int current, int t
 void GameListWidget::onRefreshComplete()
 {
   m_model->refresh();
+  updateCategoryFilter();
   emit refreshComplete();
 
   AssertMsg(m_refresh_thread, "Has a refresh thread");
@@ -2255,6 +2340,51 @@ void GameListWidget::setMergeDiscSets(bool enabled)
   m_sort_model->setMergeDiscSets(enabled);
 }
 
+bool GameListWidget::isShowingFavoritesFirst() const
+{
+  return m_sort_model->isShowingFavoritesFirst();
+}
+
+void GameListWidget::setShowFavoritesFirst(bool enabled)
+{
+  if (m_sort_model->isShowingFavoritesFirst() == enabled)
+    return;
+
+  Core::SetBaseBoolSettingValue(GameList::UI_SECTION_NAME, GameList::SETTING_KEY_FAVORITES_FIRST, enabled);
+  Host::CommitBaseSettingChanges();
+  m_sort_model->setShowFavoritesFirst(enabled);
+}
+
+void GameListWidget::updateCategoryFilter()
+{
+  // Category indices are reassigned when the list is refreshed, so the selection is kept by name.
+  const QString selected_name =
+    (m_ui.filterCategory->currentIndex() > 0) ? m_ui.filterCategory->currentText() : QString();
+
+  QSignalBlocker sb(m_ui.filterCategory);
+  while (m_ui.filterCategory->count() > 1)
+    m_ui.filterCategory->removeItem(m_ui.filterCategory->count() - 1);
+
+  int selected_index = 0;
+  {
+    const auto lock = GameList::GetLock();
+    const u32 count = static_cast<u32>(GameList::GetCategoryNames().size());
+    for (u32 i = 0; i < count; i++)
+    {
+      const QString name = QString::fromStdString(GameList::GetCategoryDisplayName(i));
+      const QIcon icon = (i == GameList::FAVORITES_CATEGORY) ? QIcon(u":/icons/monochrome/svg/star-fill.svg"_s) :
+                                                               QIcon(u":/icons/monochrome/svg/price-tag-3-line.svg"_s);
+      m_ui.filterCategory->addItem(icon, name, i);
+      if (name == selected_name)
+        selected_index = m_ui.filterCategory->count() - 1;
+    }
+  }
+
+  m_ui.filterCategory->setCurrentIndex(selected_index);
+  m_sort_model->setFilterCategory((selected_index == 0) ? GameList::MAX_CATEGORIES :
+                                                          m_ui.filterCategory->itemData(selected_index).toUInt());
+}
+
 void GameListWidget::setShowLocalizedTitles(bool enabled)
 {
   if (m_model->getShowLocalizedTitles() == enabled)
@@ -2271,6 +2401,7 @@ void GameListWidget::populateIconSourceMenu(QMenu* menu)
   // to avoid duplicating the strings so we use the GameList translation function instead
   static constexpr std::array<const char*, static_cast<size_t>(GameList::IconSource::MaxCount)> icons = {{
     ":/icons/monochrome/svg/disc-line.svg",
+    ":/icons/monochrome/svg/magic-line.svg",
     ":/icons/monochrome/svg/image-fill.svg",
     ":/icons/monochrome/svg/memcard-line.svg",
     ":/icons/monochrome/svg/trophy-line.svg",

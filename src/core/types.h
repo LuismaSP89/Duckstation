@@ -218,14 +218,7 @@ enum class DisplayScalingMode : u8
   BilinearSharp,
   BilinearInteger,
   Lanczos,
-  Count
-};
-
-enum class DisplayExclusiveFullscreenControl : u8
-{
-  Automatic,
-  Disallowed,
-  Allowed,
+  EdgeDirected,
   Count
 };
 
@@ -403,6 +396,8 @@ enum class ForceVideoTimingMode : u8
   Disabled,
   NTSC,
   PAL,
+  NTSC120,
+  PAL100,
 
   Count,
 };

@@ -160,6 +160,9 @@ struct GPUBackendFramePresentationParameters
   u64 present_period;
   MediaCapture* media_capture;
 
+  // Rewind slot to capture a screenshot of this frame for, or INVALID_REWIND_SLOT.
+  u32 rewind_screenshot_slot;
+
   union
   {
     u8 bits;
@@ -188,6 +191,14 @@ struct GPUBackendUpdateDisplayCommand : public VideoThreadCommand
   u16 scanout_end_row;
 
   u8 gpu_busy_pct;
+
+  // FMV position relative to the display area, and its quantization steps. Luma step is zero if there is no FMV.
+  u8 fmv_luma_step;
+  u8 fmv_chroma_step;
+  s16 fmv_left;
+  s16 fmv_top;
+  s16 fmv_right;
+  s16 fmv_bottom;
 
   bool interlaced_display_enabled : 1;
   bool interlaced_display_field : 1;

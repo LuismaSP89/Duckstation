@@ -52,10 +52,10 @@ protected:
   bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
-  void onEnableCheatsChanged(Qt::CheckState state);
+  void onEnableCheatsChanged(bool enabled);
   void onSortCheatsClicked(bool checked);
   void onSearchFilterChanged(const QString& text);
-  void onLoadDatabaseCheatsChanged(Qt::CheckState state);
+  void onLoadDatabaseCheatsChanged(bool enabled);
   void onCheatListItemDoubleClicked(const QModelIndex& index);
   void onCheatListItemChanged(QStandardItem* item);
   void onCheatListContextMenuRequested(const QPoint& pos);
@@ -85,6 +85,7 @@ private:
 
   Ui::GameCheatSettingsWidget m_ui;
   SettingsWindow* m_dialog;
+  const QIcon m_placeholder_icon;
 
   UnorderedStringMap<QStandardItem*> m_parent_map;
   Cheats::CodeInfoList m_codes;

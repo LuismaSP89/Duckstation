@@ -15,12 +15,13 @@ public:
   std::string GenerateDisplaySharpBilinearFragmentShader() const;
   std::string GenerateDisplayHybridBilinearFragmentShader() const;
   std::string GenerateDisplayLanczosFragmentShader() const;
+  std::string GenerateDisplayEdgeDirectedFragmentShader() const;
 
   std::string GenerateDeinterlaceWeaveFragmentShader() const;
   std::string GenerateDeinterlaceBlendFragmentShader() const;
   std::string GenerateFastMADReconstructFragmentShader() const;
 
-  std::string GenerateChromaSmoothingFragmentShader() const;
+  std::string GenerateFMVFragmentShader(bool chroma_smoothing, bool deblocking) const;
 
 private:
   void WriteDisplayUniformBuffer(std::stringstream& ss) const;

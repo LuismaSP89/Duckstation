@@ -23,6 +23,7 @@
 #include <QtGui/QPainter>
 #include <QtGui/QStandardItem>
 #include <QtGui/QStandardItemModel>
+#include <QtWidgets/QCheckBox>
 #include <QtWidgets/QInputDialog>
 #include <QtWidgets/QStyledItemDelegate>
 
@@ -181,7 +182,8 @@ void CheatListOptionDelegate::paint(QPainter* painter, const QStyleOptionViewIte
   }
 }
 
-GameCheatSettingsWidget::GameCheatSettingsWidget(SettingsWindow* dialog, QWidget* parent) : m_dialog(dialog)
+GameCheatSettingsWidget::GameCheatSettingsWidget(SettingsWindow* dialog, QWidget* parent)
+  : m_dialog(dialog), m_placeholder_icon(u":/icons/monochrome/svg/search-close-line.svg"_s)
 {
   SettingsInterface* sif = m_dialog->getSettingsInterface();
   const bool sorting_enabled = sif->GetBoolValue(Cheats::CHEATS_CONFIG_SECTION, "SortList", false);
@@ -205,11 +207,10 @@ GameCheatSettingsWidget::GameCheatSettingsWidget(SettingsWindow* dialog, QWidget
   m_ui.loadDatabaseCheats->setChecked(sif->GetBoolValue(Cheats::CHEATS_CONFIG_SECTION, "LoadCheatsFromDatabase", true));
   m_ui.sortCheats->setChecked(sorting_enabled);
 
-  connect(m_ui.enableCheats, &QCheckBox::checkStateChanged, this, &GameCheatSettingsWidget::onEnableCheatsChanged);
+  connect(m_ui.enableCheats, &ToggleButton::toggled, this, &GameCheatSettingsWidget::onEnableCheatsChanged);
   connect(m_ui.sortCheats, &QPushButton::clicked, this, &GameCheatSettingsWidget::onSortCheatsClicked);
   connect(m_ui.search, &QLineEdit::textChanged, this, &GameCheatSettingsWidget::onSearchFilterChanged);
-  connect(m_ui.loadDatabaseCheats, &QCheckBox::checkStateChanged, this,
-          &GameCheatSettingsWidget::onLoadDatabaseCheatsChanged);
+  connect(m_ui.loadDatabaseCheats, &ToggleButton::toggled, this, &GameCheatSettingsWidget::onLoadDatabaseCheatsChanged);
   connect(m_ui.cheatList, &QTreeView::doubleClicked, this, &GameCheatSettingsWidget::onCheatListItemDoubleClicked);
   connect(m_ui.cheatList, &QTreeView::customContextMenuRequested, this,
           &GameCheatSettingsWidget::onCheatListContextMenuRequested);
@@ -297,9 +298,9 @@ bool GameCheatSettingsWidget::removeCodeFromFile(QWidget* parent, SettingsWindow
   return true;
 }
 
-void GameCheatSettingsWidget::onEnableCheatsChanged(Qt::CheckState state)
+void GameCheatSettingsWidget::onEnableCheatsChanged(bool enabled)
 {
-  if (state == Qt::Checked)
+  if (enabled)
     m_dialog->getSettingsInterface()->SetBoolValue(Cheats::CHEATS_CONFIG_SECTION, "EnableCheats", true);
   else
     m_dialog->getSettingsInterface()->DeleteValue(Cheats::CHEATS_CONFIG_SECTION, "EnableCheats");
@@ -327,10 +328,10 @@ void GameCheatSettingsWidget::onSearchFilterChanged(const QString& text)
     expandAllItems();
 }
 
-void GameCheatSettingsWidget::onLoadDatabaseCheatsChanged(Qt::CheckState state)
+void GameCheatSettingsWidget::onLoadDatabaseCheatsChanged(bool enabled)
 {
   // Default is enabled.
-  if (state == Qt::Checked)
+  if (enabled)
     m_dialog->getSettingsInterface()->DeleteValue(Cheats::CHEATS_CONFIG_SECTION, "LoadCheatsFromDatabase");
   else
     m_dialog->getSettingsInterface()->SetBoolValue(Cheats::CHEATS_CONFIG_SECTION, "LoadCheatsFromDatabase", false);
@@ -464,7 +465,7 @@ void GameCheatSettingsWidget::checkForMasterDisable()
     cb->setChecked(m_master_enable_ignored);
     mbox->setCheckBox(cb);
 
-    connect(mbox, &QMessageBox::accepted, this, [this]() { m_ui.enableCheats->setChecked(true); });
+    connect(mbox, &QMessageBox::accepted, this, [this]() { m_ui.enableCheats->setCheckState(Qt::Checked); });
     connect(mbox, &QMessageBox::rejected, this, [this, cb]() { m_master_enable_ignored = cb->isChecked(); });
 
     mbox->open();
@@ -496,7 +497,10 @@ void GameCheatSettingsWidget::disableAllCheats()
 bool GameCheatSettingsWidget::eventFilter(QObject* watched, QEvent* event)
 {
   if (event->type() == QEvent::Paint && watched == m_ui.cheatList->viewport())
-    return QtUtils::DrawItemViewPlaceholderText(m_ui.cheatList, tr("No cheats are available for this game."));
+  {
+    return QtUtils::DrawItemViewPlaceholderText(m_ui.cheatList, tr("No cheats are available for this game."),
+                                                &m_placeholder_icon);
+  }
 
   return QWidget::eventFilter(watched, event);
 }
@@ -998,6 +1002,9 @@ void CheatCodeEditorDialog::saveClicked()
     const QVariant vram_size = m_ui.overrideVRAMSize->currentData();
     m_code.override_vram_size =
       vram_size.isNull() ? std::nullopt : std::make_optional(static_cast<GPUVRAMSize>(vram_size.toUInt()));
+    const auto timing = static_cast<ForceVideoTimingMode>(m_ui.overrideVideoTiming->currentIndex());
+    m_code.override_video_timing =
+      (timing == ForceVideoTimingMode::Disabled) ? std::nullopt : std::make_optional(timing);
     m_code.disallow_for_achievements = m_ui.disallowForAchievements->isChecked();
   }
 
@@ -1092,6 +1099,14 @@ void CheatCodeEditorDialog::setupAdditionalUi()
     if (size != Settings::DEFAULT_GPU_VRAM_SIZE)
       m_ui.overrideVRAMSize->addItem(Settings::GetGPUVRAMSizeDisplayName(size), static_cast<uint>(size));
   }
+
+  for (u8 i = 0; i < static_cast<u8>(ForceVideoTimingMode::Count); i++)
+  {
+    const ForceVideoTimingMode timing = static_cast<ForceVideoTimingMode>(i);
+    m_ui.overrideVideoTiming->addItem((timing == ForceVideoTimingMode::Disabled) ?
+                                        tr("None") :
+                                        QString::fromUtf8(Settings::GetForceVideoTimingDisplayName(timing)));
+  }
 }
 
 void CheatCodeEditorDialog::fillUi()
@@ -1152,6 +1167,8 @@ void CheatCodeEditorDialog::fillUi()
   if (m_code.override_vram_size.has_value())
     m_ui.overrideVRAMSize->setCurrentIndex(
       std::max(m_ui.overrideVRAMSize->findData(static_cast<uint>(m_code.override_vram_size.value())), 0));
+  m_ui.overrideVideoTiming->setCurrentIndex(
+    static_cast<int>(m_code.override_video_timing.value_or(ForceVideoTimingMode::Disabled)));
   m_ui.disallowForAchievements->setChecked(m_code.disallow_for_achievements);
   onCodeTypeChanged(m_ui.type->currentIndex());
   onOptionTypeChanged(m_ui.optionsType->currentIndex());

@@ -59,11 +59,7 @@ bool GunCon::DoState(StateWrapper& sw, bool apply_input_state)
 
 void GunCon::SetShootOffscreen(bool pressed)
 {
-  if (m_shoot_offscreen != pressed)
-  {
-    m_shoot_offscreen = pressed;
-    SetBindState(static_cast<u32>(Binding::Trigger), pressed);
-  }
+  m_shoot_offscreen = pressed;
 }
 
 u8 GunCon::GetIDByte() const
@@ -77,8 +73,13 @@ bool GunCon::BeginCommand(u8 command)
     return false;
 
   UpdatePosition();
-  m_tx_buffer[2] = Truncate8(m_button_state);
-  m_tx_buffer[3] = Truncate8(m_button_state >> 8);
+
+  // Shooting off-screen pulls the trigger too, but don't change the state of the real one, it could also be held.
+  const u16 button_state = m_shoot_offscreen ?
+                             (m_button_state & ~(1u << s_button_indices[static_cast<u8>(Binding::Trigger)])) :
+                             m_button_state;
+  m_tx_buffer[2] = Truncate8(button_state);
+  m_tx_buffer[3] = Truncate8(button_state >> 8);
   m_tx_buffer[4] = Truncate8(m_position_x);
   m_tx_buffer[5] = Truncate8(m_position_x >> 8);
   m_tx_buffer[6] = Truncate8(m_position_y);
@@ -91,10 +92,11 @@ void GunCon::UpdatePosition()
   const Position pos = GetPosition();
   const GSVector2 display_pos(pos.display_x, pos.display_y);
 
-  // are we within the active display area?
+  // are we within the active display area? the borders around it are black, so the gun can't see them
+  const GSVector4 active_rect(GPU::GetCRTCVideoActiveRect());
   s32 offset_tick, offset_line;
   TickCount remainder = 0;
-  if (!pos.valid ||
+  if (!pos.valid || (display_pos < active_rect.xy()).anytrue() || (display_pos >= active_rect.zw()).anytrue() ||
       (offset_tick = System::UnscaleTicksToOverclock(static_cast<TickCount>(pos.tick), &remainder) + m_tick_offset) <
         0 ||
       (offset_line = static_cast<s32>(pos.line) + m_line_offset) < 0 || m_shoot_offscreen)

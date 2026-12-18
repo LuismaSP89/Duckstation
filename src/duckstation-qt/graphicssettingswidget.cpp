@@ -120,6 +120,8 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
                                                false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.force43For24Bit, Settings::DISPLAY_SECTION_NAME,
                                                "Force4_3For24Bit", false);
+  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.deblockingFor24Bit, Settings::GPU_SECTION_NAME,
+                                               "Deblocking24Bit", false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.chromaSmoothingFor24Bit, Settings::GPU_SECTION_NAME,
                                                "ChromaSmoothing24Bit", false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.forceRoundedTexcoords, Settings::GPU_SECTION_NAME,
@@ -154,9 +156,8 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
 
   SettingWidgetBinder::BindWidgetToEnumSetting(
     sif, m_ui.exclusiveFullscreenControl, Settings::DISPLAY_SECTION_NAME, "ExclusiveFullscreenControl",
-    &Settings::ParseDisplayExclusiveFullscreenControl, &Settings::GetDisplayExclusiveFullscreenControlName,
-    &Settings::GetDisplayExclusiveFullscreenControlDisplayName, Settings::DEFAULT_DISPLAY_EXCLUSIVE_FULLSCREEN_CONTROL,
-    DisplayExclusiveFullscreenControl::Count);
+    &Settings::ParseSettingOverrideModeName, &Settings::GetSettingOverrideModeName,
+    &Settings::GetSettingOverrideModeDisplayName, SettingOverrideMode::Automatic, SettingOverrideMode::Count);
   SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.displayAlignment, Settings::DISPLAY_SECTION_NAME, "Alignment",
                                                &Settings::ParseDisplayAlignment, &Settings::GetDisplayAlignmentName,
                                                &Settings::GetDisplayAlignmentDisplayName,
@@ -177,8 +178,6 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
                                               "FineCropRight", 0);
   SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.displayFineCropBottom, Settings::DISPLAY_SECTION_NAME,
                                               "FineCropBottom", 0);
-  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.disableMailboxPresentation, Settings::DISPLAY_SECTION_NAME,
-                                               "DisableMailboxPresentation", false);
 #ifdef _WIN32
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.blitSwapChain, Settings::DISPLAY_SECTION_NAME,
                                                "UseBlitSwapChain", false);
@@ -452,7 +451,7 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
     tr("Determines how the emulated console's output is upscaled or downscaled to your monitor's resolution."));
   dialog->registerWidgetHelp(
     m_ui.displayScaling24Bit, tr("FMV Scaling"), tr("Bilinear (Smooth)"),
-    tr("Determines the scaling algorithm used when 24-bit content is active, typically FMVs."));
+    tr("Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail."));
   dialog->registerWidgetHelp(
     m_ui.widescreenHack, tr("Widescreen Rendering"), tr("Unchecked"),
     tr("Scales vertex positions in screen-space to a widescreen aspect ratio, essentially "
@@ -468,8 +467,11 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
   dialog->registerWidgetHelp(
     m_ui.force43For24Bit, tr("Force 4:3 For FMVs"), tr("Unchecked"),
     tr("Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs."));
-  dialog->registerWidgetHelp(m_ui.chromaSmoothingFor24Bit, tr("FMV Chroma Smoothing"), tr("Unchecked"),
-                             tr("Smooths out blockyness between colour transitions in 24-bit content, usually FMVs."));
+  dialog->registerWidgetHelp(m_ui.deblockingFor24Bit, tr("FMV Deblocking"), tr("Unchecked"),
+                             tr("Reduces block edges and noise around outlines in supported 24-bit FMVs."));
+  dialog->registerWidgetHelp(
+    m_ui.chromaSmoothingFor24Bit, tr("FMV Chroma Smoothing"), tr("Unchecked"),
+    tr("Smooths blocky colour transitions in 24-bit content while preserving sharp outlines."));
   dialog->registerWidgetHelp(
     m_ui.forceRoundedTexcoords, tr("Round Upscaled Texture Coordinates"), tr("Unchecked"),
     tr("Rounds texture coordinates instead of flooring when upscaling. Can fix misaligned textures in some games, but "
@@ -488,10 +490,6 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
   dialog->registerWidgetHelp(m_ui.displayFineCropMode, tr("Fine Crop Mode"), tr("None"),
                              tr("Enables manual fine cropping of the display area, while preserving the aspect ratio "
                                 "of the image. Useful for removing black borders in certain games."));
-  dialog->registerWidgetHelp(
-    m_ui.disableMailboxPresentation, tr("Disable Mailbox Presentation"), tr("Unchecked"),
-    tr("Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. "
-       "Usually results in worse frame pacing."));
 #ifdef _WIN32
   dialog->registerWidgetHelp(m_ui.blitSwapChain, tr("Use Blit Swap Chain"), tr("Unchecked"),
                              tr("Uses a blit presentation model instead of flipping when using the Direct3D 11 "
@@ -683,7 +681,7 @@ GraphicsSettingsWidget::~GraphicsSettingsWidget() = default;
 void GraphicsSettingsWidget::removePlatformSpecificUi()
 {
 #ifndef _WIN32
-  m_ui.advancedDisplayOptionsLayout->removeWidget(m_ui.blitSwapChain);
+  m_ui.displayOptionsLayout->removeWidget(m_ui.blitSwapChain);
   delete m_ui.blitSwapChain;
   m_ui.blitSwapChain = nullptr;
 #endif
@@ -1158,7 +1156,7 @@ void GraphicsSettingsWidget::updateResolutionDependentOptions()
   m_ui.filterFramebufferUploadsMinimumWidth->setEnabled(filter_framebuffer_upload_sizes_enabled);
   m_ui.filterFramebufferUploadsMinimumSizeSeparatorLabel->setEnabled(filter_framebuffer_upload_sizes_enabled);
   m_ui.filterFramebufferUploadsMinimumHeight->setEnabled(filter_framebuffer_upload_sizes_enabled);
-  m_ui.resolutionScaleWarningIcon->setVisible(scale != 1 && !pgxp_enabled);
+  m_ui.resolutionScaleWarningIcon->setVisible(is_hardware && scale != 1 && !pgxp_enabled);
 }
 
 void GraphicsSettingsWidget::warnAboutRendererChange()

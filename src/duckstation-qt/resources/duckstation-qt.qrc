@@ -197,6 +197,7 @@
 		<file>icons/monochrome/svg/ruler-line.svg</file>
 		<file>icons/monochrome/svg/save-3-line.svg</file>
 		<file>icons/monochrome/svg/screenshot-2-line.svg</file>
+		<file>icons/monochrome/svg/search-close-line.svg</file>
 		<file>icons/monochrome/svg/search-line.svg</file>
 		<file>icons/monochrome/svg/settings-3-line.svg</file>
 		<file>icons/monochrome/svg/shader-glsl.svg</file>
@@ -214,6 +215,8 @@
 		<file>icons/monochrome/svg/speed-line.svg</file>
 		<file>icons/monochrome/svg/speed-up-line.svg</file>
 		<file>icons/monochrome/svg/stack-line.svg</file>
+		<file>icons/monochrome/svg/star-fill.svg</file>
+		<file>icons/monochrome/svg/star-line.svg</file>
 		<file>icons/monochrome/svg/stop-circle-line.svg</file>
 		<file>icons/monochrome/svg/subtract-line.svg</file>
 		<file>icons/monochrome/svg/sun-fill.svg</file>

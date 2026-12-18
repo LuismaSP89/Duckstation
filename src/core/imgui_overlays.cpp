@@ -106,6 +106,7 @@ static void DrawMediaCaptureOverlay(float& position_y, float scale, float margin
 static void DrawFrameTimeOverlay(float& position_y, float scale, float margin, float spacing);
 static void DrawEnhancementsOverlay(const GPUBackend* gpu);
 static void DrawInputsOverlay();
+static void DrawRewindOverlay();
 static void UpdateInputOverlay(void* buffer);
 
 static constexpr size_t NUM_DEBUG_WINDOWS = 7;
@@ -239,7 +240,10 @@ void ImGuiManager::RenderTextOverlays(const GPUBackend* gpu)
   if (g_gpu_settings.display_show_enhancements && !paused)
     DrawEnhancementsOverlay(gpu);
 
-  if (g_gpu_settings.display_show_inputs && !paused)
+  // Inputs aren't updated while rewinding, and would be underneath the panel.
+  if (System::IsRewinding())
+    DrawRewindOverlay();
+  else if (g_gpu_settings.display_show_inputs && !paused)
     DrawInputsOverlay();
 }
 
@@ -377,7 +381,8 @@ void ImGuiManager::DrawPerformanceOverlay(const GPUBackend* gpu, float& position
         g_gpu_settings.display_show_cpu_usage || g_gpu_settings.display_show_gpu_usage ||
         g_gpu_settings.display_show_frame_times || g_gpu_settings.display_show_frame_number ||
         (g_gpu_settings.display_show_status_indicators &&
-         (VideoThread::IsSystemPaused() || System::IsFastForwardEnabled() || System::IsTurboEnabled()))))
+         (VideoThread::IsSystemPaused() || System::IsRewinding() || System::IsFastForwardEnabled() ||
+          System::IsTurboEnabled()))))
   {
     return;
   }
@@ -571,7 +576,7 @@ void ImGuiManager::DrawEnhancementsOverlay(const GPUBackend* gpu)
                      GPUBackend::IsUsingHardwareBackend() ? "HW" : "SW");
 
   if (g_settings.rewind_enable)
-    text.append_format(" RW={}/{}", g_settings.rewind_save_frequency, g_settings.rewind_save_slots);
+    text.append_format(" RW={}/{}MB", g_settings.rewind_save_frequency, g_settings.rewind_buffer_size_mb);
   if (g_settings.IsRunaheadEnabled())
     text.append_format(" RA={}{}", g_settings.runahead_frames, g_settings.runahead_for_analog_input ? "+A" : "");
 
@@ -599,6 +604,10 @@ void ImGuiManager::DrawEnhancementsOverlay(const GPUBackend* gpu)
     text.append(" PAL60");
   if (g_settings.gpu_force_video_timing == ForceVideoTimingMode::PAL && System::GetRegion() != ConsoleRegion::PAL)
     text.append(" NTSC50");
+  if (g_settings.gpu_force_video_timing == ForceVideoTimingMode::NTSC120)
+    text.append(" NTSC120");
+  if (g_settings.gpu_force_video_timing == ForceVideoTimingMode::PAL100)
+    text.append(" PAL100");
   if (g_gpu_settings.gpu_texture_filter != GPUTextureFilter::Nearest)
   {
     if (g_gpu_settings.gpu_sprite_texture_filter != g_gpu_settings.gpu_texture_filter)
@@ -914,6 +923,65 @@ void ImGuiManager::DrawInputsOverlay()
 
     current_y += font_size + spacing;
   }
+}
+
+void ImGuiManager::DrawRewindOverlay()
+{
+  using FullscreenUI::DarkerColor;
+  using FullscreenUI::LayoutScale;
+  using FullscreenUI::ModAlpha;
+  using FullscreenUI::RenderShadowedTextClipped;
+  using FullscreenUI::UIStyle;
+
+  float seconds_behind, max_seconds_behind;
+  if (!System::GetRewindProgress(&seconds_behind, &max_seconds_behind))
+    return;
+
+  const ImVec2& display_size = ImGui::GetIO().DisplaySize;
+  const float margin = std::max(ImGuiManager::GetScreenMargin(), LayoutScale(20.0f));
+  const float padding = LayoutScale(20.0f);
+  const float spacing = LayoutScale(12.0f);
+  const float bar_height = LayoutScale(36.0f);
+  const ImVec2 window_size(std::min(LayoutScale(880.0f), display_size.x - margin * 2.0f),
+                           padding * 2.0f + UIStyle.MediumLargeFontSize + spacing + bar_height);
+
+  // Same appearance as the save state selector.
+  ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, LayoutScale(18.0f));
+  ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(padding, padding));
+  ImGui::PushStyleColor(ImGuiCol_WindowBg, DarkerColor(UIStyle.PopupBackgroundColor));
+  ImGui::SetNextWindowSize(window_size, ImGuiCond_Always);
+  ImGui::SetNextWindowPos(ImVec2(display_size.x * 0.5f, display_size.y - margin), ImGuiCond_Always, ImVec2(0.5f, 1.0f));
+
+  if (FullscreenUI::BeginBlurWindow("##rewind_overlay", nullptr,
+                                    ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoInputs |
+                                      ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoScrollbar,
+                                    UIStyle.BlurMenuBackground))
+  {
+    ImDrawList* const dl = ImGui::GetWindowDrawList();
+    const ImVec2 content_min = ImGui::GetCursorScreenPos();
+    const float content_width = ImGui::GetContentRegionAvail().x;
+
+    // oldest state on the left, current position in the center, where we started on the right
+    const ImVec2 text_max(content_min.x + content_width, content_min.y + UIStyle.MediumLargeFontSize);
+    const FullscreenUI::TextStyle current_style =
+      UIStyle.BodyText.WithSizeAndWeight(UIStyle.MediumLargeFontSize, UIStyle.BoldFontWeight);
+    RenderShadowedTextClipped(dl, content_min, text_max, UIStyle.MutedText,
+                              FullscreenUI::GetRewindTimeString(max_seconds_behind, false), ImVec2(0.0f, 0.5f));
+    RenderShadowedTextClipped(dl, content_min, text_max, current_style,
+                              FullscreenUI::GetRewindTimeString(seconds_behind, false), ImVec2(0.5f, 0.5f));
+    RenderShadowedTextClipped(dl, content_min, text_max, UIStyle.MutedText,
+                              FullscreenUI::GetRewindTimeString(0.0f, false), ImVec2(1.0f, 0.5f));
+
+    const float fraction =
+      (max_seconds_behind > 0.0f) ? std::clamp(1.0f - (seconds_behind / max_seconds_behind), 0.0f, 1.0f) : 1.0f;
+    FullscreenUI::DrawTimelineBar(dl, ImVec2(content_min.x, text_max.y + spacing), ImVec2(content_width, bar_height),
+                                  LayoutScale(16.0f), fraction, ImGui::GetColorU32(UIStyle.AccentColor),
+                                  ImGui::GetColorU32(ModAlpha(UIStyle.MutedTextColor, 0.25f)));
+  }
+
+  ImGui::End();
+  ImGui::PopStyleColor();
+  ImGui::PopStyleVar(2);
 }
 
 namespace SaveStateSelectorUI {
@@ -1333,10 +1401,11 @@ void SaveStateSelectorUI::Draw()
         selected_index = i;
     }
 
-    static constexpr auto slot_title = [](const ListEntry& entry) {
-      return TinyString::from_format(entry.global ? TRANSLATE_FS("SaveStateSelectorUI", "Global Slot {}") :
-                                                    TRANSLATE_FS("SaveStateSelectorUI", "Game Slot {}"),
-                                     entry.slot);
+    static constexpr auto slot_title = [](SmallString& str, const ListEntry& entry) -> SmallString& {
+      str.format(entry.global ? TRANSLATE_FS("SaveStateSelectorUI", "Global Slot {}") :
+                                TRANSLATE_FS("SaveStateSelectorUI", "Game Slot {}"),
+                 entry.slot);
+      return str;
     };
     static constexpr auto draw_thumbnail = [](ImDrawList* dl, const ListEntry& entry, const ImRect& bb, float rounding,
                                               bool backing, float alpha) {
@@ -1355,12 +1424,13 @@ void SaveStateSelectorUI::Draw()
     };
 
     // Header: title and slot usage.
-    const std::string_view title = TRANSLATE_SV("SaveStateSelectorUI", "Save States");
+    SmallString str;
+    str.format(ICON_FA_FLOPPY_DISK "  {}", TRANSLATE_SV("SaveStateSelectorUI", "Save States"));
     const ImRect header_bb(content.Min, ImVec2(content.Max.x, content.Min.y + UIStyle.MediumLargeFontSize));
     const ImVec2 title_size =
-      font->CalcTextSizeA(UIStyle.MediumLargeFontSize, UIStyle.BoldFontWeight, FLT_MAX, 0.0f, IMSTR_START_END(title));
+      font->CalcTextSizeA(UIStyle.MediumLargeFontSize, UIStyle.BoldFontWeight, FLT_MAX, 0.0f, IMSTR_START_END(str));
     RenderShadowedTextClipped(dl, font, UIStyle.MediumLargeFontSize, UIStyle.BoldFontWeight, header_bb.Min,
-                              header_bb.Max, text_color, title, &title_size);
+                              header_bb.Max, text_color, str, &title_size);
     RenderShadowedTextClipped(dl, font, UIStyle.MediumFontSize, UIStyle.NormalFontWeight,
                               ImVec2(header_bb.Min.x + title_size.x + padding, header_bb.Min.y), header_bb.Max,
                               muted_color,
@@ -1432,22 +1502,29 @@ void SaveStateSelectorUI::Draw()
       const bool old_has_image = (prev_entry && prev_entry->preview_texture);
 
       // The letterbox backing is drawn once under both, and the old screenshot stays opaque under the new one, so
-      // two screenshots blend linearly. The empty tile is translucent, so fading to or from one fades both sides.
+      // two screenshots blend linearly. Anything outside the new screenshot has to fade out by itself, as the aspect
+      // ratios can differ. The empty tile is translucent, so fading to or from one fades both sides.
       const float backing =
         (new_has_image ? (prev_entry ? fade : 1.0f) : 0.0f) + (old_has_image ? (1.0f - fade) : 0.0f);
       if (backing > 0.0f)
         dl->AddRectFilled(image_bb.Min, image_bb.Max, ImGui::GetColorU32(ImVec4(0.0f, 0.0f, 0.0f, backing)), rounding);
       if (prev_entry)
       {
-        draw_thumbnail(dl, *prev_entry, image_bb, rounding, false,
-                       (old_has_image && new_has_image) ? 1.0f : (1.0f - fade));
+        draw_thumbnail(dl, *prev_entry, image_bb, rounding, false, 1.0f - fade);
+        if (old_has_image && new_has_image)
+        {
+          const ImRect new_bb = FullscreenUI::CenterImage(image_bb, entry.preview_texture.get());
+          dl->PushClipRect(new_bb.Min, new_bb.Max, true);
+          draw_thumbnail(dl, *prev_entry, image_bb, rounding, false, 1.0f);
+          dl->PopClipRect();
+        }
       }
       draw_thumbnail(dl, entry, image_bb, rounding, false, prev_entry ? fade : 1.0f);
 
       float text_y = image_bb.Max.y + padding * 0.5f;
       RenderShadowedTextClipped(dl, font, UIStyle.MediumLargeFontSize, UIStyle.BoldFontWeight,
                                 ImVec2(image_bb.Min.x, text_y), ImVec2(image_bb.Max.x, body_bb.Max.y), text_color,
-                                slot_title(entry));
+                                slot_title(str, entry));
       text_y += UIStyle.MediumLargeFontSize + spacing;
       if (show_game)
       {
@@ -1456,12 +1533,13 @@ void SaveStateSelectorUI::Draw()
                                   entry.game_details);
         text_y += UIStyle.MediumFontSize + spacing;
       }
-      RenderShadowedTextClipped(
-        dl, font, UIStyle.MediumFontSize, UIStyle.NormalFontWeight, ImVec2(image_bb.Min.x, text_y),
-        ImVec2(image_bb.Max.x, body_bb.Max.y), muted_color,
-        (entry.date.empty() || entry.date == entry.summary) ?
-          SmallString(entry.summary) :
-          SmallString::from_format("{} " ICON_EMOJI_MIDDLE_DOT " {}", entry.summary, entry.date));
+      if (entry.date.empty() || entry.date == entry.summary)
+        str = entry.summary;
+      else
+        str.format("{} " ICON_EMOJI_MIDDLE_DOT " {}", entry.summary, entry.date);
+      RenderShadowedTextClipped(dl, font, UIStyle.MediumFontSize, UIStyle.NormalFontWeight,
+                                ImVec2(image_bb.Min.x, text_y), ImVec2(image_bb.Max.x, body_bb.Max.y), muted_color,
+                                str);
     }
 
     const ImRect list_bb(ImVec2(body_bb.Min.x + preview_width + padding, body_bb.Min.y), body_bb.Max);
@@ -1528,7 +1606,7 @@ void SaveStateSelectorUI::Draw()
         const ImVec2 text_min(thumb_bb.Max.x + row_padding * 1.5f, row_min.y + (row_height - text_height) * 0.5f);
         const ImVec2 text_max(row_min.x + row_width - row_padding, row_min.y + row_height);
         RenderShadowedTextClipped(list_dl, font, UIStyle.MediumFontSize, UIStyle.BoldFontWeight, text_min, text_max,
-                                  text_color, slot_title(entry));
+                                  text_color, slot_title(str, entry));
         RenderShadowedTextClipped(list_dl, font, UIStyle.MediumSmallFontSize, UIStyle.NormalFontWeight,
                                   ImVec2(text_min.x, text_min.y + UIStyle.MediumFontSize + spacing), text_max,
                                   muted_color, entry.summary);

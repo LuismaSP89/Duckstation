@@ -185,18 +185,21 @@ static bool ExtractCodeInfo(CodeInfoList* dst, const std::string_view file_data,
 static void AppendCheatToList(CodeInfoList* dst, CodeInfo code);
 
 static bool ShouldLoadDatabaseCheats();
+const CheatCode* FindCodeByName(const CheatCodeList& codes, const std::string& name);
 static std::optional<DisplayAspectRatio> GetWantedAspectRatio();
 static bool HasRequiredMemorySize(const CheatCode& code);
 static bool AreAnyPatchesEnabled();
-static void ReloadEnabledLists();
-static u32 EnablePatches(const CheatCodeList& patches, const EnableCodeList& enable_list, const char* section,
-                         bool hc_mode_active, u32* insufficient_memory_count);
+static void ReloadEnabledLists(bool reload_restart_patches, bool hc_mode_active);
+static u32 EnablePatches(CheatCodeList& patches, const EnableCodeList& enable_list, const char* section);
 static bool EnableWidescreenPatch(const CheatCodeList& patches, bool hc_mode_active, const DisplayAspectRatio& ar);
-static void UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verbose_if_changed,
-                              bool show_disabled_codes);
+static bool IsAnyWidescreenPatchEnabled(bool hc_mode_active);
+template<typename F>
+static void AutoEnablePatches(std::string_view reason, bool hc_mode_active, const F& predicate);
+static void UpdateActiveCodes(bool reload_enabled_list, bool reload_restart_patches, bool verbose,
+                              bool verbose_if_changed, bool show_disabled_codes);
 
 template<typename F>
-static bool SearchCheatArchive(CheatArchive& archive, std::string_view serial, std::optional<GameHash> hash,
+static bool SearchCheatArchive(const CheatArchive& archive, std::string_view serial, std::optional<GameHash> hash,
                                const F& f);
 
 template<typename F>
@@ -207,6 +210,7 @@ static void EnumerateChtFiles(const std::string_view serial, std::optional<GameH
 static CPURAMSize MergeRAMSize(std::optional<CPURAMSize> a, CPURAMSize b);
 static bool ParseSettingOverride(CodeMetadata* metadata, const std::string_view key, const std::string_view value,
                                  u32 line_number);
+static void IgnoreConflictingOverrides(CodeMetadata* metadata);
 static std::optional<CodeOption> ParseOption(const std::string_view value);
 static bool ParseOptionRange(const std::string_view value, u16* out_range_start, u16* out_range_end);
 static std::string_view StripComment(const std::string_view line);
@@ -226,6 +230,7 @@ const char* CHEATS_CONFIG_SECTION = "Cheats";
 const char* PATCH_ENABLE_CONFIG_KEY = "Enable";
 
 namespace {
+
 struct Locals
 {
   CheatCodeList patch_codes;
@@ -238,7 +243,8 @@ struct Locals
 
   u32 active_patch_count = 0;
   u32 active_cheat_count = 0;
-  u32 insufficient_memory_patch_count = 0;
+  u32 blocked_patch_count = 0;
+  u32 restart_pending_patch_count = 0;
   bool patches_enabled = false;
   bool cheats_enabled = false;
   bool has_widescreen_patch = false;
@@ -253,6 +259,7 @@ struct ArchiveLocals
   CheatArchive patches_zip;
   CheatArchive cheats_zip;
 };
+
 } // namespace
 
 ALIGN_TO_CACHE_LINE static Locals s_locals;
@@ -271,11 +278,27 @@ bool Cheats::CheatCode::HasAnySettingOverrides() const
   return (m_metadata.disable_widescreen_rendering || m_metadata.force_pgxp_preserve_projection_precision ||
           m_metadata.force_vsync_timeout_scaling || m_metadata.override_ram_size.has_value() ||
           m_metadata.override_vram_size.has_value() || m_metadata.override_aspect_ratio.has_value() ||
-          m_metadata.override_cpu_overclock.has_value());
+          m_metadata.override_video_timing.has_value() || m_metadata.override_cpu_overclock.has_value());
 }
 
-void Cheats::CheatCode::ApplySettingOverrides()
+void Cheats::CheatCode::ApplySettingOverrides() const
 {
+  // Only ever increase the RAM size, so the largest size is used when multiple patches are enabled.
+  if (m_metadata.override_ram_size.has_value())
+  {
+    const CPURAMSize new_size = MergeRAMSize(g_settings.cpu_ram_size, m_metadata.override_ram_size.value());
+    if (new_size != g_settings.cpu_ram_size)
+    {
+      DEV_LOG("Setting RAM size to {} from {} patch.", Settings::GetCPURAMSizeName(new_size), GetName());
+      g_settings.cpu_ram_size = new_size;
+    }
+  }
+  if (m_metadata.override_vram_size.has_value() && g_settings.gpu_vram_size < m_metadata.override_vram_size.value())
+  {
+    DEV_LOG("Setting VRAM size to {} from {} patch.",
+            Settings::GetGPUVRAMSizeName(m_metadata.override_vram_size.value()), GetName());
+    g_settings.gpu_vram_size = m_metadata.override_vram_size.value();
+  }
   if (m_metadata.disable_widescreen_rendering && g_settings.gpu_widescreen_hack)
   {
     DEV_LOG("Disabling widescreen rendering from {} patch.", GetName());
@@ -293,29 +316,22 @@ void Cheats::CheatCode::ApplySettingOverrides()
     g_settings.cpu_idle_fast_forward = true;
     g_settings.cpu_idle_timeout_scale = true;
   }
-  // Only ever increase the RAM size, so the largest size is used when multiple patches are enabled.
-  if (m_metadata.override_ram_size.has_value())
-  {
-    const CPURAMSize new_size = MergeRAMSize(g_settings.cpu_ram_size, m_metadata.override_ram_size.value());
-    if (new_size != g_settings.cpu_ram_size)
-    {
-      DEV_LOG("Setting RAM size to {} from {} patch.", Settings::GetCPURAMSizeName(new_size), GetName());
-      g_settings.cpu_ram_size = new_size;
-    }
-  }
-  if (m_metadata.override_vram_size.has_value() && g_settings.gpu_vram_size < m_metadata.override_vram_size.value())
-  {
-    DEV_LOG("Setting VRAM size to {} from {} patch.",
-            Settings::GetGPUVRAMSizeName(m_metadata.override_vram_size.value()), GetName());
-    g_settings.gpu_vram_size = m_metadata.override_vram_size.value();
-  }
   if (m_metadata.override_aspect_ratio.has_value() && g_settings.display_aspect_ratio == DisplayAspectRatio::Auto())
   {
     DEV_LOG("Setting aspect ratio to {} from {} patch.",
             Settings::GetDisplayAspectRatioName(m_metadata.override_aspect_ratio.value()), GetName());
     g_settings.display_aspect_ratio = m_metadata.override_aspect_ratio.value();
   }
-  if (m_metadata.override_cpu_overclock.has_value() && !g_settings.cpu_overclock_active)
+  if (m_metadata.override_video_timing.has_value() &&
+      g_settings.gpu_force_video_timing == ForceVideoTimingMode::Disabled)
+  {
+    DEV_LOG("Setting video timing to {} from {} patch.",
+            Settings::GetForceVideoTimingDisplayName(m_metadata.override_video_timing.value()), GetName());
+    g_settings.gpu_force_video_timing = m_metadata.override_video_timing.value();
+  }
+  if (m_metadata.override_cpu_overclock.has_value() &&
+      m_metadata.override_cpu_overclock.value() >
+        (g_settings.cpu_overclock_active ? g_settings.GetCPUOverclockPercent() : 100u))
   {
     DEV_LOG("Setting CPU overclock to {} from {} patch.", m_metadata.override_cpu_overclock.value(), GetName());
     g_settings.SetCPUOverclockPercent(m_metadata.override_cpu_overclock.value());
@@ -419,7 +435,7 @@ std::vector<std::string> Cheats::FindChtFilesOnDisk(const std::string_view seria
 }
 
 template<typename F>
-bool Cheats::SearchCheatArchive(CheatArchive& archive, std::string_view serial, std::optional<GameHash> hash,
+bool Cheats::SearchCheatArchive(const CheatArchive& archive, std::string_view serial, std::optional<GameHash> hash,
                                 const F& f)
 {
   // Prefer filename with hash.
@@ -676,6 +692,11 @@ std::string Cheats::FormatCodeForFile(const CodeInfo& code)
     fmt::format_to(appender, "OverrideAspectRatio = {}\n",
                    Settings::GetDisplayAspectRatioName(code.override_aspect_ratio.value()));
   }
+  if (code.override_video_timing.has_value())
+  {
+    fmt::format_to(appender, "OverrideVideoTiming = {}\n",
+                   Settings::GetForceVideoTimingName(code.override_video_timing.value()));
+  }
   if (code.override_cpu_overclock.has_value())
     fmt::format_to(appender, "OverrideCPUOverclock = {}\n", code.override_cpu_overclock.value());
   if (code.disable_widescreen_rendering)
@@ -694,6 +715,16 @@ std::string Cheats::FormatCodeForFile(const CodeInfo& code)
     fmt::format_to(appender, "EnableWithPGXP = true\n");
   if (code.enable_with_pgxp_depth)
     fmt::format_to(appender, "EnableWithPGXPDepth = true\n");
+  if (code.enable_with_widescreen)
+    fmt::format_to(appender, "EnableWithWidescreen = true\n");
+  for (const std::string& name : code.required_patches)
+    fmt::format_to(appender, "Requires = {}\n", EscapeComment(name));
+  if (!code.exclusive_group.empty())
+    fmt::format_to(appender, "ExclusiveGroup = {}\n", EscapeComment(code.exclusive_group));
+  if (code.requires_restart)
+    fmt::format_to(appender, "RequiresRestart = true\n");
+  if (code.hidden)
+    fmt::format_to(appender, "Hidden = true\n");
 
   // remove trailing whitespace
   std::string_view code_body = code.body;
@@ -910,13 +941,26 @@ bool Cheats::ShouldLoadDatabaseCheats()
   return (sif && sif->GetBoolValue(CHEATS_CONFIG_SECTION, "LoadCheatsFromDatabase", true));
 }
 
+const Cheats::CheatCode* Cheats::FindCodeByName(const CheatCodeList& codes, const std::string& name)
+{
+  for (const std::unique_ptr<CheatCode>& p : codes)
+  {
+    if (p->GetName() == name)
+      return p.get();
+  }
+
+  return nullptr;
+}
+
 std::optional<DisplayAspectRatio> Cheats::GetWantedAspectRatio()
 {
-  if (!g_settings.gpu_widescreen_rendering)
+  if (!g_settings.gpu_widescreen_rendering || !g_settings.auto_enable_patches)
     return std::nullopt;
 
   const DisplayAspectRatio ar = System::GetConfigurationAspectRatio();
-  return (ar.IsValid() && ar != DisplayAspectRatio{4, 3}) ? std::optional<DisplayAspectRatio>(ar) : std::nullopt;
+  return ((ar.IsValid() && ar != DisplayAspectRatio{4, 3}) || ar == DisplayAspectRatio::Stretch()) ?
+           std::optional<DisplayAspectRatio>(ar) :
+           std::nullopt;
 }
 
 bool Cheats::HasRequiredMemorySize(const CheatCode& code)
@@ -942,7 +986,7 @@ bool Cheats::AreAnyPatchesEnabled()
     return true;
 
   // Look for PGXP patches.
-  if (g_settings.UsingPGXPPatches())
+  if (g_settings.auto_enable_patches && g_settings.gpu_pgxp_enable)
     return true;
 
   // Only in the gameini.
@@ -950,69 +994,167 @@ bool Cheats::AreAnyPatchesEnabled()
   return (sif && sif->ContainsValue(PATCHES_CONFIG_SECTION, "Enable"));
 }
 
-void Cheats::ReloadEnabledLists()
+void Cheats::ReloadEnabledLists(bool reload_restart_patches, bool hc_mode_active)
 {
+  // no gameini => nothing is going to be enabled, other than patches that stay enabled until reset.
   const SettingsInterface* sif = Core::GetGameSettingsLayer();
-  if (!sif)
-  {
-    // no gameini => nothing is going to be enabled.
-    s_locals.enabled_cheats = {};
-    s_locals.enabled_patches = {};
-    return;
-  }
-
-  if (AreCheatsEnabled())
+  if (sif && AreCheatsEnabled())
     s_locals.enabled_cheats = sif->GetStringList(CHEATS_CONFIG_SECTION, PATCH_ENABLE_CONFIG_KEY);
   else
     s_locals.enabled_cheats = {};
 
-  s_locals.enabled_patches = sif->GetStringList(PATCHES_CONFIG_SECTION, PATCH_ENABLE_CONFIG_KEY);
+  EnableCodeList prev_patches = std::move(s_locals.enabled_patches);
+  s_locals.enabled_patches =
+    sif ? sif->GetStringList(PATCHES_CONFIG_SECTION, PATCH_ENABLE_CONFIG_KEY) : EnableCodeList();
+  s_locals.restart_pending_patch_count = 0;
+  s_locals.blocked_patch_count = 0;
+
+  // Remove user selections blocked by hardcore restrictions, auto-enabled patches are checked as they go.
+  if (hc_mode_active)
+  {
+    for (auto it = s_locals.enabled_patches.begin(); it != s_locals.enabled_patches.end();)
+    {
+      const CheatCode* cc = FindCodeByName(s_locals.patch_codes, *it);
+      if (cc && cc->GetMetadata().disallow_for_achievements)
+      {
+        WARNING_LOG("Disabling patch {} due to hardcore mode.", *it);
+        it = s_locals.enabled_patches.erase(it);
+        s_locals.blocked_patch_count++;
+      }
+      else
+      {
+        ++it;
+      }
+    }
+  }
+
+  // Automatically enabled patches.
+  const std::optional<DisplayAspectRatio> wanted_ar = GetWantedAspectRatio();
+  s_locals.has_widescreen_patch =
+    wanted_ar.has_value() && EnableWidescreenPatch(s_locals.patch_codes, hc_mode_active, wanted_ar.value());
+
+  // Patches that fix games under PGXP are enabled whenever PGXP is, or only with the depth buffer.
+  if (g_settings.auto_enable_patches && g_settings.gpu_pgxp_enable)
+  {
+    AutoEnablePatches("PGXP", hc_mode_active,
+                      [using_depth_buffer = g_settings.gpu_pgxp_depth_buffer](const CodeMetadata& md) {
+                        return (md.enable_with_pgxp || (using_depth_buffer && md.enable_with_pgxp_depth));
+                      });
+  }
+
+  // Patches that complement widescreen are enabled with widescreen rendering, or with any enabled widescreen patch.
+  if (g_settings.auto_enable_patches && (wanted_ar.has_value() || IsAnyWidescreenPatchEnabled(hc_mode_active)))
+    AutoEnablePatches("widescreen", hc_mode_active, [](const CodeMetadata& md) { return md.enable_with_widescreen; });
+
+  // Only enable the first of exclusive-group patches.
+  std::vector<std::string_view> exclusive_groups;
+  for (auto it = s_locals.enabled_patches.begin(); it != s_locals.enabled_patches.end();)
+  {
+    const CheatCode* cc = FindCodeByName(s_locals.patch_codes, *it);
+    if (!cc || cc->GetMetadata().exclusive_group.empty()) [[unlikely]]
+    {
+      ++it;
+      continue;
+    }
+
+    // Only the first enabled patch of each exclusive group is used.
+    const std::string_view group_name = cc->GetMetadata().exclusive_group;
+    if (std::ranges::find(exclusive_groups, group_name) == exclusive_groups.end())
+    {
+      exclusive_groups.push_back(group_name);
+      ++it;
+    }
+    else
+    {
+      WARNING_LOG("Not enabling patch '{}', another patch in exclusive group '{}' is enabled.", cc->GetName(),
+                  group_name);
+      it = s_locals.enabled_patches.erase(it);
+    }
+  }
+
+  if (!reload_restart_patches)
+  {
+    // Defer new selections that require a restart.
+    std::erase_if(s_locals.enabled_patches, [&prev_patches](const std::string& name) {
+      const CheatCode* cc = FindCodeByName(s_locals.patch_codes, name);
+      if (!cc)
+        return false;
+
+      // A save state can change the memory size even for patches that were already active.
+      if (HasRequiredMemorySize(*cc))
+      {
+        if (!cc->GetMetadata().requires_restart)
+          return false;
+        if (std::ranges::find(prev_patches, name) != prev_patches.end())
+          return false;
+      }
+
+      WARNING_LOG("Not enabling patch '{}' until the system is restarted.", name);
+      s_locals.restart_pending_patch_count++;
+      return true;
+    });
+
+    // Keep deselected patches that require a restart while they're still allowed to run.
+    for (std::string& name : prev_patches)
+    {
+      if (std::ranges::find(s_locals.enabled_patches, name) != s_locals.enabled_patches.end())
+        continue;
+
+      const CheatCode* cc = FindCodeByName(s_locals.patch_codes, name);
+      if (!cc || !cc->GetMetadata().requires_restart)
+        continue;
+      if (hc_mode_active && cc->GetMetadata().disallow_for_achievements)
+        continue;
+      if (!HasRequiredMemorySize(*cc))
+        continue;
+
+      WARNING_LOG("Keeping patch '{}' enabled until the system is restarted.", name);
+      s_locals.enabled_patches.push_back(std::move(name));
+      s_locals.restart_pending_patch_count++;
+    }
+  }
+
+  // Indexed because we're mutating the list.
+  // NOTE: We're deliberately not checking compatibility for parent patches here, because we assume the child flags it.
+  for (size_t i = 0; i < s_locals.enabled_patches.size(); i++)
+  {
+    const CheatCode* cc = FindCodeByName(s_locals.patch_codes, s_locals.enabled_patches[i]);
+    if (!cc) [[unlikely]]
+      continue;
+
+    // Enable patches required by enabled patches. The list grows as we go, so requirements of requirements are found.
+    for (const std::string& required : cc->GetMetadata().required_patches)
+    {
+      if (std::ranges::find(s_locals.enabled_patches, required) != s_locals.enabled_patches.end())
+        continue;
+
+      const CheatCode* required_cc = FindCodeByName(s_locals.patch_codes, required);
+      if (!required_cc)
+      {
+        WARNING_LOG("Patch '{}' requires missing patch '{}'.", cc->GetName(), required);
+        continue;
+      }
+
+      INFO_LOG("Enabling patch '{}' required by '{}'.", required, cc->GetName());
+      s_locals.enabled_patches.push_back(required);
+    }
+  }
 }
 
-u32 Cheats::EnablePatches(const CheatCodeList& patches, const EnableCodeList& enable_list, const char* section,
-                          bool hc_mode_active, u32* insufficient_memory_count)
+u32 Cheats::EnablePatches(CheatCodeList& patches, const EnableCodeList& enable_list, const char* section)
 {
   u32 count = 0;
-  for (const std::unique_ptr<CheatCode>& p : patches)
+  for (const std::string& code_name : enable_list)
   {
-    // ignore manually-activated codes
-    if (p->IsManuallyActivated())
-      continue;
-
-    // don't load banned patches
-    if (p->GetMetadata().disallow_for_achievements && hc_mode_active)
-      continue;
-
-    if (std::find(enable_list.begin(), enable_list.end(), p->GetName()) == enable_list.end())
-      continue;
-
-    // don't load patches that need more RAM/VRAM than is installed
-    if (insufficient_memory_count && !HasRequiredMemorySize(*p))
+    const auto it = std::ranges::find_if(
+      patches, [&code_name](const std::unique_ptr<CheatCode>& p) { return (p->GetMetadata().name == code_name); });
+    if (it == patches.end())
     {
-      const CodeMetadata& metadata = p->GetMetadata();
-      WARNING_LOG("Patch needs {} RAM and {} VRAM, not enabling until reset: {}",
-                  Settings::GetCPURAMSizeName(metadata.override_ram_size.value_or(CPURAMSize::Default)),
-                  Settings::GetGPUVRAMSizeName(metadata.override_vram_size.value_or(GPUVRAMSize::Default)),
-                  p->GetName());
-      (*insufficient_memory_count)++;
+      WARNING_LOG("Trying to enable unknown {} {}", section, code_name);
       continue;
     }
 
-    INFO_LOG("Enabled code from {}: {}", section, p->GetName());
-
-    switch (p->GetActivation())
-    {
-      case CodeActivation::EndFrame:
-        s_locals.frame_end_codes.push_back(p.get());
-        break;
-
-      case CodeActivation::StartFrame:
-        s_locals.vblank_end_codes.push_back(p.get());
-        break;
-
-      default:
-        break;
-    }
+    CheatCode* const p = (*it).get();
 
     if (p->HasOptions())
     {
@@ -1028,6 +1170,25 @@ u32 Cheats::EnablePatches(const CheatCodeList& patches, const EnableCodeList& en
       }
     }
 
+    switch (p->GetActivation())
+    {
+      // ignore manually-activated codes
+      case CodeActivation::Manual:
+        continue;
+
+      case CodeActivation::EndFrame:
+        s_locals.frame_end_codes.push_back(p);
+        break;
+
+      case CodeActivation::StartFrame:
+        s_locals.vblank_end_codes.push_back(p);
+        break;
+
+      default:
+        break;
+    }
+
+    INFO_LOG("Enabled code from {}: {}", section, p->GetName());
     count++;
   }
 
@@ -1051,11 +1212,8 @@ bool Cheats::EnableWidescreenPatch(const CheatCodeList& patches, bool hc_mode_ac
       continue;
 
     // already enabled?
-    if (std::find(s_locals.enabled_patches.begin(), s_locals.enabled_patches.end(), p->GetName()) !=
-        s_locals.enabled_patches.end())
-    {
+    if (std::ranges::find(s_locals.enabled_patches, p->GetName()) != s_locals.enabled_patches.end())
       return true;
-    }
 
     INFO_LOG("Enabling widescreen patch: {}", p->GetName());
     s_locals.enabled_patches.push_back(p->GetName());
@@ -1066,8 +1224,35 @@ bool Cheats::EnableWidescreenPatch(const CheatCodeList& patches, bool hc_mode_ac
   return false;
 }
 
-void Cheats::ReloadCheats(bool reload_files, bool reload_enabled_list, bool verbose, bool verbose_if_changed,
-                          bool show_disabled_codes)
+bool Cheats::IsAnyWidescreenPatchEnabled(bool hc_mode_active)
+{
+  return std::ranges::any_of(s_locals.patch_codes, [hc_mode_active](const std::unique_ptr<CheatCode>& p) {
+    const CodeMetadata& md = p->GetMetadata();
+    return (md.override_aspect_ratio.has_value() && (!md.disallow_for_achievements || !hc_mode_active) &&
+            std::ranges::find(s_locals.enabled_patches, p->GetName()) != s_locals.enabled_patches.end() &&
+            HasRequiredMemorySize(*p));
+  });
+}
+
+template<typename F>
+void Cheats::AutoEnablePatches(std::string_view reason, bool hc_mode_active, const F& predicate)
+{
+  for (const std::unique_ptr<CheatCode>& p : s_locals.patch_codes)
+  {
+    if (hc_mode_active && p->GetMetadata().disallow_for_achievements)
+      continue;
+
+    if (predicate(p->GetMetadata()) &&
+        std::ranges::find(s_locals.enabled_patches, p->GetName()) == s_locals.enabled_patches.end())
+    {
+      INFO_LOG("Enabling {} patch: {}", reason, p->GetName());
+      s_locals.enabled_patches.push_back(p->GetName());
+    }
+  }
+}
+
+void Cheats::ReloadCheats(bool reload_files, bool reload_enabled_list, bool reload_restart_patches, bool verbose,
+                          bool verbose_if_changed, bool show_disabled_codes)
 {
   // Codes were never applied if the game hasn't started.
   if (System::IsGameStarted())
@@ -1082,7 +1267,7 @@ void Cheats::ReloadCheats(bool reload_files, bool reload_enabled_list, bool verb
   const bool patches_are_enabled = AreAnyPatchesEnabled();
   const bool cheats_are_enabled = AreCheatsEnabled();
   const bool cheatdb_is_enabled = cheats_are_enabled && ShouldLoadDatabaseCheats();
-  reload_files = reload_files || (s_locals.patches_enabled != patches_are_enabled);
+  reload_files = reload_files || (patches_are_enabled && !s_locals.patches_enabled);
   reload_files = reload_files || (s_locals.cheats_enabled != cheats_are_enabled);
   reload_files = reload_files || (s_locals.database_cheat_codes_enabled != cheatdb_is_enabled);
 
@@ -1095,8 +1280,9 @@ void Cheats::ReloadCheats(bool reload_files, bool reload_enabled_list, bool verb
     {
       const GameHash hash = System::GetGameHash();
 
-      s_locals.patches_enabled = patches_are_enabled;
-      if (patches_are_enabled)
+      // The last deselected patch may still be active until reset.
+      s_locals.patches_enabled = patches_are_enabled || (!reload_restart_patches && s_locals.active_patch_count > 0);
+      if (s_locals.patches_enabled)
       {
         EnumerateChtFiles(serial, hash, false, false, !Achievements::IsHardcoreModeActive(), true,
                           [](const std::string& filename, const std::string& file_contents, bool from_database) {
@@ -1120,10 +1306,28 @@ void Cheats::ReloadCheats(bool reload_files, bool reload_enabled_list, bool verb
     }
   }
 
-  UpdateActiveCodes(reload_enabled_list, verbose, verbose_if_changed, show_disabled_codes);
+  UpdateActiveCodes(reload_enabled_list, reload_restart_patches, verbose, verbose_if_changed, show_disabled_codes);
+
+  // Wait until we know whether a patch must stay active until reset before unloading the files.
+  if (!patches_are_enabled && s_locals.active_patch_count == 0)
+  {
+    s_locals.patch_codes.clear();
+    s_locals.patches_enabled = false;
+  }
 
   // Reapply frame end codes immediately. Otherwise you end up with a single frame where the old code is used.
   ApplyFrameEndCodes();
+}
+
+void Cheats::OnSystemReset()
+{
+  if (!s_locals.restart_pending_patch_count)
+    return;
+
+  const bool had_setting_overrides = Cheats::HasAnySettingOverrides();
+  Cheats::ReloadCheats(true, true, true, false, true, false);
+  if (had_setting_overrides || Cheats::HasAnySettingOverrides())
+    System::ApplySettings(false);
 }
 
 void Cheats::UnloadAll()
@@ -1135,6 +1339,8 @@ void Cheats::UnloadAll()
   GPU::SetVBlankEndCheatsEnabled(false);
   s_locals.enabled_patches = EnableCodeList();
   s_locals.enabled_cheats = EnableCodeList();
+  s_locals.restart_pending_patch_count = 0;
+  s_locals.blocked_patch_count = 0;
   s_locals.cheat_codes = CheatCodeList();
   s_locals.patch_codes = CheatCodeList();
   s_locals.patches_enabled = false;
@@ -1146,21 +1352,13 @@ void Cheats::UnloadAll()
 
 bool Cheats::HasAnySettingOverrides()
 {
-  const bool hc_mode_active = Achievements::IsHardcoreModeActive();
-  for (const std::string& name : s_locals.enabled_patches)
+  // we can simply check the active lists...
+  for (const ActiveCodeList* list : {&s_locals.frame_end_codes, &s_locals.vblank_end_codes})
   {
-    for (std::unique_ptr<CheatCode>& code : s_locals.patch_codes)
+    for (const CheatCode* cc : *list)
     {
-      if (name == code->GetName())
-      {
-        if (!code->GetMetadata().disallow_for_achievements || !hc_mode_active)
-        {
-          if (code->HasAnySettingOverrides())
-            return true;
-        }
-
-        break;
-      }
+      if (cc->HasAnySettingOverrides())
+        return true;
     }
   }
 
@@ -1169,66 +1367,35 @@ bool Cheats::HasAnySettingOverrides()
 
 void Cheats::ApplySettingOverrides()
 {
-  // only need to check patches for this
-  const bool hc_mode_active = Achievements::IsHardcoreModeActive();
-  for (const std::string& name : s_locals.enabled_patches)
+  for (const ActiveCodeList* list : {&s_locals.frame_end_codes, &s_locals.vblank_end_codes})
   {
-    for (std::unique_ptr<CheatCode>& code : s_locals.patch_codes)
-    {
-      if (name == code->GetName())
-      {
-        if (!code->GetMetadata().disallow_for_achievements || !hc_mode_active)
-          code->ApplySettingOverrides();
-
-        break;
-      }
-    }
+    for (const CheatCode* cc : *list)
+      cc->ApplySettingOverrides();
   }
 }
 
-void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verbose_if_changed,
-                               bool show_disabled_codes)
+void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool reload_restart_patches, bool verbose,
+                               bool verbose_if_changed, bool show_disabled_codes)
 {
-  if (reload_enabled_list)
-    ReloadEnabledLists();
-
   const size_t prev_count = s_locals.frame_end_codes.size() + s_locals.vblank_end_codes.size();
-  const u32 prev_insufficient_memory_patch_count = s_locals.insufficient_memory_patch_count;
+  const u32 prev_restart_pending_patch_count = s_locals.restart_pending_patch_count;
+
   s_locals.frame_end_codes.clear();
   s_locals.vblank_end_codes.clear();
 
   s_locals.active_patch_count = 0;
   s_locals.active_cheat_count = 0;
-  s_locals.insufficient_memory_patch_count = 0;
 
   const bool hc_mode_active = Achievements::IsHardcoreModeActive();
 
+  if (reload_enabled_list)
+    ReloadEnabledLists(reload_restart_patches, hc_mode_active);
+
   if (!g_settings.disable_all_enhancements)
   {
-    const std::optional<DisplayAspectRatio> wanted_ar = GetWantedAspectRatio();
-    s_locals.has_widescreen_patch =
-      wanted_ar.has_value() && EnableWidescreenPatch(s_locals.patch_codes, hc_mode_active, wanted_ar.value());
-
-    // Patches that fix games under PGXP are enabled whenever PGXP is, or only with the depth buffer.
-    if (g_settings.UsingPGXPPatches())
-    {
-      const bool using_depth_buffer = g_settings.gpu_pgxp_depth_buffer;
-      for (const std::unique_ptr<CheatCode>& p : s_locals.patch_codes)
-      {
-        const CodeMetadata& md = p->GetMetadata();
-        if ((md.enable_with_pgxp || (using_depth_buffer && md.enable_with_pgxp_depth)) &&
-            std::ranges::find(s_locals.enabled_patches, p->GetName()) == s_locals.enabled_patches.end())
-        {
-          INFO_LOG("Enabling PGXP patch: {}", p->GetName());
-          s_locals.enabled_patches.push_back(p->GetName());
-        }
-      }
-    }
-    s_locals.active_patch_count = EnablePatches(s_locals.patch_codes, s_locals.enabled_patches, PATCHES_CONFIG_SECTION,
-                                                hc_mode_active, &s_locals.insufficient_memory_patch_count);
-    s_locals.active_cheat_count = AreCheatsEnabled() ? EnablePatches(s_locals.cheat_codes, s_locals.enabled_cheats,
-                                                                     CHEATS_CONFIG_SECTION, hc_mode_active, nullptr) :
-                                                       0;
+    s_locals.active_patch_count = EnablePatches(s_locals.patch_codes, s_locals.enabled_patches, PATCHES_CONFIG_SECTION);
+    s_locals.active_cheat_count =
+      AreCheatsEnabled() ? EnablePatches(s_locals.cheat_codes, s_locals.enabled_cheats, CHEATS_CONFIG_SECTION) : 0;
   }
 
   GPU::SetVBlankEndCheatsEnabled(!s_locals.vblank_end_codes.empty());
@@ -1237,19 +1404,19 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verb
   // Except when it's just GameDB.
   const size_t new_count = s_locals.frame_end_codes.size() + s_locals.vblank_end_codes.size();
   const bool changed =
-    (prev_count != new_count || prev_insufficient_memory_patch_count != s_locals.insufficient_memory_patch_count);
+    (prev_count != new_count || prev_restart_pending_patch_count != s_locals.restart_pending_patch_count);
   if (verbose || (verbose_if_changed && changed))
   {
-    if (s_locals.insufficient_memory_patch_count > 0)
+    if (s_locals.restart_pending_patch_count > 0)
     {
-      Host::AddIconOSDMessage(OSDMessageType::Warning, "PatchesInsufficientMemory", ICON_EMOJI_WARNING,
-                              TRANSLATE_PLURAL_STR("Cheats", "%n game patches need more RAM/VRAM than is installed.",
-                                                   "OSD Message", s_locals.insufficient_memory_patch_count),
-                              TRANSLATE_STR("Cheats", "Restart the game to enable them."));
+      Host::AddIconOSDMessage(OSDMessageType::Warning, "PatchesPendingRestart", ICON_EMOJI_WARNING,
+                              TRANSLATE_PLURAL_STR("Cheats", "%n game patch changes take effect after a restart.",
+                                                   "OSD Message", s_locals.restart_pending_patch_count),
+                              TRANSLATE_STR("Cheats", "Restart the game to apply them."));
     }
     else
     {
-      Host::RemoveKeyedOSDMessage("PatchesInsufficientMemory");
+      Host::RemoveKeyedOSDMessage("PatchesPendingRestart");
     }
 
     if (s_locals.active_patch_count > 0)
@@ -1269,11 +1436,14 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verb
     }
     else if (s_locals.active_patch_count == 0)
     {
-      Host::RemoveKeyedOSDMessage("LoadCheats");
-      if (s_locals.insufficient_memory_patch_count == 0)
+      if (s_locals.restart_pending_patch_count == 0)
       {
         Host::AddIconOSDMessage(OSDMessageType::Info, "LoadCheats", ICON_FA_BANDAGE,
                                 TRANSLATE_STR("Cheats", "No cheats/patches are found or enabled."));
+      }
+      else
+      {
+        Host::RemoveKeyedOSDMessage("LoadCheats");
       }
     }
   }
@@ -1284,26 +1454,19 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verb
     const u32 requested_cheat_count = (sif && sif->GetBoolValue(CHEATS_CONFIG_SECTION, "EnableCheats", false)) ?
                                         static_cast<u32>(sif->GetStringListSize(CHEATS_CONFIG_SECTION, "Enable")) :
                                         0;
-    const u32 requested_patches_count =
-      sif ? static_cast<u32>(sif->GetStringListSize(PATCHES_CONFIG_SECTION, "Enable")) : 0;
-    const u32 blocked_cheats =
-      (s_locals.active_cheat_count < requested_cheat_count) ? requested_cheat_count - s_locals.active_cheat_count : 0;
-    const u32 blocked_patches = (s_locals.active_patch_count < requested_patches_count) ?
-                                  requested_patches_count - s_locals.active_patch_count :
-                                  0;
-    if (blocked_cheats > 0 || blocked_patches > 0)
+    if (requested_cheat_count > 0 || s_locals.blocked_patch_count > 0)
     {
       const SmallString blocked_cheats_msg =
-        TRANSLATE_PLURAL_SSTR("Cheats", "%n cheats", "Cheats blocked by hardcore mode", blocked_cheats);
+        TRANSLATE_PLURAL_SSTR("Cheats", "%n cheats", "Cheats blocked by hardcore mode", requested_cheat_count);
       const SmallString blocked_patches_msg =
-        TRANSLATE_PLURAL_SSTR("Cheats", "%n patches", "Patches blocked by hardcore mode", blocked_patches);
+        TRANSLATE_PLURAL_SSTR("Cheats", "%n patches", "Patches blocked by hardcore mode", s_locals.blocked_patch_count);
       std::string message =
-        (blocked_cheats > 0 && blocked_patches > 0) ?
+        (requested_cheat_count > 0 && s_locals.blocked_patch_count > 0) ?
           fmt::format(TRANSLATE_FS("Cheats", "{0} and {1} disabled by achievements hardcore mode/safe mode."),
                       blocked_cheats_msg.view(), blocked_patches_msg.view()) :
           fmt::format(TRANSLATE_FS("Cheats", "{} disabled by achievements hardcore mode/safe mode."),
-                      (blocked_cheats > 0) ? blocked_cheats_msg.view() : blocked_patches_msg.view());
-      Host::AddIconOSDMessage(OSDMessageType::Warning, "LoadCheats", ICON_EMOJI_WARNING, std::move(message));
+                      (requested_cheat_count > 0) ? blocked_cheats_msg.view() : blocked_patches_msg.view());
+      Host::AddIconOSDMessage(OSDMessageType::Warning, "CheatsBlocked", ICON_EMOJI_WARNING, std::move(message));
     }
   }
 }
@@ -1454,7 +1617,10 @@ bool Cheats::ExtractCodeInfo(CodeInfoList* dst, std::string_view file_data, bool
     }
 
     if (!ignore_this_code)
+    {
+      IgnoreConflictingOverrides(&current_code);
       AppendCheatToList(dst, std::move(current_code));
+    }
 
     return true;
   };
@@ -1700,6 +1866,9 @@ void Cheats::ParseFile(CheatCodeList* dst_list, const std::string_view file_cont
     const std::string_view code_body =
       file_contents.substr(code_body_start.value(), reader.GetCurrentLineOffset() - code_body_start.value());
 
+    if (!next_code_ignored)
+      IgnoreConflictingOverrides(&next_code_metadata);
+
     Error error;
     std::unique_ptr<CheatCode> code = ParseCode(std::move(next_code_metadata), code_body, &error);
     if (!code)
@@ -1870,6 +2039,14 @@ bool Cheats::ParseSettingOverride(CodeMetadata* metadata, const std::string_view
     else
       metadata->override_aspect_ratio = aspect_ratio;
   }
+  else if (key == "OverrideVideoTiming")
+  {
+    const std::optional<ForceVideoTimingMode> video_timing = Settings::ParseForceVideoTimingName(value);
+    if (!video_timing.has_value())
+      WARNING_LOG("Unknown video timing at line {}: {}", line_number, value);
+    else
+      metadata->override_video_timing = video_timing;
+  }
   else if (key == "OverrideCPUOverclock")
   {
     const std::optional<u32> ocvalue = StringUtil::FromCharsExact<u32>(value);
@@ -1932,12 +2109,44 @@ bool Cheats::ParseSettingOverride(CodeMetadata* metadata, const std::string_view
   {
     metadata->enable_with_pgxp_depth = StringUtil::FromChars<bool>(value).value_or(false);
   }
+  else if (key == "EnableWithWidescreen")
+  {
+    metadata->enable_with_widescreen = StringUtil::FromChars<bool>(value).value_or(false);
+  }
+  else if (key == "RequiresRestart")
+  {
+    metadata->requires_restart = StringUtil::FromChars<bool>(value).value_or(false);
+  }
+  else if (key == "Requires")
+  {
+    if (value.empty())
+      WARNING_LOG("Empty required patch name at line {}", line_number);
+    else
+      metadata->required_patches.push_back(UnescapeComment(value));
+  }
+  else if (key == "ExclusiveGroup")
+  {
+    metadata->exclusive_group = UnescapeComment(value);
+  }
+  else if (key == "Hidden")
+  {
+    metadata->hidden = StringUtil::FromChars<bool>(value).value_or(false);
+  }
   else
   {
     return false;
   }
 
   return true;
+}
+
+void Cheats::IgnoreConflictingOverrides(CodeMetadata* metadata)
+{
+  if (metadata->enable_with_widescreen && metadata->override_aspect_ratio.has_value())
+  {
+    WARNING_LOG("Ignoring OverrideAspectRatio conflicting with EnableWithWidescreen in '{}' patch.", metadata->name);
+    metadata->override_aspect_ratio.reset();
+  }
 }
 
 std::optional<Cheats::CodeOption> Cheats::ParseOption(const std::string_view value)
@@ -3025,8 +3234,8 @@ static void DoMatchWrite(PhysicalMemoryAddress address, u32 size, const u8* comp
     rollback_list->emplace_back(access_size, address + offset, value);
   };
 
-  // RAM is unprotected, so store unconditionally. Like the per-line codes, matched lanes invalidate the icache even if
-  // they're unchanged, but lanes that didn't match must not, since the game could be relying on stale cached code.
+  // RAM is unprotected, so store unconditionally. Like the per-line codes, matched lanes invalidate the icache even
+  // if they're unchanged, but lanes that didn't match must not, since the game could be relying on stale cached code.
   // Without the icache, only code pages need invalidating, so accumulate the changes and invalidate once.
   GSVector4i changed_bits = GSVector4i::zero();
   bool tail_changed = false;
@@ -3691,7 +3900,8 @@ template<typename T>
 static bool CompareCheatRegisters(u8 operands, u8 comparison, u32 reg1, u32 reg2, const Instruction& inst)
 {
   // Comparisons 6-B of the memory operands compare against the value, like operands 1. Range comparisons take their
-  // upper bound from the upper half of the value, so they need a value to compare against, and don't exist at 32 bits.
+  // upper bound from the upper half of the value, so they need a value to compare against, and don't exist at 32
+  // bits.
   const bool compare_value = (operands == 1 || (operands == 2 && comparison >= 0x6));
   if (comparison > 0xB || ((comparison == 0x8 || comparison == 0x9) && (!compare_value || std::is_same_v<T, u32>)))
     return false;

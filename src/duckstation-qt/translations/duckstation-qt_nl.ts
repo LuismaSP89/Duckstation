@@ -12,6 +12,26 @@
         <translation>DuckStation</translation>
     </message>
     <message>
+        <source>Copy Version</source>
+        <translation>Versie kopiëren</translation>
+    </message>
+    <message>
+        <source>&quot;PlayStation&quot; and &quot;PSX&quot; are registered trademarks of Sony Interactive Entertainment Europe Limited. This project is not affiliated in any way with Sony Interactive Entertainment.</source>
+        <translation>‘PlayStation’ en ‘PSX’ zijn geregistreerde handelsmerken van Sony Interactive Entertainment Europe Limited. Dit project is op geen enkele wijze verbonden aan Sony Interactive Entertainment.</translation>
+    </message>
+    <message>
+        <source>Third-Party Notices</source>
+        <translation>Kennisgevingen van derden</translation>
+    </message>
+    <message>
+        <source>Icon by icons8</source>
+        <translation>Pictogram van icons8</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
@@ -20,16 +40,12 @@
         <translation>DuckStation is een gratis simulator/emulator van de Sony PlayStation&lt;span style=&quot;vertical-align:super;&quot;&gt;TM&lt;/span&gt;-console, gericht op speelbaarheid, snelheid en onderhoudbaarheid op lange termijn.</translation>
     </message>
     <message>
-        <source>Authors</source>
-        <translation>Auteurs</translation>
+        <source>DuckStation License</source>
+        <translation>DuckStation-licentie</translation>
     </message>
     <message>
         <source>and other contributors</source>
         <translation>en andere bijdragers</translation>
-    </message>
-    <message>
-        <source>Icon by</source>
-        <translation>Icoon door</translation>
     </message>
     <message>
         <source>License</source>
@@ -38,10 +54,6 @@
     <message>
         <source>DuckStation Third-Party Notices</source>
         <translation>Kennisgevingen van derden voor DuckStation</translation>
-    </message>
-    <message>
-        <source>Missing thirdparty.html file. You should request it from where-ever you obtained DuckStation.</source>
-        <translation>Het bestand thirdparty.html ontbreekt. Vraag het op bij de partij waar u DuckStation hebt verkregen.</translation>
     </message>
 </context>
 <context>
@@ -1068,12 +1080,12 @@ Deze sessie wordt in offlinemodus gestart.</translation>
         <translation>Interface-instellingen</translation>
     </message>
     <message>
-        <source>Test Achievements Offline Mode</source>
-        <translation>Offlinemodus voor prestaties testen</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration</source>
         <translation>RAIntegration inschakelen</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <translation>Patches automatisch inschakelen</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -1100,8 +1112,8 @@ Deze sessie wordt in offlinemodus gestart.</translation>
         <translation>Pauzeren bij het starten</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>PGXP-patches automatisch inschakelen</translation>
+        <source>Physical Disc Readahead:</source>
+        <translation>Vooruitlezen bij fysieke schijven:</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed:</source>
@@ -1184,8 +1196,16 @@ Deze sessie wordt in offlinemodus gestart.</translation>
         <translation>Uit</translation>
     </message>
     <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>Schakelt gamepatches voor verbeteringen zoals PGXP en breedbeeldrendering automatisch in als er een patch beschikbaar is en de verbetering wordt gebruikt.</translation>
+    </message>
+    <message>
         <source>Shows a debug menu bar with additional statistics and quick settings.</source>
         <translation>Toont een foutopsporingsmenubalk met aanvullende statistieken en snelle instellingen.</translation>
+    </message>
+    <message>
+        <source>%1x</source>
+        <translation>%1x</translation>
     </message>
     <message>
         <source>Readahead Sectors</source>
@@ -1223,16 +1243,8 @@ Deze sessie wordt in offlinemodus gestart.</translation>
         <translation>Aangevinkt</translation>
     </message>
     <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <translation>Schakelt beschikbare gamepatches voor PGXP automatisch in wanneer PGXP is ingeschakeld.</translation>
-    </message>
-    <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>Staat toe dat spellen met LibCrypt-beveiliging worden gestart zonder de vereiste subkanaalgegevens, bijvoorbeeld uit een SBI-bestand. Deze spellen werken dan niet goed.</translation>
-    </message>
-    <message>
-        <source>8x</source>
-        <translation>8x</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -1243,16 +1255,20 @@ Deze sessie wordt in offlinemodus gestart.</translation>
         <translation>Negeert de door het station geleverde subcode bij gebruik van fysieke schijven en genereert altijd subcodegegevens. Werkt niet met LibCrypt-games, maar kan de leesbetrouwbaarheid op sommige stations verbeteren.</translation>
     </message>
     <message>
-        <source>Forces all server calls to fail, useful for testing offline mode.</source>
-        <translation>Laat alle serveraanroepen mislukken, nuttig voor het testen van de offlinemodus.</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration (Development Only)</source>
         <translation>RAIntegration inschakelen (alleen ontwikkeling)</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will load the RAIntegration DLL which allows for achievement development.&lt;br&gt;The RA_Integration.dll file must be placed in the same directory as the DuckStation executable.</source>
         <translation>Indien ingeschakeld, laadt DuckStation de RAIntegration-DLL, waarmee prestaties kunnen worden ontwikkeld.&lt;br&gt;Het bestand RA_Integration.dll moet in dezelfde map als het uitvoerbare bestand van DuckStation worden geplaatst.</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Vooruitlezen bij fysieke schijven</translation>
+    </message>
+    <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Bepaalt hoeveel sectoren vooraf worden gelezen bij gebruik van fysieke schijven, ter vervanging van de instelling ‘Aantal vooruit te lezen sectoren’. Een grotere buffer vangt leespauzes van het station op zonder het sneller te maken.</translation>
     </message>
     <message>
         <source>Current Cache Size: %1 (%2 in %3 objects)</source>
@@ -2653,6 +2669,11 @@ Huidige toewijzing: %s</translation>
         <translation>Knopgrootte wijzigen</translation>
     </message>
     <message>
+        <source>Tap a button to resize it.</source>
+        <comment>touchscreen_controller_resize_hint</comment>
+        <translation>Tik op een knop om de grootte te wijzigen.</translation>
+    </message>
+    <message>
         <source>Exit Editor</source>
         <comment>touchscreen_controller_exit_editor</comment>
         <translation>Editor sluiten</translation>
@@ -2721,6 +2742,11 @@ Huidige toewijzing: %s</translation>
         <source>Rewind</source>
         <comment>emulation_menu_rewind</comment>
         <translation>Terugspoelen</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <comment>emulation_menu_rewind_now</comment>
+        <translation>Nu</translation>
     </message>
     <message>
         <source>No rewind states are available.</source>
@@ -3438,6 +3464,16 @@ Huidige toewijzing: %s</translation>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <comment>settings_summary_idle_fast_forward</comment>
         <translation>Slaat de busy-wait-lus over die games gebruiken om op verticale blanking te wachten.</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <comment>settings_auto_enable_patches</comment>
+        <translation>Patches automatisch inschakelen</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering.</source>
+        <comment>settings_summary_auto_enable_patches</comment>
+        <translation>Schakelt gamepatches voor verbeteringen zoals PGXP en breedbeeldrendering automatisch in.</translation>
     </message>
     <message>
         <source>Uses PGXP for all instructions, not just memory operations. Automatic uses the game database setting.</source>
@@ -4718,19 +4754,9 @@ Huidige toewijzing: %s</translation>
         <translation>Hierheen terugspoelen</translation>
     </message>
     <message>
-        <source>State %1$d of %2$d</source>
-        <comment>emulation_menu_rewind_position</comment>
-        <translation>Terugspoelpunt %1$d van %2$d</translation>
-    </message>
-    <message>
         <source>-%1$s</source>
         <comment>emulation_menu_rewind_seconds_behind</comment>
         <translation>-%1$s</translation>
-    </message>
-    <message>
-        <source>Latest</source>
-        <comment>emulation_menu_rewind_latest</comment>
-        <translation>Nieuwste</translation>
     </message>
     <message>
         <source>Restart Game</source>
@@ -5874,6 +5900,25 @@ Weet je zeker dat je wilt doorgaan?</translation>
         <translation>Ingeschakeld door de PGXP-dieptebuffer</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <comment>patch_codes_effect_widescreen_enabled</comment>
+        <translation>Ingeschakeld door breedbeeld</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <comment>patch_codes_effect_requires_restart</comment>
+        <translation>Opnieuw starten vereist</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d patches</source>
+        <comment>patch_codes_group_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d patch&quot;; other=&quot;%d patches&quot;</extracomment>
+        <translation>
+            <numerusform>%d gamepatch</numerusform>
+            <numerusform>%d gamepatches</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Enables %1$s RAM</source>
         <comment>patch_codes_effect_ram_size</comment>
         <translation>Schakelt %1$s RAM in</translation>
@@ -6127,6 +6172,16 @@ Weet je zeker dat je wilt doorgaan?</translation>
         <source>Enables manual fine cropping of the display area while preserving the aspect ratio. Useful for removing black borders.</source>
         <comment>settings_summary_fine_crop_mode</comment>
         <translation>Maakt het mogelijk om het weergavegebied handmatig nauwkeurig bij te snijden met behoud van de beeldverhouding. Nuttig voor het verwijderen van zwarte randen.</translation>
+    </message>
+    <message>
+        <source>Mailbox Presentation</source>
+        <comment>settings_mailbox_presentation</comment>
+        <translation>Mailbox-presentatie</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <comment>settings_summary_mailbox_presentation</comment>
+        <translation>Bepaalt of Mailbox-presentatie (drievoudige buffering) of FIFO (dubbele buffering) wordt gebruikt wanneer VSync is ingeschakeld. Automatisch gebruikt FIFO bij synchronisatie met de vernieuwingsfrequentie van het hostsysteem en anders Mailbox.</translation>
     </message>
     <message>
         <source>Minimal Output Latency</source>
@@ -6757,6 +6812,16 @@ Games met meerdere tracks in bin-formaat hebben een cuesheet (.cue) nodig om te 
         <translation>Framerate</translation>
     </message>
     <message>
+        <source>FMV Deblocking</source>
+        <comment>settings_deblocking_24_bit</comment>
+        <translation>Blokvorming in FMV verminderen</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <comment>settings_summary_deblocking_24_bit</comment>
+        <translation>Vermindert blokranden en ruis rond contouren in ondersteunde 24-bits FMV’s.</translation>
+    </message>
+    <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
         <translation>Schaal voor downsamplingweergave</translation>
@@ -7060,16 +7125,6 @@ Games met meerdere tracks in bin-formaat hebben een cuesheet (.cue) nodig om te 
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>Schakelt uitzonderingen voor onjuist uitgelijnde adressen en busfouten in. Geen van de bekende games heeft dit nodig.</translation>
-    </message>
-    <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <comment>settings_pgxp_enable_patches</comment>
-        <translation>PGXP-patches automatisch inschakelen</translation>
-    </message>
-    <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <comment>settings_summary_pgxp_enable_patches</comment>
-        <translation>Schakelt beschikbare gamepatches voor PGXP automatisch in wanneer PGXP is ingeschakeld.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -8481,16 +8536,6 @@ Wil je er nu één importeren?</translation>
         <translation>Wachttijd vóór de presentatie van elk frame, in milliseconden.</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <comment>settings_disable_mailbox_presentation</comment>
-        <translation>Mailboxpresentatie uitschakelen</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over mailbox presentation, which may be needed for some drivers.</source>
-        <comment>settings_summary_disable_mailbox_presentation</comment>
-        <translation>Dwingt FIFO af in plaats van mailboxpresentatie, wat voor sommige stuurprogramma&apos;s nodig kan zijn.</translation>
-    </message>
-    <message>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
         <translation>Tijdrekken</translation>
@@ -9119,10 +9164,6 @@ Wil je er nu één importeren?</translation>
     <message>
         <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
         <translation>Dempt de CD-DA en XA audio van de CD-ROM. Kan gebruikt worden om achtergrondmuziek uit te schakelen voor sommige spellen.</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation>Uitgeschakeld</translation>
     </message>
     <message>
         <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
@@ -9971,16 +10012,16 @@ Deze cheat gebruiken zal niet het verwachte resultaat opleveren. Wilt u doorgaan
         <translation>Automatisch (begin van frame)</translation>
     </message>
     <message numerus="yes">
-        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <source>%n game patch changes take effect after a restart.</source>
         <comment>OSD Message</comment>
         <translation>
-            <numerusform>%n spelpatch vereist meer RAM/VRAM dan er is geïnstalleerd.</numerusform>
-            <numerusform>%n spelpatches vereisen meer RAM/VRAM dan er is geïnstalleerd.</numerusform>
+            <numerusform>%n wijziging aan gamepatches wordt van kracht na het opnieuw starten.</numerusform>
+            <numerusform>%n wijzigingen aan gamepatches worden van kracht na het opnieuw starten.</numerusform>
         </translation>
     </message>
     <message>
-        <source>Restart the game to enable them.</source>
-        <translation>Start het spel opnieuw om ze in te schakelen.</translation>
+        <source>Restart the game to apply them.</source>
+        <translation>Start het spel opnieuw om de wijzigingen toe te passen.</translation>
     </message>
     <message numerus="yes">
         <source>%n game patches are active.</source>
@@ -10153,10 +10194,6 @@ Deze cheat gebruiken zal niet het verwachte resultaat opleveren. Wilt u doorgaan
         <translation>Framesnelheid</translation>
     </message>
     <message>
-        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed.</source>
-        <translation>Gebruikt de gekozen frametiming, ongeacht de actieve regio. Deze functie kan worden gebruikt om PAL-games op 60 Hz en NTSC-games op 50 Hz te laten draaien. Bij de meeste games waarvan de snelheid aan de framesnelheid is gekoppeld, draait de game hierdoor ongeveer 17% sneller of langzamer. Bij games met een variabele framesnelheid heeft dit mogelijk geen invloed op de snelheid.</translation>
-    </message>
-    <message>
         <source>Skips the boot animation. Safe to enable.</source>
         <translation>Slaat de opstartanimatie over. Veilig om in te schakelen.</translation>
     </message>
@@ -10223,6 +10260,10 @@ Deze cheat gebruiken zal niet het verwachte resultaat opleveren. Wilt u doorgaan
     <message>
         <source>Speeds up CD-ROM reads by the specified factor. Only applies to double-speed reads, and is ignored when audio is playing. May improve loading speeds in some games, at the cost of breaking others.</source>
         <translation>Versnelt CD-ROM lees operaties met de opgegeven factor. Alleen van toepassing op lees operaties met dubbele snelheid, en genegeerd wanneer er geluid afspeelt. Kan laadsnelheden verbeteren in sommige spellen, maar kan andere spellen laten crashen.</translation>
+    </message>
+    <message>
+        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed. The 120Hz and 100Hz options double the rate of the video timers, most games must be patched to run at this speed.</source>
+        <translation>Gebruikt de gekozen frametiming ongeacht de actieve regio. Hiermee kunnen PAL-spellen op 60 Hz en NTSC-spellen op 50 Hz worden uitgevoerd. Bij de meeste spellen waarvan de snelheid aan de framesnelheid gekoppeld is, loopt het spel hierdoor ongeveer 17% sneller of langzamer. Bij spellen met een variabele framesnelheid wordt de snelheid mogelijk niet beïnvloed. De opties 120 Hz en 100 Hz verdubbelen de frequentie van de videotimers; de meeste spellen moeten worden aangepast om op deze snelheid te werken.</translation>
     </message>
     <message>
         <source>Installed RAM</source>
@@ -12733,16 +12774,12 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation> milliseconden</translation>
     </message>
     <message>
+        <source>Mailbox Presentation:</source>
+        <translation>Mailbox-presentatie:</translation>
+    </message>
+    <message>
         <source>Rewind</source>
         <translation>Terugspoelen</translation>
-    </message>
-    <message>
-        <source> Frames</source>
-        <translation> frames</translation>
-    </message>
-    <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>Softwarerenderer gebruiken (VRAM-besparende modus)</translation>
     </message>
     <message>
         <source>Runahead:</source>
@@ -12829,32 +12866,6 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>Aan</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>&lt;b&gt;Terugspoelen inschakelen:&lt;/b&gt; Slaat regelmatig de speltoestand op, zodat u tijdens het spelen kunt terugspoelen als u een fout maakt.&lt;br&gt; &lt;b&gt;Frequentie van opslaan voor terugspoelen:&lt;/b&gt; Bepaalt hoe vaak een speltoestand voor terugspoelen wordt opgeslagen. Hoe vaker dit gebeurt, hoe zwaarder de systeembelasting.&lt;br&gt; &lt;b&gt;Buffergrootte voor terugspoelen:&lt;/b&gt; Bepaalt hoeveel opgeslagen speltoestanden voor terugspoelen worden bewaard. Een hogere waarde vereist meer geheugen.</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
-        <translation>Gebruikt de softwarerenderer bij het opslaan van speltoestanden voor terugspoelen om extra VRAM-gebruik te voorkomen. Dit is vooral nuttig als u de resolutie verhoogt, aangezien terugspoelen zo aanzienlijk minder systeembronnen vergt.</translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
-        <translation>
-            <numerusform>Voor %n frame terugspoelen (%1 s) is %2 RAM en %3 VRAM nodig.</numerusform>
-            <numerusform>Voor %n frames terugspoelen (%1 s) is %2 RAM en %3 VRAM nodig.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
-        <translation>
-            <numerusform>Voor %n frame terugspoelen (%1 s) is %2 RAM nodig.</numerusform>
-            <numerusform>Voor %n frames terugspoelen (%1 s) is %2 RAM nodig.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>Terugspoelen is uitgeschakeld omdat vooruit simuleren (runahead) is ingeschakeld. Vooruit simuleren verhoogt de systeemvereisten aanzienlijk.</translation>
-    </message>
-    <message>
         <source>Waits for your display to refresh before showing each frame. This stops tearing, where the top and bottom of the screen show different frames. &lt;strong&gt;Leave this on if you have a GSync/FreeSync display, or you can still get tearing.&lt;/strong&gt;</source>
         <translation>Wacht tot je beeldscherm wordt ververst voordat elk frame wordt weergegeven. Dit voorkomt tearing, waarbij de boven- en onderkant van het scherm verschillende frames weergeven. &lt;strong&gt;Laat dit ingeschakeld als je een GSync/FreeSync-beeldscherm hebt, anders kan er nog steeds tearing optreden.&lt;/strong&gt;</translation>
     </message>
@@ -12899,24 +12910,43 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>Slaat periodiek de status op, zodat je tijdens het spelen gemaakte fouten kunt terugspoelen.</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>Mailbox-presentatie</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatisch</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise. Enabling Mailbox can avoid frame rate drops on slower GPUs, while disabling it always uses FIFO.</source>
+        <translation>Bepaalt of Mailbox-presentatie (drievoudige buffering) of FIFO (dubbele buffering) wordt gebruikt wanneer VSync is ingeschakeld. Automatisch gebruikt FIFO bij synchronisatie met de vernieuwingsfrequentie van het hostsysteem en anders Mailbox. Mailbox kan dalingen van de framesnelheid op langzamere GPU’s voorkomen; indien uitgeschakeld wordt altijd FIFO gebruikt.</translation>
+    </message>
+    <message>
+        <source>Rewind Save Frequency</source>
+        <translation>Frequentie van terugspoelopslag</translation>
+    </message>
+    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>Hoe vaak een terugspoelstatus wordt aangemaakt. Hogere frequenties stellen hogere eisen aan het systeem.</translation>
+    </message>
+    <message>
+        <source>Rewind Buffer Size</source>
+        <translation>Buffergrootte voor terugspoelen</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>Hoeveel geheugen wordt gereserveerd voor terugspoelstatussen. Bepaalt hoever je kunt terugspoelen.</translation>
     </message>
-    <message>
+    <message numerus="yes">
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>Een terugspoelbuffer van %1 MB biedt ruimte voor opgeslagen speltoestanden (aantal: %n). Daarmee kunt u maximaal %2 s terugspoelen.</translation>
+        <translation>
+            <numerusform>Een terugspoelbuffer van %1 MB bevat %n toestand, waarmee u maximaal %2 s kunt terugspoelen.</numerusform>
+            <numerusform>Een terugspoelbuffer van %1 MB bevat %n toestanden, waarmee u maximaal %2 s kunt terugspoelen.</numerusform>
+        </translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
         <translation>De terugspoelbuffer is te klein voor één toestand.</translation>
-    </message>
-    <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>Een terugspoelbuffer van {0} MB biedt ruimte voor {1} toestanden, waarmee u tot {2:.2f} seconden kunt terugspoelen.</translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
@@ -13049,6 +13079,14 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>-</translation>
     </message>
     <message>
+        <source>-{0}m {1}s</source>
+        <translation>-{0} min {1} s</translation>
+    </message>
+    <message>
+        <source>-{:.1f}s</source>
+        <translation>-{:.1f} s</translation>
+    </message>
+    <message>
         <source>1 Frame</source>
         <translation>1 frame</translation>
     </message>
@@ -13151,6 +13189,10 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
     <message>
         <source>9x (for 4K)</source>
         <translation>9x (voor 4K)</translation>
+    </message>
+    <message>
+        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
+        <translation>Een terugspoelbuffer van {0} MB biedt ruimte voor {1} toestanden, waarmee u tot {2:.2f} seconden kunt terugspoelen.</translation>
     </message>
     <message>
         <source>Achievement Notifications</source>
@@ -13329,6 +13371,10 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>Knop</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>Volume van cd-audio</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
         <translation>CD-ROM-emulatie</translation>
     </message>
@@ -13441,6 +13487,10 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>Bepaalt hoe groot het zoekvenster is waarin naar het beste aansluitpunt tussen sequenties wordt gezocht.</translation>
     </message>
     <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>Regelt het volume van CD-DA- en XA-audio van de cd-rom ten opzichte van de rest van het spelgeluid.</translation>
+    </message>
+    <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
         <translation>Regelt het volume van de geluidseffecten van de Big Picture-interface en van prestatiemeldingen.</translation>
     </message>
@@ -13451,6 +13501,10 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
     <message>
         <source>Controls the volume of the audio played on the host.</source>
         <translation>Regelt het volume van audio die op de host wordt afgespeeld.</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <translation>Bepaalt of Mailbox-presentatie (drievoudige buffering) of FIFO (dubbele buffering) wordt gebruikt wanneer VSync is ingeschakeld. Automatisch gebruikt FIFO bij synchronisatie met de vernieuwingsfrequentie van het hostsysteem en anders Mailbox.</translation>
     </message>
     <message>
         <source>Copies the current global settings to this game.</source>
@@ -13761,6 +13815,10 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>Afsluiten</translation>
     </message>
     <message>
+        <source>FMV Deblocking</source>
+        <translation>Blokvorming in FMV verminderen</translation>
+    </message>
+    <message>
         <source>Failed to copy text to clipboard.</source>
         <translation>Kopiëren van tekst naar klembord mislukt.</translation>
     </message>
@@ -13913,10 +13971,6 @@ De fout was:</translation>
     <message>
         <source>Hold</source>
         <translation>Ingedrukt houden</translation>
-    </message>
-    <message>
-        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>Bepaalt hoeveel opgeslagen speltoestanden voor terugspoelen worden bewaard. Een hogere waarde vereist meer geheugen.</translation>
     </message>
     <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
@@ -14203,10 +14257,6 @@ De fout was:</translation>
         <translation>%.2f seconden</translation>
     </message>
     <message>
-        <source>%d Frames</source>
-        <translation>Frames: %d</translation>
-    </message>
-    <message>
         <source>%d cycles</source>
         <translation>%d cycli</translation>
     </message>
@@ -14263,6 +14313,10 @@ Wilt u de save state verwijderen en de game toch opstarten?</translation>
         <translation>Activeert runahead wanneer de analoge invoer verandert, wat de systeemeisen aanzienlijk verhoogt.</translation>
     </message>
     <message>
+        <source>Add To Favorites</source>
+        <translation>Aan favorieten toevoegen</translation>
+    </message>
+    <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting.</source>
         <translation>Verhoogt de precisie van PGXP-gegevens na de projectie. Kan het beeld in sommige games verbeteren. Automatisch gebruikt de instelling uit de gamedatabase.</translation>
     </message>
@@ -14273,6 +14327,10 @@ Wilt u de save state verwijderen en de game toch opstarten?</translation>
     <message>
         <source>Advanced Rendering Options</source>
         <translation>Geavanceerde renderopties</translation>
+    </message>
+    <message>
+        <source>All Games</source>
+        <translation>Alle spellen</translation>
     </message>
     <message>
         <source>All unpromoted achievement progress for the current game will be removed. This cannot be undone.</source>
@@ -14417,6 +14475,10 @@ U kunt deze actie niet ongedaan maken.</translation>
     <message>
         <source>Capture</source>
         <translation>Opname</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>Categorieën</translation>
     </message>
     <message>
         <source>Challenge Indicators</source>
@@ -14683,10 +14745,6 @@ U kunt deze actie niet ongedaan maken.</translation>
         <translation>Bepaalt de rotatie van het gesimuleerde tv-scherm.</translation>
     </message>
     <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>Bepaalt het schaalalgoritme dat wordt gebruikt wanneer 24-bits inhoud actief is, doorgaans FMV&apos;s.</translation>
-    </message>
-    <message>
         <source>Determines the size of achievement notification popups.</source>
         <translation>Bepaalt de grootte van pop-upmeldingen voor prestaties.</translation>
     </message>
@@ -14709,10 +14767,6 @@ U kunt deze actie niet ongedaan maken.</translation>
     <message>
         <source>Disable Background Input</source>
         <translation>Invoer op de achtergrond uitschakelen</translation>
-    </message>
-    <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>Mailboxpresentatie uitschakelen</translation>
     </message>
     <message>
         <source>Disable Speedup on MDEC</source>
@@ -14899,6 +14953,10 @@ U kunt deze actie niet ongedaan maken.</translation>
         <translation>Voer de naam in van de controller­voorinstelling die u wilt maken.</translation>
     </message>
     <message>
+        <source>Enter the name of the new category for this game.</source>
+        <translation>Voer de naam van de nieuwe categorie voor dit spel in.</translation>
+    </message>
+    <message>
         <source>Error</source>
         <translation>Fout</translation>
     </message>
@@ -14971,6 +15029,10 @@ U kunt deze actie niet ongedaan maken.</translation>
         <translation>Versnelt wanneer de game het scherm niet meer bijwerkt tijdens het lezen van de schijf. Niet van toepassing op geanimeerde laadschermen.</translation>
     </message>
     <message>
+        <source>Favorites First</source>
+        <translation>Favorieten eerst</translation>
+    </message>
+    <message>
         <source>Filter Framebuffer Uploads</source>
         <translation>Framebufferuploads filteren</translation>
     </message>
@@ -14993,10 +15055,6 @@ U kunt deze actie niet ongedaan maken.</translation>
     <message>
         <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
         <translation>Dwingt het bijhouden van texture-uploads af, ongeacht of dit nodig is.</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>Dwingt het gebruik van FIFO-presentatie af in plaats van Mailbox, dus dubbele buffering in plaats van drievoudige buffering. Dit leidt meestal tot slechtere frametiming.</translation>
     </message>
     <message>
         <source>Frame Rate</source>
@@ -15131,6 +15189,10 @@ U kunt deze actie niet ongedaan maken.</translation>
         <translation>Interne resolutie</translation>
     </message>
     <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Houdt favoriete spellen bovenaan de spellenlijst, ongeacht de sorteervolgorde.</translation>
+    </message>
+    <message>
         <source>Language</source>
         <translation>Taal</translation>
     </message>
@@ -15223,6 +15285,10 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
         <translation>Macro {}</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>Mailbox-presentatie</translation>
+    </message>
+    <message>
         <source>Maximum Read Speedup Cycles</source>
         <translation>Maximum aantal cycli voor leesversnelling</translation>
     </message>
@@ -15287,8 +15353,16 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
         <translation>N/A</translation>
     </message>
     <message>
+        <source>Name:</source>
+        <translation>Naam:</translation>
+    </message>
+    <message>
         <source>Navigate</source>
         <translation>Navigeren</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Nieuwe categorie</translation>
     </message>
     <message>
         <source>Newsprint</source>
@@ -15391,6 +15465,10 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
         <translation>Meldingen</translation>
     </message>
     <message>
+        <source>Now</source>
+        <translation>Nu</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -15483,6 +15561,10 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
         <translation>Wachtwoord</translation>
     </message>
     <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Vooruitlezen bij fysieke schijven</translation>
+    </message>
+    <message>
         <source>Prevents the game from producing any audible sound.</source>
         <translation>Zorgt ervoor dat de game geen hoorbaar geluid produceert.</translation>
     </message>
@@ -15499,8 +15581,16 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
         <translation>Framerate bij inactiviteit verlagen</translation>
     </message>
     <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>Vermindert blokranden en ruis rond contouren in ondersteunde 24-bits FMV’s.</translation>
+    </message>
+    <message>
         <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
         <translation>Verlaagt de framerate van de interface om energie te besparen wanneer je naar een andere applicatie overschakelt.</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Uit favorieten verwijderen</translation>
     </message>
     <message>
         <source>Repeats the sequence while the macro is active, instead of playing it once for each press. The current repeat is always finished.</source>
@@ -15549,6 +15639,10 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
     <message>
         <source>Restore Defaults</source>
         <translation>Standaardwaarden herstellen</translation>
+    </message>
+    <message>
+        <source>Rewind Here</source>
+        <translation>Hierheen terugspoelen</translation>
     </message>
     <message>
         <source>Right: </source>
@@ -15627,6 +15721,10 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
         <translation>Geschaalde interlacing</translation>
     </message>
     <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>Schaalt 24-bits inhoud, meestal FMV’s. Edge-Directed maakt diagonale lijnen vloeiender. Lanczos behoudt fijne details.</translation>
+    </message>
+    <message>
         <source>Scales line skipping in interlaced rendering to the internal resolution, making it less noticeable. Usually safe to enable.</source>
         <translation>Schaalt het overslaan van lijnen bij geïnterlaced renderen naar de interne resolutie, waardoor dit minder opvalt. Meestal veilig om in te schakelen.</translation>
     </message>
@@ -15703,8 +15801,16 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
         <translation>Sequentielengte</translation>
     </message>
     <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Bepaalt hoeveel sectoren vooraf worden gelezen bij gebruik van fysieke schijven, ter vervanging van de instelling ‘Vooruit gelezen sectoren’. Een grotere buffer vangt leespauzes van het station op zonder het sneller te maken.</translation>
+    </message>
+    <message>
         <source>Settings reset to default.</source>
         <translation>Instellingen teruggezet naar de standaardwaarden.</translation>
+    </message>
+    <message>
+        <source>Show Category</source>
+        <translation>Categorie tonen</translation>
     </message>
     <message>
         <source>Show Frame Number</source>
@@ -15767,10 +15873,6 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
         <translation>Vloeiend scrollen</translation>
     </message>
     <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>Maakt blokvorming tussen kleurovergangen in 24-bits inhoud, meestal FMV&apos;s, vloeiender.</translation>
-    </message>
-    <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
         <translation>Maakt de blokvorming van vergrote texturen op 2D-objecten vloeiender.</translation>
     </message>
@@ -15821,6 +15923,10 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
     <message>
         <source>Synthwave</source>
         <translation>Synthwave</translation>
+    </message>
+    <message>
+        <source>Takes effect after restarting the game.</source>
+        <translation>Wordt van kracht nadat het spel opnieuw is gestart.</translation>
     </message>
     <message>
         <source>Texture Cache Size</source>
@@ -15993,6 +16099,14 @@ Alle bestaande instellingswaarden worden overschreven.</translation>
     <message>
         <source>{0} inputs, {1} frames</source>
         <translation>Invoer: {0}, frames: {1}</translation>
+    </message>
+    <message>
+        <source>{0}m {1}s ago</source>
+        <translation>{0} min {1} s geleden</translation>
+    </message>
+    <message>
+        <source>{:.1f} seconds ago</source>
+        <translation>{:.1f} seconden geleden</translation>
     </message>
     <message>
         <source>{} frames</source>
@@ -16339,28 +16453,8 @@ Alle bestaande instellingswaarden worden overschreven.</translation>
         <translation>Buffergrootte voor terugspoelen</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>Er kon geen geheugen voor terugspoeltoestanden worden toegewezen.</translation>
-    </message>
-    <message>
         <source>Rewind Save Frequency</source>
         <translation>Frequentie van terugspoelopslag</translation>
-    </message>
-    <message>
-        <source>Rewind Save Slots</source>
-        <translation>Aantal opslagplaatsen voor terugspoelen</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
-        <translation>RAM voor terugspoelen (frames: {0}, duur: {1:.2f} s): {2}. VRAM: {3}.</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
-        <translation>RAM voor terugspoelen (frames: {0}, duur: {1:.2f} s): {2}.</translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>Terugspoelen is uitgeschakeld omdat vooruit simuleren (runahead) is ingeschakeld. Vooruit simuleren verhoogt de systeemvereisten aanzienlijk.</translation>
     </message>
     <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
@@ -16373,10 +16467,6 @@ Alle bestaande instellingswaarden worden overschreven.</translation>
     <message>
         <source>Runahead for Analog Input</source>
         <translation>Vooruit simuleren voor analoge invoer</translation>
-    </message>
-    <message>
-        <source>Runahead/Rewind</source>
-        <translation>Vooruit simuleren/terugspoelen</translation>
     </message>
     <message>
         <source>Runs the game very slightly faster or slower to match your display&apos;s refresh rate when VSync is on. Turn this off with GSync/FreeSync displays.</source>
@@ -16743,6 +16833,10 @@ Alle bestaande instellingswaarden worden overschreven.</translation>
         <translation>Trage opstart</translation>
     </message>
     <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>Maakt blokkerige kleurovergangen in 24-bits inhoud vloeiender en behoudt scherpe contouren.</translation>
+    </message>
+    <message>
         <source>Smooths out the blockiness of magnified textures on 3D objects.</source>
         <translation>Maakt de blokkerigheid van vergrote texturen op 3D-objecten vloeiender.</translation>
     </message>
@@ -16829,10 +16923,6 @@ Alle bestaande instellingswaarden worden overschreven.</translation>
     <message>
         <source>Start the console without any disc inserted.</source>
         <translation>Start de console zonder dat er een disc is geplaatst.</translation>
-    </message>
-    <message>
-        <source>State {0} of {1} (frame {2})</source>
-        <translation>Toestand {0} van {1} (frame {2})</translation>
     </message>
     <message>
         <source>Stretch Mode</source>
@@ -17023,10 +17113,6 @@ Alle bestaande instellingswaarden worden overschreven.</translation>
         <translation>Eén kaart gebruiken voor games met meerdere discs</translation>
     </message>
     <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>Softwarerenderer gebruiken (VRAM-besparende modus)</translation>
-    </message>
-    <message>
         <source>Use Software Renderer For Readbacks</source>
         <translation>Softwarerenderer gebruiken voor uitlezen</translation>
     </message>
@@ -17057,10 +17143,6 @@ Alle bestaande instellingswaarden worden overschreven.</translation>
     <message>
         <source>Uses separate game settings for each disc of multi-disc games. Can only be set on the first/main disc.</source>
         <translation>Gebruikt afzonderlijke game-instellingen voor elke disc van games met meerdere discs. Kan alleen op de eerste/hoofddisc worden ingesteld.</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
-        <translation>Gebruikt de softwarerenderer bij het opslaan van speltoestanden voor terugspoelen om extra VRAM-gebruik te voorkomen. Dit is vooral nuttig als u de resolutie verhoogt.</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -17484,6 +17566,10 @@ Wil je toch doorgaan met {1}?</translation>
     <message>
         <source>VRAM Size:</source>
         <translation>VRAM-grootte:</translation>
+    </message>
+    <message>
+        <source>Frame Rate:</source>
+        <translation>Framesnelheid:</translation>
     </message>
     <message>
         <source>Disable Widescreen Rendering</source>
@@ -18337,6 +18423,10 @@ Weet u zeker dat u wilt doorgaan?</translation>
         <translation>De URL-sjabloon moet ten minste een van ${title}, ${localizedtitle}, ${savetitle}, ${filetitle} of ${serial} bevatten.</translation>
     </message>
     <message>
+        <source>Favorites</source>
+        <translation>Favorieten</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Onbekend</translation>
     </message>
@@ -18497,6 +18587,10 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
         <translation>Titels tonen</translation>
     </message>
     <message>
+        <source>All Categories</source>
+        <translation>Alle categorieën</translation>
+    </message>
+    <message>
         <source>All Types</source>
         <translation>Alle typen</translation>
     </message>
@@ -18576,6 +18670,18 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
         <translation>Wordt automatisch ingeschakeld als de PGXP-dieptebuffer is ingeschakeld.</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <translation>Ingeschakeld door breedbeeld</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering or a widescreen patch is enabled.</source>
+        <translation>Wordt automatisch ingeschakeld als breedbeeldrendering of een breedbeeldpatch is ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>Uses %1 when Frame Rate is set to %2.</source>
+        <translation>Gebruikt %1 wanneer de framesnelheid is ingesteld op %2.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>Schakelt %1 RAM in</translation>
     </message>
@@ -18614,6 +18720,18 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>Versnelt wachtlussen en schaalt de time-out voor wachten op verticale blanking als de patch is ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
+        <translation>Er kan maar één van deze patches tegelijk actief zijn. Als je deze patch inschakelt, worden de andere uitgeschakeld.</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <translation>Opnieuw starten vereist</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling this patch takes effect when the game is restarted.</source>
+        <translation>Het in- of uitschakelen van deze patch wordt van kracht nadat het spel opnieuw is gestart.</translation>
     </message>
     <message>
         <source>Restricted in Hardcore Mode</source>
@@ -18681,6 +18799,13 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
     <message>
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <translation>Automatisch inschakelen staat uit. Schakel deze patches daarom handmatig in.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n patches</source>
+        <translation>
+            <numerusform>%n gamepatch</numerusform>
+            <numerusform>%n gamepatches</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -18967,6 +19092,10 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
         <translation>4:3 voor FMV&apos;s forceren</translation>
     </message>
     <message>
+        <source>FMV Deblocking</source>
+        <translation>Blokvorming in FMV verminderen</translation>
+    </message>
+    <message>
         <source>FMV Chroma Smoothing</source>
         <translation>FMV-chromavervlakking</translation>
     </message>
@@ -19025,10 +19154,6 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
     <message>
         <source>Bottom:</source>
         <translation>Onder:</translation>
-    </message>
-    <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>Mailbox-presentatie uitschakelen</translation>
     </message>
     <message>
         <source>Use Blit Swap Chain</source>
@@ -19431,10 +19556,6 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
         <translation>FMV-schaling</translation>
     </message>
     <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>Bepaalt het schaalalgoritme dat wordt gebruikt wanneer 24-bits inhoud actief is, doorgaans FMV&apos;s.</translation>
-    </message>
-    <message>
         <source>Unchecked</source>
         <translation>Uitgevinkt</translation>
     </message>
@@ -19457,10 +19578,6 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
     <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
         <translation>Schakelt bij de weergave van 24-bits inhoud, doorgaans FMV&apos;s, terug naar een beeldverhouding van 4:3.</translation>
-    </message>
-    <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>Maakt overgangen tussen kleuren in 24-bits inhoud, doorgaans FMV&apos;s, vloeiender.</translation>
     </message>
     <message>
         <source>Rounds texture coordinates instead of flooring when upscaling. Can fix misaligned textures in some games, but break others, and is incompatible with texture filtering.</source>
@@ -19511,10 +19628,6 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
         <translation>Schakelt handmatig fijn bijsnijden van het weergavegebied in, met behoud van de beeldverhouding. Handig om zwarte randen in bepaalde games te verwijderen.</translation>
     </message>
     <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>Dwingt het gebruik van FIFO boven Mailbox-presentatie af, dus dubbele buffering in plaats van drievoudige buffering. Dit leidt doorgaans tot een slechtere frameverdeling.</translation>
-    </message>
-    <message>
         <source>Uses a blit presentation model instead of flipping when using the Direct3D 11 renderer. This usually results in slower performance, but may be required for some streaming applications, or to uncap framerates on some systems.</source>
         <translation>Gebruikt een blit-presentatiemodel in plaats van flipping met de Direct3D 11-renderer. Dit resulteert doorgaans in lagere prestaties, maar kan vereist zijn voor sommige streamingtoepassingen of om de framerate op bepaalde systemen niet te begrenzen.</translation>
     </message>
@@ -19557,6 +19670,18 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
     <message>
         <source>Texture Modulation Cropping (&quot;Old/v0&quot; GPU)</source>
         <translation>Bijsnijden van textuurmodulatie (&apos;Oude/v0&apos;-GPU)</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>Schaalt 24-bits inhoud, meestal FMV’s. Edge-Directed maakt diagonale lijnen vloeiender. Lanczos behoudt fijne details.</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>Vermindert blokranden en ruis rond contouren in ondersteunde 24-bits FMV’s.</translation>
+    </message>
+    <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>Maakt blokkerige kleurovergangen in 24-bits inhoud vloeiender en behoudt scherpe contouren.</translation>
     </message>
     <message>
         <source>Crops vertex colours to 5:5:5 before modulating with the texture colour, which typically results in more visible banding. This is a characteristic of the &quot;old&quot; GPUs found in early model consoles.</source>
@@ -20101,10 +20226,6 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
         <translation>Eén frame vooruit</translation>
     </message>
     <message>
-        <source>Rewind</source>
-        <translation>Terugspoelen</translation>
-    </message>
-    <message>
         <source>Toggle Clock Speed Control (Overclocking)</source>
         <translation>Kloksnelheidsregeling omschakelen (overklokken)</translation>
     </message>
@@ -20283,6 +20404,22 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
     <message>
         <source>Switch to Next Disc</source>
         <translation>Naar volgende schijf gaan</translation>
+    </message>
+    <message>
+        <source>Rewind (Hold)</source>
+        <translation>Terugspoelen (ingedrukt houden)</translation>
+    </message>
+    <message>
+        <source>Open Rewind Menu</source>
+        <translation>Terugspoelmenu openen</translation>
+    </message>
+    <message>
+        <source>Toggle Cheats</source>
+        <translation>Cheats in- of uitschakelen</translation>
+    </message>
+    <message>
+        <source>No cheats are enabled.</source>
+        <translation>Er zijn geen cheats ingeschakeld.</translation>
     </message>
     <message>
         <source>Toggle Media Capture</source>
@@ -21288,20 +21425,12 @@ Shift-klik om meerdere bindingen in te stellen.</translation>
         <translation>Schaalt de X-coördinaten ten opzichte van het midden van het scherm.</translation>
     </message>
     <message>
-        <source>Line Start Offset</source>
-        <translation>Offset voor begin van scanlijn</translation>
+        <source>Line Offset</source>
+        <translation>Lijnverschuiving</translation>
     </message>
     <message>
         <source>Offset applied to lightgun vertical position that the Justifier will first trigger on.</source>
         <translation>Offset die wordt toegepast op de verticale positie waarop de Justifier voor het eerst wordt geactiveerd.</translation>
-    </message>
-    <message>
-        <source>Line End Offset</source>
-        <translation>Offset voor einde van scanlijn</translation>
-    </message>
-    <message>
-        <source>Offset applied to lightgun vertical position that the Justifier will last trigger on.</source>
-        <translation>Offset die wordt toegepast op de verticale positie waarop de Justifier voor het laatst wordt geactiveerd.</translation>
     </message>
     <message>
         <source>Tick Offset</source>
@@ -21310,30 +21439,6 @@ Shift-klik om meerdere bindingen in te stellen.</translation>
     <message>
         <source>Offset applied to lightgun horizontal position that the Justifier will trigger on.</source>
         <translation>Offset die wordt toegepast op de horizontale positie waarop de Justifier wordt geactiveerd.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Out-Of-Bounds Frames</source>
-        <translation>Frames buiten beeld buiten bereik</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds for an off-screen shot.</source>
-        <translation>Aantal frames waarin de Justifier voor een schot buiten beeld buiten bereik wordt gericht.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Trigger Frames</source>
-        <translation>Triggerframes buiten beeld</translation>
-    </message>
-    <message>
-        <source>Number of frames that the trigger is held for an off-screen shot.</source>
-        <translation>Aantal frames dat de trigger wordt ingedrukt voor een schot buiten beeld.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Release Frames</source>
-        <translation>Aantal frames na het loslaten van de trekker bij een schot buiten beeld</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
-        <translation>Aantal frames waarin de Justifier na het loslaten van de trigger buiten bereik wordt gericht voor een schot buiten beeld.</translation>
     </message>
 </context>
 <context>
@@ -22288,6 +22393,14 @@ Shift-klik om meerdere bindingen in te stellen.</translation>
         <translation>Start een opname met alleen audio.</translation>
     </message>
     <message>
+        <source>&amp;Favorites First</source>
+        <translation>&amp;Favorieten eerst</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Houdt favoriete spellen bovenaan de spellenlijst, ongeacht de sorteervolgorde.</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>Automatisch</translation>
     </message>
@@ -22574,6 +22687,30 @@ Wilt u de save state verwijderen en de game toch opstarten?</translation>
     <message>
         <source>Select Disc...</source>
         <translation>Schijf selecteren...</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Uit favorieten verwijderen</translation>
+    </message>
+    <message>
+        <source>Add To Favorites</source>
+        <translation>Aan favorieten toevoegen</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>Categorieën</translation>
+    </message>
+    <message>
+        <source>New Category...</source>
+        <translation>Nieuwe categorie…</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Nieuwe categorie</translation>
+    </message>
+    <message>
+        <source>Enter the name of the new category:</source>
+        <translation>Voer de naam van de nieuwe categorie in:</translation>
     </message>
     <message>
         <source>Exclude From List</source>
@@ -24149,12 +24286,12 @@ Fout: {1}</translation>
         <translation>Volume: Gedempt</translation>
     </message>
     <message>
-        <source>Rewinding is disabled while runahead is enabled.</source>
-        <translation>Terugspoelen is uitgeschakeld zolang vooruit simuleren (runahead) is ingeschakeld.</translation>
-    </message>
-    <message>
         <source>Rewinding is disabled while safe mode is enabled.</source>
         <translation>Terugspoelen is uitgeschakeld zolang de veilige modus is ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>Rewind states could not be allocated.</source>
+        <translation>Er kon geen geheugen voor terugspoeltoestanden worden toegewezen.</translation>
     </message>
     <message>
         <source>Rewinding unavailable.</source>
@@ -25154,6 +25291,13 @@ Wilt u de snelkoppeling bijwerken zodat deze naar de huidige locatie verwijst?</
     <message>
         <source>Controller {} disconnected.</source>
         <translation>Controller {} is losgekoppeld.</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtils</name>
+    <message>
+        <source>Could not read %1.</source>
+        <translation>Kan %1 niet lezen.</translation>
     </message>
 </context>
 <context>
@@ -26208,6 +26352,16 @@ Wilt u deze map maken?</translation>
         <translation>PAL (50 Hz)</translation>
     </message>
     <message>
+        <source>NTSC (120 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>NTSC (120 Hz)</translation>
+    </message>
+    <message>
+        <source>PAL (100 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>PAL (100 Hz)</translation>
+    </message>
+    <message>
         <source>Nearest-Neighbor</source>
         <comment>DisplayScalingMode</comment>
         <translation>Dichtstbijzijnde buur</translation>
@@ -26243,6 +26397,11 @@ Wilt u deze map maken?</translation>
         <translation>Lanczos (Scherp)</translation>
     </message>
     <message>
+        <source>Edge-Directed</source>
+        <comment>DisplayScalingMode</comment>
+        <translation>Edge-Directed</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <comment>SettingOverrideMode</comment>
         <translation>Automatisch</translation>
@@ -26256,21 +26415,6 @@ Wilt u deze map maken?</translation>
         <source>Disabled</source>
         <comment>SettingOverrideMode</comment>
         <translation>Uitgeschakeld</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Automatisch</translation>
-    </message>
-    <message>
-        <source>Disallowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Niet toegestaan</translation>
-    </message>
-    <message>
-        <source>Allowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Toegestaan</translation>
     </message>
     <message>
         <source>Screen Resolution</source>
@@ -27572,10 +27716,6 @@ De naam van het SBI-bestand moet overeenkomen met de naam van de schijfimage.</t
         <translation>Terugspoelen uitgeschakeld</translation>
     </message>
     <message>
-        <source>Failed to allocate rewind states: {}</source>
-        <translation>Toewijzen van geheugen voor terugspoeltoestanden mislukt: {}</translation>
-    </message>
-    <message>
         <source>There is no next disc to switch to.</source>
         <translation>Er is geen volgende schijf om naar over te schakelen.</translation>
     </message>
@@ -27664,6 +27804,10 @@ U moet op een geheugenkaart opslaan en de game resetten om alle effecten te wiss
     <message>
         <source>GPU texture cache disabled.</source>
         <translation>GPU-textuurcache uitgeschakeld.</translation>
+    </message>
+    <message>
+        <source>FMV deblocking disabled.</source>
+        <translation>Vermindering van blokvorming in FMV uitgeschakeld.</translation>
     </message>
     <message>
         <source>FMV chroma smoothing disabled.</source>
@@ -27756,6 +27900,10 @@ U moet op een geheugenkaart opslaan en de game resetten om alle effecten te wiss
     <message>
         <source>Rewind buffer size is too small to hold a single save state.</source>
         <translation>De terugspoelbuffer is te klein voor één savestate.</translation>
+    </message>
+    <message>
+        <source>Rewind/Runahead Disabled</source>
+        <translation>Terugspoelen/Runahead uitgeschakeld</translation>
     </message>
     <message>
         <source>Failed to load rewind state</source>
@@ -27868,14 +28016,6 @@ This may be due to your GPU not supporting the chosen renderer ({1}), or because
 {0}
 
 Dit kan komen doordat uw GPU de gekozen renderer ({1}) niet ondersteunt of doordat uw grafische stuurprogramma&apos;s moeten worden bijgewerkt.</translation>
-    </message>
-    <message>
-        <source>Rewind has been disabled.</source>
-        <translation>Terugspoelen is uitgeschakeld.</translation>
-    </message>
-    <message>
-        <source>Rewind and runahead cannot be used at the same time.</source>
-        <translation>Terugspoelen en vooruit simuleren (runahead) kunnen niet tegelijkertijd worden gebruikt.</translation>
     </message>
 </context>
 <context>

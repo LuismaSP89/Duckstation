@@ -12,6 +12,26 @@
         <translation>DuckStation</translation>
     </message>
     <message>
+        <source>Copy Version</source>
+        <translation>버전 복사</translation>
+    </message>
+    <message>
+        <source>&quot;PlayStation&quot; and &quot;PSX&quot; are registered trademarks of Sony Interactive Entertainment Europe Limited. This project is not affiliated in any way with Sony Interactive Entertainment.</source>
+        <translation>“PlayStation” 및 “PSX”는 Sony Interactive Entertainment Europe Limited의 등록 상표입니다. 이 프로젝트는 Sony Interactive Entertainment와 아무런 관련이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Third-Party Notices</source>
+        <translation>제삼자 고지 사항</translation>
+    </message>
+    <message>
+        <source>Icon by icons8</source>
+        <translation>아이콘 제공: icons8</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
         <source>%1 (%2)</source>
         <translation>%1(%2)</translation>
     </message>
@@ -20,16 +40,12 @@
         <translation>DuckStation은 플레이 가능성, 속도, 장기적인 유지 관리에 초점을 맞춘 Sony PlayStation&lt;span style=&quot;vertical-align:super;&quot;&gt;TM&lt;/span&gt; 콘솔의 무료 시뮬레이터/에뮬레이터입니다.</translation>
     </message>
     <message>
-        <source>Authors</source>
-        <translation>저자</translation>
+        <source>DuckStation License</source>
+        <translation>DuckStation 라이선스</translation>
     </message>
     <message>
         <source>and other contributors</source>
         <translation>및 기타 기여자</translation>
-    </message>
-    <message>
-        <source>Icon by</source>
-        <translation>아이콘 :</translation>
     </message>
     <message>
         <source>License</source>
@@ -38,10 +54,6 @@
     <message>
         <source>DuckStation Third-Party Notices</source>
         <translation>DuckStation 써드파티 공지</translation>
-    </message>
-    <message>
-        <source>Missing thirdparty.html file. You should request it from where-ever you obtained DuckStation.</source>
-        <translation>thirdparty.html 파일이 없습니다. DuckStation을 입수한 곳에 이 파일을 요청해야 합니다.</translation>
     </message>
 </context>
 <context>
@@ -1044,12 +1056,12 @@ Error: {}</source>
         <translation>인터페이스 설정</translation>
     </message>
     <message>
-        <source>Test Achievements Offline Mode</source>
-        <translation>도전 과제 오프라인 모드 테스트</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration</source>
         <translation>RAIntegration 활성화</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <translation>패치 자동 활성화</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -1076,8 +1088,8 @@ Error: {}</source>
         <translation>시작 시 일시 정지</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>PGXP 패치 자동 활성화</translation>
+        <source>Physical Disc Readahead:</source>
+        <translation>물리 디스크 미리 읽기:</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed:</source>
@@ -1176,8 +1188,16 @@ Error: {}</source>
         <translation>사용 안 함</translation>
     </message>
     <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>PGXP나 와이드스크린 렌더링 같은 향상 기능을 사용 중이고 해당 패치가 있으면 게임 패치를 자동으로 활성화합니다.</translation>
+    </message>
+    <message>
         <source>Shows a debug menu bar with additional statistics and quick settings.</source>
         <translation>추가 통계 및 빠른 설정이 포함된 디버그 메뉴 표시줄을 표시합니다.</translation>
+    </message>
+    <message>
+        <source>%1x</source>
+        <translation>%1x</translation>
     </message>
     <message>
         <source>Readahead Sectors</source>
@@ -1214,16 +1234,8 @@ Error: {}</source>
         <translation>선택됨</translation>
     </message>
     <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <translation>PGXP가 켜져 있고 해당 게임용 PGXP 패치가 있으면 자동으로 활성화합니다.</translation>
-    </message>
-    <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>SBI 파일과 같은 필수 서브채널 데이터 없이도 libcrypt로 보호된 게임을 부팅할 수 있게 합니다. 이러한 게임은 정상적으로 실행되지 않습니다.</translation>
-    </message>
-    <message>
-        <source>8x</source>
-        <translation>8x</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -1234,16 +1246,20 @@ Error: {}</source>
         <translation>실제 디스크 사용 시 드라이브가 제공하는 서브채널 데이터를 무시하고 항상 서브채널 데이터를 생성합니다. LibCrypt 게임에서는 작동하지 않지만 일부 드라이브의 읽기 안정성을 개선할 수 있습니다.</translation>
     </message>
     <message>
-        <source>Forces all server calls to fail, useful for testing offline mode.</source>
-        <translation>모든 서버 호출을 강제로 실패하게 합니다. 오프라인 모드 테스트에 유용합니다.</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration (Development Only)</source>
         <translation>RAIntegration 활성화(개발 전용)</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will load the RAIntegration DLL which allows for achievement development.&lt;br&gt;The RA_Integration.dll file must be placed in the same directory as the DuckStation executable.</source>
         <translation>이 기능을 활성화하면 DuckStation이 RAIntegration DLL을 불러와서 도전 과제를 개발할 수 있습니다.&lt;br&gt;RA_Integration.dll 파일은 DuckStation 실행 파일과 같은 디렉터리에 있어야 합니다.</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>물리 디스크 미리 읽기</translation>
+    </message>
+    <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>물리 디스크를 사용할 때 ‘미리 읽을 섹터 수’ 설정 대신 적용할 섹터 수를 지정합니다. 버퍼를 늘리면 드라이브 속도를 높이지 않고도 읽기 중단의 영향을 줄일 수 있습니다.</translation>
     </message>
     <message>
         <source>Current Cache Size: %1 (%2 in %3 objects)</source>
@@ -2637,6 +2653,11 @@ Current Binding: %s</source>
         <translation>버튼 크기 조정</translation>
     </message>
     <message>
+        <source>Tap a button to resize it.</source>
+        <comment>touchscreen_controller_resize_hint</comment>
+        <translation>크기를 조절할 버튼을 탭하세요.</translation>
+    </message>
+    <message>
         <source>Exit Editor</source>
         <comment>touchscreen_controller_exit_editor</comment>
         <translation>편집기 종료</translation>
@@ -2705,6 +2726,11 @@ Current Binding: %s</source>
         <source>Rewind</source>
         <comment>emulation_menu_rewind</comment>
         <translation>되감기</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <comment>emulation_menu_rewind_now</comment>
+        <translation>지금</translation>
     </message>
     <message>
         <source>No rewind states are available.</source>
@@ -3420,6 +3446,16 @@ Current Binding: %s</source>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <comment>settings_summary_idle_fast_forward</comment>
         <translation>게임이 수직 귀선을 기다리는 데 사용하는 바쁜 대기 루프를 건너뜁니다.</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <comment>settings_auto_enable_patches</comment>
+        <translation>패치 자동 활성화</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering.</source>
+        <comment>settings_summary_auto_enable_patches</comment>
+        <translation>PGXP 및 와이드스크린 렌더링 같은 향상 기능을 위한 게임 패치를 자동으로 활성화합니다.</translation>
     </message>
     <message>
         <source>Uses PGXP for all instructions, not just memory operations. Automatic uses the game database setting.</source>
@@ -4698,19 +4734,9 @@ Current Binding: %s</source>
         <translation>여기까지 되감기</translation>
     </message>
     <message>
-        <source>State %1$d of %2$d</source>
-        <comment>emulation_menu_rewind_position</comment>
-        <translation>상태 %1$d/%2$d</translation>
-    </message>
-    <message>
         <source>-%1$s</source>
         <comment>emulation_menu_rewind_seconds_behind</comment>
         <translation>-%1$s</translation>
-    </message>
-    <message>
-        <source>Latest</source>
-        <comment>emulation_menu_rewind_latest</comment>
-        <translation>최신</translation>
     </message>
     <message>
         <source>Restart Game</source>
@@ -5850,6 +5876,24 @@ Are you sure you want to continue?</source>
         <translation>PGXP 심도 버퍼와 연동</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <comment>patch_codes_effect_widescreen_enabled</comment>
+        <translation>와이드스크린에서 활성화</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <comment>patch_codes_effect_requires_restart</comment>
+        <translation>재시작 필요</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d patches</source>
+        <comment>patch_codes_group_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d patch&quot;; other=&quot;%d patches&quot;</extracomment>
+        <translation>
+            <numerusform>패치 %d개</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Enables %1$s RAM</source>
         <comment>patch_codes_effect_ram_size</comment>
         <translation>%1$s RAM 활성화</translation>
@@ -6103,6 +6147,16 @@ Are you sure you want to continue?</source>
         <source>Enables manual fine cropping of the display area while preserving the aspect ratio. Useful for removing black borders.</source>
         <comment>settings_summary_fine_crop_mode</comment>
         <translation>종횡비를 유지하면서 표시 영역을 수동으로 세밀하게 자를 수 있습니다. 검은 테두리를 제거하는 데 유용합니다.</translation>
+    </message>
+    <message>
+        <source>Mailbox Presentation</source>
+        <comment>settings_mailbox_presentation</comment>
+        <translation>Mailbox 프레젠테이션</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <comment>settings_summary_mailbox_presentation</comment>
+        <translation>수직 동기화가 활성화된 경우 Mailbox(삼중 버퍼링) 또는 FIFO(이중 버퍼링) 프레젠테이션을 사용할지 설정합니다. 자동은 호스트 주사율에 동기화할 때 FIFO를 사용하고 그 외에는 Mailbox를 사용합니다.</translation>
     </message>
     <message>
         <source>Minimal Output Latency</source>
@@ -6731,6 +6785,16 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <translation>프레임 속도</translation>
     </message>
     <message>
+        <source>FMV Deblocking</source>
+        <comment>settings_deblocking_24_bit</comment>
+        <translation>FMV 블록 현상 감소</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <comment>settings_summary_deblocking_24_bit</comment>
+        <translation>지원되는 24비트 FMV에서 블록 경계와 윤곽 주변의 노이즈를 줄입니다.</translation>
+    </message>
+    <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
         <translation>하향 표본화 화면 표시 크기</translation>
@@ -7034,16 +7098,6 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>정렬 예외와 버스 예외를 활성화합니다. 이 기능이 필요한 것으로 알려진 게임은 없습니다.</translation>
-    </message>
-    <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <comment>settings_pgxp_enable_patches</comment>
-        <translation>PGXP 패치 자동 활성화</translation>
-    </message>
-    <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <comment>settings_summary_pgxp_enable_patches</comment>
-        <translation>PGXP가 켜져 있고 해당 게임용 PGXP 패치가 있으면 자동으로 활성화합니다.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -8454,16 +8508,6 @@ Would you like to import one now?</source>
         <translation>각 프레임을 표시하기 전에 대기할 시간을 밀리초 단위로 설정합니다.</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <comment>settings_disable_mailbox_presentation</comment>
-        <translation>메일박스 표시 방식 비활성화</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over mailbox presentation, which may be needed for some drivers.</source>
-        <comment>settings_summary_disable_mailbox_presentation</comment>
-        <translation>메일박스 대신 FIFO 표시 방식을 강제로 사용합니다. 일부 드라이버에서 필요할 수 있습니다.</translation>
-    </message>
-    <message>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
         <translation>시간 스트레칭</translation>
@@ -9112,10 +9156,6 @@ Would you like to import one now?</source>
     <message>
         <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
         <translation>CD-ROM에서 CD-DA 및 XA 음향을 모두 강제 음소거합니다. 일부 게임에서 배경 음악을 비활성화하는데 사용할 수 있습니다.</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation>비활성화</translation>
     </message>
     <message>
         <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
@@ -9947,15 +9987,15 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>자동 (프레임 시작)</translation>
     </message>
     <message numerus="yes">
-        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <source>%n game patch changes take effect after a restart.</source>
         <comment>OSD Message</comment>
         <translation>
-            <numerusform>%n개의 게임 패치에 현재 설치된 용량보다 많은 RAM/VRAM이 필요합니다.</numerusform>
+            <numerusform>게임 패치 변경 사항 %n개는 재시작 후 적용됩니다.</numerusform>
         </translation>
     </message>
     <message>
-        <source>Restart the game to enable them.</source>
-        <translation>활성화하려면 게임을 다시 시작하세요.</translation>
+        <source>Restart the game to apply them.</source>
+        <translation>변경 사항을 적용하려면 게임을 재시작하세요.</translation>
     </message>
     <message numerus="yes">
         <source>%n game patches are active.</source>
@@ -10128,10 +10168,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>에뮬레이트된 하드웨어 유형을 결정합니다.</translation>
     </message>
     <message>
-        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed.</source>
-        <translation>활성 지역에 관계없이 선택한 프레임 타이밍을 사용합니다. 이 기능을 사용하면 PAL 게임은 60Hz로, NTSC 게임은 50Hz로 강제 실행할 수 있습니다. 프레임 속도에 따라 속도가 결정되는 대부분의 게임의 경우, 이 기능으로 인해 게임 실행 속도가 약 17% 빨라지거나 느려집니다. 가변 프레임 속도 게임의 경우, 속도에 영향을 미치지 않을 수 있습니다.</translation>
-    </message>
-    <message>
         <source>Skips the boot animation. Safe to enable.</source>
         <translation>부팅 애니메이션을 건너뜁니다. 활성화하는 것이 안전합니다.</translation>
     </message>
@@ -10174,6 +10210,10 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>Overclocking Percentage</source>
         <translation>오버클럭 비율</translation>
+    </message>
+    <message>
+        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed. The 120Hz and 100Hz options double the rate of the video timers, most games must be patched to run at this speed.</source>
+        <translation>활성 지역에 관계없이 선택한 프레임 타이밍을 사용합니다. 이 기능으로 PAL 게임을 60Hz, NTSC 게임을 50Hz로 실행할 수 있습니다. 속도가 프레임 속도에 연결된 대부분의 게임은 약 17% 빠르거나 느리게 실행됩니다. 가변 프레임 속도 게임은 속도가 영향을 받지 않을 수 있습니다. 120Hz 및 100Hz 옵션은 비디오 타이머 속도를 두 배로 늘리므로 대부분의 게임은 이 속도로 실행하려면 패치해야 합니다.</translation>
     </message>
     <message>
         <source>100%</source>
@@ -12682,6 +12722,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>밀리초</translation>
     </message>
     <message>
+        <source>Mailbox Presentation:</source>
+        <translation>Mailbox 프레젠테이션:</translation>
+    </message>
+    <message>
         <source> MB</source>
         <translation> MB</translation>
     </message>
@@ -12708,14 +12752,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Rewind</source>
         <translation>되감기</translation>
-    </message>
-    <message>
-        <source> Frames</source>
-        <translation> 프레임</translation>
-    </message>
-    <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>소프트웨어 렌더러 사용 (VRAM 절약 모드)</translation>
     </message>
     <message>
         <source>Runahead:</source>
@@ -12810,30 +12846,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>선택됨</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>&lt;b&gt;되감기 활성화:&lt;/b&gt; 에뮬레이션 상태를 주기적으로 저장하여 플레이 중 실수했을 때 되감을 수 있게 합니다.&lt;br&gt; &lt;b&gt;되감기 저장 빈도:&lt;/b&gt; 되감기용 상태를 얼마나 자주 저장할지 설정합니다. 저장 빈도가 높을수록 시스템 요구 사항이 높아집니다.&lt;br&gt; &lt;b&gt;되감기 버퍼 크기:&lt;/b&gt; 되감기용으로 유지할 저장 상태의 수입니다. 값이 클수록 메모리가 더 많이 필요합니다.</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
-        <translation>VRAM을 추가로 사용하지 않도록 되감기용 상태를 만들 때 소프트웨어 렌더러를 사용합니다. 해상도를 높여 렌더링하는 경우 되감기에 필요한 시스템 리소스를 크게 줄일 수 있어 특히 유용합니다.</translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
-        <translation>
-            <numerusform>%n프레임(%1초) 되감기에 필요한 메모리: RAM %2, VRAM %3.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
-        <translation>
-            <numerusform>%n프레임(%1초) 되감기에 필요한 메모리: RAM %2.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>선행 실행이 활성화되어 되감기를 사용할 수 없습니다. 선행 실행을 사용하면 시스템 요구 사항이 크게 높아집니다.</translation>
-    </message>
-    <message>
         <source>Waits for your display to refresh before showing each frame. This stops tearing, where the top and bottom of the screen show different frames. &lt;strong&gt;Leave this on if you have a GSync/FreeSync display, or you can still get tearing.&lt;/strong&gt;</source>
         <translation>디스플레이가 새로 고쳐질 때까지 기다렸다가 각 프레임을 표시합니다. 화면 위쪽과 아래쪽에 서로 다른 프레임이 표시되는 티어링 현상을 방지합니다. &lt;strong&gt;GSync/FreeSync 디스플레이에서도 이 설정을 켜 두세요. 그렇지 않으면 티어링이 발생할 수 있습니다.&lt;/strong&gt;</translation>
     </message>
@@ -12878,24 +12890,42 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>주기적으로 상태를 저장하여 플레이 중 실수한 부분을 되돌릴 수 있습니다.</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>Mailbox 프레젠테이션</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>자동</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise. Enabling Mailbox can avoid frame rate drops on slower GPUs, while disabling it always uses FIFO.</source>
+        <translation>수직 동기화가 활성화된 경우 Mailbox(삼중 버퍼링) 또는 FIFO(이중 버퍼링) 프레젠테이션을 사용할지 설정합니다. 자동은 호스트 주사율에 동기화할 때 FIFO를 사용하고 그 외에는 Mailbox를 사용합니다. Mailbox를 활성화하면 느린 GPU에서 프레임 속도 저하를 방지할 수 있으며, 비활성화하면 항상 FIFO를 사용합니다.</translation>
+    </message>
+    <message>
+        <source>Rewind Save Frequency</source>
+        <translation>되감기 저장 빈도</translation>
+    </message>
+    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>되감기 상태를 생성하는 빈도입니다. 빈도가 높을수록 더 높은 시스템 성능이 필요합니다.</translation>
+    </message>
+    <message>
+        <source>Rewind Buffer Size</source>
+        <translation>되감기 버퍼 크기</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>되감기 상태에 사용할 메모리 예약량입니다. 되감을 수 있는 시간을 결정합니다.</translation>
     </message>
-    <message>
+    <message numerus="yes">
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>%1MB 되감기 버퍼에는 상태를 %n개까지 저장할 수 있으며, 최대 %2초까지 되감을 수 있습니다.</translation>
+        <translation>
+            <numerusform>%1MB 되감기 버퍼에는 상태를 %n개까지 저장할 수 있으며, 최대 %2초까지 되감을 수 있습니다.</numerusform>
+        </translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
         <translation>되감기 버퍼가 너무 작아 상태 하나도 저장할 수 없습니다.</translation>
-    </message>
-    <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>{0}MB 되감기 버퍼에 상태 {1}개가 저장되며, 최대 {2:.2f}초까지 되감을 수 있습니다.</translation>
     </message>
     <message>
         <source>Simulates the system ahead of time and rolls back/replays to reduce input lag. Very high system requirements.</source>
@@ -13196,12 +13226,20 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>정보</translation>
     </message>
     <message>
+        <source>Add To Favorites</source>
+        <translation>즐겨찾기에 추가</translation>
+    </message>
+    <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting.</source>
         <translation>투영 후 PGXP 데이터의 정밀도를 높입니다. 일부 게임에서 화면이 개선될 수 있습니다. 자동으로 설정하면 게임 데이터베이스의 설정을 사용합니다.</translation>
     </message>
     <message>
         <source>Advanced Settings</source>
         <translation>고급 설정</translation>
+    </message>
+    <message>
+        <source>All Games</source>
+        <translation>모든 게임</translation>
     </message>
     <message>
         <source>All Time: {}</source>
@@ -13406,6 +13444,10 @@ You cannot undo this action.</source>
     <message>
         <source>Carousel</source>
         <translation>캐러셀</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>카테고리</translation>
     </message>
     <message>
         <source>Challenge Indicators</source>
@@ -13714,20 +13756,12 @@ You cannot undo this action.</source>
         <translation>화면에 검은색 외곽선을 추가할 때 표시 위치를 결정합니다.</translation>
     </message>
     <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>24비트 콘텐츠(일반적으로 FMV)가 활성화되어 있을 때 사용되는 스케일링 알고리즘을 결정합니다.</translation>
-    </message>
-    <message>
         <source>Determines the size of screenshots created by DuckStation.</source>
         <translation>DuckStation에서 생성되는 스크린샷의 크기를 결정합니다.</translation>
     </message>
     <message>
         <source>Device Settings</source>
         <translation>장치 설정</translation>
-    </message>
-    <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>메일박스 표시 방식 비활성화</translation>
     </message>
     <message>
         <source>Disable Subdirectory Scanning</source>
@@ -13942,6 +13976,10 @@ You cannot undo this action.</source>
         <translation>생성하려는 컨트롤러 사전 설정의 이름을 입력하세요.</translation>
     </message>
     <message>
+        <source>Enter the name of the new category for this game.</source>
+        <translation>이 게임에 추가할 새 카테고리의 이름을 입력하세요.</translation>
+    </message>
+    <message>
         <source>Example: https://www.example-not-a-real-domain.com/covers/${serial}.jpg</source>
         <translation>예 : https://www.example-not-a-real-domain.com/covers/${serial}.jpg</translation>
     </message>
@@ -13956,6 +13994,10 @@ You cannot undo this action.</source>
     <message>
         <source>FMV Chroma Smoothing</source>
         <translation>FMV 색차 평활화</translation>
+    </message>
+    <message>
+        <source>FMV Deblocking</source>
+        <translation>FMV 블록 현상 감소</translation>
     </message>
     <message>
         <source>FMV Scaling</source>
@@ -14003,6 +14045,10 @@ Error was:</source>
     <message>
         <source>Fast forwards when the game stops updating the screen while reading from the disc. Does not apply to animated loading screens.</source>
         <translation>게임이 디스크를 읽느라 화면 갱신을 멈추면 빨리 감습니다. 애니메이션 로딩 화면에는 적용되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Favorites First</source>
+        <translation>즐겨찾기 먼저 표시</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads</source>
@@ -14077,6 +14123,10 @@ Error was:</source>
     <message>
         <source>Internal Resolution</source>
         <translation>내부 해상도</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>정렬 순서와 관계없이 즐겨찾기에 추가한 게임을 게임 목록 맨 위에 표시합니다.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -14216,8 +14266,16 @@ Please check your username and password, and try again.</source>
         <translation>창을 최소화하거나 다른 애플리케이션으로 전환하면 음소거하고, 돌아오면 음소거를 해제합니다.</translation>
     </message>
     <message>
+        <source>Name:</source>
+        <translation>이름:</translation>
+    </message>
+    <message>
         <source>Navigate</source>
         <translation>탐색</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>새 카테고리</translation>
     </message>
     <message>
         <source>No</source>
@@ -14265,6 +14323,10 @@ Please check your username and password, and try again.</source>
         <translation>상위 디렉터리</translation>
     </message>
     <message>
+        <source>Physical Disc Readahead</source>
+        <translation>물리 디스크 미리 읽기</translation>
+    </message>
+    <message>
         <source>Please enter your user name and password for retroachievements.org below. Your password will not be saved in DuckStation, an access token will be generated and used instead.</source>
         <translation>아래에 retroachievements.org의 아이디와 비밀번호를 입력하세요. 비밀번호는 DuckStation에 저장되지 않으며, 액세스 토큰이 생성되어 사용됩니다.</translation>
     </message>
@@ -14283,6 +14345,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
         <translation>다른 애플리케이션으로 전환하면 절전을 위해 인터페이스의 프레임 속도를 낮춥니다.</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>즐겨찾기에서 제거</translation>
     </message>
     <message>
         <source>Removes all bindings for this controller port.</source>
@@ -14441,8 +14507,16 @@ Please check your username and password, and try again.</source>
         <translation>커버 이미지 설정</translation>
     </message>
     <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>물리 디스크를 사용할 때 ‘미리 읽기 섹터’ 설정 대신 적용할 섹터 수를 지정합니다. 버퍼를 늘리면 드라이브 속도를 높이지 않고도 읽기 중단의 영향을 줄일 수 있습니다.</translation>
+    </message>
+    <message>
         <source>Show All</source>
         <translation>모두 표시</translation>
+    </message>
+    <message>
+        <source>Show Category</source>
+        <translation>카테고리 표시</translation>
     </message>
     <message>
         <source>Show Frame Number</source>
@@ -14487,10 +14561,6 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <translation>게임이 수직 귀선을 기다리는 데 사용하는 바쁜 대기 루프를 건너뜁니다.</translation>
-    </message>
-    <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>일반적으로 FMV인 24비트 콘텐츠에서 색상 전환 시 블록 현상을 부드럽게 합니다.</translation>
     </message>
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
@@ -14551,6 +14621,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Surround Decoding</source>
         <translation>서라운드 디코딩</translation>
+    </message>
+    <message>
+        <source>Takes effect after restarting the game.</source>
+        <translation>게임을 재시작하면 적용됩니다.</translation>
     </message>
     <message>
         <source>Textures Directory</source>
@@ -14865,10 +14939,6 @@ Please check your username and password, and try again.</source>
         <translation>이전에 식별된 모든 게임을 강제로 다시 검색합니다.</translation>
     </message>
     <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>메일박스 표시 방식 대신 FIFO를 강제로 사용합니다. 즉, 삼중 버퍼링 대신 이중 버퍼링을 사용합니다. 일반적으로 프레임 표시 간격의 균일성이 저하됩니다.</translation>
-    </message>
-    <message>
         <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
         <translation>CD-ROM에서 CD-DA 및 XA 음향을 모두 강제 음소거합니다. 일부 게임에서 배경 음악을 비활성화하는데 사용할 수 있습니다.</translation>
     </message>
@@ -15117,6 +15187,10 @@ Please check your username and password, and try again.</source>
         <translation>매크로 {} 시퀀스</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>Mailbox 프레젠테이션</translation>
+    </message>
+    <message>
         <source>Makes games run closer to their console framerate, at a small cost to performance.</source>
         <translation>약간의 성능 저하를 감수하고 게임을 콘솔 프레임 속도에 더 가깝게 실행합니다.</translation>
     </message>
@@ -15231,6 +15305,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Not Scanning Subdirectories</source>
         <translation>하위 디렉터리 검색 안 함</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>지금</translation>
     </message>
     <message>
         <source>OK</source>
@@ -15410,6 +15488,10 @@ Please check your username and password, and try again.</source>
         <translation>기록</translation>
     </message>
     <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>지원되는 24비트 FMV에서 블록 경계와 윤곽 주변의 노이즈를 줄입니다.</translation>
+    </message>
+    <message>
         <source>Removes the scale of each object&apos;s transform from depth values. Fixes missing geometry in some games, but breaks others. Automatic uses the game database setting.</source>
         <translation>각 객체의 변환 배율이 심도 값에 미치는 영향을 제거합니다. 일부 게임에서 지오메트리가 누락되는 문제를 해결하지만, 다른 게임에서는 문제를 일으킵니다. 자동으로 설정하면 게임 데이터베이스의 설정을 사용합니다.</translation>
     </message>
@@ -15454,6 +15536,10 @@ Please check your username and password, and try again.</source>
         <translation>기본값으로 되돌리기</translation>
     </message>
     <message>
+        <source>Rewind Here</source>
+        <translation>여기까지 되감기</translation>
+    </message>
+    <message>
         <source>Right: </source>
         <translation>→ : </translation>
     </message>
@@ -15465,6 +15551,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Scaled Interlacing</source>
         <translation>인터레이스 배율</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>24비트 콘텐츠(주로 FMV)를 확대합니다. Edge-Directed는 대각선을 부드럽게 하고 Lanczos는 세부 묘사를 보존합니다.</translation>
     </message>
     <message>
         <source>Scales line skipping in interlaced rendering to the internal resolution, making it less noticeable. Usually safe to enable.</source>
@@ -15523,6 +15613,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Shows trophy icons in game grid when games have achievements or have been mastered.</source>
         <translation>게임에 도전 과제가 있거나 마스터했을 때 게임 그리드에 트로피 아이콘을 표시합니다.</translation>
+    </message>
+    <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>24비트 콘텐츠에서 블록 형태로 나타나는 색상 전환을 부드럽게 하면서 선명한 윤곽을 유지합니다.</translation>
     </message>
     <message>
         <source>Start Download</source>
@@ -15643,6 +15737,14 @@ Please check your username and password, and try again.</source>
         <translation>%g초</translation>
     </message>
     <message>
+        <source>-{0}m {1}s</source>
+        <translation>-{0}분 {1}초</translation>
+    </message>
+    <message>
+        <source>-{:.1f}s</source>
+        <translation>-{:.1f}초</translation>
+    </message>
+    <message>
         <source>&lt;not computed&gt;</source>
         <translation>&lt;미산정&gt;</translation>
     </message>
@@ -15657,6 +15759,10 @@ Do you want to delete the save state and boot the game anyway?</source>
 {}
 
 세이브 스테이트를 삭제하고 게임을 계속 부팅하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
+        <translation>{0}MB 되감기 버퍼에 상태 {1}개가 저장되며, 최대 {2:.2f}초까지 되감을 수 있습니다.</translation>
     </message>
     <message>
         <source>Achievement Unlocks Unconfirmed</source>
@@ -15719,6 +15825,10 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>메시지 배경 흐림</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>CD 오디오 음량</translation>
+    </message>
+    <message>
         <source>Change Disc Set Title</source>
         <translation>디스크 세트 제목 변경</translation>
     </message>
@@ -15765,6 +15875,14 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Confirm Game Close</source>
         <translation>게임 닫기 확인</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>게임의 다른 소리를 기준으로 CD-ROM의 CD-DA 및 XA 오디오 음량을 조절합니다.</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <translation>수직 동기화가 활성화된 경우 Mailbox(삼중 버퍼링) 또는 FIFO(이중 버퍼링) 프레젠테이션을 사용할지 설정합니다. 자동은 호스트 주사율에 동기화할 때 FIFO를 사용하고 그 외에는 Mailbox를 사용합니다.</translation>
     </message>
     <message>
         <source>Copies a BIOS image to the configured global BIOS directory.</source>
@@ -16215,14 +16333,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>되감기 버퍼 크기</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>되감기 상태를 위한 메모리를 할당하지 못했습니다.</translation>
-    </message>
-    <message>
-        <source>State {0} of {1} (frame {2})</source>
-        <translation>상태 {0}/{1} (프레임 {2})</translation>
-    </message>
-    <message>
         <source>The rewind buffer is too small to hold a single state.</source>
         <translation>되감기 버퍼가 너무 작아 상태 하나도 저장할 수 없습니다.</translation>
     </message>
@@ -16253,10 +16363,6 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Reset Play Time</source>
         <translation>플레이 시간 초기화</translation>
-    </message>
-    <message>
-        <source>%d Frames</source>
-        <translation>%d프레임</translation>
     </message>
     <message>
         <source>Allow Booting Without Subchannel</source>
@@ -16323,10 +16429,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>고대비</translation>
     </message>
     <message>
-        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>되감기용으로 유지할 저장 상태의 수입니다. 값이 클수록 메모리가 더 많이 필요합니다.</translation>
-    </message>
-    <message>
         <source>Includes the post-processing shaders and border overlay.</source>
         <translation>후처리 셰이더와 외곽선 오버레이를 포함합니다.</translation>
     </message>
@@ -16391,22 +16493,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>되감기 저장 빈도</translation>
     </message>
     <message>
-        <source>Rewind Save Slots</source>
-        <translation>되감기 저장 슬롯 수</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
-        <translation>{0}프레임({1:.2f}초) 되감기에 필요한 메모리: RAM {2}, VRAM {3}.</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
-        <translation>{0}프레임({1:.2f}초) 되감기에 필요한 메모리: RAM {2}.</translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>선행 실행이 활성화되어 되감기를 사용할 수 없습니다. 선행 실행을 사용하면 시스템 요구 사항이 크게 높아집니다.</translation>
-    </message>
-    <message>
         <source>Round Upscaled Texture Coordinates</source>
         <translation>업스케일된 텍스처 좌표 반올림</translation>
     </message>
@@ -16417,10 +16503,6 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Runahead for Analog Input</source>
         <translation>아날로그 입력용 런어헤드</translation>
-    </message>
-    <message>
-        <source>Runahead/Rewind</source>
-        <translation>선행 실행/되감기</translation>
     </message>
     <message>
         <source>Runs the game very slightly faster or slower to match your display&apos;s refresh rate when VSync is on. Turn this off with GSync/FreeSync displays.</source>
@@ -17015,10 +17097,6 @@ Any current setting values will be overwritten.</source>
         <translation>게임별 입력 소스 사용</translation>
     </message>
     <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>소프트웨어 렌더러 사용 (VRAM 절약 모드)</translation>
-    </message>
-    <message>
         <source>Use Software Renderer For Readbacks</source>
         <translation>리드백에 소프트웨어 렌더러 사용</translation>
     </message>
@@ -17053,10 +17131,6 @@ Any current setting values will be overwritten.</source>
     <message>
         <source>Uses perspective-correct interpolation for texture coordinates, straightening out warped textures.</source>
         <translation>텍스처 좌표에 원근 보정 보간을 사용하여 뒤틀린 텍스처를 바로잡습니다.</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
-        <translation>VRAM을 추가로 사용하지 않도록 되감기용 상태를 만들 때 소프트웨어 렌더러를 사용합니다. 해상도를 높여 렌더링할 때 특히 유용합니다.</translation>
     </message>
     <message>
         <source>Verify</source>
@@ -17161,6 +17235,14 @@ Do you want to {1} anyway?</source>
         <translation>도전 과제 잠금 해제 {0}개를 서버에서 확인하지 못했습니다. {1}을(를) 계속하면 이 잠금 해제 기록을 잃게 됩니다. 네트워크 연결이 다시 설정되면 이 잠금 해제 기록은 자동으로 확인됩니다.
 
 그래도 {1}하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>{0}m {1}s ago</source>
+        <translation>{0}분 {1}초 전</translation>
+    </message>
+    <message>
+        <source>{:.1f} seconds ago</source>
+        <translation>{:.1f}초 전</translation>
     </message>
     <message>
         <source>{} deleted.</source>
@@ -17463,6 +17545,10 @@ Do you want to {1} anyway?</source>
     <message>
         <source>VRAM Size:</source>
         <translation>VRAM 크기:</translation>
+    </message>
+    <message>
+        <source>Frame Rate:</source>
+        <translation>프레임 속도 :</translation>
     </message>
     <message>
         <source>Disable Widescreen Rendering</source>
@@ -18323,6 +18409,10 @@ Are you sure you want to continue?</source>
         <translation>URL 템플릿에는 ${title}, ${localizedtitle}, ${savetitle}, ${filetitle} 또는 ${serial} 중 하나 이상이 포함되어야 합니다.</translation>
     </message>
     <message>
+        <source>Favorites</source>
+        <translation>즐겨찾기</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>알 수 없음</translation>
     </message>
@@ -18488,6 +18578,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>타이틀 표시</translation>
     </message>
     <message>
+        <source>All Categories</source>
+        <translation>모든 카테고리</translation>
+    </message>
+    <message>
         <source>All Types</source>
         <translation>모든 유형</translation>
     </message>
@@ -18567,6 +18661,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>PGXP 심도 버퍼가 활성화되면 자동으로 활성화됩니다.</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <translation>와이드스크린에서 활성화</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering or a widescreen patch is enabled.</source>
+        <translation>와이드스크린 렌더링 또는 와이드스크린 패치가 활성화되면 자동으로 활성화됩니다.</translation>
+    </message>
+    <message>
+        <source>Uses %1 when Frame Rate is set to %2.</source>
+        <translation>프레임 속도가 %2로 설정되면 %1을 사용합니다.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>RAM을 %1로 확장</translation>
     </message>
@@ -18605,6 +18711,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>활성화하면 유휴 루프 빨리 감기와 유휴 대기 시간 조정 기능을 사용합니다.</translation>
+    </message>
+    <message>
+        <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
+        <translation>이 패치들은 한 번에 하나만 활성화할 수 있습니다. 이 패치를 활성화하면 나머지 패치가 비활성화됩니다.</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <translation>재시작 필요</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling this patch takes effect when the game is restarted.</source>
+        <translation>이 패치의 활성화 또는 비활성화는 게임을 재시작하면 적용됩니다.</translation>
     </message>
     <message>
         <source>Restricted in Hardcore Mode</source>
@@ -18672,6 +18790,12 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <translation>자동 활성화가 꺼져 있으므로 이 패치를 수동으로 활성화해야 합니다.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n patches</source>
+        <translation>
+            <numerusform>패치 %n개</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -19140,10 +19264,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>스프라이트 텍스처 필터링 :</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>메일박스 표시 방식 비활성화</translation>
-    </message>
-    <message>
         <source>Round Upscaled Texture Coordinates</source>
         <translation>업스케일된 텍스처 좌표 반올림</translation>
     </message>
@@ -19239,6 +19359,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Enable VRAM Write Dumping</source>
         <translation>비디오램 쓰기 덤핑 활성화</translation>
+    </message>
+    <message>
+        <source>FMV Deblocking</source>
+        <translation>FMV 블록 현상 감소</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads</source>
@@ -19397,10 +19521,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>PS1 게임에서 흔히 볼 수 있는 &quot;흔들리는&quot; 폴리곤과 &quot;뒤틀리는&quot; 텍스처를 줄입니다. &lt;strong&gt;모든 게임과 호환되지 않을 수 있습니다.&lt;/strong&gt;</translation>
     </message>
     <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>일반적으로 FMV인 24비트 콘텐츠에서 색상 전환 시 블록 현상을 부드럽게 합니다.</translation>
-    </message>
-    <message>
         <source>Multi-Sampling</source>
         <translation>다중 표본화</translation>
     </message>
@@ -19452,10 +19572,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <source>FMV Scaling</source>
         <oldsource>I Scaling</oldsource>
         <translation>FMV 스케일링</translation>
-    </message>
-    <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>24비트 콘텐츠(일반적으로 FMV)가 활성화되어 있을 때 사용되는 스케일링 알고리즘을 결정합니다.</translation>
     </message>
     <message>
         <source>Checked</source>
@@ -19594,10 +19710,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>인터레이스 프레임을 프로그레시브로 변환하여 시스템에 표시하는 데 사용되는 알고리즘을 결정합니다. 프로그레시브 렌더링을 사용하면 최상의 품질 출력이 제공되지만 일부 게임은 인터레이스 렌더링이 필요합니다.</translation>
     </message>
     <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>메일박스 표시 방식 대신 FIFO를 강제로 사용합니다. 즉, 삼중 버퍼링 대신 이중 버퍼링을 사용합니다. 일반적으로 프레임 표시 간격의 균일성이 저하됩니다.</translation>
-    </message>
-    <message>
         <source>Uses a second thread for drawing graphics. Provides a significant speed improvement particularly with the software renderer, and is safe to use.</source>
         <translation>그래픽을 그리는 데 두 번째 스레드를 사용합니다. 특히 소프트웨어 렌더러에서 속도가 크게 향상되며, 사용해도 안전합니다.</translation>
     </message>
@@ -19684,6 +19796,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Writes backgrounds that can be replaced to the dump directory.</source>
         <translation>덤프 디렉터리에 교체할 수 있는 배경을 씁니다.</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>24비트 콘텐츠(주로 FMV)를 확대합니다. Edge-Directed는 대각선을 부드럽게 하고 Lanczos는 세부 묘사를 보존합니다.</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>지원되는 24비트 FMV에서 블록 경계와 윤곽 주변의 노이즈를 줄입니다.</translation>
+    </message>
+    <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>24비트 콘텐츠에서 블록 형태로 나타나는 색상 전환을 부드럽게 하면서 선명한 윤곽을 유지합니다.</translation>
     </message>
     <message>
         <source>Samples 16-bit direct-color textures at native resolution when upscaling. This can fix filtering of FMVs/backgrounds in some games, but may reduce the quality of render-to-texture effects.</source>
@@ -20070,10 +20194,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>한 프레임 진행</translation>
     </message>
     <message>
-        <source>Rewind</source>
-        <translation>되감기</translation>
-    </message>
-    <message>
         <source>Toggle Clock Speed Control (Overclocking)</source>
         <translation>클럭 속도 제어 전환(오버클럭)</translation>
     </message>
@@ -20212,6 +20332,22 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Switch to Next Disc</source>
         <translation>다음 디스크로 전환</translation>
+    </message>
+    <message>
+        <source>Rewind (Hold)</source>
+        <translation>되감기 (누르고 있기)</translation>
+    </message>
+    <message>
+        <source>Open Rewind Menu</source>
+        <translation>되감기 메뉴 열기</translation>
+    </message>
+    <message>
+        <source>Toggle Cheats</source>
+        <translation>치트 켜기/끄기</translation>
+    </message>
+    <message>
+        <source>No cheats are enabled.</source>
+        <translation>활성화된 치트가 없습니다.</translation>
     </message>
     <message>
         <source>Toggle Audio Capture</source>
@@ -21268,20 +21404,12 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
         <translation>화면 중앙을 기준으로 X 좌표의 배율을 조정합니다.</translation>
     </message>
     <message>
-        <source>Line Start Offset</source>
-        <translation>라인 시작 오프셋</translation>
+        <source>Line Offset</source>
+        <translation>라인 오프셋</translation>
     </message>
     <message>
         <source>Offset applied to lightgun vertical position that the Justifier will first trigger on.</source>
         <translation>Justifier가 처음 트리거되는 라이트건의 수직 위치에 적용되는 오프셋입니다.</translation>
-    </message>
-    <message>
-        <source>Line End Offset</source>
-        <translation>라인 종료 오프셋</translation>
-    </message>
-    <message>
-        <source>Offset applied to lightgun vertical position that the Justifier will last trigger on.</source>
-        <translation>Justifier가 마지막으로 트리거되는 라이트건의 수직 위치에 오프셋이 적용됩니다.</translation>
     </message>
     <message>
         <source>Tick Offset</source>
@@ -21290,30 +21418,6 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
     <message>
         <source>Offset applied to lightgun horizontal position that the Justifier will trigger on.</source>
         <translation>Justifier가 트리거되는 라이트건의 수평 위치에 적용되는 오프셋입니다.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Out-Of-Bounds Frames</source>
-        <translation>화면 밖의 경계를 벗어난 프레임</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds for an off-screen shot.</source>
-        <translation>화면 밖으로 발사할 때 Justifier가 경계 밖을 가리키는 프레임 수입니다.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Trigger Frames</source>
-        <translation>화면 외부 트리거 프레임</translation>
-    </message>
-    <message>
-        <source>Number of frames that the trigger is held for an off-screen shot.</source>
-        <translation>화면 밖으로 발사하기 위해 트리거를 누르고 있는 프레임 수입니다.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Release Frames</source>
-        <translation>방아쇠를 놓은 뒤 화면 밖 유지 프레임 수</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
-        <translation>화면 밖으로 발사할 때 트리거를 놓은 후 Justifier가 경계 밖을 가리키는 프레임 수입니다.</translation>
     </message>
 </context>
 <context>
@@ -22124,6 +22228,14 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
         <translation>오디오만 녹음하기 시작합니다.</translation>
     </message>
     <message>
+        <source>&amp;Favorites First</source>
+        <translation>즐겨찾기 먼저 표시(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>정렬 순서와 관계없이 즐겨찾기에 추가한 게임을 게임 목록 맨 위에 표시합니다.</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>자동</translation>
     </message>
@@ -22478,6 +22590,30 @@ The saves will not be recoverable.</source>
     <message>
         <source>Select Disc...</source>
         <translation>디스크 선택...</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>즐겨찾기에서 제거</translation>
+    </message>
+    <message>
+        <source>Add To Favorites</source>
+        <translation>즐겨찾기에 추가</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>카테고리</translation>
+    </message>
+    <message>
+        <source>New Category...</source>
+        <translation>새 카테고리…</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>새 카테고리</translation>
+    </message>
+    <message>
+        <source>Enter the name of the new category:</source>
+        <translation>새 카테고리의 이름을 입력하세요:</translation>
     </message>
     <message>
         <source>%1 FPS</source>
@@ -24132,6 +24268,10 @@ Error: {1}</source>
         <translation>되감기가 활성화되지 않았습니다.</translation>
     </message>
     <message>
+        <source>Rewind states could not be allocated.</source>
+        <translation>되감기 상태를 위한 메모리를 할당하지 못했습니다.</translation>
+    </message>
+    <message>
         <source>CPU clock speed control enabled ({:.3f} MHz).</source>
         <translation>CPU 클럭 속도 제어가 활성화되었습니다({:.3f}MHz).</translation>
     </message>
@@ -24182,10 +24322,6 @@ Error: {1}</source>
     <message>
         <source>Volume: Muted</source>
         <translation>음량 : 음소거</translation>
-    </message>
-    <message>
-        <source>Rewinding is disabled while runahead is enabled.</source>
-        <translation>선행 실행이 활성화된 동안에는 되감을 수 없습니다.</translation>
     </message>
     <message>
         <source>Rewinding is disabled while safe mode is enabled.</source>
@@ -25145,6 +25281,13 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>Cannot use batch mode, because no boot filename was specified.</source>
         <translation>부팅 파일 이름이 지정되지 않아 배치 모드를 사용할 수 없습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtils</name>
+    <message>
+        <source>Could not read %1.</source>
+        <translation>%1을(를) 읽을 수 없습니다.</translation>
     </message>
 </context>
 <context>
@@ -26209,6 +26352,16 @@ Do you want to create this directory?</source>
         <translation>PAL (50 Hz)</translation>
     </message>
     <message>
+        <source>NTSC (120 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>NTSC (120 Hz)</translation>
+    </message>
+    <message>
+        <source>PAL (100 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>PAL (100 Hz)</translation>
+    </message>
+    <message>
         <source>Nearest-Neighbor</source>
         <comment>DisplayScalingMode</comment>
         <translation>최근린</translation>
@@ -26244,6 +26397,11 @@ Do you want to create this directory?</source>
         <translation>란초스(샤프)</translation>
     </message>
     <message>
+        <source>Edge-Directed</source>
+        <comment>DisplayScalingMode</comment>
+        <translation>Edge-Directed</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <comment>SettingOverrideMode</comment>
         <translation>자동</translation>
@@ -26257,21 +26415,6 @@ Do you want to create this directory?</source>
         <source>Disabled</source>
         <comment>SettingOverrideMode</comment>
         <translation>비활성화</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>자동</translation>
-    </message>
-    <message>
-        <source>Disallowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>허용 안 됨</translation>
-    </message>
-    <message>
-        <source>Allowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>허용됨</translation>
     </message>
     <message>
         <source>Screen Resolution</source>
@@ -27484,10 +27627,6 @@ SBI 파일 이름은 디스크 이미지의 이름과 일치해야 합니다.</t
         <translation>되감기 비활성화됨</translation>
     </message>
     <message>
-        <source>Failed to allocate rewind states: {}</source>
-        <translation>되감기 상태를 위한 메모리 할당 실패 : {}</translation>
-    </message>
-    <message>
         <source>Failed to open CD image from save state.</source>
         <translation>저장 상태에서 CD 이미지를 열지 못했습니다.</translation>
     </message>
@@ -27654,6 +27793,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
         <translation>GPU 텍스처 캐시가 비활성화되었습니다.</translation>
     </message>
     <message>
+        <source>FMV deblocking disabled.</source>
+        <translation>FMV 블록 현상 감소가 비활성화되었습니다.</translation>
+    </message>
+    <message>
         <source>FMV chroma smoothing disabled.</source>
         <translation>FMV 크로마 평활화가 비활성화되었습니다.</translation>
     </message>
@@ -27716,6 +27859,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
     <message>
         <source>Rewind buffer size is too small to hold a single save state.</source>
         <translation>되감기 버퍼 크기가 너무 작아 저장 상태 하나도 담을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Rewind/Runahead Disabled</source>
+        <translation>되감기/선행 실행 비활성화됨</translation>
     </message>
     <message>
         <source>Failed to load rewind state</source>
@@ -27876,14 +28023,6 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
 DuckStation을 실행하려면 PS1 또는 PS2 BIOS가 필요합니다.
 
 법적인 이유로, 소유한 실제 PS1/PS2 본체에서 BIOS를 얻어야 합니다(본체를 빌리는 것은 해당하지 않습니다).</translation>
-    </message>
-    <message>
-        <source>Rewind has been disabled.</source>
-        <translation>되감기가 비활성화되었습니다.</translation>
-    </message>
-    <message>
-        <source>Rewind and runahead cannot be used at the same time.</source>
-        <translation>되감기와 선행 실행은 동시에 사용할 수 없습니다.</translation>
     </message>
 </context>
 <context>

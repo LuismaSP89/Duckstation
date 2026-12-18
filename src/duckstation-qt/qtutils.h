@@ -100,10 +100,10 @@ void SetColumnWidthsForTreeView(QTreeView* view, const std::initializer_list<int
 
 /// Draws placeholder text in place of an item view's contents, if it has no rows.
 /// Call from a paint event filter on the view's viewport, returning true from the filter if this returns true.
-bool DrawItemViewPlaceholderText(QAbstractItemView* view, const QString& text);
+bool DrawItemViewPlaceholderText(QAbstractItemView* view, const QString& text, const QIcon* icon = nullptr);
 
 /// Draws placeholder text in place of a widget.
-void PaintItemViewPlaceholderText(QWidget* view, const QString& text);
+void PaintItemViewPlaceholderText(QWidget* view, const QString& text, const QIcon* icon = nullptr);
 
 /// Returns a key id for a key event, including any modifiers that we need (e.g. Keypad).
 std::optional<u32> KeyEventToCode(const QKeyEvent* ev);
@@ -113,6 +113,10 @@ void OpenURL(QWidget* parent, const QUrl& qurl);
 
 /// Opens a URL string with the default handler.
 void OpenURL(QWidget* parent, const std::string_view url);
+
+/// Displays a UTF-8 file in a read-only dialog.
+void OpenTextFileDialog(QWidget* parent, const QString& title, const std::string& path, Qt::TextFormat format,
+                        bool fixed_font = false);
 
 /// Prompts for a 32-bit value in hex.
 std::optional<unsigned> PromptForHexValue(QWidget* parent, const QString& title, const QString& label,

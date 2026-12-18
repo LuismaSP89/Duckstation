@@ -2739,6 +2739,30 @@ void FullscreenUI::DrawRoundedGradientRect(ImDrawList* const dl, const ImVec2& p
   dl->AddRectFilled(ImVec2(pos_max.x - rounding, pos_min.y), pos_max, col_right, rounding, ImDrawFlags_RoundRight);
 }
 
+void FullscreenUI::DrawTimelineBar(ImDrawList* const dl, const ImVec2& pos, const ImVec2& size, float track_height,
+                                   float fraction, ImU32 filled_color, ImU32 track_color)
+{
+  const float handle_width = LayoutScale(LAYOUT_TIMELINE_HANDLE_WIDTH);
+  const float handle_gap = LayoutScale(6.0f);
+  const float handle_x = pos.x + ImFloor(fraction * (size.x - handle_width));
+  const float track_y = pos.y + ImFloor((size.y - track_height) * 0.5f);
+  const float track_right = pos.x + size.x;
+  const float left_end = handle_x - handle_gap;
+  const float right_start = handle_x + handle_width + handle_gap;
+  if (left_end > pos.x)
+  {
+    dl->AddRectFilled(ImVec2(pos.x, track_y), ImVec2(left_end, track_y + track_height), filled_color,
+                      track_height * 0.5f, ImDrawFlags_RoundLeft);
+  }
+  if (right_start < track_right)
+  {
+    dl->AddRectFilled(ImVec2(right_start, track_y), ImVec2(track_right, track_y + track_height), track_color,
+                      track_height * 0.5f, ImDrawFlags_RoundRight);
+  }
+  dl->AddRectFilled(ImVec2(handle_x, pos.y), ImVec2(handle_x + handle_width, pos.y + size.y), filled_color,
+                    handle_width * 0.5f);
+}
+
 void FullscreenUI::DrawSpinner(ImDrawList* const dl, const ImVec2& pos, ImU32 color, float size, float thickness)
 {
   // based off https://github.com/ocornut/imgui/issues/1901
@@ -6125,10 +6149,12 @@ bool FullscreenUI::InputTextWithSuffix(const char* str_id, std::string_view suff
     return result;
 
   const ImGuiStyle& style = ImGui::GetStyle();
-  const float scroll_x =
-    (GImGui->ActiveId == id && GImGui->InputTextState.ID == id) ? GImGui->InputTextState.Scroll.x : 0.0f;
+  // buf is not updated while typing if live edit is disabled
+  const bool active = (GImGui->ActiveId == id && GImGui->InputTextState.ID == id);
+  const float scroll_x = active ? GImGui->InputTextState.Scroll.x : 0.0f;
+  const char* const text = active ? GImGui->InputTextState.TextA.Data : buf;
   const ImVec2 suffix_pos =
-    ImGui::GetItemRectMin() + style.FramePadding + ImVec2(ImGui::CalcTextSize(buf).x - scroll_x, 0.0f);
+    ImGui::GetItemRectMin() + style.FramePadding + ImVec2(ImGui::CalcTextSize(text).x - scroll_x, 0.0f);
 
   ImDrawList* const draw_list = window->DrawList;
   draw_list->PushClipRect(ImGui::GetItemRectMin(), ImGui::GetItemRectMax(), true);
@@ -9086,7 +9112,9 @@ bool FullscreenUI::HandleOnScreenKeyboard(OnScreenKeyboardMode mode /* = OnScree
       ImGui::KeepAliveID(id);
 
       // This is really horrible, but if we don't keep the text field as active, keys won't be directed to it.
-      ImGui::SetActiveID(id, ImGui::GetCurrentWindowRead());
+      // Don't set it again when it's already active, ImGui would forget that the text has been edited.
+      if (GImGui->ActiveId != id)
+        ImGui::SetActiveID(id, ImGui::GetCurrentWindowRead());
     }
 
     // Still open.

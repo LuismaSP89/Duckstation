@@ -36,8 +36,8 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
     SaveStateCompressionMode::Count);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.pauseOnStart, Settings::INTERFACE_SECTION_NAME, "StartPaused",
                                                false);
-  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.pgxpEnablePatches, Settings::GPU_SECTION_NAME,
-                                               "PGXPEnablePatches", true);
+  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.autoEnablePatches, Settings::INTERFACE_SECTION_NAME,
+                                               "AutoEnablePatches", true);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.allowBootingWithoutSubchannel, Settings::CDROM_SECTION_NAME,
                                                "AllowBootingWithoutSBIFile", false);
 
@@ -48,8 +48,9 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
   dialog->registerWidgetHelp(m_ui.pauseOnStart, tr("Pause On Start"), tr("Unchecked"),
                              tr("Pauses the emulator when a game is started."));
   dialog->registerWidgetHelp(
-    m_ui.pgxpEnablePatches, tr("Auto-Enable PGXP Patches"), tr("Checked"),
-    tr("Automatically enables game patches made for PGXP, when available and PGXP is turned on."));
+    m_ui.autoEnablePatches, tr("Auto-Enable Patches"), tr("Checked"),
+    tr("Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available "
+       "and the enhancement is in use."));
   dialog->registerWidgetHelp(
     m_ui.allowBootingWithoutSubchannel, tr("Allow Booting Without Subchannel"), tr("Unchecked"),
     tr("Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games "
@@ -90,6 +91,9 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
 
   SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.cdromReadaheadSectors, Settings::CDROM_SECTION_NAME,
                                               "ReadaheadSectors", Settings::DEFAULT_CDROM_READAHEAD_SECTORS);
+  SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.cdromPhysicalReadaheadSectors, Settings::CDROM_SECTION_NAME,
+                                              "PhysicalReadaheadSectors",
+                                              Settings::DEFAULT_CDROM_PHYSICAL_READAHEAD_SECTORS);
 
   // These are only read from the global settings, so can't be overridden per-game.
   if (!dialog->isPerGameSettings())
@@ -106,7 +110,7 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
     connect(m_ui.showDebugMenu, &QCheckBox::checkStateChanged, this,
             &AdvancedSettingsWidget::onShowDebugOptionsStateChanged);
     SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.cdromHostReadSpeed, Settings::CDROM_SECTION_NAME,
-                                                "HostReadSpeed", 8);
+                                                "HostReadSpeed", Settings::DEFAULT_CDROM_HOST_READ_SPEED);
     SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.cdromIgnoreHostSubcode, Settings::CDROM_SECTION_NAME,
                                                  "IgnoreHostSubcode", false);
 
@@ -117,7 +121,7 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
     dialog->registerWidgetHelp(m_ui.showDebugMenu, tr("Show Debug Menu"), tr("Unchecked"),
                                tr("Shows a debug menu bar with additional statistics and quick settings."));
     dialog->registerWidgetHelp(
-      m_ui.cdromHostReadSpeed, tr("Physical Disc Drive Speed"), tr("8x"),
+      m_ui.cdromHostReadSpeed, tr("Physical Disc Drive Speed"), tr("%1x").arg(Settings::DEFAULT_CDROM_HOST_READ_SPEED),
       tr("Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the "
          "drive louder. Set to \"Don't Change\" to leave the drive at its own speed. Not all drives support this."));
     dialog->registerWidgetHelp(
@@ -159,6 +163,11 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
     m_ui.cdromReadaheadSectors, tr("Readahead Sectors"),
     tr("%n sectors", nullptr, Settings::DEFAULT_CDROM_READAHEAD_SECTORS),
     tr("Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread."));
+  dialog->registerWidgetHelp(
+    m_ui.cdromPhysicalReadaheadSectors, tr("Physical Disc Readahead"),
+    tr("%n sectors", nullptr, Settings::DEFAULT_CDROM_PHYSICAL_READAHEAD_SECTORS),
+    tr("Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger "
+       "buffer hides pauses in the drive without increasing its speed."));
 }
 
 AdvancedSettingsWidget::~AdvancedSettingsWidget() = default;

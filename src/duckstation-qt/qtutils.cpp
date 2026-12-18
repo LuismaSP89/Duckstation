@@ -15,6 +15,7 @@
 
 #include "common/dynamic_library.h"
 #include "common/error.h"
+#include "common/file_system.h"
 #include "common/log.h"
 #include "common/path.h"
 #include "common/small_string.h"
@@ -30,6 +31,7 @@
 #include <QtGui/QScreen>
 #include <QtWidgets/QComboBox>
 #include <QtWidgets/QDialog>
+#include <QtWidgets/QDialogButtonBox>
 #include <QtWidgets/QGridLayout>
 #include <QtWidgets/QHeaderView>
 #include <QtWidgets/QInputDialog>
@@ -43,7 +45,9 @@
 #include <QtWidgets/QStatusBar>
 #include <QtWidgets/QStyle>
 #include <QtWidgets/QTableView>
+#include <QtWidgets/QTextBrowser>
 #include <QtWidgets/QTreeView>
+#include <QtWidgets/QVBoxLayout>
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -189,21 +193,39 @@ void QtUtils::SetColumnWidthsForTreeView(QTreeView* view, const std::initializer
   SetColumnWidthForView(view, view->header(), widths);
 }
 
-bool QtUtils::DrawItemViewPlaceholderText(QAbstractItemView* view, const QString& text)
+bool QtUtils::DrawItemViewPlaceholderText(QAbstractItemView* view, const QString& text, const QIcon* icon)
 {
   QAbstractItemModel* const model = view->model();
   if (!model || model->rowCount(view->rootIndex()) > 0)
     return false;
 
-  PaintItemViewPlaceholderText(view->viewport(), text);
+  PaintItemViewPlaceholderText(view->viewport(), text, icon);
   return true;
 }
 
-void QtUtils::PaintItemViewPlaceholderText(QWidget* view, const QString& text)
+void QtUtils::PaintItemViewPlaceholderText(QWidget* view, const QString& text, const QIcon* icon)
 {
   QPainter painter(view);
   painter.setPen(view->palette().color(QPalette::PlaceholderText));
-  painter.drawText(view->rect().adjusted(16, 16, -16, -16), Qt::AlignCenter | Qt::TextWordWrap, text);
+  QRect rect = view->rect().adjusted(16, 16, -16, -16);
+  constexpr int flags = Qt::AlignCenter | Qt::TextWordWrap;
+  if (icon)
+  {
+    constexpr int icon_size = 48;
+    constexpr int spacing = 12;
+    const int height = icon_size + spacing + painter.boundingRect(rect, flags, text).height();
+    if (height <= rect.height() && icon_size <= rect.width())
+    {
+      const int top = rect.y() + (rect.height() - height) / 2;
+      painter.setOpacity(0.5);
+      icon->paint(&painter, rect.x() + (rect.width() - icon_size) / 2, top, icon_size, icon_size);
+      painter.setOpacity(1.0);
+      rect.setY(top + icon_size + spacing);
+      rect.setBottom(top + height - 1);
+    }
+  }
+
+  painter.drawText(rect, flags, text);
 }
 
 void QtUtils::OpenURL(QWidget* parent, const QUrl& qurl)
@@ -218,6 +240,52 @@ void QtUtils::OpenURL(QWidget* parent, const QUrl& qurl)
 void QtUtils::OpenURL(QWidget* parent, const std::string_view url)
 {
   return OpenURL(parent, QUrl::fromEncoded(QByteArray(url.data(), static_cast<int>(url.length()))));
+}
+
+void QtUtils::OpenTextFileDialog(QWidget* parent, const QString& title, const std::string& path, Qt::TextFormat format,
+                                 bool fixed_font)
+{
+  QDialog* const dialog = new QDialog(parent);
+  dialog->setAttribute(Qt::WA_DeleteOnClose);
+  dialog->setMinimumSize(700, 400);
+  dialog->setWindowTitle(title);
+
+  QVBoxLayout* const layout = new QVBoxLayout(dialog);
+  QTextBrowser* const browser = new QTextBrowser(dialog);
+  browser->setOpenExternalLinks(true);
+  if (fixed_font)
+    browser->setFont(QtHost::GetFixedFont());
+
+  if (const std::optional<std::string> contents = FileSystem::ReadFileToString(path.c_str()))
+  {
+    const QString text = QString::fromStdString(*contents);
+    switch (format)
+    {
+      case Qt::MarkdownText:
+        browser->setMarkdown(text);
+        break;
+      case Qt::RichText:
+        browser->setHtml(text);
+        break;
+      case Qt::PlainText:
+        browser->setPlainText(text);
+        break;
+      case Qt::AutoText:
+        browser->setText(text);
+        break;
+    }
+  }
+  else
+  {
+    browser->setPlainText(
+      QCoreApplication::translate("QtUtils", "Could not read %1.").arg(QString::fromStdString(path)));
+  }
+  layout->addWidget(browser, 1);
+
+  QDialogButtonBox* const buttons = new QDialogButtonBox(QDialogButtonBox::Ok, dialog);
+  QObject::connect(buttons, &QDialogButtonBox::accepted, dialog, &QDialog::accept);
+  layout->addWidget(buttons);
+  dialog->open();
 }
 
 std::optional<unsigned> QtUtils::PromptForHexValue(QWidget* parent, const QString& title, const QString& label,

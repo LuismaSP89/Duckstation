@@ -12,6 +12,26 @@
         <translation>DuckStation</translation>
     </message>
     <message>
+        <source>Copy Version</source>
+        <translation>Копіювати версію</translation>
+    </message>
+    <message>
+        <source>&quot;PlayStation&quot; and &quot;PSX&quot; are registered trademarks of Sony Interactive Entertainment Europe Limited. This project is not affiliated in any way with Sony Interactive Entertainment.</source>
+        <translation>«PlayStation» і «PSX» — зареєстровані торговельні марки Sony Interactive Entertainment Europe Limited. Цей проєкт жодним чином не пов’язаний із Sony Interactive Entertainment.</translation>
+    </message>
+    <message>
+        <source>Third-Party Notices</source>
+        <translation>Повідомлення про сторонні компоненти</translation>
+    </message>
+    <message>
+        <source>Icon by icons8</source>
+        <translation>Значок від icons8</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Добре</translation>
+    </message>
+    <message>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
@@ -20,16 +40,12 @@
         <translation>DuckStation — це безкоштовний симулятор/емулятор консолі Sony PlayStation&lt;span style=&quot;vertical-align:super;&quot;&gt;TM&lt;/span&gt;, орієнтований на якість ігрового процесу, швидкість і довгострокову підтримку.</translation>
     </message>
     <message>
-        <source>Authors</source>
-        <translation>Автори</translation>
+        <source>DuckStation License</source>
+        <translation>Ліцензія DuckStation</translation>
     </message>
     <message>
         <source>and other contributors</source>
         <translation>та інші учасники</translation>
-    </message>
-    <message>
-        <source>Icon by</source>
-        <translation>Автор піктограми:</translation>
     </message>
     <message>
         <source>License</source>
@@ -38,10 +54,6 @@
     <message>
         <source>DuckStation Third-Party Notices</source>
         <translation>Ліцензії сторонніх розробників</translation>
-    </message>
-    <message>
-        <source>Missing thirdparty.html file. You should request it from where-ever you obtained DuckStation.</source>
-        <translation>Файл thirdparty.html відсутній. Вам слід звернутися до джерела, з якого ви отримали DuckStation.</translation>
     </message>
 </context>
 <context>
@@ -1064,12 +1076,12 @@ This session will start in offline mode.</source>
         <translation>Налаштування інтерфейсу</translation>
     </message>
     <message>
-        <source>Test Achievements Offline Mode</source>
-        <translation>Тестувати автономний режим досягнень</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration</source>
         <translation>Увімкнути RAIntegration</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <translation>Автоматично вмикати патчі</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -1096,8 +1108,8 @@ This session will start in offline mode.</source>
         <translation>Пауза під час запуску</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>Автоматично вмикати патчі PGXP</translation>
+        <source>Physical Disc Readahead:</source>
+        <translation>Попереднє читання з фізичних дисків:</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed:</source>
@@ -1196,8 +1208,16 @@ This session will start in offline mode.</source>
         <translation>Не позначено</translation>
     </message>
     <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>Автоматично вмикає патчі гри для вдосконалень на кшталт PGXP і широкоформатного рендерингу, якщо є відповідний патч і вдосконалення використовується.</translation>
+    </message>
+    <message>
         <source>Shows a debug menu bar with additional statistics and quick settings.</source>
         <translation>Показує рядок меню налагодження з додатковою статистикою та швидкими налаштуваннями.</translation>
+    </message>
+    <message>
+        <source>%1x</source>
+        <translation>%1x</translation>
     </message>
     <message>
         <source>Readahead Sectors</source>
@@ -1236,16 +1256,8 @@ This session will start in offline mode.</source>
         <translation>Позначено</translation>
     </message>
     <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <translation>Автоматично вмикає доступні патчі для ігор, створені для PGXP, якщо PGXP увімкнено.</translation>
-    </message>
-    <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>Дозволяє запускати ігри із захистом LibCrypt без потрібних даних підканалів, наприклад без файлу SBI. Ці ігри працюватимуть некоректно.</translation>
-    </message>
-    <message>
-        <source>8x</source>
-        <translation>8x</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -1256,16 +1268,20 @@ This session will start in offline mode.</source>
         <translation>Під час використання фізичних дисків ігнорує підканал, наданий дисководом, і завжди створює дані підканалу. Не працює з іграми LibCrypt, але може підвищити надійність читання на деяких дисководах.</translation>
     </message>
     <message>
-        <source>Forces all server calls to fail, useful for testing offline mode.</source>
-        <translation>Примусово спричиняє помилки всіх звернень до сервера, що корисно для тестування автономного режиму.</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration (Development Only)</source>
         <translation>Увімкнути RAIntegration (тільки для розробки)</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will load the RAIntegration DLL which allows for achievement development.&lt;br&gt;The RA_Integration.dll file must be placed in the same directory as the DuckStation executable.</source>
         <translation>Якщо цю функцію увімкнено, DuckStation завантажуватиме DLL-бібліотеку RAIntegration, яка дозволяє розробляти досягнення.&lt;br&gt;Файл RA_Integration.dll має бути розташований у тому самому каталозі, що й виконуваний файл DuckStation.</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Попереднє читання з фізичних дисків</translation>
+    </message>
+    <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Задає кількість секторів, які зчитуються наперед із фізичних дисків, замість параметра «Кількість секторів для попереднього читання». Більший буфер приховує паузи в роботі привода без збільшення його швидкості.</translation>
     </message>
     <message>
         <source>Current Cache Size: %1 (%2 in %3 objects)</source>
@@ -2673,6 +2689,11 @@ Current Binding: %s</source>
         <translation>Змінити розмір кнопок</translation>
     </message>
     <message>
+        <source>Tap a button to resize it.</source>
+        <comment>touchscreen_controller_resize_hint</comment>
+        <translation>Торкніться кнопки, щоб змінити її розмір.</translation>
+    </message>
+    <message>
         <source>Exit Editor</source>
         <comment>touchscreen_controller_exit_editor</comment>
         <translation>Вийти з редактора</translation>
@@ -2741,6 +2762,11 @@ Current Binding: %s</source>
         <source>Rewind</source>
         <comment>emulation_menu_rewind</comment>
         <translation>Перемотування назад</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <comment>emulation_menu_rewind_now</comment>
+        <translation>Зараз</translation>
     </message>
     <message>
         <source>No rewind states are available.</source>
@@ -3460,6 +3486,16 @@ Current Binding: %s</source>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <comment>settings_summary_idle_fast_forward</comment>
         <translation>Пропускає цикл активного очікування, який ігри використовують для очікування вертикального гасіння.</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <comment>settings_auto_enable_patches</comment>
+        <translation>Автоматично вмикати патчі</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering.</source>
+        <comment>settings_summary_auto_enable_patches</comment>
+        <translation>Автоматично вмикає патчі гри для вдосконалень на кшталт PGXP і широкоформатного рендерингу.</translation>
     </message>
     <message>
         <source>Uses PGXP for all instructions, not just memory operations. Automatic uses the game database setting.</source>
@@ -4742,19 +4778,9 @@ Current Binding: %s</source>
         <translation>Перемотати сюди</translation>
     </message>
     <message>
-        <source>State %1$d of %2$d</source>
-        <comment>emulation_menu_rewind_position</comment>
-        <translation>Стан %1$d з %2$d</translation>
-    </message>
-    <message>
         <source>-%1$s</source>
         <comment>emulation_menu_rewind_seconds_behind</comment>
         <translation>-%1$s</translation>
-    </message>
-    <message>
-        <source>Latest</source>
-        <comment>emulation_menu_rewind_latest</comment>
-        <translation>Останній</translation>
     </message>
     <message>
         <source>Restart Game</source>
@@ -5902,6 +5928,26 @@ Are you sure you want to continue?</source>
         <translation>Вмикається разом із буфером глибини PGXP</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <comment>patch_codes_effect_widescreen_enabled</comment>
+        <translation>Вмикається широкоформатним режимом</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <comment>patch_codes_effect_requires_restart</comment>
+        <translation>Потрібен перезапуск</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d patches</source>
+        <comment>patch_codes_group_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d patch&quot;; other=&quot;%d patches&quot;</extracomment>
+        <translation>
+            <numerusform>%d патч</numerusform>
+            <numerusform>%d патчі</numerusform>
+            <numerusform>%d патчів</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Enables %1$s RAM</source>
         <comment>patch_codes_effect_ram_size</comment>
         <translation>Вмикає %1$s RAM</translation>
@@ -6155,6 +6201,16 @@ Are you sure you want to continue?</source>
         <source>Enables manual fine cropping of the display area while preserving the aspect ratio. Useful for removing black borders.</source>
         <comment>settings_summary_fine_crop_mode</comment>
         <translation>Дозволяє вручну точно обрізати область відображення зі збереженням співвідношення сторін. Корисно для усунення чорних полів.</translation>
+    </message>
+    <message>
+        <source>Mailbox Presentation</source>
+        <comment>settings_mailbox_presentation</comment>
+        <translation>Представлення Mailbox</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <comment>settings_summary_mailbox_presentation</comment>
+        <translation>Визначає, чи використовується представлення Mailbox (потрійна буферизація) або FIFO (подвійна буферизація), коли ввімкнено вертикальну синхронізацію. Автоматичний режим використовує FIFO під час синхронізації з частотою оновлення хоста, а інакше — Mailbox.</translation>
     </message>
     <message>
         <source>Minimal Output Latency</source>
@@ -6787,6 +6843,16 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <translation>Частота кадрів</translation>
     </message>
     <message>
+        <source>FMV Deblocking</source>
+        <comment>settings_deblocking_24_bit</comment>
+        <translation>Зменшення блокових артефактів FMV</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <comment>settings_summary_deblocking_24_bit</comment>
+        <translation>Зменшує межі блоків і шум навколо контурів у підтримуваних 24-бітних відеороликах FMV.</translation>
+    </message>
+    <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
         <translation>Масштаб відображення зі зниженням роздільної здатності</translation>
@@ -7090,16 +7156,6 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>Вмикає винятки через порушення вирівнювання та помилки шини. Не потрібно для жодної відомої гри.</translation>
-    </message>
-    <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <comment>settings_pgxp_enable_patches</comment>
-        <translation>Автоматично вмикати патчі PGXP</translation>
-    </message>
-    <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <comment>settings_summary_pgxp_enable_patches</comment>
-        <translation>Автоматично вмикає доступні патчі для ігор, створені для PGXP, якщо PGXP увімкнено.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -8512,16 +8568,6 @@ Would you like to import one now?</source>
         <translation>Час очікування перед відображенням кожного кадру в мілісекундах.</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <comment>settings_disable_mailbox_presentation</comment>
-        <translation>Вимкнути режим виведення Mailbox</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over mailbox presentation, which may be needed for some drivers.</source>
-        <comment>settings_summary_disable_mailbox_presentation</comment>
-        <translation>Примусово використовує FIFO замість режиму виведення Mailbox, що може бути потрібно для деяких драйверів.</translation>
-    </message>
-    <message>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
         <translation>Розтягування часу</translation>
@@ -9154,10 +9200,6 @@ Would you like to import one now?</source>
     <message>
         <source>When running outside of 100% speed, adjusts the tempo on audio instead of dropping frames. Produces much nicer fast forward/slowdown audio at a small cost to performance.</source>
         <translation>Якщо швидкість гри відрізняється від 100%, цей режим налаштовує темп аудіо замість пропуску аудіокадрів. Це забезпечує значно приємніше звучання під час прискорення чи уповільнення ціною незначного зниження продуктивності.</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation>Вимкнено</translation>
     </message>
     <message>
         <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
@@ -10002,17 +10044,17 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>Автоматично (на початку кадру)</translation>
     </message>
     <message numerus="yes">
-        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <source>%n game patch changes take effect after a restart.</source>
         <comment>OSD Message</comment>
         <translation>
-            <numerusform>%n патч гри потребує більше RAM/VRAM, ніж установлено.</numerusform>
-            <numerusform>%n патчі гри потребують більше RAM/VRAM, ніж установлено.</numerusform>
-            <numerusform>%n патчів гри потребують більше RAM/VRAM, ніж установлено.</numerusform>
+            <numerusform>%n зміну в налаштуваннях патчів гри буде застосовано після перезапуску.</numerusform>
+            <numerusform>%n зміни в налаштуваннях патчів гри буде застосовано після перезапуску.</numerusform>
+            <numerusform>%n змін у налаштуваннях патчів гри буде застосовано після перезапуску.</numerusform>
         </translation>
     </message>
     <message>
-        <source>Restart the game to enable them.</source>
-        <translation>Перезапустіть гру, щоб увімкнути їх.</translation>
+        <source>Restart the game to apply them.</source>
+        <translation>Перезапустіть гру, щоб застосувати зміни.</translation>
     </message>
     <message numerus="yes">
         <source>%n game patches are active.</source>
@@ -10189,10 +10231,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>Визначає тип емульованого обладнання.</translation>
     </message>
     <message>
-        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed.</source>
-        <translation>Використовує обрану синхронізацію кадрів незалежно від активного регіону. Цю функцію можна використовувати для примусового запуску ігор PAL із частотою 60 Гц, а ігор NTSC — із частотою 50 Гц. Для більшості ігор, швидкість яких прив’язана до частоти кадрів, це призведе до прискорення або уповільнення процесу приблизно на 17%. В іграх зі змінною частотою кадрів це може не вплинути на швидкість.</translation>
-    </message>
-    <message>
         <source>Skips the boot animation. Safe to enable.</source>
         <translation>Пропускає анімацію запуску. Безпечно для увімкнення.</translation>
     </message>
@@ -10235,6 +10273,10 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>Overclocking Percentage</source>
         <translation>Відсоток розгону</translation>
+    </message>
+    <message>
+        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed. The 120Hz and 100Hz options double the rate of the video timers, most games must be patched to run at this speed.</source>
+        <translation>Використовує вибрану кадрову розгортку незалежно від активного регіону. Ця функція дає змогу примусово запускати ігри PAL із частотою 60 Гц, а ігри NTSC — із частотою 50 Гц. У більшості ігор, швидкість яких прив’язана до частоти кадрів, гра працюватиме приблизно на 17% швидше або повільніше. В іграх зі змінною частотою кадрів швидкість може не змінитися. Режими 120 і 100 Гц подвоюють частоту відеотаймерів; для роботи з такою швидкістю більшість ігор потрібно виправити патчем.</translation>
     </message>
     <message>
         <source>100%</source>
@@ -12753,6 +12795,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation> мілісек.</translation>
     </message>
     <message>
+        <source>Mailbox Presentation:</source>
+        <translation>Представлення Mailbox:</translation>
+    </message>
+    <message>
         <source> MB</source>
         <translation> МБ</translation>
     </message>
@@ -12779,14 +12825,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Rewind</source>
         <translation>Перемотування назад</translation>
-    </message>
-    <message>
-        <source> Frames</source>
-        <translation> кадр.</translation>
-    </message>
-    <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>Використовувати програмний рендерер (режим економії відеопам’яті)</translation>
     </message>
     <message>
         <source>Runahead:</source>
@@ -12877,34 +12915,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Позначено</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>&lt;b&gt;Увімкнути перемотування назад:&lt;/b&gt; Періодично зберігає стан, щоб у разі помилки під час гри можна було повернутися назад.&lt;br&gt; &lt;b&gt;Частота створення точок перемотування:&lt;/b&gt; Визначає, як часто створюються стани для перемотування назад. Частіше збереження підвищує вимоги до системи.&lt;br&gt; &lt;b&gt;Розмір буфера перемотування:&lt;/b&gt; Кількість станів, які зберігатимуться для перемотування назад. Більші значення потребують більше пам’яті.</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
-        <translation>Під час створення станів для перемотування використовує програмний рендерер, щоб не витрачати додаткову відеопам’ять. Це особливо корисно за підвищеної роздільної здатності рендерингу, оскільки значно знижує вимоги до системи під час перемотування.</translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
-        <translation>
-            <numerusform>Для перемотування на %n кадр (тривалість: %1 с) потрібно %2 оперативної пам’яті та %3 відеопам’яті.</numerusform>
-            <numerusform>Для перемотування на %n кадри (тривалість: %1 с) потрібно %2 оперативної пам’яті та %3 відеопам’яті.</numerusform>
-            <numerusform>Для перемотування на %n кадрів (тривалість: %1 с) потрібно %2 оперативної пам’яті та %3 відеопам’яті.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
-        <translation>
-            <numerusform>Для перемотування на %n кадр (тривалість: %1 с) потрібно %2 оперативної пам’яті.</numerusform>
-            <numerusform>Для перемотування на %n кадри (тривалість: %1 с) потрібно %2 оперативної пам’яті.</numerusform>
-            <numerusform>Для перемотування на %n кадрів (тривалість: %1 с) потрібно %2 оперативної пам’яті.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>Перемотування назад вимкнено, оскільки ввімкнено випередження. Випередження значно підвищує вимоги до системи.</translation>
-    </message>
-    <message>
         <source>Waits for your display to refresh before showing each frame. This stops tearing, where the top and bottom of the screen show different frames. &lt;strong&gt;Leave this on if you have a GSync/FreeSync display, or you can still get tearing.&lt;/strong&gt;</source>
         <translation>Очікує оновлення дисплея перед показом кожного кадру. Це запобігає розривам зображення, коли верхня та нижня частини екрана показують різні кадри. &lt;strong&gt;Залиште цей параметр увімкненим, якщо у вас дисплей із GSync/FreeSync, інакше розриви зображення все ще можуть виникати.&lt;/strong&gt;</translation>
     </message>
@@ -12949,24 +12959,44 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Періодично зберігає стан, щоб ви могли перемотати назад і виправити помилки під час гри.</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>Представлення Mailbox</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Автоматично</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise. Enabling Mailbox can avoid frame rate drops on slower GPUs, while disabling it always uses FIFO.</source>
+        <translation>Визначає, чи використовується представлення Mailbox (потрійна буферизація) або FIFO (подвійна буферизація), коли ввімкнено вертикальну синхронізацію. Автоматичний режим використовує FIFO під час синхронізації з частотою оновлення хоста, а інакше — Mailbox. Увімкнення Mailbox може запобігти падінню частоти кадрів на повільніших GPU; після вимкнення завжди використовується FIFO.</translation>
+    </message>
+    <message>
+        <source>Rewind Save Frequency</source>
+        <translation>Частота збереження перемотування назад</translation>
+    </message>
+    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>Як часто створюватиметься стан перемотування назад. Вищі частоти висувають більші вимоги до системи.</translation>
+    </message>
+    <message>
+        <source>Rewind Buffer Size</source>
+        <translation>Розмір буфера перемотування</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>Обсяг пам&apos;яті, зарезервований для станів перемотування назад. Визначає, наскільки далеко можна перемотати назад.</translation>
     </message>
-    <message>
+    <message numerus="yes">
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>Буфер перемотування обсягом %1 МБ вміщує стани в кількості %n і дає змогу перемотати назад до %2 с.</translation>
+        <translation>
+            <numerusform>Буфер перемотування обсягом %1 МБ вміщує %n стан і дає змогу перемотати назад до %2 с.</numerusform>
+            <numerusform>Буфер перемотування обсягом %1 МБ вміщує %n стани і дає змогу перемотати назад до %2 с.</numerusform>
+            <numerusform>Буфер перемотування обсягом %1 МБ вміщує %n станів і дає змогу перемотати назад до %2 с.</numerusform>
+        </translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
         <translation>Буфер перемотування занадто малий, щоб вмістити хоча б один стан.</translation>
-    </message>
-    <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>Буфер перемотування розміром {0} МБ вміщує стани в кількості {1}, що дає змогу перемотати назад до {2:.2f} с.</translation>
     </message>
     <message>
         <source>Runahead</source>
@@ -13339,6 +13369,18 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>-</translation>
     </message>
     <message>
+        <source>-{0}m {1}s</source>
+        <translation>-{0} хв {1} с</translation>
+    </message>
+    <message>
+        <source>-{:.1f}s</source>
+        <translation>-{:.1f} с</translation>
+    </message>
+    <message>
+        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
+        <translation>Буфер перемотування розміром {0} МБ вміщує стани в кількості {1}, що дає змогу перемотати назад до {2:.2f} с.</translation>
+    </message>
+    <message>
         <source>About</source>
         <translation>Про</translation>
     </message>
@@ -13347,8 +13389,16 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Активує функцію випередження за зміни аналогового введення, що значно збільшує системні вимоги.</translation>
     </message>
     <message>
+        <source>Add To Favorites</source>
+        <translation>Додати до улюблених</translation>
+    </message>
+    <message>
         <source>Advanced Settings</source>
         <translation>Розширені налаштування</translation>
+    </message>
+    <message>
+        <source>All Games</source>
+        <translation>Усі ігри</translation>
     </message>
     <message>
         <source>All Time: {}</source>
@@ -13531,6 +13581,10 @@ You cannot undo this action.</source>
         <translation>Розмір буфера</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>Гучність звуку з CD</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
         <translation>Емуляція CD-ROM</translation>
     </message>
@@ -13549,6 +13603,10 @@ You cannot undo this action.</source>
     <message>
         <source>Capture</source>
         <translation>Захоплення</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>Категорії</translation>
     </message>
     <message>
         <source>Challenge Indicators</source>
@@ -13671,12 +13729,20 @@ You cannot undo this action.</source>
         <translation>Керує тим, як застосовується дизеринг в емульованому графічному процесорі. True Color відключає дизеринг і створює найбільш приємні на вигляд градієнти.</translation>
     </message>
     <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>Регулює гучність звуку CD-DA та XA з CD-ROM відносно решти звуків гри.</translation>
+    </message>
+    <message>
         <source>Controls the volume of the audio played on the host when fast forwarding.</source>
         <translation>Регулює гучність звуку, який відтворюється на хості під час прискорення.</translation>
     </message>
     <message>
         <source>Controls the volume of the audio played on the host.</source>
         <translation>Регулює гучність звуку на хості.</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <translation>Визначає, чи використовується представлення Mailbox (потрійна буферизація) або FIFO (подвійна буферизація), коли ввімкнено вертикальну синхронізацію. Автоматичний режим використовує FIFO під час синхронізації з частотою оновлення хоста, а інакше — Mailbox.</translation>
     </message>
     <message>
         <source>Copies a BIOS image to the configured global BIOS directory.</source>
@@ -13939,10 +14005,6 @@ You cannot undo this action.</source>
         <translation>Вимкнути фонове введення</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>Вимкнути режим презентації Mailbox</translation>
-    </message>
-    <message>
         <source>Disable Subdirectory Scanning</source>
         <translation>Вимкнути сканування підкаталогів</translation>
     </message>
@@ -14179,6 +14241,10 @@ You cannot undo this action.</source>
         <translation>Введіть назву профілю контролера, який ви хочете створити.</translation>
     </message>
     <message>
+        <source>Enter the name of the new category for this game.</source>
+        <translation>Введіть назву нової категорії для цієї гри.</translation>
+    </message>
+    <message>
         <source>Error Message Duration</source>
         <translation>Тривалість відображення повідомлення про помилку</translation>
     </message>
@@ -14197,6 +14263,10 @@ You cannot undo this action.</source>
     <message>
         <source>FMV Chroma Smoothing</source>
         <translation>Згладжування колірності FMV</translation>
+    </message>
+    <message>
+        <source>FMV Deblocking</source>
+        <translation>Зменшення блокових артефактів FMV</translation>
     </message>
     <message>
         <source>FMV Scaling</source>
@@ -14243,6 +14313,10 @@ Error was:</source>
     <message>
         <source>Fast forwards through the early loading process when fast booting, saving time. Results may vary between games.</source>
         <translation>Прискорює початкове завантаження під час швидкого запуску, заощаджуючи час. Результати можуть відрізнятися залежно від гри.</translation>
+    </message>
+    <message>
+        <source>Favorites First</source>
+        <translation>Улюблені першими</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads</source>
@@ -14325,6 +14399,10 @@ Error was:</source>
         <translation>Внутрішня роздільна здатність</translation>
     </message>
     <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Показує улюблені ігри на початку списку незалежно від порядку сортування.</translation>
+    </message>
+    <message>
         <source>Language</source>
         <translation>Мова</translation>
     </message>
@@ -14405,6 +14483,10 @@ Please check your username and password, and try again.</source>
         <translation>Токен входу згенеровано {}</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>Представлення Mailbox</translation>
+    </message>
+    <message>
         <source>Maximum Read Speedup Cycles</source>
         <translation>Кількість циклів при максимальному прискоренні читання</translation>
     </message>
@@ -14441,8 +14523,16 @@ Please check your username and password, and try again.</source>
         <translation>Мультітап</translation>
     </message>
     <message>
+        <source>Name:</source>
+        <translation>Назва:</translation>
+    </message>
+    <message>
         <source>Navigate</source>
         <translation>Навігація</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Нова категорія</translation>
     </message>
     <message>
         <source>No LED</source>
@@ -14477,6 +14567,10 @@ Please check your username and password, and try again.</source>
         <translation>Немає</translation>
     </message>
     <message>
+        <source>Now</source>
+        <translation>Зараз</translation>
+    </message>
+    <message>
         <source>Only filters framebuffer uploads at least this tall. Increase this value to avoid filtering texture data.</source>
         <translation>Фільтрує лише дані, що завантажуються в буфер кадру, з висотою не меншою за це значення. Збільште це значення, щоб уникнути фільтрування даних текстур.</translation>
     </message>
@@ -14495,6 +14589,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Password</source>
         <translation>Пароль</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Попереднє читання з фізичних дисків</translation>
     </message>
     <message>
         <source>Please enter your user name and password for retroachievements.org below. Your password will not be saved in DuckStation, an access token will be generated and used instead.</source>
@@ -14523,6 +14621,14 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Record</source>
         <translation>Записати</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>Зменшує межі блоків і шум навколо контурів у підтримуваних 24-бітних відеороликах FMV.</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Вилучити з улюблених</translation>
     </message>
     <message>
         <source>Removes all bindings for this controller port.</source>
@@ -14589,6 +14695,10 @@ Please check your username and password, and try again.</source>
         <translation>Змінює порядок сортування списку ігор на зворотний (зазвичай із порядку за зростанням на порядок за спаданням).</translation>
     </message>
     <message>
+        <source>Rewind Here</source>
+        <translation>Перемотати сюди</translation>
+    </message>
+    <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
         <translation>Перемотування назад не увімкнено. Зверніть увагу, що увімкнення перемотування назад може значно збільшити системні вимоги.</translation>
     </message>
@@ -14639,6 +14749,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Scaled Interlacing</source>
         <translation>Масштабована черезрядкова розгортка</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>Масштабує 24-бітний вміст, зазвичай відеоролики FMV. Edge-Directed згладжує діагональні лінії. Lanczos зберігає дрібні деталі.</translation>
     </message>
     <message>
         <source>Scales line skipping in interlaced rendering to the internal resolution, making it less noticeable. Usually safe to enable.</source>
@@ -14721,6 +14835,10 @@ Please check your username and password, and try again.</source>
         <translation>Встановити зображення обкладинки</translation>
     </message>
     <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Задає кількість секторів, які зчитуються наперед із фізичних дисків, замість параметра «Випереджальне читання секторів». Більший буфер приховує паузи в роботі привода без збільшення його швидкості.</translation>
+    </message>
+    <message>
         <source>Sets the minimum delay for the &apos;Maximum&apos; read speedup level.</source>
         <translation>Встановлює мінімальну затримку для рівня прискорення читання &apos;Максимум&apos;.</translation>
     </message>
@@ -14735,6 +14853,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Show Achievement Trophy Icons</source>
         <translation>Показати значки трофеїв досягнень</translation>
+    </message>
+    <message>
+        <source>Show Category</source>
+        <translation>Показати категорію</translation>
     </message>
     <message>
         <source>Show Grid View Titles</source>
@@ -14775,10 +14897,6 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Smooth Scrolling</source>
         <translation>Плавне прокручування</translation>
-    </message>
-    <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>Згладжує блочність між колірними переходами у 24-бітному контенті, зазвичай у відеороликах.</translation>
     </message>
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
@@ -14831,6 +14949,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Switch to Next Disc on Stop</source>
         <translation>Перехід на наступний диск під час зупинки</translation>
+    </message>
+    <message>
+        <source>Takes effect after restarting the game.</source>
+        <translation>Застосовується після перезапуску гри.</translation>
     </message>
     <message>
         <source>Textures Directory</source>
@@ -14913,6 +15035,14 @@ Do you want to {1} anyway?</source>
         <translation>Введень: {0}, кадрів: {1}</translation>
     </message>
     <message>
+        <source>{0}m {1}s ago</source>
+        <translation>{0} хв {1} с тому</translation>
+    </message>
+    <message>
+        <source>{:.1f} seconds ago</source>
+        <translation>{:.1f} с тому</translation>
+    </message>
+    <message>
         <source>{} frames</source>
         <translation>Кадри: {}</translation>
     </message>
@@ -14967,10 +15097,6 @@ Do you want to {1} anyway?</source>
     <message>
         <source>%.2f Seconds</source>
         <translation>%.2f секунд</translation>
-    </message>
-    <message>
-        <source>%d Frames</source>
-        <translation>Кадрів: %d</translation>
     </message>
     <message>
         <source>%d cycles</source>
@@ -15189,10 +15315,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Визначає відступ між краєм екрана та екранними повідомленнями.</translation>
     </message>
     <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>Визначити алгоритм масштабування, який використовується при активному 24-бітному контенті, зазвичай FMV.</translation>
-    </message>
-    <message>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
         <translation>Визначити, який алгоритм використовується для перетворення черезрядкових кадрів на прогресивні для відображення у вашій системі.</translation>
     </message>
@@ -15311,10 +15433,6 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Forces a full rescan of all games previously identified.</source>
         <translation>Примусово виконує повне повторне сканування всіх ідентифікованих ігор.</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>Примусово використовує режим подання FIFO замість Mailbox, тобто подвійну буферизацію замість потрійної. Зазвичай погіршує рівномірність подання кадрів.</translation>
     </message>
     <message>
         <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
@@ -16081,10 +16199,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Розмір буфера перемотування</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>Не вдалося виділити пам&apos;ять для станів перемотування назад.</translation>
-    </message>
-    <message>
         <source>Save</source>
         <translation>Зберегти</translation>
     </message>
@@ -16123,10 +16237,6 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Starts the application in Big Picture Mode instead of the desktop interface.</source>
         <translation>Запускає програму в режимі Big Picture замість інтерфейсу робочого столу.</translation>
-    </message>
-    <message>
-        <source>State {0} of {1} (frame {2})</source>
-        <translation>Стан {0} із {1} (кадр {2})</translation>
     </message>
     <message>
         <source>The BIOS file &apos;{}&apos; is already installed. Do you want to overwrite it?</source>
@@ -16293,10 +16403,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Висока контрастність</translation>
     </message>
     <message>
-        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>Кількість станів, які зберігатимуться для перемотування назад. Більші значення потребують більше пам’яті.</translation>
-    </message>
-    <message>
         <source>Includes the post-processing shaders and border overlay.</source>
         <translation>Включає шейдери постобробки та накладення рамки.</translation>
     </message>
@@ -16409,22 +16515,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Частота збереження перемотування назад</translation>
     </message>
     <message>
-        <source>Rewind Save Slots</source>
-        <translation>Кількість станів для перемотування</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
-        <translation>Для перемотування (кадрів: {0}, тривалість: {1:.2f} с) потрібно {2} оперативної пам’яті та {3} відеопам’яті.</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
-        <translation>Для перемотування (кадрів: {0}, тривалість: {1:.2f} с) потрібно {2} оперативної пам’яті.</translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>Перемотування назад вимкнено, оскільки ввімкнено випередження. Випередження значно підвищує вимоги до системи.</translation>
-    </message>
-    <message>
         <source>Round Upscaled Texture Coordinates</source>
         <translation>Округлення масштабованих текстурних координат</translation>
     </message>
@@ -16435,10 +16525,6 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Runahead</source>
         <translation>Випередження</translation>
-    </message>
-    <message>
-        <source>Runahead/Rewind</source>
-        <translation>Перемотування назад/випередження</translation>
     </message>
     <message>
         <source>Runs the game very slightly faster or slower to match your display&apos;s refresh rate when VSync is on. Turn this off with GSync/FreeSync displays.</source>
@@ -16785,6 +16871,10 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Повільне завантаження</translation>
     </message>
     <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>Згладжує блокові переходи кольорів у 24-бітному вмісті, зберігаючи чіткі контури.</translation>
+    </message>
+    <message>
         <source>Smooths out the blockiness of magnified textures on 3D objects.</source>
         <translation>Згладжує блоковість збільшених текстур на 3D-об&apos;єктах.</translation>
     </message>
@@ -17073,10 +17163,6 @@ Any current setting values will be overwritten.</source>
         <translation>Використовувати окремі налаштування диска</translation>
     </message>
     <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>Використовувати програмний рендерер (режим економії відеопам’яті)</translation>
-    </message>
-    <message>
         <source>Use Software Renderer For Readbacks</source>
         <translation>Використовувати програмний рендерер для зворотного зчитування</translation>
     </message>
@@ -17115,10 +17201,6 @@ Any current setting values will be overwritten.</source>
     <message>
         <source>Uses separate game settings for each disc of multi-disc games. Can only be set on the first/main disc.</source>
         <translation>Використання окремих налаштувань гри в багатодискових іграх для кожного диска. Можна встановити лише на перший/основний диск.</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
-        <translation>Під час створення станів для перемотування використовує програмний рендерер, щоб не витрачати додаткову відеопам’ять. Особливо корисно за підвищеної роздільної здатності рендерингу.</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -17535,6 +17617,10 @@ Do you want to {0} anyway?</source>
     <message>
         <source>VRAM Size:</source>
         <translation>Розмір VRAM:</translation>
+    </message>
+    <message>
+        <source>Frame Rate:</source>
+        <translation>Частота кадрів:</translation>
     </message>
     <message>
         <source>Disable Widescreen Rendering</source>
@@ -18388,6 +18474,10 @@ Are you sure you want to continue?</source>
         <translation>Шаблон URL-адреси має містити принаймні одну зі змінних ${title}, ${localizedtitle}, ${savetitle}, ${filetitle} або ${serial}.</translation>
     </message>
     <message>
+        <source>Favorites</source>
+        <translation>Улюблені</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Невідомий</translation>
     </message>
@@ -18548,6 +18638,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Показати назви</translation>
     </message>
     <message>
+        <source>All Categories</source>
+        <translation>Усі категорії</translation>
+    </message>
+    <message>
         <source>All Types</source>
         <translation>Усі типи</translation>
     </message>
@@ -18627,6 +18721,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Автоматично вмикається, коли ввімкнено буфер глибини PGXP.</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <translation>Вмикається широкоформатним режимом</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering or a widescreen patch is enabled.</source>
+        <translation>Вмикається автоматично, коли ввімкнено широкоформатний рендеринг або широкоформатний патч.</translation>
+    </message>
+    <message>
+        <source>Uses %1 when Frame Rate is set to %2.</source>
+        <translation>Використовує %1, коли частоту кадрів встановлено на %2.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>Вмикає %1 ОЗП</translation>
     </message>
@@ -18665,6 +18771,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>Якщо патч увімкнено, прискорює цикли очікування та масштабує граничний час очікування вертикального гасіння.</translation>
+    </message>
+    <message>
+        <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
+        <translation>Одночасно можна ввімкнути лише один із цих патчів. Увімкнення цього патча вимикає решту.</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <translation>Потрібен перезапуск</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling this patch takes effect when the game is restarted.</source>
+        <translation>Увімкнення або вимкнення цього патча застосовується після перезапуску гри.</translation>
     </message>
     <message>
         <source>Restricted in Hardcore Mode</source>
@@ -18732,6 +18850,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <translation>Автоматичне ввімкнення вимкнено, тому ці патчі потрібно вмикати вручну.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n patches</source>
+        <translation>
+            <numerusform>%n патч</numerusform>
+            <numerusform>%n патчі</numerusform>
+            <numerusform>%n патчів</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -19200,10 +19326,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Фільтрування текстур спрайтів:</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>Вимкнути режим виведення Mailbox</translation>
-    </message>
-    <message>
         <source>Round Upscaled Texture Coordinates</source>
         <translation>Округлення масштабованих текстурних координат</translation>
     </message>
@@ -19262,6 +19384,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Enable VRAM Write Dumping</source>
         <translation>Увімкнути дамп запису VRAM</translation>
+    </message>
+    <message>
+        <source>FMV Deblocking</source>
+        <translation>Зменшення блокових артефактів FMV</translation>
     </message>
     <message>
         <source>Fine Crop Mode:</source>
@@ -19484,12 +19610,16 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Масштабування FMV</translation>
     </message>
     <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>Визначає алгоритм масштабування, який використовується, коли активний 24-бітний контент, зазвичай у відеороликах (FMV).</translation>
-    </message>
-    <message>
         <source>Unchecked</source>
         <translation>Не позначено</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>Зменшує межі блоків і шум навколо контурів у підтримуваних 24-бітних відеороликах FMV.</translation>
+    </message>
+    <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>Згладжує блокові переходи кольорів у 24-бітному вмісті, зберігаючи чіткі контури.</translation>
     </message>
     <message>
         <source>Fine Crop Mode</source>
@@ -19594,6 +19724,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Smooths out the blockiness of magnified textures on 3D objects by using filtering. &lt;br&gt;Will have a greater effect on higher resolution scales.</source>
         <translation>Згладжує блоковість збільшених текстур на 3D-об&apos;єктах за допомогою фільтрації. &lt;br&gt;Ефект буде помітнішим при вищих масштабах роздільної здатності.</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>Масштабує 24-бітний вміст, зазвичай відеоролики FMV. Edge-Directed згладжує діагональні лінії. Lanczos зберігає дрібні деталі.</translation>
     </message>
     <message>
         <source>Scales vertex positions in screen-space to a widescreen aspect ratio, essentially increasing the field of view from 4:3 to the chosen display aspect ratio in 3D games. &lt;b&gt;&lt;u&gt;May not be compatible with all games.&lt;/u&gt;&lt;/b&gt;</source>
@@ -19706,14 +19840,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Reduces &quot;wobbly&quot; polygons and &quot;warping&quot; textures that are common in PS1 games. &lt;strong&gt;May not be compatible with all games.&lt;/strong&gt;</source>
         <translation>Зменшує ефект «тремтіння» полігонів та «деформації» текстур, які притаманні іграм для PS1. &lt;strong&gt;Може бути несумісно з деякими іграми.&lt;/strong&gt;</translation>
-    </message>
-    <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>Згладжує східчастість колірних переходів у 24-бітному контенті, зазвичай у відеороликах (FMV).</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>Примусово використовує режим черги FIFO замість Mailbox, тобто подвійну буферизацію замість потрійної. Зазвичай це призводить до гіршої рівномірності виведення кадрів (frame pacing).</translation>
     </message>
     <message>
         <source>Uses a second thread for drawing graphics. Provides a significant speed improvement particularly with the software renderer, and is safe to use.</source>
@@ -20148,10 +20274,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Крок кадру</translation>
     </message>
     <message>
-        <source>Rewind</source>
-        <translation>Перемотування назад</translation>
-    </message>
-    <message>
         <source>Graphics</source>
         <translation>Графіка</translation>
     </message>
@@ -20294,6 +20416,22 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Switch to Next Disc</source>
         <translation>Переключити: Наступний диск</translation>
+    </message>
+    <message>
+        <source>Rewind (Hold)</source>
+        <translation>Перемотування назад (утримувати)</translation>
+    </message>
+    <message>
+        <source>Open Rewind Menu</source>
+        <translation>Відкрити меню перемотування</translation>
+    </message>
+    <message>
+        <source>Toggle Cheats</source>
+        <translation>Увімкнути/вимкнути чити</translation>
+    </message>
+    <message>
+        <source>No cheats are enabled.</source>
+        <translation>Немає ввімкнених читів.</translation>
     </message>
     <message>
         <source>Toggle Audio Capture</source>
@@ -21352,20 +21490,12 @@ Shift-click to set multiple bindings.</source>
         <translation>Масштабує координати X відносно центру екрана.</translation>
     </message>
     <message>
-        <source>Line Start Offset</source>
-        <translation>Зміщення початку рядка</translation>
+        <source>Line Offset</source>
+        <translation>Зміщення рядка</translation>
     </message>
     <message>
         <source>Offset applied to lightgun vertical position that the Justifier will first trigger on.</source>
         <translation>Зміщення вертикального положення світлового пістолета, за якого Justifier починає спрацьовувати.</translation>
-    </message>
-    <message>
-        <source>Line End Offset</source>
-        <translation>Зміщення кінця рядка</translation>
-    </message>
-    <message>
-        <source>Offset applied to lightgun vertical position that the Justifier will last trigger on.</source>
-        <translation>Зміщення вертикального положення світлового пістолета, за якого Justifier завершує спрацьовувати.</translation>
     </message>
     <message>
         <source>Tick Offset</source>
@@ -21374,30 +21504,6 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Offset applied to lightgun horizontal position that the Justifier will trigger on.</source>
         <translation>Зміщення горизонтального положення світлового пістолета, за якого спрацьовує Justifier.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Out-Of-Bounds Frames</source>
-        <translation>Кадри за межами екрана (поза межами поля)</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds for an off-screen shot.</source>
-        <translation>Кількість кадрів, протягом яких Justifier направлений за межі екрана для пострілу поза екраном.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Trigger Frames</source>
-        <translation>Кадри утримання курка за кадром</translation>
-    </message>
-    <message>
-        <source>Number of frames that the trigger is held for an off-screen shot.</source>
-        <translation>Кількість кадрів, протягом яких утримується курок для пострілу за кадром.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Release Frames</source>
-        <translation>Кадри після відпускання спускового гачка під час пострілу поза екраном</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
-        <translation>Кількість кадрів, протягом яких Justifier залишається направленим за межі екрана після відпускання курка для пострілу за кадром.</translation>
     </message>
 </context>
 <context>
@@ -22398,6 +22504,14 @@ Shift-click to set multiple bindings.</source>
         <translation>Починає запис лише аудіо.</translation>
     </message>
     <message>
+        <source>&amp;Favorites First</source>
+        <translation>&amp;Улюблені першими</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Показує улюблені ігри на початку списку незалежно від порядку сортування.</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>Автоматично</translation>
     </message>
@@ -22532,6 +22646,30 @@ The saves will not be recoverable.</source>
     <message>
         <source>Select Disc...</source>
         <translation>Вибрати диск...</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Вилучити з улюблених</translation>
+    </message>
+    <message>
+        <source>Add To Favorites</source>
+        <translation>Додати до улюблених</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>Категорії</translation>
+    </message>
+    <message>
+        <source>New Category...</source>
+        <translation>Нова категорія…</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Нова категорія</translation>
+    </message>
+    <message>
+        <source>Enter the name of the new category:</source>
+        <translation>Введіть назву нової категорії:</translation>
     </message>
     <message>
         <source>%1 FPS</source>
@@ -24216,6 +24354,10 @@ Error: {1}</source>
         <translation>Перемотування назад не увімкнено.</translation>
     </message>
     <message>
+        <source>Rewind states could not be allocated.</source>
+        <translation>Не вдалося виділити пам&apos;ять для станів перемотування назад.</translation>
+    </message>
+    <message>
         <source>CPU clock speed control enabled ({:.3f} MHz).</source>
         <translation>Увімкнено керування тактовою частотою процесора ({:.3f} МГц).</translation>
     </message>
@@ -24266,10 +24408,6 @@ Error: {1}</source>
     <message>
         <source>Volume: Muted</source>
         <translation>Гучність: без звуку</translation>
-    </message>
-    <message>
-        <source>Rewinding is disabled while runahead is enabled.</source>
-        <translation>Перемотування назад вимкнено, поки ввімкнено випередження.</translation>
     </message>
     <message>
         <source>Rewinding is disabled while safe mode is enabled.</source>
@@ -25217,6 +25355,13 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>Cannot use batch mode, because no boot filename was specified.</source>
         <translation>Неможливо використовувати пакетний режим, оскільки не було вказано ім&apos;я файлу завантаження.</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtils</name>
+    <message>
+        <source>Could not read %1.</source>
+        <translation>Не вдалося прочитати %1.</translation>
     </message>
 </context>
 <context>
@@ -26271,6 +26416,16 @@ Do you want to create this directory?</source>
         <translation>PAL (50 Гц)</translation>
     </message>
     <message>
+        <source>NTSC (120 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>NTSC (120 Hz)</translation>
+    </message>
+    <message>
+        <source>PAL (100 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>PAL (100 Hz)</translation>
+    </message>
+    <message>
         <source>Nearest-Neighbor</source>
         <comment>DisplayScalingMode</comment>
         <translation>Найближча точка</translation>
@@ -26306,6 +26461,11 @@ Do you want to create this directory?</source>
         <translation>Ланцош (чітке)</translation>
     </message>
     <message>
+        <source>Edge-Directed</source>
+        <comment>DisplayScalingMode</comment>
+        <translation>Edge-Directed</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <comment>SettingOverrideMode</comment>
         <translation>Автоматично</translation>
@@ -26319,21 +26479,6 @@ Do you want to create this directory?</source>
         <source>Disabled</source>
         <comment>SettingOverrideMode</comment>
         <translation>Вимкнено</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Автоматично</translation>
-    </message>
-    <message>
-        <source>Disallowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Заборонено</translation>
-    </message>
-    <message>
-        <source>Allowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Дозволено</translation>
     </message>
     <message>
         <source>Screen Resolution</source>
@@ -27605,10 +27750,6 @@ You must save to a memory card and reset the game to clear any effects.</source>
         <translation>Перемотування назад вимкнено</translation>
     </message>
     <message>
-        <source>Failed to allocate rewind states: {}</source>
-        <translation>Не вдалося виділити пам&apos;ять для станів перемотування назад: {}</translation>
-    </message>
-    <message>
         <source>Failed to open CD image from save state.</source>
         <translation>Не вдалося відкрити образ диска зі збереженого стану.</translation>
     </message>
@@ -27765,6 +27906,10 @@ Using current CD image, this may result in instability.</source>
         <translation>Текстурний кеш ГП вимкнено.</translation>
     </message>
     <message>
+        <source>FMV deblocking disabled.</source>
+        <translation>Зменшення блокових артефактів FMV вимкнено.</translation>
+    </message>
+    <message>
         <source>FMV chroma smoothing disabled.</source>
         <translation>Згладжування колірності FMV вимкнено.</translation>
     </message>
@@ -27823,6 +27968,10 @@ Using current CD image, this may result in instability.</source>
     <message>
         <source>Rewind buffer size is too small to hold a single save state.</source>
         <translation>Буфер перемотування занадто малий, щоб вмістити хоча б один збережений стан.</translation>
+    </message>
+    <message>
+        <source>Rewind/Runahead Disabled</source>
+        <translation>Перемотування/випереджальне виконання вимкнено</translation>
     </message>
     <message>
         <source>Failed to load rewind state</source>
@@ -27933,14 +28082,6 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
 Для роботи DuckStation потрібен BIOS PS1 або PS2.
 
 З юридичних причин ви маєте отримати BIOS із фактичного пристрою PS1/PS2, яким володієте (позичений не підходить).</translation>
-    </message>
-    <message>
-        <source>Rewind has been disabled.</source>
-        <translation>Перемотування назад вимкнено.</translation>
-    </message>
-    <message>
-        <source>Rewind and runahead cannot be used at the same time.</source>
-        <translation>Перемотування назад і випередження не можна використовувати одночасно.</translation>
     </message>
 </context>
 <context>

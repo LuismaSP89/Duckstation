@@ -31,6 +31,9 @@ LOG_CHANNEL(CDImage);
 [[maybe_unused]] static constexpr u32 MAX_TRACK_NUMBER = 99;
 [[maybe_unused]] static constexpr u32 SCSI_CMD_LENGTH = 12;
 
+// Round 75 raw sectors per second (176.4 kB/s) up to match Linux's CDROM_SELECT_SPEED.
+[[maybe_unused]] static constexpr u32 CD_SPEED_1X_KBPS = 177;
+
 enum class SCSIReadMode : u8
 {
   None,
@@ -63,24 +66,6 @@ enum class SCSIReadMode : u8
   else // if (mode == SCSIReadMode::SubQOnly)
     cmd[10] = 0b010;
   cmd[11] = 0;
-}
-
-[[maybe_unused]] static void FillSCSISetSpeedCommand(u8 cmd[SCSI_CMD_LENGTH], u32 speed_multiplier)
-{
-  DebugAssert(speed_multiplier > 0);
-
-  cmd[0] = 0xDA; // SET CD-ROM SPEED
-  cmd[1] = 0x00;
-  cmd[2] = Truncate8(speed_multiplier - 1);
-  cmd[3] = 0x00;
-  cmd[4] = 0x00;
-  cmd[5] = 0x00;
-  cmd[6] = 0x00;
-  cmd[7] = 0x00;
-  cmd[8] = 0x00;
-  cmd[9] = 0x00;
-  cmd[10] = 0x00;
-  cmd[11] = 0x00;
 }
 
 [[maybe_unused]] static constexpr u32 SCSIReadCommandOutputSize(SCSIReadMode mode)
@@ -184,8 +169,9 @@ enum class SCSIReadMode : u8
 
 [[maybe_unused]] static u32 GetReadSpeedMultiplier()
 {
-  // 8x by default. A good balance between readahead and spinning up way too high. 0 leaves the drive speed alone.
-  return Core::GetBaseUIntSettingValue(Settings::CDROM_SECTION_NAME, "HostReadSpeed", 8);
+  // 0 leaves the drive speed alone. Some drives seek much slower at 8x than at 4x, which is still twice the PS1 speed.
+  return Core::GetBaseUIntSettingValue(Settings::CDROM_SECTION_NAME, "HostReadSpeed",
+                                       Settings::DEFAULT_CDROM_HOST_READ_SPEED);
 }
 
 #if defined(_WIN32)
@@ -230,7 +216,6 @@ private:
   std::optional<u32> DoSCSICommand(u8 cmd[SCSI_CMD_LENGTH], std::span<u8> out_buffer);
   std::optional<u32> DoSCSIRead(LBA lba, SCSIReadMode read_mode);
   bool DoRawRead(LBA lba);
-  bool DoSetSpeed(u32 speed_multiplier);
 
   bool ReadSectorToBuffer(LBA lba);
   bool DetermineReadMode(bool try_sptd);
@@ -260,6 +245,7 @@ bool CDImageDeviceWin32::Open(const char* path, Error* error)
   bool try_sptd = true;
 
   m_path = path;
+  m_is_physical_device = true;
   m_hDevice = CreateFileA(path, GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr,
                           OPEN_EXISTING, 0, NULL);
   if (m_hDevice == INVALID_HANDLE_VALUE)
@@ -282,7 +268,7 @@ bool CDImageDeviceWin32::Open(const char* path, Error* error)
 
   if (const u32 read_speed = GetReadSpeedMultiplier(); read_speed > 0)
   {
-    const u32 read_speed_kbs = (DATA_SECTOR_SIZE * FRAMES_PER_SECOND * read_speed) / 1024;
+    const u32 read_speed_kbs = CD_SPEED_1X_KBPS * read_speed;
     CDROM_SET_SPEED set_speed = {CdromSetSpeed, static_cast<USHORT>(read_speed_kbs), 0, CdromDefaultRotation};
     if (!DeviceIoControl(m_hDevice, IOCTL_CDROM_SET_SPEED, &set_speed, sizeof(set_speed), nullptr, 0, nullptr, nullptr))
       WARNING_LOG("DeviceIoControl(IOCTL_CDROM_SET_SPEED) failed: {:08X}", GetLastError());
@@ -515,13 +501,6 @@ std::optional<u32> CDImageDeviceWin32::DoSCSIRead(LBA lba, SCSIReadMode read_mod
   return DoSCSICommand(cmd, std::span<u8>(m_buffer.data(), size));
 }
 
-bool CDImageDeviceWin32::DoSetSpeed(u32 speed_multiplier)
-{
-  u8 cmd[SCSI_CMD_LENGTH];
-  FillSCSISetSpeedCommand(cmd, speed_multiplier);
-  return DoSCSICommand(cmd, {}).has_value();
-}
-
 bool CDImageDeviceWin32::DoRawRead(LBA lba)
 {
   const DWORD expected_size = RAW_SECTOR_SIZE + ALL_SUBCODE_SIZE;
@@ -728,7 +707,6 @@ private:
   std::optional<u32> DoSCSICommand(u8 cmd[SCSI_CMD_LENGTH], std::span<u8> out_buffer);
   std::optional<u32> DoSCSIRead(LBA lba, SCSIReadMode read_mode);
   bool DoRawRead(LBA lba);
-  bool DoSetSpeed(u32 speed_multiplier);
 
   int m_fd = -1;
   LBA m_current_lba = ~static_cast<LBA>(0);
@@ -751,6 +729,7 @@ CDImageDeviceLinux::~CDImageDeviceLinux()
 bool CDImageDeviceLinux::Open(const char* filename, Error* error)
 {
   m_path = filename;
+  m_is_physical_device = true;
 
   m_fd = open(filename, O_RDONLY);
   if (m_fd < 0)
@@ -760,7 +739,7 @@ bool CDImageDeviceLinux::Open(const char* filename, Error* error)
   }
 
   if (const u32 read_speed = GetReadSpeedMultiplier();
-      read_speed > 0 && !DoSetSpeed(read_speed) && ioctl(m_fd, CDROM_SELECT_SPEED, static_cast<int>(read_speed)) != 0)
+      read_speed > 0 && ioctl(m_fd, CDROM_SELECT_SPEED, static_cast<int>(read_speed)) != 0)
   {
     WARNING_LOG("ioctl(CDROM_SELECT_SPEED) failed: {}", errno);
   }
@@ -995,13 +974,6 @@ std::optional<u32> CDImageDeviceLinux::DoSCSIRead(LBA lba, SCSIReadMode read_mod
 
   const u32 size = SCSIReadCommandOutputSize(read_mode);
   return DoSCSICommand(cmd, std::span<u8>(m_buffer.data(), size));
-}
-
-bool CDImageDeviceLinux::DoSetSpeed(u32 speed_multiplier)
-{
-  u8 cmd[SCSI_CMD_LENGTH];
-  FillSCSISetSpeedCommand(cmd, speed_multiplier);
-  return DoSCSICommand(cmd, {}).has_value();
 }
 
 bool CDImageDeviceLinux::DoRawRead(LBA lba)
@@ -1245,6 +1217,7 @@ CDImageDeviceMacOS::~CDImageDeviceMacOS()
 bool CDImageDeviceMacOS::Open(const char* filename, Error* error)
 {
   m_path = filename;
+  m_is_physical_device = true;
 
   m_fd = open(filename, O_RDONLY);
   if (m_fd < 0)
@@ -1471,7 +1444,7 @@ bool CDImageDeviceMacOS::ReadSectorFromIndex(void* buffer, const Index& index, L
 
 bool CDImageDeviceMacOS::DoSetSpeed(u32 speed_multiplier)
 {
-  const u16 speed = static_cast<u16>((FRAMES_PER_SECOND * RAW_SECTOR_SIZE * speed_multiplier) / 1024);
+  const u16 speed = static_cast<u16>(CD_SPEED_1X_KBPS * speed_multiplier);
   if (ioctl(m_fd, DKIOCCDSETSPEED, &speed) != 0)
   {
     ERROR_LOG("DKIOCCDSETSPEED for speed {} failed: {}", speed, errno);

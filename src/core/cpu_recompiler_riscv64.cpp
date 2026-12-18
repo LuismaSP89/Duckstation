@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #include "cpu_recompiler_riscv64.h"
 #include "cpu_code_cache_private.h"
@@ -372,6 +372,40 @@ u32 CPU::CodeCache::EmitASMFunctions(void* code, u32 code_size)
     rvAsm->SW(RARG2, OFFSETOF(CPU::State, regs.r[0]), RARG1);
     rvAsm->LI(RSCRATCH, static_cast<u8>(Reg::count));
     rvAsm->SB(RSCRATCH, PTR(&g_state.load_delay_reg));
+    rvAsm->RET();
+  }
+
+  // RARG1 = rs, RARG2 = cycles to add. Only clobbers RARG1-3/RSCRATCH, so the register cache does not need flushing.
+  g_recompiler_functions.mult_ticks_signed = rvAsm->GetCursorPointer();
+  {
+    // rs = (rs < 0) ? ~rs : rs
+    rvAsm->SRAIW(RSCRATCH, RARG1, 31);
+    rvAsm->XOR(RARG1, RARG1, RSCRATCH);
+  }
+  g_recompiler_functions.mult_ticks_unsigned = rvAsm->GetCursorPointer();
+  {
+    // pending_ticks = max(pending_ticks + cycles, muldiv_completion_tick)
+    Label no_stall;
+    rvAsm->LW(RARG3, PTR(&g_state.pending_ticks));
+    rvAsm->ADDW(RARG2, RARG2, RARG3);
+    rvAsm->LW(RARG3, PTR(&g_state.muldiv_completion_tick));
+    rvAsm->BGEU(RARG2, RARG3, &no_stall);
+    rvAsm->MV(RARG2, RARG3);
+    rvAsm->Bind(&no_stall);
+    rvAsm->SW(RARG2, PTR(&g_state.pending_ticks));
+
+    // muldiv_completion_tick = pending_ticks + GetMultTicks(rs)
+    Label done;
+    rvEmitDUExtW(rvAsm, RARG1, RARG1);
+    rvAsm->ADDIW(RARG3, RARG2, GetMultTicks(0u));
+    rvEmitMov(rvAsm, RSCRATCH, 0x800);
+    rvAsm->BLTU(RARG1, RSCRATCH, &done);
+    rvAsm->ADDIW(RARG3, RARG2, GetMultTicks(0x800u));
+    rvEmitMov(rvAsm, RSCRATCH, 0x100000);
+    rvAsm->BLTU(RARG1, RSCRATCH, &done);
+    rvAsm->ADDIW(RARG3, RARG2, GetMultTicks(0x100000u));
+    rvAsm->Bind(&done);
+    rvAsm->SW(RARG3, PTR(&g_state.muldiv_completion_tick));
     rvAsm->RET();
   }
 
@@ -759,10 +793,11 @@ void CPU::RISCV64Recompiler::EndAndLinkBlock(const std::optional<u32>& newpc, bo
 
   // save cycles for event test
   const TickCount cycles = std::exchange(m_cycles, 0);
+  const TickCount muldiv_done_cycle = m_dirty_muldiv_done_cycle ? 0 : m_muldiv_done_cycle;
 
   // pending_ticks += cycles
   // if (pending_ticks >= downcount) { dispatch_event(); }
-  if (do_event_test || m_gte_done_cycle > cycles || cycles > 0)
+  if (do_event_test || m_gte_done_cycle > cycles || muldiv_done_cycle > cycles || cycles > 0)
     rvAsm->LW(RARG1, PTR(&g_state.pending_ticks));
   if (do_event_test)
     rvAsm->LW(RARG2, PTR(&g_state.downcount));
@@ -775,6 +810,11 @@ void CPU::RISCV64Recompiler::EndAndLinkBlock(const std::optional<u32>& newpc, bo
   {
     SafeADDIW(RARG3, RARG1, m_gte_done_cycle - cycles);
     rvAsm->SW(RARG3, PTR(&g_state.gte_completion_tick));
+  }
+  if (muldiv_done_cycle > cycles)
+  {
+    SafeADDIW(RARG3, RARG1, muldiv_done_cycle - cycles);
+    rvAsm->SW(RARG3, PTR(&g_state.muldiv_completion_tick));
   }
 
   if (do_event_test)
@@ -999,6 +1039,17 @@ void CPU::RISCV64Recompiler::MoveMIPSRegToReg(const biscuit::GPR& dst, Reg reg, 
   {
     rvAsm->LW(dst, PTR(&g_state.regs.r[static_cast<u8>(reg)]));
   }
+
+  // the load delay could also be coming from another block
+  if (ignore_load_delays && m_load_delay_dirty)
+  {
+    Label no_load_delay;
+    rvAsm->LBU(RSCRATCH, PTR(&g_state.load_delay_reg));
+    rvAsm->ADDI(RSCRATCH, RSCRATCH, -static_cast<s32>(reg));
+    rvAsm->BNEZ(RSCRATCH, &no_load_delay);
+    rvAsm->LW(dst, PTR(&g_state.load_delay_value));
+    rvAsm->Bind(&no_load_delay);
+  }
 }
 
 void CPU::RISCV64Recompiler::GeneratePGXPCallWithMIPSRegs(const void* func, u32 arg1val, Reg arg2reg /* = Reg::count */,
@@ -1066,6 +1117,7 @@ void CPU::RISCV64Recompiler::Flush(u32 flags)
     if (m_cycles > 0)
     {
       SafeADDIW(RARG1, RARG1, m_cycles);
+      m_muldiv_done_cycle = std::max<TickCount>(m_muldiv_done_cycle - m_cycles, 0);
       m_cycles = 0;
     }
 
@@ -1078,6 +1130,27 @@ void CPU::RISCV64Recompiler::Flush(u32 flags)
     m_dirty_gte_done_cycle = false;
   }
 
+  if (flags & FLUSH_MULDIV_STALL_FROM_STATE && m_dirty_muldiv_done_cycle)
+  {
+    rvAsm->LW(RARG1, PTR(&g_state.pending_ticks));
+    rvAsm->LW(RARG2, PTR(&g_state.muldiv_completion_tick));
+    if (m_cycles > 0)
+    {
+      SafeADDIW(RARG1, RARG1, m_cycles);
+      m_gte_done_cycle = std::max<TickCount>(m_gte_done_cycle - m_cycles, 0);
+      m_cycles = 0;
+    }
+
+    // pending_ticks = max(pending_ticks, muldiv_completion_tick)
+    Label no_stall;
+    rvAsm->BGEU(RARG1, RARG2, &no_stall);
+    rvAsm->MV(RARG1, RARG2);
+    rvAsm->Bind(&no_stall);
+    rvAsm->SW(RARG1, PTR(&g_state.pending_ticks));
+    m_muldiv_done_cycle = 0;
+    m_dirty_muldiv_done_cycle = false;
+  }
+
   if (flags & FLUSH_GTE_DONE_CYCLE && m_gte_done_cycle > m_cycles)
   {
     rvAsm->LW(RARG1, PTR(&g_state.pending_ticks));
@@ -1088,6 +1161,7 @@ void CPU::RISCV64Recompiler::Flush(u32 flags)
       SafeADDIW(RARG1, RARG1, m_cycles);
       rvAsm->SW(RARG1, PTR(&g_state.pending_ticks));
       m_gte_done_cycle -= m_cycles;
+      m_muldiv_done_cycle = std::max<TickCount>(m_muldiv_done_cycle - m_cycles, 0);
       m_cycles = 0;
     }
 
@@ -1097,12 +1171,33 @@ void CPU::RISCV64Recompiler::Flush(u32 flags)
     m_dirty_gte_done_cycle = true;
   }
 
+  if (flags & FLUSH_MULDIV_DONE_CYCLE && !m_dirty_muldiv_done_cycle && m_muldiv_done_cycle > m_cycles)
+  {
+    rvAsm->LW(RARG1, PTR(&g_state.pending_ticks));
+
+    // update cycles at the same time
+    if (flags & FLUSH_CYCLES && m_cycles > 0)
+    {
+      SafeADDIW(RARG1, RARG1, m_cycles);
+      rvAsm->SW(RARG1, PTR(&g_state.pending_ticks));
+      m_gte_done_cycle = std::max<TickCount>(m_gte_done_cycle - m_cycles, 0);
+      m_muldiv_done_cycle -= m_cycles;
+      m_cycles = 0;
+    }
+
+    // keep the done cycle as an upper bound for the state value
+    SafeADDIW(RARG1, RARG1, m_muldiv_done_cycle);
+    rvAsm->SW(RARG1, PTR(&g_state.muldiv_completion_tick));
+    m_dirty_muldiv_done_cycle = true;
+  }
+
   if (flags & FLUSH_CYCLES && m_cycles > 0)
   {
     rvAsm->LW(RARG1, PTR(&g_state.pending_ticks));
     SafeADDIW(RARG1, RARG1, m_cycles);
     rvAsm->SW(RARG1, PTR(&g_state.pending_ticks));
     m_gte_done_cycle = std::max<TickCount>(m_gte_done_cycle - m_cycles, 0);
+    m_muldiv_done_cycle = std::max<TickCount>(m_muldiv_done_cycle - m_cycles, 0);
     m_cycles = 0;
   }
 }
@@ -1441,6 +1536,14 @@ void CPU::RISCV64Recompiler::Compile_mult(CompileFlags cf)
 void CPU::RISCV64Recompiler::Compile_multu(CompileFlags cf)
 {
   Compile_mult(cf, false);
+}
+
+void CPU::RISCV64Recompiler::Compile_mult_ticks(bool sign)
+{
+  MoveMIPSRegToReg(RARG1, inst->r.rs);
+  EmitMov(RARG2, m_cycles);
+  EmitCall(sign ? CodeCache::g_recompiler_functions.mult_ticks_signed :
+                  CodeCache::g_recompiler_functions.mult_ticks_unsigned);
 }
 
 void CPU::RISCV64Recompiler::Compile_div(CompileFlags cf)
@@ -2043,10 +2146,6 @@ void CPU::RISCV64Recompiler::Compile_lwx(CompileFlags cf, MemoryAccessSize size,
 
   // TODO: if address is constant, this can be simplified..
 
-  // If we're coming from another block, just flush the load delay and hope for the best..
-  if (m_load_delay_dirty)
-    UpdateLoadDelay();
-
   // We'd need to be careful here if we weren't overwriting it..
   ComputeLoadStoreAddressArg(cf, address, addr);
 
@@ -2086,12 +2185,7 @@ void CPU::RISCV64Recompiler::Compile_lwx(CompileFlags cf, MemoryAccessSize size,
     if constexpr (EMULATE_LOAD_DELAYS)
     {
       value = GPR(AllocateHostReg(HR_MODE_WRITE, HR_TYPE_NEXT_LOAD_DELAY_VALUE, rt));
-      if (const std::optional<u32> rtreg = CheckHostReg(HR_MODE_READ, HR_TYPE_CPU_REG, rt); rtreg.has_value())
-        rvAsm->MV(value, GPR(rtreg.value()));
-      else if (HasConstantReg(rt))
-        EmitMov(value, GetConstantRegU32(rt));
-      else
-        rvAsm->LW(value, PTR(&g_state.regs.r[static_cast<u8>(rt)]));
+      MoveMIPSRegToReg(value, rt, true);
     }
     else
     {

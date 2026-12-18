@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-# SPDX-License-Identifier: CC-BY-NC-ND-4.0 + Packaging Restriction
+# SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
 add_executable(core-tests
   analog_controller_tests.cpp
@@ -13,6 +13,7 @@ add_executable(core-tests
   cpu_disasm_tests.cpp
   cpu_execution_tests.cpp
   cpu_pgxp_tests.cpp
+  cpu_random_tests.cpp
   cpu_test_harness.cpp
   ddgo_controller_tests.cpp
   cpu_test_harness.h
@@ -29,6 +30,7 @@ add_executable(core-tests
   lightgun_controller_tests.cpp
   macro_sequence_tests.cpp
   mdec_tests.cpp
+  muldiv_timing_tests.cpp
   negcon_base_tests.cpp
   pad_tests.cpp
   playstation_mouse_tests.cpp

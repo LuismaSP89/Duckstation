@@ -5,6 +5,7 @@
 #include "gpu.h"
 #include "interrupt_controller.h"
 #include "system.h"
+#include "timers.h"
 
 #include "util/state_wrapper.h"
 #include "util/translation.h"
@@ -92,7 +93,7 @@ bool Justifier::DoState(StateWrapper& sw, bool apply_input_state)
 void Justifier::SetShootOffscreen(bool pressed)
 {
   if (pressed)
-    m_shoot_offscreen = m_shoot_offscreen ? m_shoot_offscreen : m_offscreen_oob_frames;
+    m_shoot_offscreen = m_shoot_offscreen ? m_shoot_offscreen : OFFSCREEN_OOB_FRAMES;
 }
 
 u8 Justifier::GetIDByte() const
@@ -128,9 +129,9 @@ void Justifier::UpdatePosition()
 {
   if (m_shoot_offscreen > 0)
   {
-    if (m_shoot_offscreen == m_offscreen_trigger_frames)
+    if (m_shoot_offscreen == OFFSCREEN_TRIGGER_FRAMES)
       SetBindState(static_cast<u32>(Binding::Trigger), 1.0f);
-    if (m_shoot_offscreen == m_offscreen_release_frames)
+    if (m_shoot_offscreen == OFFSCREEN_RELEASE_FRAMES)
       SetBindState(static_cast<u32>(Binding::Trigger), 0.0f);
 
     m_shoot_offscreen--;
@@ -142,8 +143,10 @@ void Justifier::UpdatePosition()
   const Position pos = GetPosition();
   const GSVector2 display_pos(pos.display_x, pos.display_y);
 
-  // are we within the active display area?
-  if (!pos.valid || m_shoot_offscreen)
+  // are we within the active display area? the borders around it are black, so the gun can't see them
+  const GSVector4 active_rect(GPU::GetCRTCVideoActiveRect());
+  if (!pos.valid || m_shoot_offscreen || (display_pos < active_rect.xy()).anytrue() ||
+      (display_pos >= active_rect.zw()).anytrue())
   {
     DEV_LOG("Lightgun out of range for window coordinates {:.0f},{:.0f}", pos.window_x, pos.window_y);
     m_position_valid = false;
@@ -157,12 +160,15 @@ void Justifier::UpdatePosition()
   const TickCount scaled_offset =
     (m_tick_offset < 0) ? -System::ScaleTicksToOverclock(-m_tick_offset) : System::ScaleTicksToOverclock(m_tick_offset);
   m_irq_tick = static_cast<u32>(std::max<TickCount>(static_cast<TickCount>(pos.tick) + scaled_offset, 0));
-  m_irq_first_line = static_cast<u16>(std::clamp<s32>(static_cast<s32>(pos.line) + m_first_line_offset,
-                                                      static_cast<s32>(GPU::GetCRTCActiveStartLine()),
-                                                      static_cast<s32>(GPU::GetCRTCActiveEndLine())));
-  m_irq_last_line = static_cast<u16>(std::clamp<s32>(static_cast<s32>(pos.line) + m_last_line_offset,
-                                                     static_cast<s32>(GPU::GetCRTCActiveStartLine()),
-                                                     static_cast<s32>(GPU::GetCRTCActiveEndLine())));
+
+  // Move the whole range inside the display instead of clamping each end, otherwise there's fewer IRQs near the edges.
+  // Games can need several, Crypt Killer uses the first for Y, but the fourth onwards for X. The end line is the start
+  // of vblank, so it's not included.
+  const s32 start_line = static_cast<s32>(GPU::GetCRTCActiveStartLine());
+  const s32 last_line = std::max(static_cast<s32>(GPU::GetCRTCActiveEndLine()) - 1, start_line);
+  m_irq_first_line = static_cast<u16>(std::clamp(static_cast<s32>(pos.line) + m_line_offset, start_line,
+                                                 std::max(last_line - (NUM_IRQ_LINES - 1), start_line)));
+  m_irq_last_line = static_cast<u16>(std::min(m_irq_first_line + (NUM_IRQ_LINES - 1), last_line));
 
   DEV_LOG("Lightgun window coordinates {},{} -> dpy {} -> tick {} line {} [{}-{}]", pos.window_x, pos.window_y,
           display_pos, pos.tick, pos.line, m_irq_first_line, m_irq_last_line);
@@ -209,6 +215,11 @@ void Justifier::IRQEvent()
     WARNING_LOG("IRQ event fired {} ticks too late", ticks - m_irq_tick);
   s_irq_current_line = line;
 #endif
+
+  // Games read the X position from timer 0 in the IRQ handler. But the CPU only takes IRQs between blocks, which makes
+  // it late by a different amount on each line, so hide that from the timer, up to a limit.
+  Timers::CompensateForLateIRQ(
+    static_cast<TickCount>(TimingEvents::GetEventRunTickCounter() - TimingEvents::GetGlobalTickCounter()));
 
   InterruptController::SetLineState(InterruptController::IRQ::IRQ10, true);
   InterruptController::SetLineState(InterruptController::IRQ::IRQ10, false);
@@ -260,26 +271,13 @@ static const SettingInfo s_settings[] = {
   {SettingInfo::Type::Float, "XScale", TRANSLATE_NOOP("Justifier", "X Scale"),
    TRANSLATE_NOOP("Justifier", "Scales X coordinates relative to the center of the screen."), "1", "0.01", "2", "0.01",
    "%.0f%%", nullptr, 100.0f},
-  {SettingInfo::Type::Integer, "FirstLineOffset", TRANSLATE_NOOP("Justifier", "Line Start Offset"),
+  {SettingInfo::Type::Integer, "LineOffset", TRANSLATE_NOOP("Justifier", "Line Offset"),
    TRANSLATE_NOOP("Justifier",
                   "Offset applied to lightgun vertical position that the Justifier will first trigger on."),
    "-12", "-128", "127", "1", "%d", nullptr, 0.0f},
-  {SettingInfo::Type::Integer, "LastLineOffset", TRANSLATE_NOOP("Justifier", "Line End Offset"),
-   TRANSLATE_NOOP("Justifier", "Offset applied to lightgun vertical position that the Justifier will last trigger on."),
-   "-6", "-128", "127", "1", "%d", nullptr, 0.0f},
   {SettingInfo::Type::Integer, "TickOffset", TRANSLATE_NOOP("Justifier", "Tick Offset"),
    TRANSLATE_NOOP("Justifier", "Offset applied to lightgun horizontal position that the Justifier will trigger on."),
    "50", "-1000", "1000", "1", "%d", nullptr, 0.0f},
-  {SettingInfo::Type::Integer, "OffscreenOOBFrames", TRANSLATE_NOOP("Justifier", "Off-Screen Out-Of-Bounds Frames"),
-   TRANSLATE_NOOP("Justifier", "Number of frames that the Justifier is pointed out-of-bounds for an off-screen shot."),
-   "5", "0", "80", "1", "%u", nullptr, 0.0f},
-  {SettingInfo::Type::Integer, "OffscreenTriggerFrames", TRANSLATE_NOOP("Justifier", "Off-Screen Trigger Frames"),
-   TRANSLATE_NOOP("Justifier", "Number of frames that the trigger is held for an off-screen shot."), "5", "0", "80",
-   "1", "%u", nullptr, 0.0f},
-  {SettingInfo::Type::Integer, "OffscreenReleaseFrames", TRANSLATE_NOOP("Justifier", "Off-Screen Release Frames"),
-   TRANSLATE_NOOP("Justifier", "Number of frames that the Justifier is pointed out-of-bounds after the trigger is "
-                               "released, for an off-screen shot."),
-   "5", "1", "80", "1", "%u", nullptr, 0.0f},
 };
 
 const Controller::ControllerInfo Justifier::INFO = {ControllerType::Justifier,
@@ -294,25 +292,8 @@ void Justifier::LoadSettings(const SettingsInterface& si, const char* section, b
 {
   LightgunController::LoadSettings(si, section, initial);
 
-  m_first_line_offset =
-    static_cast<s8>(std::clamp<int>(si.GetIntValue(section, "FirstLineOffset", DEFAULT_FIRST_LINE_OFFSET),
-                                    std::numeric_limits<s8>::min(), std::numeric_limits<s8>::max()));
-  m_last_line_offset =
-    static_cast<s8>(std::clamp<int>(si.GetIntValue(section, "LastLineOffset", DEFAULT_LAST_LINE_OFFSET),
-                                    std::numeric_limits<s8>::min(), std::numeric_limits<s8>::max()));
+  m_line_offset = static_cast<s8>(std::clamp<int>(si.GetIntValue(section, "LineOffset", DEFAULT_LINE_OFFSET),
+                                                  std::numeric_limits<s8>::min(), std::numeric_limits<s8>::max()));
   m_tick_offset = static_cast<s16>(std::clamp<int>(si.GetIntValue(section, "TickOffset", DEFAULT_TICK_OFFSET),
                                                    std::numeric_limits<s16>::min(), std::numeric_limits<s16>::max()));
-
-  const s8 offscreen_oob_frames =
-    static_cast<s8>(std::clamp<int>(si.GetIntValue(section, "OffscreenOOBFrames", DEFAULT_OFFSCREEN_OOB_FRAMES),
-                                    std::numeric_limits<s8>::min(), std::numeric_limits<s8>::max()));
-  const s8 offscreen_trigger_frames =
-    static_cast<s8>(std::clamp<int>(si.GetIntValue(section, "OffscreenTriggerFrames", DEFAULT_OFFSCREEN_TRIGGER_FRAMES),
-                                    std::numeric_limits<s8>::min(), std::numeric_limits<s8>::max()));
-  const s8 offscreen_release_frames =
-    static_cast<s8>(std::clamp<int>(si.GetIntValue(section, "OffscreenReleaseFrames", DEFAULT_OFFSCREEN_RELEASE_FRAMES),
-                                    1, std::numeric_limits<s8>::max()));
-  m_offscreen_oob_frames = offscreen_oob_frames + offscreen_trigger_frames + offscreen_release_frames;
-  m_offscreen_trigger_frames = m_offscreen_oob_frames - offscreen_oob_frames;
-  m_offscreen_release_frames = m_offscreen_trigger_frames - offscreen_trigger_frames;
 }

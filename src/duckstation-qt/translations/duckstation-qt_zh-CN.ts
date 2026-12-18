@@ -8,16 +8,32 @@
         <translation>及其他贡献者</translation>
     </message>
     <message>
+        <source>Copy Version</source>
+        <translation>复制版本号</translation>
+    </message>
+    <message>
+        <source>&quot;PlayStation&quot; and &quot;PSX&quot; are registered trademarks of Sony Interactive Entertainment Europe Limited. This project is not affiliated in any way with Sony Interactive Entertainment.</source>
+        <translation>“PlayStation”和“PSX”是 Sony Interactive Entertainment Europe Limited 的注册商标。本项目与 Sony Interactive Entertainment 无任何关联。</translation>
+    </message>
+    <message>
         <source>License</source>
         <translation>许可证</translation>
     </message>
     <message>
-        <source>DuckStation Third-Party Notices</source>
-        <translation>DuckStation第三方通知</translation>
+        <source>Third-Party Notices</source>
+        <translation>第三方声明</translation>
     </message>
     <message>
-        <source>Missing thirdparty.html file. You should request it from where-ever you obtained DuckStation.</source>
-        <translation>缺失thirdparty.html文件。您应当从您获得DuckStation的地方去索取它。</translation>
+        <source>Icon by icons8</source>
+        <translation>图标由 icons8 提供</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>DuckStation Third-Party Notices</source>
+        <translation>DuckStation第三方通知</translation>
     </message>
     <message>
         <source>%1 (%2)</source>
@@ -28,8 +44,8 @@
         <translation>DuckStation是索尼PlayStation&lt;span style=&quot;vertical-align:super;&quot;&gt;TM&lt;/span&gt;游戏机的免费仿真器/模拟器，注重可玩性，速度，以及长期可维护性。</translation>
     </message>
     <message>
-        <source>Authors</source>
-        <translation>作者</translation>
+        <source>DuckStation License</source>
+        <translation>DuckStation 许可证</translation>
     </message>
     <message>
         <source>DuckStation</source>
@@ -38,10 +54,6 @@
     <message>
         <source>About DuckStation</source>
         <translation>关于DuckStation</translation>
-    </message>
-    <message>
-        <source>Icon by</source>
-        <translation>图标由</translation>
     </message>
 </context>
 <context>
@@ -1034,6 +1046,14 @@ Unread messages: {}</source>
         <translation>在支持的平台上将消息记录到调试控制台。</translation>
     </message>
     <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>使用 PGXP 或宽屏渲染等增强功能时，若有对应的游戏补丁，则自动启用该补丁。</translation>
+    </message>
+    <message>
+        <source>%1x</source>
+        <translation>%1x</translation>
+    </message>
+    <message>
         <source>Includes the elapsed time since the application start in window and console logs.</source>
         <translation>在窗口和控制台日志中包含本应用程序自启动以后经过的时间。</translation>
     </message>
@@ -1076,16 +1096,8 @@ Unread messages: {}</source>
         <translation>已勾选</translation>
     </message>
     <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <translation>启用 PGXP 后，如果有适用于该游戏的 PGXP 补丁，则自动启用这些补丁。</translation>
-    </message>
-    <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>允许在缺少所需子通道数据（例如 SBI 文件）的情况下启动受 libcrypt 保护的游戏。这些游戏将无法正常运行。</translation>
-    </message>
-    <message>
-        <source>8x</source>
-        <translation>8x</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -1096,16 +1108,20 @@ Unread messages: {}</source>
         <translation>使用实体光盘时忽略光驱提供的子码，改为始终生成子码数据。此功能不适用于 LibCrypt 游戏，但可提高部分光驱的读取可靠性。</translation>
     </message>
     <message>
-        <source>Forces all server calls to fail, useful for testing offline mode.</source>
-        <translation>强制所有服务器调用失败，可用于测试离线模式。</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration (Development Only)</source>
         <translation>启用RAIntegration (仅限开发)</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will load the RAIntegration DLL which allows for achievement development.&lt;br&gt;The RA_Integration.dll file must be placed in the same directory as the DuckStation executable.</source>
         <translation>启用后，DuckStation将加载允许成就开发的RAIntegration DLL。&lt;br&gt;RA_Integration.dll文件必须放在与DuckStation可执行文件相同的目录中。</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>实体光盘预读</translation>
+    </message>
+    <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>设置使用实体光盘时预读的扇区数，此时取代“预读扇区数”设置。增大缓冲区可在不提高光驱速度的情况下掩盖其读取停顿。</translation>
     </message>
     <message>
         <source>Current Cache Size: %1 (%2 in %3 objects)</source>
@@ -1136,12 +1152,12 @@ Unread messages: {}</source>
         <translation>界面设置</translation>
     </message>
     <message>
-        <source>Test Achievements Offline Mode</source>
-        <translation>测试成就离线模式</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration</source>
         <translation>启用RAIntegration</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <translation>自动启用补丁</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -1168,8 +1184,8 @@ Unread messages: {}</source>
         <translation>启动时暂停</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>自动启用 PGXP 补丁</translation>
+        <source>Physical Disc Readahead:</source>
+        <translation>实体光盘预读：</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed:</source>
@@ -2631,6 +2647,11 @@ Current Binding: %s</source>
         <translation>调整按钮大小</translation>
     </message>
     <message>
+        <source>Tap a button to resize it.</source>
+        <comment>touchscreen_controller_resize_hint</comment>
+        <translation>点击按钮以调整其大小。</translation>
+    </message>
+    <message>
         <source>Exit Editor</source>
         <comment>touchscreen_controller_exit_editor</comment>
         <translation>退出编辑器</translation>
@@ -2699,6 +2720,11 @@ Current Binding: %s</source>
         <source>Rewind</source>
         <comment>emulation_menu_rewind</comment>
         <translation>倒带</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <comment>emulation_menu_rewind_now</comment>
+        <translation>现在</translation>
     </message>
     <message>
         <source>No rewind states are available.</source>
@@ -3414,6 +3440,16 @@ Current Binding: %s</source>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <comment>settings_summary_idle_fast_forward</comment>
         <translation>跳过游戏用于等待垂直消隐的忙等循环。</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <comment>settings_auto_enable_patches</comment>
+        <translation>自动启用补丁</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering.</source>
+        <comment>settings_summary_auto_enable_patches</comment>
+        <translation>自动启用为 PGXP、宽屏渲染等增强功能制作的游戏补丁。</translation>
     </message>
     <message>
         <source>Uses PGXP for all instructions, not just memory operations. Automatic uses the game database setting.</source>
@@ -4692,19 +4728,9 @@ Current Binding: %s</source>
         <translation>倒带至此处</translation>
     </message>
     <message>
-        <source>State %1$d of %2$d</source>
-        <comment>emulation_menu_rewind_position</comment>
-        <translation>倒带状态 %1$d/%2$d</translation>
-    </message>
-    <message>
         <source>-%1$s</source>
         <comment>emulation_menu_rewind_seconds_behind</comment>
         <translation>-%1$s</translation>
-    </message>
-    <message>
-        <source>Latest</source>
-        <comment>emulation_menu_rewind_latest</comment>
-        <translation>最新</translation>
     </message>
     <message>
         <source>Restart Game</source>
@@ -5844,6 +5870,24 @@ Are you sure you want to continue?</source>
         <translation>随 PGXP 深度缓冲启用</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <comment>patch_codes_effect_widescreen_enabled</comment>
+        <translation>随宽屏功能启用</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <comment>patch_codes_effect_requires_restart</comment>
+        <translation>需要重启</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d patches</source>
+        <comment>patch_codes_group_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d patch&quot;; other=&quot;%d patches&quot;</extracomment>
+        <translation>
+            <numerusform>%d 个补丁</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Enables %1$s RAM</source>
         <comment>patch_codes_effect_ram_size</comment>
         <translation>启用 %1$s RAM</translation>
@@ -6097,6 +6141,16 @@ Are you sure you want to continue?</source>
         <source>Enables manual fine cropping of the display area while preserving the aspect ratio. Useful for removing black borders.</source>
         <comment>settings_summary_fine_crop_mode</comment>
         <translation>允许在保持宽高比的情况下手动精细裁剪显示区域。可用于移除黑边。</translation>
+    </message>
+    <message>
+        <source>Mailbox Presentation</source>
+        <comment>settings_mailbox_presentation</comment>
+        <translation>Mailbox 呈现</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <comment>settings_summary_mailbox_presentation</comment>
+        <translation>控制启用垂直同步时使用 Mailbox（三重缓冲）还是 FIFO（双重缓冲）呈现。自动模式在同步到主机刷新率时使用 FIFO，否则使用 Mailbox。</translation>
     </message>
     <message>
         <source>Minimal Output Latency</source>
@@ -6725,6 +6779,16 @@ bin格式的多轨游戏需要提示单（.cue）才能启动。</translation>
         <translation>帧率</translation>
     </message>
     <message>
+        <source>FMV Deblocking</source>
+        <comment>settings_deblocking_24_bit</comment>
+        <translation>FMV 去块效应</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <comment>settings_summary_deblocking_24_bit</comment>
+        <translation>减少受支持的 24 位 FMV 中的块边缘和轮廓周围的噪点。</translation>
+    </message>
+    <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
         <translation>缩减采样显示比例</translation>
@@ -7028,16 +7092,6 @@ bin格式的多轨游戏需要提示单（.cue）才能启动。</translation>
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>启用对齐异常和总线异常。目前没有已知游戏需要此功能。</translation>
-    </message>
-    <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <comment>settings_pgxp_enable_patches</comment>
-        <translation>自动启用 PGXP 补丁</translation>
-    </message>
-    <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <comment>settings_summary_pgxp_enable_patches</comment>
-        <translation>启用 PGXP 后，如果有适用于该游戏的 PGXP 补丁，则自动启用这些补丁。</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -8448,16 +8502,6 @@ Would you like to import one now?</source>
         <translation>呈现每帧之前的休眠时间，以毫秒为单位。</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <comment>settings_disable_mailbox_presentation</comment>
-        <translation>禁用Mailbox呈现</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over mailbox presentation, which may be needed for some drivers.</source>
-        <comment>settings_summary_disable_mailbox_presentation</comment>
-        <translation>强制使用 FIFO 而非 Mailbox 呈现模式，某些驱动程序可能需要此设置。</translation>
-    </message>
-    <message>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
         <translation>时间拉伸</translation>
@@ -9026,10 +9070,6 @@ Would you like to import one now?</source>
     <message>
         <source>Prevents the game from producing any audible sound.</source>
         <translation>使游戏不发出任何声音。</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation>禁用</translation>
     </message>
     <message>
         <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
@@ -9936,15 +9976,15 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>自动（帧开始时）</translation>
     </message>
     <message numerus="yes">
-        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <source>%n game patch changes take effect after a restart.</source>
         <comment>OSD Message</comment>
         <translation>
-            <numerusform>%n 个游戏补丁需要的 RAM/VRAM 超出了当前安装的容量。</numerusform>
+            <numerusform>对游戏补丁所做的 %n 项更改将在重启后生效。</numerusform>
         </translation>
     </message>
     <message>
-        <source>Restart the game to enable them.</source>
-        <translation>请重新启动游戏以启用这些补丁。</translation>
+        <source>Restart the game to apply them.</source>
+        <translation>请重启游戏以应用更改。</translation>
     </message>
     <message numerus="yes">
         <source>%n game patches are active.</source>
@@ -10025,10 +10065,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>减少CD-ROM光头滑架移动到光盘不同区域的模拟时间。这能缩短加载时间，但可能导致那些未预期CD-ROM运行速度更快的游戏崩溃。</translation>
     </message>
     <message>
-        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed.</source>
-        <translation>无论活动区域如何，均使用所选的帧计时。此功能可用于强制PAL游戏以60Hz运行，NTSC游戏以50Hz运行。对于大多数速度与帧率相关的游戏，这将导致游戏运行速度大约快或慢17%。对于可变帧率的游戏，它可能不会影响速度。</translation>
-    </message>
-    <message>
         <source>Enable Recompiler ICache</source>
         <translation>启用重新编译器ICache</translation>
     </message>
@@ -10071,6 +10107,10 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>Frame Rate</source>
         <translation>帧率</translation>
+    </message>
+    <message>
+        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed. The 120Hz and 100Hz options double the rate of the video timers, most games must be patched to run at this speed.</source>
+        <translation>无论当前区域如何，均使用所选的帧时序。此功能可强制 PAL 游戏以 60 Hz 运行，NTSC 游戏以 50 Hz 运行。对于大多数速度与帧率挂钩的游戏，运行速度会快或慢约 17%。对于可变帧率游戏，速度可能不受影响。120 Hz 和 100 Hz 选项会将视频计时器的速率加倍，大多数游戏必须打补丁才能以此速度运行。</translation>
     </message>
     <message>
         <source>Changes the amount of RAM installed in the emulated console. Retail games do not use extra RAM. Forced maps all installed RAM regardless of game configuration, needed for 16MB with retail BIOSes.</source>
@@ -12656,45 +12696,47 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <source>Skips the presentation/display of frames that are not unique. Can be combined with driver-level frame generation to increase perceptible frame rate. Can result in worse frame pacing, and is not compatible with syncing to host refresh.</source>
         <translation>跳过非唯一的帧呈现/显示。可以与驱动程序级帧生成相结合，以提高可感知的帧率。可能导致帧间距变差，并且与本机刷新同步不兼容。</translation>
     </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
-        <translation>
-            <numerusform>倒带 %n 帧（时长 %1 秒）需要 %2 内存和 %3 显存。</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
-        <translation>
-            <numerusform>倒带 %n 帧（时长 %1 秒）需要 %2 内存。</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>由于已启用超前运行，倒带功能已禁用。超前运行会显著提高系统要求。</translation>
-    </message>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
         <translation>定期保存即时档案，使您可以在游戏时倒回操作失误之前。</translation>
+    </message>
+    <message>
+        <source>Mailbox Presentation</source>
+        <translation>Mailbox 呈现</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise. Enabling Mailbox can avoid frame rate drops on slower GPUs, while disabling it always uses FIFO.</source>
+        <translation>控制启用垂直同步时使用 Mailbox（三重缓冲）还是 FIFO（双重缓冲）呈现。自动模式在同步到主机刷新率时使用 FIFO，否则使用 Mailbox。启用 Mailbox 可避免较慢的 GPU 出现帧率下降；禁用时始终使用 FIFO。</translation>
+    </message>
+    <message>
+        <source>Rewind Save Frequency</source>
+        <translation>倒带保存频率</translation>
     </message>
     <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>倒带用即时档案的创建频率。频率越高对系统的需求就越大。</translation>
     </message>
     <message>
+        <source>Rewind Buffer Size</source>
+        <translation>倒带缓冲大小</translation>
+    </message>
+    <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>为倒带用即时档案预留的内存量。决定可以倒回多长时间之前。</translation>
     </message>
-    <message>
+    <message numerus="yes">
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>%1 MB 的倒带缓冲可容纳 %n 个倒带存档，最多可倒带 %2 秒。</translation>
+        <translation>
+            <numerusform>%1 MB 的倒带缓冲可容纳 %n 个倒带存档，最多可倒带 %2 秒。</numerusform>
+        </translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
         <translation>倒带缓冲太小，无法容纳一个即时档案。</translation>
-    </message>
-    <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>{0} MB的倒带缓冲可容纳{1}个即时档案，允许您倒带最多{2:.2f}秒。</translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
@@ -12761,16 +12803,12 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation> 毫秒</translation>
     </message>
     <message>
+        <source>Mailbox Presentation:</source>
+        <translation>Mailbox 呈现：</translation>
+    </message>
+    <message>
         <source>Rewind</source>
         <translation>倒带</translation>
-    </message>
-    <message>
-        <source> Frames</source>
-        <translation> 帧</translation>
-    </message>
-    <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>使用软件渲染器（低显存占用模式）</translation>
     </message>
     <message>
         <source>7 Frames</source>
@@ -12859,14 +12897,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Shows every frame the game draws, evenly spaced, for the smoothest motion. Only turn this off if your computer can&apos;t keep the game at full speed. With it off, an occasional slow frame is less likely to cause stuttering or crackling sound, but motion won&apos;t be as even.</source>
         <translation>以均匀的间隔显示游戏绘制的每一帧，使画面运动最为流畅。仅在计算机无法让游戏保持全速运行时才关闭此选项。关闭后，偶尔出现的慢帧较不容易导致卡顿或爆音，但画面运动会变得不那么均匀。</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>&lt;b&gt;启用倒带：&lt;/b&gt;定期保存游戏状态，以便在游戏中操作失误时倒带。&lt;br&gt; &lt;b&gt;倒带保存频率：&lt;/b&gt;创建倒带存档的频率。保存越频繁，对系统的要求越高。&lt;br&gt; &lt;b&gt;倒带缓冲大小：&lt;/b&gt;为倒带保留的存档数量。数值越大，占用的内存越多。</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
-        <translation>创建倒带存档时使用软件渲染器，以免占用额外的显存。此选项在提高渲染分辨率时尤其有用，因为它能显著降低倒带功能的系统要求。</translation>
     </message>
     <message>
         <source>Simulates the system ahead of time and rolls back/replays to reduce input lag. Very high system requirements.</source>
@@ -13151,10 +13181,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>确定使用哪种算法将隔行帧转换为逐行帧，以便在您的系统上显示。</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>禁用Mailbox呈现</translation>
-    </message>
-    <message>
         <source>Displays only the game title in the list, instead of the title and game information.</source>
         <translation>列表中仅显示游戏标题，而不显示标题和游戏信息。</translation>
     </message>
@@ -13189,10 +13215,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Fast forwards when the game stops updating the screen while reading from the disc. Does not apply to animated loading screens.</source>
         <translation>游戏从光盘读取数据且停止更新画面时加速运行。不适用于动画加载画面。</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>强制使用FIFO而不是Mailbox呈现，即双缓冲而不是三缓冲。通常会导致更差的帧间距。</translation>
     </message>
     <message>
         <source>Frame Time Buffer</source>
@@ -13723,10 +13745,6 @@ You cannot undo this action.</source>
         <translation>决定在列表视图中每个游戏旁显示的图像。</translation>
     </message>
     <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>确定24位内容处于活动状态时所使用的缩放算法，通常是FMV。</translation>
-    </message>
-    <message>
         <source>Determines the size of achievement notification popups.</source>
         <translation>确定成就通知弹窗的大小。</translation>
     </message>
@@ -13861,10 +13879,6 @@ You cannot undo this action.</source>
     <message>
         <source>Hold</source>
         <translation>按住</translation>
-    </message>
-    <message>
-        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>为倒带保留的存档数量。数值越大，占用的内存越多。</translation>
     </message>
     <message>
         <source>Includes the post-processing shaders and border overlay.</source>
@@ -14027,22 +14041,6 @@ You cannot undo this action.</source>
         <translation>游戏启动时重置SPU，消除未初始化SPU的游戏中残留的BIOS混响回声。快速启动时无效。</translation>
     </message>
     <message>
-        <source>Rewind Save Slots</source>
-        <translation>倒带存档数量</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
-        <translation>倒带 {0} 帧（时长 {1:.2f} 秒）需要 {2} 内存和 {3} 显存。</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
-        <translation>倒带 {0} 帧（时长 {1:.2f} 秒）需要 {2} 内存。</translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>由于已启用超前运行，倒带功能已禁用。超前运行会显著提高系统要求。</translation>
-    </message>
-    <message>
         <source>Runs the game very slightly faster or slower to match your display&apos;s refresh rate when VSync is on. Turn this off with GSync/FreeSync displays.</source>
         <translation>开启 VSync 时，略微加快或减慢游戏运行速度，使其帧率与显示器刷新率一致。使用 GSync/FreeSync 显示器时请关闭此选项。</translation>
     </message>
@@ -14071,16 +14069,8 @@ You cannot undo this action.</source>
         <translation>以均匀的间隔显示游戏绘制的每一帧。仅在计算机无法让游戏保持全速运行，且出现卡顿或爆音时才关闭此选项。</translation>
     </message>
     <message>
-        <source>State {0} of {1} (frame {2})</source>
-        <translation>即时档案{0}/{1}（第{2}帧）</translation>
-    </message>
-    <message>
         <source>The rewind buffer is too small to hold a single state.</source>
         <translation>倒带缓冲太小，无法容纳一个即时档案。</translation>
-    </message>
-    <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>无法为倒带即时档案分配内存。</translation>
     </message>
     <message>
         <source>Toggles the macro when the button is pressed, instead of held.</source>
@@ -14097,10 +14087,6 @@ You cannot undo this action.</source>
     <message>
         <source>Session: {}</source>
         <translation>会话: {}</translation>
-    </message>
-    <message>
-        <source>%d Frames</source>
-        <translation>%d 帧</translation>
     </message>
     <message>
         <source>Apply</source>
@@ -14195,6 +14181,10 @@ You cannot undo this action.</source>
         <translation>大小</translation>
     </message>
     <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>平滑 24 位内容中呈块状的颜色过渡，同时保持轮廓清晰。</translation>
+    </message>
+    <message>
         <source>Synthwave</source>
         <translation>合成波</translation>
     </message>
@@ -14251,10 +14241,6 @@ Any current setting values will be overwritten.</source>
         <translation>使用单独的光盘设置</translation>
     </message>
     <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>使用软件渲染器（低显存占用模式）</translation>
-    </message>
-    <message>
         <source>Uses a second thread for drawing graphics. Provides a significant speed improvement particularly with the software renderer, and is safe to use.</source>
         <translation>使用第二个线程来绘制图形。尤其在使用软件渲染器时，速度有明显提高，而且使用起来很安全。</translation>
     </message>
@@ -14265,10 +14251,6 @@ Any current setting values will be overwritten.</source>
     <message>
         <source>Uses separate game settings for each disc of multi-disc games. Can only be set on the first/main disc.</source>
         <translation>对多光盘游戏的每张光盘使用单独的游戏设置。只能在第一张/主光盘上设置。</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
-        <translation>创建倒带存档时使用软件渲染器，以免占用额外的显存。在提高渲染分辨率时尤其有用。</translation>
     </message>
     <message>
         <source>Vertex Cache</source>
@@ -14381,10 +14363,6 @@ Do you want to {0} anyway?</source>
     <message>
         <source>Shared Card Name</source>
         <translation>共用记忆卡名称</translation>
-    </message>
-    <message>
-        <source>Runahead/Rewind</source>
-        <translation>超前运行/倒带</translation>
     </message>
     <message>
         <source>Pauses the emulator when you minimize the window or switch to another application, and unpauses when you switch back.</source>
@@ -15657,6 +15635,26 @@ Error was:</source>
         <translation>%d扇区</translation>
     </message>
     <message>
+        <source>-{0}m {1}s</source>
+        <translation>-{0} 分 {1} 秒</translation>
+    </message>
+    <message>
+        <source>-{:.1f}s</source>
+        <translation>-{:.1f} 秒</translation>
+    </message>
+    <message>
+        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
+        <translation>{0} MB 的倒带缓冲可容纳 {1} 个倒带存档，最多可倒带 {2:.2f} 秒。</translation>
+    </message>
+    <message>
+        <source>Add To Favorites</source>
+        <translation>添加到收藏</translation>
+    </message>
+    <message>
+        <source>All Games</source>
+        <translation>全部游戏</translation>
+    </message>
+    <message>
         <source>Applies the selected sprite texture filter to framebuffer uploads. This can smooth backgrounds in some games while preserving texture data and 24-bit video.</source>
         <translation>对上传到帧缓冲的数据应用所选的精灵纹理过滤器。这可以平滑某些游戏中的背景，同时保持纹理数据和24位视频不变。</translation>
     </message>
@@ -15677,12 +15675,28 @@ Error was:</source>
         <translation>BIOS 已安装</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>CD 音量</translation>
+    </message>
+    <message>
         <source>Capture</source>
         <translation>捕获</translation>
     </message>
     <message>
+        <source>Categories</source>
+        <translation>分类</translation>
+    </message>
+    <message>
         <source>Change State</source>
         <translation>切换即时档案</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>相对于游戏中的其他声音，调节 CD-ROM 中 CD-DA 和 XA 音频的音量。</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <translation>控制启用垂直同步时使用 Mailbox（三重缓冲）还是 FIFO（双重缓冲）呈现。自动模式在同步到主机刷新率时使用 FIFO，否则使用 Mailbox。</translation>
     </message>
     <message>
         <source>Copies a BIOS image to the configured global BIOS directory.</source>
@@ -15825,12 +15839,20 @@ Error was:</source>
         <translation>输入您想要创建的控制器预设的名称。</translation>
     </message>
     <message>
+        <source>Enter the name of the new category for this game.</source>
+        <translation>请输入此游戏的新分类名称。</translation>
+    </message>
+    <message>
         <source>Error Message Duration</source>
         <translation>错误消息持续时间</translation>
     </message>
     <message>
         <source>FMV Chroma Smoothing</source>
         <translation>FMV色度平滑</translation>
+    </message>
+    <message>
+        <source>FMV Deblocking</source>
+        <translation>FMV 去块效应</translation>
     </message>
     <message>
         <source>Failed to copy cover: {}</source>
@@ -15875,6 +15897,10 @@ Error was:</source>
     <message>
         <source>Fast forwards through the early loading process when fast booting, saving time. Results may vary between games.</source>
         <translation>快速启动时会快进通过早期加载过程，以节省时间。结果可能因游戏而异。</translation>
+    </message>
+    <message>
+        <source>Favorites First</source>
+        <translation>收藏优先</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads</source>
@@ -15965,6 +15991,10 @@ Error was:</source>
         <translation>安装 BIOS</translation>
     </message>
     <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>无论采用何种排序方式，收藏的游戏始终显示在游戏列表顶部。</translation>
+    </message>
+    <message>
         <source>Language</source>
         <translation>语言</translation>
     </message>
@@ -16029,6 +16059,10 @@ Please check your username and password, and try again.</source>
         <translation>登录令牌生成于{}</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>Mailbox 呈现</translation>
+    </message>
+    <message>
         <source>Maximum Read Speedup Cycles</source>
         <translation>最大读取加速周期</translation>
     </message>
@@ -16071,6 +16105,14 @@ Please check your username and password, and try again.</source>
     <message>
         <source>N/A</source>
         <translation>N/A</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>新建分类</translation>
     </message>
     <message>
         <source>No</source>
@@ -16125,6 +16167,10 @@ Please check your username and password, and try again.</source>
         <translation>通知</translation>
     </message>
     <message>
+        <source>Now</source>
+        <translation>现在</translation>
+    </message>
+    <message>
         <source>On-Screen Display Message Durations</source>
         <translation>同屏显示消息持续时间</translation>
     </message>
@@ -16171,6 +16217,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
         <translation>当带有绑定的控制器断开连接时，暂停模拟器。</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>实体光盘预读</translation>
     </message>
     <message>
         <source>Pinky Pals</source>
@@ -16221,6 +16271,10 @@ Please check your username and password, and try again.</source>
         <translation>减少输入延迟</translation>
     </message>
     <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>减少受支持的 24 位 FMV 中的块边缘和轮廓周围的噪点。</translation>
+    </message>
+    <message>
         <source>Reduces input latency by delaying the start of frame until closer to the presentation time.</source>
         <translation>通过延迟帧开始直到更接近呈现时间来减少输入延迟。</translation>
     </message>
@@ -16239,6 +16293,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Refreshes the list of unlocked achievements.</source>
         <translation>刷新已解锁成就列表。</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>从收藏中移除</translation>
     </message>
     <message>
         <source>Removes all bindings for this controller port.</source>
@@ -16313,6 +16371,10 @@ Please check your username and password, and try again.</source>
         <translation>倒带缓冲大小</translation>
     </message>
     <message>
+        <source>Rewind Here</source>
+        <translation>倒带至此处</translation>
+    </message>
+    <message>
         <source>Right: </source>
         <translation>右: </translation>
     </message>
@@ -16379,6 +16441,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Scaled Interlacing</source>
         <translation>缩放隔行扫描</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>缩放 24 位内容，通常是 FMV。Edge-Directed 可平滑对角线，Lanczos 可保留精细细节。</translation>
     </message>
     <message>
         <source>Scales line skipping in interlaced rendering to the internal resolution, making it less noticeable. Usually safe to enable.</source>
@@ -16529,12 +16595,20 @@ Please check your username and password, and try again.</source>
         <translation>设置封面图片</translation>
     </message>
     <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>设置使用实体光盘时预读的扇区数，此时取代“预读扇区”设置。增大缓冲区可在不提高光驱速度的情况下减轻读取停顿的影响。</translation>
+    </message>
+    <message>
         <source>Settings reset to default.</source>
         <translation>设置重置为默认值。</translation>
     </message>
     <message>
         <source>Show Achievement Trophy Icons</source>
         <translation>显示成就奖杯图标</translation>
+    </message>
+    <message>
+        <source>Show Category</source>
+        <translation>显示分类</translation>
     </message>
     <message>
         <source>Show Frame Number</source>
@@ -16611,10 +16685,6 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Smooth Scrolling</source>
         <translation>平滑滚动</translation>
-    </message>
-    <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>平滑24位内容 (通常是FMV) 中颜色过渡之间的块状。</translation>
     </message>
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
@@ -16715,6 +16785,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Switch to Next Disc on Stop</source>
         <translation>在停止时切换到下一张光盘</translation>
+    </message>
+    <message>
+        <source>Takes effect after restarting the game.</source>
+        <translation>重启游戏后生效。</translation>
     </message>
     <message>
         <source>Texture Cache Size</source>
@@ -16895,6 +16969,14 @@ Do you want to {1} anyway?</source>
     <message>
         <source>{0} inputs, {1} frames</source>
         <translation>{0} 个输入，{1} 帧</translation>
+    </message>
+    <message>
+        <source>{0}m {1}s ago</source>
+        <translation>{0} 分 {1} 秒前</translation>
+    </message>
+    <message>
+        <source>{:.1f} seconds ago</source>
+        <translation>{:.1f} 秒前</translation>
     </message>
     <message>
         <source>{} frames</source>
@@ -17429,6 +17511,10 @@ Do you want to {1} anyway?</source>
     <message>
         <source>VRAM Size:</source>
         <translation>VRAM 大小：</translation>
+    </message>
+    <message>
+        <source>Frame Rate:</source>
+        <translation>帧率:</translation>
     </message>
     <message>
         <source>Disable Widescreen Rendering</source>
@@ -18274,6 +18360,10 @@ Are you sure you want to continue?</source>
         <translation>URL模板必须包含${title}、${localizedtitle}、${savetitle}、${filetitle}或${serial}中的至少一个变量。</translation>
     </message>
     <message>
+        <source>Favorites</source>
+        <translation>收藏</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>未知</translation>
     </message>
@@ -18442,6 +18532,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>显示标题</translation>
     </message>
     <message>
+        <source>All Categories</source>
+        <translation>全部分类</translation>
+    </message>
+    <message>
         <source>All Regions</source>
         <translation>全部区域</translation>
     </message>
@@ -18521,6 +18615,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>启用 PGXP 深度缓冲时自动启用。</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <translation>随宽屏功能启用</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering or a widescreen patch is enabled.</source>
+        <translation>启用宽屏渲染或宽屏补丁时自动启用。</translation>
+    </message>
+    <message>
+        <source>Uses %1 when Frame Rate is set to %2.</source>
+        <translation>帧率设为 %2 时使用 %1。</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>启用 %1 内存</translation>
     </message>
@@ -18559,6 +18665,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>启用后，将加速空闲循环，并缩放等待垂直消隐的超时。</translation>
+    </message>
+    <message>
+        <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
+        <translation>这些补丁一次只能启用一个。启用此补丁会禁用其他补丁。</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <translation>需要重启</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling this patch takes effect when the game is restarted.</source>
+        <translation>启用或禁用此补丁将在游戏重启后生效。</translation>
     </message>
     <message>
         <source>Restricted in Hardcore Mode</source>
@@ -18626,6 +18744,12 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <translation>自动启用已关闭，必须手动启用这些补丁。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n patches</source>
+        <translation>
+            <numerusform>%n 个补丁</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -19034,10 +19158,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>精灵纹理过滤:</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>禁用Mailbox呈现</translation>
-    </message>
-    <message>
         <source>Round Upscaled Texture Coordinates</source>
         <translation>纹理坐标放大取整</translation>
     </message>
@@ -19156,6 +19276,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Fine Crop Mode:</source>
         <translation>精细裁剪模式:</translation>
+    </message>
+    <message>
+        <source>FMV Deblocking</source>
+        <translation>FMV 去块效应</translation>
     </message>
     <message>
         <source>Reset Fine Cropping</source>
@@ -19386,10 +19510,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>当显示24位内容 (通常是FMV) 时，切换回4:3显示宽高比。</translation>
     </message>
     <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>平滑24位内容 (通常是FMV) 中颜色过渡之间的块状。</translation>
-    </message>
-    <message>
         <source>Fullscreen Mode</source>
         <translation>全屏模式</translation>
     </message>
@@ -19428,10 +19548,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects by using filtering. This filter only applies to sprites and other 2D elements, such as the HUD.</source>
         <translation>使用过滤平滑2D物体上放大纹理的块状。此过滤器仅适用于精灵和其他2D元素，例如HUD。</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>强制使用FIFO而不是Mailbox呈现，即双缓冲而不是三缓冲。通常会导致更差的帧间距。</translation>
     </message>
     <message>
         <source>Uses a blit presentation model instead of flipping when using the Direct3D 11 renderer. This usually results in slower performance, but may be required for some streaming applications, or to uncap framerates on some systems.</source>
@@ -19552,6 +19668,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled. Depth writes for semi-transparent polygons are disabled regardless of this setting.</source>
         <translation>启用半透明多边形的深度测试。通常这些多边形包含阴影，并且在启用深度测试时往往会穿过地面。无论此设置如何，半透明多边形的深度写入都会被禁用。</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>缩放 24 位内容，通常是 FMV。Edge-Directed 可平滑对角线，Lanczos 可保留精细细节。</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>减少受支持的 24 位 FMV 中的块边缘和轮廓周围的噪点。</translation>
+    </message>
+    <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>平滑 24 位内容中呈块状的颜色过渡，同时保持轮廓清晰。</translation>
     </message>
     <message>
         <source>Samples 16-bit direct-color textures at native resolution when upscaling. This can fix filtering of FMVs/backgrounds in some games, but may reduce the quality of render-to-texture effects.</source>
@@ -19720,10 +19848,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>FMV Scaling</source>
         <translation>FMV缩放</translation>
-    </message>
-    <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>确定24位内容处于活动状态时所使用的缩放算法，通常是FMV。</translation>
     </message>
     <message>
         <source>Fine Crop Mode</source>
@@ -20070,10 +20194,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>打开暂停菜单</translation>
     </message>
     <message>
-        <source>Rewind</source>
-        <translation>倒带</translation>
-    </message>
-    <message>
         <source>System</source>
         <translation>系统</translation>
     </message>
@@ -20284,6 +20404,22 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Switch to Next Disc</source>
         <translation>切换到下一张光盘</translation>
+    </message>
+    <message>
+        <source>Rewind (Hold)</source>
+        <translation>倒带（按住）</translation>
+    </message>
+    <message>
+        <source>Open Rewind Menu</source>
+        <translation>打开倒带菜单</translation>
+    </message>
+    <message>
+        <source>Toggle Cheats</source>
+        <translation>切换金手指</translation>
+    </message>
+    <message>
+        <source>No cheats are enabled.</source>
+        <translation>没有启用任何金手指。</translation>
     </message>
     <message>
         <source>Toggle Media Capture</source>
@@ -21220,20 +21356,12 @@ Shift-click to set multiple bindings.</source>
         <translation>相对于屏幕中心缩放X坐标。</translation>
     </message>
     <message>
-        <source>Line Start Offset</source>
-        <translation>线起始偏移量</translation>
+        <source>Line Offset</source>
+        <translation>扫描线偏移</translation>
     </message>
     <message>
         <source>Offset applied to lightgun vertical position that the Justifier will first trigger on.</source>
         <translation>应用于Justifier最先触发时的光枪垂直位置的偏移量。</translation>
-    </message>
-    <message>
-        <source>Line End Offset</source>
-        <translation>线结束偏移量</translation>
-    </message>
-    <message>
-        <source>Offset applied to lightgun vertical position that the Justifier will last trigger on.</source>
-        <translation>应用于Justifier最后触发时的光枪垂直位置的偏移量。</translation>
     </message>
     <message>
         <source>Tick Offset</source>
@@ -21242,30 +21370,6 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Offset applied to lightgun horizontal position that the Justifier will trigger on.</source>
         <translation>应用于光枪水平位置的偏移量，Justifier将在该位置触发光枪。</translation>
-    </message>
-    <message>
-        <source>Off-Screen Out-Of-Bounds Frames</source>
-        <translation>屏幕外出界帧</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds for an off-screen shot.</source>
-        <translation>在屏幕外射击时，Justifier指向出界的帧数。</translation>
-    </message>
-    <message>
-        <source>Off-Screen Trigger Frames</source>
-        <translation>屏幕外触发帧</translation>
-    </message>
-    <message>
-        <source>Number of frames that the trigger is held for an off-screen shot.</source>
-        <translation>屏幕外射击时按住触发器的帧数。</translation>
-    </message>
-    <message>
-        <source>Off-Screen Release Frames</source>
-        <translation>屏外射击松开扳机后的帧数</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
-        <translation>对于屏幕外的射击，释放触发器后，Justifier指向出界的帧数。</translation>
     </message>
 </context>
 <context>
@@ -22108,6 +22212,14 @@ This action cannot be undone.</source>
         <translation>开始仅录制音频。</translation>
     </message>
     <message>
+        <source>&amp;Favorites First</source>
+        <translation>收藏优先(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>无论采用何种排序方式，收藏的游戏始终显示在游戏列表顶部。</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>自动</translation>
     </message>
@@ -22470,6 +22582,30 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Select Disc...</source>
         <translation>选择光盘...</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>从收藏中移除</translation>
+    </message>
+    <message>
+        <source>Add To Favorites</source>
+        <translation>添加到收藏</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>分类</translation>
+    </message>
+    <message>
+        <source>New Category...</source>
+        <translation>新建分类…</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>新建分类</translation>
+    </message>
+    <message>
+        <source>Enter the name of the new category:</source>
+        <translation>请输入新分类的名称：</translation>
     </message>
     <message>
         <source>%1 FPS</source>
@@ -24075,10 +24211,6 @@ Error: {1}</source>
         <translation>倒带未启用。</translation>
     </message>
     <message>
-        <source>Rewinding is disabled while runahead is enabled.</source>
-        <translation>启用超前运行时，倒带功能不可用。</translation>
-    </message>
-    <message>
         <source>PGXP Preserve Projection Precision is now enabled.</source>
         <translation>PGXP保留投影精度现已启用。</translation>
     </message>
@@ -24121,6 +24253,10 @@ Error: {1}</source>
     <message>
         <source>Rewinding is disabled while safe mode is enabled.</source>
         <translation>启用安全模式时无法倒带。</translation>
+    </message>
+    <message>
+        <source>Rewind states could not be allocated.</source>
+        <translation>无法为倒带存档分配内存。</translation>
     </message>
     <message>
         <source>Rewinding unavailable.</source>
@@ -25084,6 +25220,13 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>Controller {} disconnected.</source>
         <translation>控制器{}已断开连接。</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtils</name>
+    <message>
+        <source>Could not read %1.</source>
+        <translation>无法读取 %1。</translation>
     </message>
 </context>
 <context>
@@ -26138,6 +26281,16 @@ Do you want to create this directory?</source>
         <translation>PAL（50 Hz）</translation>
     </message>
     <message>
+        <source>NTSC (120 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>NTSC (120 Hz)</translation>
+    </message>
+    <message>
+        <source>PAL (100 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>PAL (100 Hz)</translation>
+    </message>
+    <message>
         <source>Nearest-Neighbor</source>
         <comment>DisplayScalingMode</comment>
         <translation>最近邻</translation>
@@ -26173,6 +26326,11 @@ Do you want to create this directory?</source>
         <translation>Lanczos (锐化)</translation>
     </message>
     <message>
+        <source>Edge-Directed</source>
+        <comment>DisplayScalingMode</comment>
+        <translation>Edge-Directed</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <comment>SettingOverrideMode</comment>
         <translation>自动</translation>
@@ -26186,21 +26344,6 @@ Do you want to create this directory?</source>
         <source>Disabled</source>
         <comment>SettingOverrideMode</comment>
         <translation>禁用</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>自动</translation>
-    </message>
-    <message>
-        <source>Disallowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>不允许</translation>
-    </message>
-    <message>
-        <source>Allowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>允许</translation>
     </message>
     <message>
         <source>Screen Resolution</source>
@@ -27472,10 +27615,6 @@ SBI文件的名称必须匹配光盘镜像的名称。</translation>
         <translation>倒带已禁用</translation>
     </message>
     <message>
-        <source>Failed to allocate rewind states: {}</source>
-        <translation>无法为倒带即时档案分配内存：{}</translation>
-    </message>
-    <message>
         <source>Global Save Slot {}</source>
         <translation>全局保存档位{}</translation>
     </message>
@@ -27638,6 +27777,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
         <translation>GPU纹理缓存已禁用。</translation>
     </message>
     <message>
+        <source>FMV deblocking disabled.</source>
+        <translation>已禁用 FMV 去块效应。</translation>
+    </message>
+    <message>
         <source>FMV chroma smoothing disabled.</source>
         <translation>FMV色度平滑已禁用。</translation>
     </message>
@@ -27692,6 +27835,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
     <message>
         <source>Rewind buffer size is too small to hold a single save state.</source>
         <translation>倒带缓冲太小，无法容纳一个即时档案。</translation>
+    </message>
+    <message>
+        <source>Rewind/Runahead Disabled</source>
+        <translation>倒带/预运行已禁用</translation>
     </message>
     <message>
         <source>Failed to load rewind state</source>
@@ -27796,14 +27943,6 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
 DuckStation 需要 PS1 或 PS2 BIOS 才能运行。
 
 出于法律原因，您必须从自己拥有的实际 PS1/PS2 主机中获取 BIOS（借用的主机不算）。</translation>
-    </message>
-    <message>
-        <source>Rewind has been disabled.</source>
-        <translation>倒带功能已禁用。</translation>
-    </message>
-    <message>
-        <source>Rewind and runahead cannot be used at the same time.</source>
-        <translation>倒带和超前运行无法同时使用。</translation>
     </message>
 </context>
 <context>

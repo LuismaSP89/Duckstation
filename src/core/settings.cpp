@@ -471,11 +471,13 @@ void Settings::Serialize(SettingsAccessor& intf)
   BOOL_SETTING(apply_compatibility_settings, INTERFACE_SECTION_NAME, "ApplyCompatibilitySettings", true,
                SettingFlags::NoCopy);
   BOOL_SETTING(apply_game_settings, INTERFACE_SECTION_NAME, "ApplyGameSettings", true, SettingFlags::NoCopy);
+  BOOL_SETTING(auto_enable_patches, INTERFACE_SECTION_NAME, "AutoEnablePatches", true);
   BOOL_SETTING(disable_all_enhancements, INTERFACE_SECTION_NAME, "DisableAllEnhancements", false, SettingFlags::NoCopy);
   BOOL_SETTING(enable_discord_presence, INTERFACE_SECTION_NAME, "EnableDiscordPresence", false, SettingFlags::NoCopy);
   BOOL_SETTING(rewind_enable, INTERFACE_SECTION_NAME, "RewindEnable", false);
-  FLOAT_SETTING(rewind_save_frequency, INTERFACE_SECTION_NAME, "RewindFrequency", 10.0f);
-  INT_SETTING(rewind_save_slots, INTERFACE_SECTION_NAME, "RewindSaveSlots", 10);
+  FLOAT_SETTING(rewind_save_frequency, INTERFACE_SECTION_NAME, "RewindFrequency", DEFAULT_REWIND_SAVE_FREQUENCY);
+  INT_SETTING(rewind_buffer_size_mb, INTERFACE_SECTION_NAME, "RewindBufferSizeMB", DEFAULT_REWIND_BUFFER_SIZE_MB, 1,
+              65535);
   INT_SETTING(runahead_frames, INTERFACE_SECTION_NAME, "RunaheadFrameCount", 0);
   BOOL_SETTING(runahead_for_analog_input, INTERFACE_SECTION_NAME, "RunaheadForAnalogInput", false);
 
@@ -544,8 +546,6 @@ void Settings::Serialize(SettingsAccessor& intf)
   BOOL_SETTING(gpu_use_thread, GPU_SECTION_NAME, "UseThread", true);
   INT_SETTING(gpu_max_queued_frames, GPU_SECTION_NAME, "MaxQueuedFrames", DEFAULT_GPU_MAX_QUEUED_FRAMES);
   BOOL_SETTING(gpu_use_software_renderer_for_readbacks, GPU_SECTION_NAME, "UseSoftwareRendererForReadbacks", false);
-  BOOL_SETTING(gpu_use_software_renderer_for_memory_states, GPU_SECTION_NAME, "UseSoftwareRendererForMemoryStates",
-               false);
   BOOL_SETTING(gpu_scaled_interlacing, GPU_SECTION_NAME, "ScaledInterlacing", true);
   BOOL_SETTING(gpu_force_round_texcoords, GPU_SECTION_NAME, "ForceRoundTextureCoordinates", false);
   BOOL_SETTING(gpu_disable_upscaled_direct_textures, GPU_SECTION_NAME, "DisableUpscaledDirectTextures", false);
@@ -576,6 +576,7 @@ void Settings::Serialize(SettingsAccessor& intf)
   gpu_widescreen_rendering = gpu_widescreen_hack;
   BOOL_SETTING(gpu_modulation_crop, GPU_SECTION_NAME, "EnableModulationCrop", false);
   BOOL_SETTING(gpu_texture_cache, GPU_SECTION_NAME, "EnableTextureCache", false);
+  BOOL_SETTING(display_24bit_deblocking, GPU_SECTION_NAME, "Deblocking24Bit", false);
   BOOL_SETTING(display_24bit_chroma_smoothing, GPU_SECTION_NAME, "ChromaSmoothing24Bit", false);
   BOOL_SETTING(gpu_pgxp_enable, GPU_SECTION_NAME, "PGXPEnable", false);
   SerializePGXPSettings(intf);
@@ -598,7 +599,7 @@ void Settings::Serialize(SettingsAccessor& intf)
   ENUM_SETTING(display_scaling_24bit, DISPLAY_SECTION_NAME, "Scaling24Bit", DEFAULT_DISPLAY_SCALING,
                &ParseDisplayScaling);
   ENUM_SETTING(display_exclusive_fullscreen_control, DISPLAY_SECTION_NAME, "ExclusiveFullscreenControl",
-               DEFAULT_DISPLAY_EXCLUSIVE_FULLSCREEN_CONTROL, &ParseDisplayExclusiveFullscreenControl);
+               SettingOverrideMode::Automatic, &ParseSettingOverrideModeName);
   ENUM_SETTING(display_screenshot_mode, DISPLAY_SECTION_NAME, "ScreenshotMode", DEFAULT_DISPLAY_SCREENSHOT_MODE,
                &ParseDisplayScreenshotMode);
   ENUM_SETTING(display_screenshot_format, DISPLAY_SECTION_NAME, "ScreenshotFormat", DEFAULT_DISPLAY_SCREENSHOT_FORMAT,
@@ -613,7 +614,8 @@ void Settings::Serialize(SettingsAccessor& intf)
                 DEFAULT_DISPLAY_PRE_FRAME_SLEEP_BUFFER);
   BOOL_SETTING(display_skip_presenting_duplicate_frames, DISPLAY_SECTION_NAME, "SkipPresentingDuplicateFrames", false);
   BOOL_SETTING(display_vsync, DISPLAY_SECTION_NAME, "VSync", false);
-  BOOL_SETTING(display_disable_mailbox_presentation, DISPLAY_SECTION_NAME, "DisableMailboxPresentation", false);
+  ENUM_SETTING(display_mailbox_presentation, DISPLAY_SECTION_NAME, "MailboxPresentation",
+               SettingOverrideMode::Automatic, &ParseSettingOverrideModeName);
   BOOL_SETTING(display_force_4_3_for_24bit, DISPLAY_SECTION_NAME, "Force4_3For24Bit", false);
   INT_SETTING(display_active_start_offset, DISPLAY_SECTION_NAME, "ActiveStartOffset", 0, SettingFlags::NoCopy);
   INT_SETTING(display_active_end_offset, DISPLAY_SECTION_NAME, "ActiveEndOffset", 0, SettingFlags::NoCopy);
@@ -655,6 +657,8 @@ void Settings::Serialize(SettingsAccessor& intf)
 
   INT_SETTING(cdrom_readahead_sectors, CDROM_SECTION_NAME, "ReadaheadSectors", DEFAULT_CDROM_READAHEAD_SECTORS,
               SettingFlags::NoCopy);
+  INT_SETTING(cdrom_physical_readahead_sectors, CDROM_SECTION_NAME, "PhysicalReadaheadSectors",
+              DEFAULT_CDROM_PHYSICAL_READAHEAD_SECTORS, SettingFlags::NoCopy);
   ENUM_SETTING(cdrom_mechacon_version, CDROM_SECTION_NAME, "MechaconVersion", DEFAULT_CDROM_MECHACON_VERSION,
                &ParseCDROMMechVersionName, SettingFlags::NoCopy);
   BOOL_SETTING(cdrom_region_check, CDROM_SECTION_NAME, "RegionCheck", false, SettingFlags::NoCopy);
@@ -873,7 +877,6 @@ void Settings::SerializePGXPSettings(SettingsAccessor& intf)
   BOOL_SETTING(gpu_pgxp_depth_buffer, GPU_SECTION_NAME, "PGXPDepthBuffer", false);
   BOOL_SETTING(gpu_pgxp_disable_2d, GPU_SECTION_NAME, "PGXPDisableOn2DPolygons", false);
   BOOL_SETTING(gpu_pgxp_transparent_depth, GPU_SECTION_NAME, "PGXPTransparentDepthTest", false);
-  BOOL_SETTING(gpu_pgxp_enable_patches, GPU_SECTION_NAME, "PGXPEnablePatches", true);
   ENUM_SETTING(gpu_pgxp_normalize_depth_mode, GPU_SECTION_NAME, "PGXPNormalizeDepth",
                GPUPGXPDepthNormalizationMode::Automatic, &ParsePGXPDepthNormalizationModeName);
   gpu_pgxp_normalize_depth = (gpu_pgxp_normalize_depth_mode >= GPUPGXPDepthNormalizationMode::DepthBufferOnly);
@@ -1084,6 +1087,7 @@ void Settings::ApplySettingRestrictions()
     gpu_texture_cache = false;
     gpu_pgxp_enable = false;
     display_deinterlacing_mode = DisplayDeinterlacingMode::Adaptive;
+    display_24bit_deblocking = false;
     display_24bit_chroma_smoothing = false;
     cdrom_read_speedup = 1;
     cdrom_seek_speedup = 1;
@@ -1197,18 +1201,6 @@ void Settings::FixIncompatibleSettings(const SettingsInterface& si, bool display
   if (cpu_execution_mode != CPUExecutionMode::Recompiler)
     cpu_fastmem_mode = CPUFastmemMode::Disabled;
 
-  if (IsRunaheadEnabled() && rewind_enable)
-  {
-    if (display_osd_messages)
-    {
-      Host::AddIconOSDMessage(OSDMessageType::Warning, "RewindDisabled", ICON_EMOJI_WARNING,
-                              TRANSLATE_STR("System", "Rewind has been disabled."),
-                              TRANSLATE_STR("System", "Rewind and runahead cannot be used at the same time."));
-    }
-
-    rewind_enable = false;
-  }
-
   if (IsRunaheadEnabled())
   {
     // Block linking is good for performance, but hurts when regularly loading (i.e. runahead), since everything has to
@@ -1220,8 +1212,8 @@ void Settings::FixIncompatibleSettings(const SettingsInterface& si, bool display
     }
   }
 
-  // Don't waste time running the software renderer for CPU-only rewind when rewind isn't enabled.
-  gpu_use_software_renderer_for_memory_states &= rewind_enable;
+  // Rewind states are always stored in RAM, which requires the software renderer to maintain a copy of VRAM.
+  gpu_use_software_renderer_for_memory_states = rewind_enable;
 }
 
 bool Settings::AreGPUDeviceSettingsChanged(const Settings& old_settings) const
@@ -2268,15 +2260,15 @@ const char* Settings::GetDisplayRotationDisplayName(DisplayRotation rotation)
 }
 
 static constexpr const std::array s_display_force_video_timing_names = {
-  "Disabled",
-  "NTSC",
-  "PAL",
+  "Disabled", "NTSC", "PAL", "NTSC120", "PAL100",
 };
 
 static constexpr const std::array s_display_force_video_timing_display_names = {
   TRANSLATE_DISAMBIG_NOOP("Settings", "Auto-Detect", "ForceVideoTiming"),
   TRANSLATE_DISAMBIG_NOOP("Settings", "NTSC (60 Hz)", "ForceVideoTiming"),
   TRANSLATE_DISAMBIG_NOOP("Settings", "PAL (50 Hz)", "ForceVideoTiming"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "NTSC (120 Hz)", "ForceVideoTiming"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "PAL (100 Hz)", "ForceVideoTiming"),
 };
 
 std::optional<ForceVideoTimingMode> Settings::ParseForceVideoTimingName(std::string_view str)
@@ -2305,7 +2297,8 @@ const char* Settings::GetForceVideoTimingDisplayName(ForceVideoTimingMode mode)
 }
 
 static constexpr const std::array s_display_scaling_names = {
-  "Nearest", "NearestInteger", "BilinearSmooth", "BilinearHybrid", "BilinearSharp", "BilinearInteger", "Lanczos",
+  "Nearest",       "NearestInteger",  "BilinearSmooth", "BilinearHybrid",
+  "BilinearSharp", "BilinearInteger", "Lanczos",        "EdgeDirected",
 };
 static constexpr const std::array s_display_scaling_display_names = {
   TRANSLATE_DISAMBIG_NOOP("Settings", "Nearest-Neighbor", "DisplayScalingMode"),
@@ -2315,6 +2308,7 @@ static constexpr const std::array s_display_scaling_display_names = {
   TRANSLATE_DISAMBIG_NOOP("Settings", "Bilinear (Sharp)", "DisplayScalingMode"),
   TRANSLATE_DISAMBIG_NOOP("Settings", "Bilinear (Integer)", "DisplayScalingMode"),
   TRANSLATE_DISAMBIG_NOOP("Settings", "Lanczos (Sharp)", "DisplayScalingMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Edge-Directed", "DisplayScalingMode"),
 };
 
 std::optional<DisplayScalingMode> Settings::ParseDisplayScaling(std::string_view str)
@@ -2376,43 +2370,6 @@ const char* Settings::GetSettingOverrideModeDisplayName(SettingOverrideMode mode
 {
   return Host::TranslateToCString("Settings", s_setting_override_mode_display_names[static_cast<size_t>(mode)],
                                   "SettingOverrideMode");
-}
-
-static constexpr const std::array s_display_exclusive_fullscreen_mode_names = {
-  "Automatic",
-  "Disallowed",
-  "Allowed",
-};
-static constexpr const std::array s_display_exclusive_fullscreen_mode_display_names = {
-  TRANSLATE_DISAMBIG_NOOP("Settings", "Automatic", "DisplayExclusiveFullscreenControl"),
-  TRANSLATE_DISAMBIG_NOOP("Settings", "Disallowed", "DisplayExclusiveFullscreenControl"),
-  TRANSLATE_DISAMBIG_NOOP("Settings", "Allowed", "DisplayExclusiveFullscreenControl"),
-};
-
-std::optional<DisplayExclusiveFullscreenControl> Settings::ParseDisplayExclusiveFullscreenControl(std::string_view str)
-{
-  int index = 0;
-  for (const char* name : s_display_exclusive_fullscreen_mode_names)
-  {
-    if (str == name)
-      return static_cast<DisplayExclusiveFullscreenControl>(index);
-
-    index++;
-  }
-
-  return std::nullopt;
-}
-
-const char* Settings::GetDisplayExclusiveFullscreenControlName(DisplayExclusiveFullscreenControl mode)
-{
-  return s_display_exclusive_fullscreen_mode_names[static_cast<size_t>(mode)];
-}
-
-const char* Settings::GetDisplayExclusiveFullscreenControlDisplayName(DisplayExclusiveFullscreenControl mode)
-{
-  return Host::TranslateToCString("Settings",
-                                  s_display_exclusive_fullscreen_mode_display_names[static_cast<size_t>(mode)],
-                                  "DisplayExclusiveFullscreenControl");
 }
 
 static constexpr const std::array s_display_screenshot_mode_names = {

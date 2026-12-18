@@ -41100,7 +41100,7 @@ SLPS-00251:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 80000 # Stops freeze on loading.
+    cdromMaxReadSpeedupCycles: 95000 # Stops freeze in-game.
   codes:
     - SLPS-00251
     - SLPS-02656
@@ -41125,7 +41125,7 @@ SLED-01109:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 125000 # Stops freeze in game.
+    cdromMaxReadSpeedupCycles: 150000 # Stops freeze in game.
   metadata:
     genre: "** DEMO **"
 SLES-00793:
@@ -41138,7 +41138,7 @@ SLES-00793:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 125000 # Stops freeze in game.
+    cdromMaxReadSpeedupCycles: 150000 # Stops freeze in game.
   metadata:
     publisher: "Psygnosis"
     developer: "Perfect Entertainment"
@@ -41165,7 +41165,7 @@ SCUS-94605:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 125000 # Stops freeze in game.
+    cdromMaxReadSpeedupCycles: 150000 # Stops freeze in game.
   metadata:
     publisher: "Psygnosis"
     developer: "Perfect Entertainment"
@@ -41190,7 +41190,7 @@ SLES-00794:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 125000 # Stops freeze in game.
+    cdromMaxReadSpeedupCycles: 150000 # Stops freeze in game.
   metadata:
     publisher: "Psygnosis"
     developer: "Perfect Entertainment"
@@ -41215,7 +41215,7 @@ SLES-00795:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 125000 # Stops freeze in game.
+    cdromMaxReadSpeedupCycles: 150000 # Stops freeze in game.
   metadata:
     publisher: "Psygnosis"
     developer: "Perfect Entertainment"
@@ -55176,9 +55176,6 @@ SLES-00501:
   saveName: "Extreme Snow Break (Europe)"
   controllers:
     - DigitalController
-  settings:
-    dmaMaxSliceTicks: 10 # Very sensitive to DMA timing, otherwise polygon flicker.
-    dmaHaltTicks: 100 # CPU needs to run significantly faster than DMA.
   metadata:
     publisher: "Microids"
     developer: "Virtual Studio"
@@ -55198,9 +55195,6 @@ SLED-01193:
   saveName: "Extreme Snow Break (Europe) (Demo)"
   metadata:
     genre: "** DEMO **"
-  settings:
-    dmaMaxSliceTicks: 10 # Very sensitive to DMA timing, otherwise polygon flicker.
-    dmaHaltTicks: 100 # CPU needs to run significantly faster than DMA.
 PCPX-96178:
   name: "e-Jump (Disc 1)"
   localizedName: "ｅジャンプ (DISC 1)"
@@ -66241,6 +66235,8 @@ SLPM-87007:
   saveName: "G.T.A - Grand Theft Auto (Japan)"
   controllers:
     - DigitalController
+  traits:
+    - ResetSPUOnGameStart # Doesn't initialize SPU, shell reverb loops.
   codes:
     - SLPM-87007
     - SLPS-01554
@@ -70960,6 +70956,8 @@ SLES-00032:
   saveName: "Grand Theft Auto (Europe) (En,Fr,De,It)"
   controllers:
     - DigitalController
+  traits:
+    - ResetSPUOnGameStart # Doesn't initialize SPU, shell reverb loops.
   metadata:
     publisher: "Rockstar Games"
     developer: "DMA Design"
@@ -70985,6 +70983,8 @@ SLUS-00106:
     versionTested: "0.1-1308-g622e50fa"
   controllers:
     - DigitalController
+  traits:
+    - ResetSPUOnGameStart # Doesn't initialize SPU, shell reverb loops.
   metadata:
     publisher: "Take 2 Interactive, Inc"
     developer: "Visual Sciences Ltd. / DMA Design"
@@ -93963,6 +93963,10 @@ SLPS-00777:
   saveName: "Kyousouba Ikusei Simulation - Derby Stallion (Japan)"
   controllers:
     - DigitalController
+  traits:
+    - ForceRecompilerICache # Avoids hang at the end of races.
+  settings:
+    cpuOverclockPercent: 97 # Avoids hang at the end of races.
   metadata:
     publisher: "ASCII Entertainment"
     developer: "ParityBit"
@@ -93983,6 +93987,10 @@ SLPS-02299:
   saveName: "Kyousouba Ikusei Simulation - Derby Stallion 99 (Japan)"
   controllers:
     - DigitalController
+  traits:
+    - ForceRecompilerICache # Avoids hang at the end of races.
+  settings:
+    cpuOverclockPercent: 97 # Avoids hang at the end of races.
   metadata:
     publisher: "ASCII Entertainment"
     developer: "ParityBit"
@@ -108808,6 +108816,8 @@ SLPS-00047:
     - DigitalController
   codes:
     - HASH-F6005ABBC40728D4
+  traits:
+    - ResetSPUOnGameStart # Late to reset SPU, reverb hangs around and ends up crackling.
   metadata:
     publisher: "Altron"
     developer: "Altron"
@@ -158723,6 +158733,9 @@ SLES-02947:
   controllers:
     - AnalogController
     - DigitalController
+  settings:
+    dmaMaxSliceTicks: 100 # Adds polygons to the OT while it is being drawn,
+    dmaHaltTicks: 200 # too fast DMA and they go missing in course select.
   metadata:
     publisher: "Midas Interactive"
     developer: "KID"
@@ -158744,6 +158757,9 @@ SLPS-01476:
   controllers:
     - AnalogController
     - DigitalController
+  settings:
+    dmaMaxSliceTicks: 100 # Adds polygons to the OT while it is being drawn,
+    dmaHaltTicks: 200 # too fast DMA and they go missing in course select.
   metadata:
     publisher: "KID"
     developer: "KID"
@@ -169276,6 +169292,8 @@ SLPS-01776:
   saveName: "Super Hero Sakusen (Japan)"
   controllers:
     - DigitalController
+  traits:
+    - ResetSPUOnGameStart # Fixes stuck note at name entry screen, game bug.
   metadata:
     publisher: "Banpresto"
     developer: "Japan Media Programming"
@@ -169296,6 +169314,8 @@ SLPM-80358:
   saveName: "Super Hero Sakusen (Japan) (Demo)"
   metadata:
     genre: "** DEMO **"
+  traits:
+    - ResetSPUOnGameStart # Fixes stuck note at name entry screen, game bug.
 SLPS-03020:
   name: "Super Hero Sakusen - Diedal no Yabou"
   localizedName: "スーパーヒーロー作戦　ダイダルの野望"
@@ -174449,18 +174469,94 @@ SLPM-86782:
   saveName: "Taiho Shichau zo - You're Under Arrest (Japan) (Disc 1)"
   compatibility:
     rating: NoIssues
+  controllers:
+    - DigitalController
+  codes:
+    - SLPS-86782
+    - SLPS-86783
+  metadata:
+    publisher: "Pioneer LDC"
+    developer: "Hamster"
+    releaseDate: "2001-03-29"
+    genre: "Adventure / Mini Games"
+    languages:
+      - Japanese
+    minPlayers: 1
+    maxPlayers: 1
+    minBlocks: 1
+    maxBlocks: 1
+    vibration: false
+    multitap: false
+    linkCable: false
 SLPM-86780:
   name: "Taiho Shichau zo - You're Under Arrest (Disc 1) (Shokai Genteiban)"
   localizedName: "逮捕しちゃうぞ　Ｙｏｕ’ｒｅ　Ｕｎｄｅｒ　Ａｒｒｅｓｔ"
   saveName: "Taiho Shichau zo - You're Under Arrest (Japan) (Disc 1) (Shokai Genteiban)"
+  controllers:
+    - DigitalController
+  codes:
+    - SLPS-86782
+    - SLPS-86783
+  metadata:
+    publisher: "Pioneer LDC"
+    developer: "Hamster"
+    releaseDate: "2001-03-29"
+    genre: "Adventure / Mini Games"
+    languages:
+      - Japanese
+    minPlayers: 1
+    maxPlayers: 1
+    minBlocks: 1
+    maxBlocks: 1
+    vibration: false
+    multitap: false
+    linkCable: false
 SLPM-86783:
   name: "Taiho Shichau zo - You're Under Arrest (Disc 2)"
   localizedName: "逮捕しちゃうぞ　Ｙｏｕ’ｒｅ　Ｕｎｄｅｒ　Ａｒｒｅｓｔ (DISC 2)"
   saveName: "Taiho Shichau zo - You're Under Arrest (Japan) (Disc 2)"
+  controllers:
+    - DigitalController
+  codes:
+    - SLPS-86782
+    - SLPS-86783
+  metadata:
+    publisher: "Pioneer LDC"
+    developer: "Hamster"
+    releaseDate: "2001-03-29"
+    genre: "Adventure / Mini Games"
+    languages:
+      - Japanese
+    minPlayers: 1
+    maxPlayers: 1
+    minBlocks: 1
+    maxBlocks: 1
+    vibration: false
+    multitap: false
+    linkCable: false
 SLPM-86781:
   name: "Taiho Shichau zo - You're Under Arrest (Disc 2) (Shokai Genteiban)"
   localizedName: "逮捕しちゃうぞ　Ｙｏｕ’ｒｅ　Ｕｎｄｅｒ　Ａｒｒｅｓｔ"
   saveName: "Taiho Shichau zo - You're Under Arrest (Japan) (Disc 2) (Shokai Genteiban)"
+  controllers:
+    - DigitalController
+  codes:
+    - SLPS-86782
+    - SLPS-86783
+  metadata:
+    publisher: "Pioneer LDC"
+    developer: "Hamster"
+    releaseDate: "2001-03-29"
+    genre: "Adventure / Mini Games"
+    languages:
+      - Japanese
+    minPlayers: 1
+    maxPlayers: 1
+    minBlocks: 1
+    maxBlocks: 1
+    vibration: false
+    multitap: false
+    linkCable: false
 SLPS-86782:
   name: "Taiho Shichauzo! - You're Under Arrest"
   controllers:
@@ -177451,7 +177547,7 @@ SCES-00012:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 80000 # Stops freeze on loading.
+    cdromMaxReadSpeedupCycles: 95000 # Stops freeze in-game.
   metadata:
     publisher: "Psygnosis"
     developer: "Perfect 10 Productions"
@@ -177480,7 +177576,7 @@ SLES-00193:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 80000 # Stops freeze on loading.
+    cdromMaxReadSpeedupCycles: 95000 # Stops freeze in-game.
   metadata:
     publisher: "Psygnosis"
     developer: "Perfect 10 Productions"
@@ -177502,7 +177598,7 @@ SCUS-94600:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 80000 # Stops freeze on loading.
+    cdromMaxReadSpeedupCycles: 95000 # Stops freeze in-game.
   metadata:
     publisher: "Psygnosis"
     developer: "Perfect 10 Productions"
@@ -188080,6 +188176,8 @@ SLPS-01455:
   controllers:
     - AnalogController
     - DigitalController
+  traits:
+    - ResetSPUOnGameStart # Doesn't clear reverb work area before re-enabling.
   metadata:
     publisher: "Bandai"
     developer: "Bandai"
@@ -189566,6 +189664,7 @@ SLES-02754:
     - AnalogController
     - DigitalController
   traits:
+    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     gpuPGXPPreserveProjFP: true # Improves jitter on character models.
@@ -189592,6 +189691,7 @@ SLES-02755:
     - AnalogController
     - DigitalController
   traits:
+    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     gpuPGXPPreserveProjFP: true # Improves jitter on character models.
@@ -189618,6 +189718,7 @@ SLES-02756:
     - AnalogController
     - DigitalController
   traits:
+    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     gpuPGXPPreserveProjFP: true # Improves jitter on character models.
@@ -189645,6 +189746,7 @@ SCPS-45486:
     - AnalogController
     - DigitalController
   traits:
+    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     gpuPGXPPreserveProjFP: true # Improves jitter on character models.
@@ -189673,6 +189775,7 @@ SLPS-91457:
     - AnalogController
     - DigitalController
   traits:
+    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     gpuPGXPPreserveProjFP: true # Improves jitter on character models.
@@ -189701,6 +189804,7 @@ SLUS-01040:
     - AnalogController
     - DigitalController
   traits:
+    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     displayActiveStartOffset: -8

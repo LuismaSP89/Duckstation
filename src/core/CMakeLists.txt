@@ -1,8 +1,5 @@
 # SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-# SPDX-License-Identifier: CC-BY-NC-ND-4.0 + Packaging Restriction
-#
-# NOTE: In addition to the terms of CC-BY-NC-ND-4.0, you may not use this file to create
-# packages or build recipes without explicit permission from the copyright holder.
+# SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
 add_library(core
   achievements.cpp
@@ -171,7 +168,7 @@ target_link_libraries(core PUBLIC Threads::Threads common util scmversion)
 target_link_libraries(core PRIVATE xxhash imgui rapidyaml rcheevos cpuinfo::cpuinfo ZLIB::ZLIB zstd::libzstd_shared speex_resampler_headers)
 
 if(CPU_ARCH_X64)
-  if(NOT DISABLE_SIMD)
+  if(NOT DISABLE_SIMD AND NOT DISABLE_SSE4)
     target_sources(core PRIVATE gpu_sw_rasterizer_avx2.cpp)
     set_source_files_properties(gpu_sw_rasterizer_avx2.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS TRUE)
     if(MSVC)
@@ -227,7 +224,13 @@ endif()
 function(add_core_resources target)
   add_util_resources(${target})
 
-  add_resources(${target} "resources" ${CMAKE_SOURCE_DIR}/data/resources)
+  if(BUILD_MACOS_BUNDLE)
+    add_resources(${target} "resources" ${CMAKE_SOURCE_DIR}/data/resources)
+    target_sources(${target} PRIVATE "${CMAKE_SOURCE_DIR}/data/LICENSE.txt")
+    set_source_files_properties("${CMAKE_SOURCE_DIR}/data/LICENSE.txt" PROPERTIES MACOSX_PACKAGE_LOCATION MacOS)
+  else()
+    add_resources(${target} "." ${CMAKE_SOURCE_DIR}/data)
+  endif()
 
   # Copy dynamically-loaded libraries into the bundle.
   add_runtime_libraries(${target} DiscordRPC::discord-rpc)

@@ -361,17 +361,26 @@ void GPUBackend::ReleaseQueuedFrame()
   }
 }
 
-bool GPUBackend::AllocateMemorySaveStates(std::span<System::MemorySaveState> states, Error* error)
+bool GPUBackend::AllocateRunaheadSaveStates(std::span<System::MemorySaveState> states, bool recycle_old_textures,
+                                            Error* error)
 {
-  bool result;
-  VideoThread::RunOnThreadAndSync([states, error, &result]() {
+  bool result = false;
+  VideoThread::RunOnThreadAndSync([states, recycle_old_textures, error, &result]() {
     GPUBackend* const backend = VideoThread::GetGPUBackend();
     if (!backend) [[unlikely]]
+    {
+      Error::SetStringView(error, "No GPU backend.");
       return;
+    }
 
     // Free old textures first.
-    for (size_t i = 0; i < states.size(); i++)
-      g_gpu_device->RecycleTexture(std::move(states[i].vram_texture));
+    for (System::MemorySaveState& mss : states)
+    {
+      if (recycle_old_textures)
+        g_gpu_device->RecycleTexture(std::move(mss.vram_texture));
+      else
+        mss.vram_texture.reset();
+    }
 
     // Maximize potential for texture reuse by flushing the current command buffer.
     g_gpu_device->WaitForGPUIdle();
@@ -388,12 +397,10 @@ bool GPUBackend::AllocateMemorySaveStates(std::span<System::MemorySaveState> sta
         {
           // Free anything that was allocated.
           for (size_t j = 0; j <= i; j++)
-          {
-            states[j].state_data.deallocate();
             states[j].vram_texture.reset();
-            result = false;
-            return;
-          }
+
+          backend->RestoreDeviceContext();
+          return;
         }
       }
     }
@@ -423,7 +430,7 @@ void GPUBackend::HandleCommand(const VideoThreadCommand* cmd)
     case VideoThreadCommandType::LoadMemoryState:
     {
       System::MemorySaveState& mss = *static_cast<const GPUBackendDoMemoryStateCommand*>(cmd)->memory_save_state;
-      StateWrapper sw(mss.gpu_state_data.span(0, mss.gpu_state_size), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
+      StateWrapper sw(mss.gpu_state_data.first(mss.gpu_state_size), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
       DoMemoryState(sw, mss);
     }
     break;
@@ -431,7 +438,7 @@ void GPUBackend::HandleCommand(const VideoThreadCommand* cmd)
     case VideoThreadCommandType::SaveMemoryState:
     {
       System::MemorySaveState& mss = *static_cast<const GPUBackendDoMemoryStateCommand*>(cmd)->memory_save_state;
-      StateWrapper sw(mss.gpu_state_data.span(), StateWrapper::Mode::Write, SAVE_STATE_VERSION);
+      StateWrapper sw(mss.gpu_state_data, StateWrapper::Mode::Write, SAVE_STATE_VERSION);
       DoMemoryState(sw, mss);
       mss.gpu_state_size = static_cast<u32>(sw.GetPosition());
     }
@@ -595,7 +602,8 @@ void GPUBackend::HandleUpdateDisplayCommand(const GPUBackendUpdateDisplayCommand
 void GPUBackend::HandleSubmitFrameCommand(const GPUBackendFramePresentationParameters* cmd)
 {
   // Runahead splits the display update and frame submission, and another draw could come in inbetween.
-  if (cmd->media_capture || cmd->present_frame)
+  const bool save_rewind_screenshot = (cmd->rewind_screenshot_slot != System::INVALID_REWIND_SLOT);
+  if (cmd->media_capture || cmd->present_frame || save_rewind_screenshot)
     FlushRender();
 
   s_stats.frame_number = cmd->frame_number;
@@ -608,6 +616,12 @@ void GPUBackend::HandleSubmitFrameCommand(const GPUBackendFramePresentationParam
   if (cmd->media_capture)
   {
     VideoPresenter::SendDisplayToMediaCapture(cmd->media_capture);
+    needs_restore = true;
+  }
+
+  if (save_rewind_screenshot)
+  {
+    System::SaveRewindScreenshot(cmd->rewind_screenshot_slot);
     needs_restore = true;
   }
 
@@ -760,24 +774,24 @@ bool GPUBackend::RenderScreenshotToBuffer(u32 width, u32 height, bool postfx, bo
 
     // Post-processing requires that the size match the window.
     const bool really_postfx = postfx && g_gpu_device->HasMainSwapChain();
-    u32 image_width, image_height;
+    GSVector2i render_size;
+    GSVector4i crop_rect;
     if (really_postfx)
     {
-      image_width = g_gpu_device->GetMainSwapChain()->GetWidth();
-      image_height = g_gpu_device->GetMainSwapChain()->GetHeight();
+      render_size = g_gpu_device->GetMainSwapChain()->GetSizeVec();
+      crop_rect = GSVector4i::loadh(render_size);
     }
     else
     {
-      // Crop it if border overlay isn't enabled.
-      GSVector4i source_rect, draw_rect, display_rect;
-      VideoPresenter::CalculateDrawRect(GSVector2i(static_cast<s32>(width), static_cast<s32>(height)),
-                                        apply_aspect_ratio, false, true, false, &source_rect, &display_rect,
-                                        &draw_rect);
-      image_width = static_cast<u32>(display_rect.width());
-      image_height = static_cast<u32>(display_rect.height());
+      // Crop it if border overlay isn't enabled. Don't render at the cropped size, it would be fitted a second time,
+      // and rounding can leave a black line at the edge.
+      GSVector4i source_rect, draw_rect;
+      render_size = GSVector2i(static_cast<s32>(width), static_cast<s32>(height));
+      VideoPresenter::CalculateDrawRect(render_size, apply_aspect_ratio, false, !g_gpu_settings.gpu_show_vram, true,
+                                        &source_rect, &crop_rect, &draw_rect);
     }
 
-    result = VideoPresenter::RenderScreenshotToBuffer(image_width, image_height, really_postfx, apply_aspect_ratio,
+    result = VideoPresenter::RenderScreenshotToBuffer(render_size, crop_rect, really_postfx, apply_aspect_ratio,
                                                       out_image, error);
     backend->RestoreDeviceContext();
   });
@@ -806,8 +820,8 @@ void GPUBackend::RenderScreenshotToFile(std::string path, DisplayScreenshotMode 
     const bool apply_aspect_ratio = (mode != DisplayScreenshotMode::UncorrectedInternalResolution);
     Error error;
     Image image;
-    if (!VideoPresenter::RenderScreenshotToBuffer(size.x, size.y, !internal_resolution, apply_aspect_ratio, &image,
-                                                  &error))
+    if (!VideoPresenter::RenderScreenshotToBuffer(size, GSVector4i::loadh(size), !internal_resolution,
+                                                  apply_aspect_ratio, &image, &error))
     {
       ERROR_LOG("Failed to render {}x{} screenshot: {}", size.x, size.y, error.GetDescription());
       if (show_osd_message)
