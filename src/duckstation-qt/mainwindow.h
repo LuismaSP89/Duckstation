@@ -17,6 +17,7 @@
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QMenu>
 #include <memory>
+#include <mutex>
 #include <optional>
 
 class QLabel;
@@ -195,6 +196,7 @@ private:
   void updateDisplayRelatedActions();
   void updateGameListRelatedActions();
   void updateMediaCaptureActions(MediaCaptureMode mode);
+  void updateLinkCableActions(SIOLinkMode mode);
   void updateLogWidget();
 
   void doSettings(const char* category = nullptr);
@@ -250,6 +252,8 @@ private:
   void onSystemUndoStateAvailabilityChanged(bool available, quint64 timestamp);
   void onMediaCaptureStarted(MediaCaptureMode mode);
   void onMediaCaptureStopped();
+  void onLinkCableStarted(SIOLinkMode mode);
+  void onLinkCableStopped();
   void onAchievementsLoginRequested(Achievements::LoginRequestReason reason);
   void onAchievementsLoginSuccess(const QString& username, quint32 points, quint32 casual_points,
                                   quint32 unread_messages);
@@ -309,6 +313,8 @@ private:
   void onToolsRefreshAchievementDatabaseTriggered();
   void onToolsStartMediaCaptureTriggered(bool audio, bool video);
   void onToolsStopMediaCaptureTriggered();
+  void onToolsMenuAboutToShow();
+  void onToolsLinkCableConnectTriggered();
   void onToolsOpenDataDirectoryTriggered();
   void onToolsOpenTextureDirectoryTriggered();
   void onSettingsTriggeredFromToolbar();

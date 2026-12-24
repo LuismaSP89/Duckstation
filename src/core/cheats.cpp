@@ -188,6 +188,7 @@ static bool ShouldLoadDatabaseCheats();
 const CheatCode* FindCodeByName(const CheatCodeList& codes, const std::string& name);
 static std::optional<DisplayAspectRatio> GetWantedAspectRatio();
 static bool HasRequiredMemorySize(const CheatCode& code);
+static bool IsPatchActive(const std::string& name);
 static bool AreAnyPatchesEnabled();
 static void ReloadEnabledLists(bool reload_restart_patches, bool hc_mode_active);
 static u32 EnablePatches(CheatCodeList& patches, const EnableCodeList& enable_list, const char* section);
@@ -276,9 +277,10 @@ Cheats::CheatCode::~CheatCode() = default;
 bool Cheats::CheatCode::HasAnySettingOverrides() const
 {
   return (m_metadata.disable_widescreen_rendering || m_metadata.force_pgxp_preserve_projection_precision ||
-          m_metadata.force_vsync_timeout_scaling || m_metadata.override_ram_size.has_value() ||
-          m_metadata.override_vram_size.has_value() || m_metadata.override_aspect_ratio.has_value() ||
-          m_metadata.override_video_timing.has_value() || m_metadata.override_cpu_overclock.has_value());
+          m_metadata.force_vsync_timeout_scaling || m_metadata.force_spu_immediate_key_on_off ||
+          m_metadata.override_ram_size.has_value() || m_metadata.override_vram_size.has_value() ||
+          m_metadata.override_aspect_ratio.has_value() || m_metadata.override_video_timing.has_value() ||
+          m_metadata.override_cpu_overclock.has_value() || !m_metadata.override_cpu_overclock_with.empty());
 }
 
 void Cheats::CheatCode::ApplySettingOverrides() const
@@ -316,6 +318,11 @@ void Cheats::CheatCode::ApplySettingOverrides() const
     g_settings.cpu_idle_fast_forward = true;
     g_settings.cpu_idle_timeout_scale = true;
   }
+  if (m_metadata.force_spu_immediate_key_on_off && !g_settings.spu_immediate_key_on_off)
+  {
+    DEV_LOG("Enabling SPU immediate key on/off from {} patch.", GetName());
+    g_settings.spu_immediate_key_on_off = true;
+  }
   if (m_metadata.override_aspect_ratio.has_value() && g_settings.display_aspect_ratio == DisplayAspectRatio::Auto())
   {
     DEV_LOG("Setting aspect ratio to {} from {} patch.",
@@ -329,12 +336,18 @@ void Cheats::CheatCode::ApplySettingOverrides() const
             Settings::GetForceVideoTimingDisplayName(m_metadata.override_video_timing.value()), GetName());
     g_settings.gpu_force_video_timing = m_metadata.override_video_timing.value();
   }
-  if (m_metadata.override_cpu_overclock.has_value() &&
-      m_metadata.override_cpu_overclock.value() >
-        (g_settings.cpu_overclock_active ? g_settings.GetCPUOverclockPercent() : 100u))
+
+  // The highest clock is used, including those that only apply when another patch is active.
+  u32 cpu_overclock = m_metadata.override_cpu_overclock.value_or(0);
+  for (const auto& [patch_name, percent] : m_metadata.override_cpu_overclock_with)
   {
-    DEV_LOG("Setting CPU overclock to {} from {} patch.", m_metadata.override_cpu_overclock.value(), GetName());
-    g_settings.SetCPUOverclockPercent(m_metadata.override_cpu_overclock.value());
+    if (IsPatchActive(patch_name))
+      cpu_overclock = std::max(cpu_overclock, percent);
+  }
+  if (cpu_overclock > (g_settings.cpu_overclock_active ? g_settings.GetCPUOverclockPercent() : 100u))
+  {
+    DEV_LOG("Setting CPU overclock to {} from {} patch.", cpu_overclock, GetName());
+    g_settings.SetCPUOverclockPercent(cpu_overclock);
     g_settings.cpu_overclock_enable = true;
     g_settings.UpdateOverclockActive();
   }
@@ -699,12 +712,16 @@ std::string Cheats::FormatCodeForFile(const CodeInfo& code)
   }
   if (code.override_cpu_overclock.has_value())
     fmt::format_to(appender, "OverrideCPUOverclock = {}\n", code.override_cpu_overclock.value());
+  for (const CodeOption& opt : code.override_cpu_overclock_with)
+    fmt::format_to(appender, "OverrideCPUOverclockWith = {}:{}\n", EscapeComment(opt.first), opt.second);
   if (code.disable_widescreen_rendering)
     fmt::format_to(appender, "DisableWidescreenRendering = true\n");
   if (code.force_pgxp_preserve_projection_precision)
     fmt::format_to(appender, "ForcePGXPPreserveProjectionPrecision = true\n");
   if (code.force_vsync_timeout_scaling)
     fmt::format_to(appender, "ForceVSyncTimeoutScaling = true\n");
+  if (code.force_spu_immediate_key_on_off)
+    fmt::format_to(appender, "ForceSPUImmediateKeyOnOff = true\n");
   if (code.override_ram_size.has_value())
     fmt::format_to(appender, "OverrideRAMSize = {}\n", Settings::GetCPURAMSizeName(code.override_ram_size.value()));
   if (code.override_vram_size.has_value())
@@ -974,6 +991,17 @@ bool Cheats::HasRequiredMemorySize(const CheatCode& code)
   const std::optional<GPUVRAMSize>& vram_size = metadata.override_vram_size;
   return ((!ram_size.has_value() || g_bus.ram_size >= Settings::GetCPURAMSizeBytes(ram_size.value())) &&
           (!vram_size.has_value() || vram_size.value() == GPUVRAMSize::Default || GPU::Is2MBVRAMEnabled()));
+}
+
+bool Cheats::IsPatchActive(const std::string& name)
+{
+  // The enabled list can't be used here, because it can contain patches that no longer exist.
+  const CheatCode* cc = FindCodeByName(s_locals.patch_codes, name);
+  if (!cc)
+    return false;
+
+  return (std::ranges::find(s_locals.frame_end_codes, cc) != s_locals.frame_end_codes.end() ||
+          std::ranges::find(s_locals.vblank_end_codes, cc) != s_locals.vblank_end_codes.end());
 }
 
 bool Cheats::AreAnyPatchesEnabled()
@@ -1422,9 +1450,22 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool reload_restart_pat
     if (s_locals.active_patch_count > 0)
     {
       System::SetTaint(System::Taint::Patches);
-      Host::AddIconOSDMessage(
-        OSDMessageType::Info, "LoadCheats", ICON_FA_BANDAGE,
-        TRANSLATE_PLURAL_STR("Cheats", "%n game patches are active.", "OSD Message", s_locals.active_patch_count));
+
+      // Hidden patches aren't listed in the UI, so don't include them in the count.
+      const u32 visible_patch_count =
+        static_cast<u32>(std::ranges::count_if(s_locals.patch_codes, [](const std::unique_ptr<CheatCode>& p) {
+          return (!p->GetMetadata().hidden && IsPatchActive(p->GetName()));
+        }));
+      if (visible_patch_count > 0)
+      {
+        Host::AddIconOSDMessage(
+          OSDMessageType::Info, "LoadCheats", ICON_FA_BANDAGE,
+          TRANSLATE_PLURAL_STR("Cheats", "%n game patches are active.", "OSD Message", visible_patch_count));
+      }
+      else
+      {
+        Host::RemoveKeyedOSDMessage("LoadCheats");
+      }
     }
     if (s_locals.active_cheat_count > 0)
     {
@@ -2055,6 +2096,26 @@ bool Cheats::ParseSettingOverride(CodeMetadata* metadata, const std::string_view
     else
       metadata->override_cpu_overclock = ocvalue.value();
   }
+  else if (key == "OverrideCPUOverclockWith")
+  {
+    // OverrideCPUOverclockWith = Patch Name:200
+    const std::string_view::size_type pos = value.rfind(':');
+    if (pos == std::string_view::npos)
+    {
+      WARNING_LOG("Missing CPU overclock at line {}: {}", line_number, value);
+      return true;
+    }
+
+    const std::string_view patch_name = StringUtil::StripWhitespace(value.substr(0, pos));
+    const std::optional<u32> ocvalue =
+      StringUtil::FromCharsExact<u32>(StringUtil::StripWhitespace(value.substr(pos + 1)));
+    if (patch_name.empty())
+      WARNING_LOG("Empty patch name at line {}: {}", line_number, value);
+    else if (!ocvalue.has_value() || ocvalue.value() == 0)
+      WARNING_LOG("Invalid CPU overclock at line {}: {}", line_number, value);
+    else
+      metadata->override_cpu_overclock_with.emplace_back(UnescapeComment(patch_name), ocvalue.value());
+  }
   else if (key == "DisableWidescreenRendering")
   {
     metadata->disable_widescreen_rendering = StringUtil::FromChars<bool>(value).value_or(false);
@@ -2066,6 +2127,10 @@ bool Cheats::ParseSettingOverride(CodeMetadata* metadata, const std::string_view
   else if (key == "ForceVSyncTimeoutScaling")
   {
     metadata->force_vsync_timeout_scaling = StringUtil::FromChars<bool>(value).value_or(false);
+  }
+  else if (key == "ForceSPUImmediateKeyOnOff")
+  {
+    metadata->force_spu_immediate_key_on_off = StringUtil::FromChars<bool>(value).value_or(false);
   }
   else if (key == "OverrideRAMSize")
   {

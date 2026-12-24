@@ -42,85 +42,6 @@ LOG_CHANNEL(Settings);
 ALIGN_TO_CACHE_LINE Settings g_settings;
 ALIGN_TO_CACHE_LINE GPUSettings g_gpu_settings;
 
-const char* SettingInfo::StringDefaultValue() const
-{
-  return default_value ? default_value : "";
-}
-
-bool SettingInfo::BooleanDefaultValue() const
-{
-  return default_value ? StringUtil::FromChars<bool>(default_value).value_or(false) : false;
-}
-
-s32 SettingInfo::IntegerDefaultValue() const
-{
-  return default_value ? StringUtil::FromChars<s32>(default_value).value_or(0) : 0;
-}
-
-s32 SettingInfo::IntegerMinValue() const
-{
-  static constexpr s32 fallback_value = std::numeric_limits<s32>::min();
-  return min_value ? StringUtil::FromChars<s32>(min_value).value_or(fallback_value) : fallback_value;
-}
-
-s32 SettingInfo::IntegerMaxValue() const
-{
-  static constexpr s32 fallback_value = std::numeric_limits<s32>::max();
-  return max_value ? StringUtil::FromChars<s32>(max_value).value_or(fallback_value) : fallback_value;
-}
-
-s32 SettingInfo::IntegerStepValue() const
-{
-  static constexpr s32 fallback_value = 1;
-  return step_value ? StringUtil::FromChars<s32>(step_value).value_or(fallback_value) : fallback_value;
-}
-
-float SettingInfo::FloatDefaultValue() const
-{
-  return default_value ? StringUtil::FromChars<float>(default_value).value_or(0.0f) : 0.0f;
-}
-
-float SettingInfo::FloatMinValue() const
-{
-  static constexpr float fallback_value = std::numeric_limits<float>::min();
-  return min_value ? StringUtil::FromChars<float>(min_value).value_or(fallback_value) : fallback_value;
-}
-
-float SettingInfo::FloatMaxValue() const
-{
-  static constexpr float fallback_value = std::numeric_limits<float>::max();
-  return max_value ? StringUtil::FromChars<float>(max_value).value_or(fallback_value) : fallback_value;
-}
-
-float SettingInfo::FloatStepValue() const
-{
-  static constexpr float fallback_value = 0.1f;
-  return step_value ? StringUtil::FromChars<float>(step_value).value_or(fallback_value) : fallback_value;
-}
-
-void SettingInfo::CopyValue(SettingsInterface* dest_si, const SettingsInterface& src_si, const char* section) const
-{
-  switch (type)
-  {
-    case SettingInfo::Type::Boolean:
-      dest_si->CopyBoolValue(src_si, section, name);
-      break;
-    case SettingInfo::Type::Integer:
-    case SettingInfo::Type::IntegerList:
-      dest_si->CopyIntValue(src_si, section, name);
-      break;
-    case SettingInfo::Type::Float:
-      dest_si->CopyFloatValue(src_si, section, name);
-      break;
-    case SettingInfo::Type::String:
-    case SettingInfo::Type::Path:
-      dest_si->CopyStringValue(src_si, section, name);
-      break;
-    default:
-      break;
-  }
-}
-
 const std::array<float, 4> GPUSettings::DEFAULT_DISPLAY_OSD_MESSAGE_DURATIONS = {{
   15.0f, // Error
   10.0f, // Warning
@@ -329,10 +250,11 @@ T SettingsAccessor::Enum(T value, const char* section, const char* key, std::typ
   return si ? parse_function(si->GetStringViewValue(section, key)).value_or(default_value) : value;
 }
 
-void SettingsAccessor::String(std::string& value, const char* section, const char* key, SettingFlags flags)
+void SettingsAccessor::String(std::string& value, const char* section, const char* key, std::string_view default_value,
+                              SettingFlags flags)
 {
   if (const SettingsInterface* si = Access(section, key, flags))
-    value = si->GetStringViewValue(section, key);
+    value = si->GetStringViewValue(section, key, default_value);
 }
 
 void SettingsAccessor::Key(const char* section, const char* key, SettingFlags flags)
@@ -415,7 +337,7 @@ private:
 
 static std::optional<ControllerType> ParseControllerTypeName(std::string_view name)
 {
-  const Controller::ControllerInfo* cinfo = Controller::GetControllerInfo(name);
+  const ControllerInfo* cinfo = Controller::GetControllerInfo(name);
   return cinfo ? std::optional<ControllerType>(cinfo->type) : std::nullopt;
 }
 
@@ -630,6 +552,7 @@ void Settings::Serialize(SettingsAccessor& intf)
   BOOL_SETTING(display_show_gpu_stats, DISPLAY_SECTION_NAME, "ShowGPUStatistics", false, SettingFlags::NoCopy);
   BOOL_SETTING(display_show_resolution, DISPLAY_SECTION_NAME, "ShowResolution", false, SettingFlags::NoCopy);
   BOOL_SETTING(display_show_latency_stats, DISPLAY_SECTION_NAME, "ShowLatencyStatistics", false, SettingFlags::NoCopy);
+  BOOL_SETTING(display_show_sio_stats, DISPLAY_SECTION_NAME, "ShowSIOStatistics", false, SettingFlags::NoCopy);
   BOOL_SETTING(display_show_cpu_usage, DISPLAY_SECTION_NAME, "ShowCPU", false, SettingFlags::NoCopy);
   BOOL_SETTING(display_show_gpu_usage, DISPLAY_SECTION_NAME, "ShowGPU", false, SettingFlags::NoCopy);
   BOOL_SETTING(display_show_frame_times, DISPLAY_SECTION_NAME, "ShowFrameTimes", false, SettingFlags::NoCopy);
@@ -680,32 +603,27 @@ void Settings::Serialize(SettingsAccessor& intf)
                &AudioStream::ParseBackendName);
   STRING_SETTING(audio_driver, AUDIO_SECTION_NAME, "Driver");
   STRING_SETTING(audio_output_device, AUDIO_SECTION_NAME, "OutputDevice");
-  ENUM_SETTING(audio_stream_parameters.stretch_mode, AUDIO_SECTION_NAME, "StretchMode",
-               AudioStreamParameters::DEFAULT_STRETCH_MODE, &CoreAudioStream::ParseStretchMode);
-  INT_SETTING(audio_stream_parameters.output_latency_ms, AUDIO_SECTION_NAME, "OutputLatencyMS",
-              AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MS);
-  BOOL_SETTING(audio_stream_parameters.output_latency_minimal, AUDIO_SECTION_NAME, "OutputLatencyMinimal",
-               AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MINIMAL);
-  INT_SETTING(audio_stream_parameters.buffer_ms, AUDIO_SECTION_NAME, "BufferMS",
-              AudioStreamParameters::DEFAULT_BUFFER_MS, 10, std::numeric_limits<u16>::max());
-  INT_SETTING(audio_stream_parameters.stretch_sequence_length_ms, AUDIO_SECTION_NAME, "StretchSequenceLengthMS",
-              AudioStreamParameters::DEFAULT_STRETCH_SEQUENCE_LENGTH);
-  INT_SETTING(audio_stream_parameters.stretch_seekwindow_ms, AUDIO_SECTION_NAME, "StretchSeekWindowMS",
-              AudioStreamParameters::DEFAULT_STRETCH_SEEKWINDOW);
-  INT_SETTING(audio_stream_parameters.stretch_overlap_ms, AUDIO_SECTION_NAME, "StretchOverlapMS",
-              AudioStreamParameters::DEFAULT_STRETCH_OVERLAP);
-  BOOL_SETTING(audio_stream_parameters.stretch_use_quickseek, AUDIO_SECTION_NAME, "StretchUseQuickSeek",
-               AudioStreamParameters::DEFAULT_STRETCH_USE_QUICKSEEK);
-  BOOL_SETTING(audio_stream_parameters.stretch_use_aa_filter, AUDIO_SECTION_NAME, "StretchUseAAFilter",
-               AudioStreamParameters::DEFAULT_STRETCH_USE_AA_FILTER);
-  ENUM_SETTING(audio_stream_parameters.surround_mode, AUDIO_SECTION_NAME, "SurroundMode",
-               AudioStreamParameters::DEFAULT_SURROUND_MODE, &AudioMatrixDecoder::ParseMode);
-  BOOL_SETTING(audio_stream_parameters.surround_lfe, AUDIO_SECTION_NAME, "SurroundLFE",
-               AudioStreamParameters::DEFAULT_SURROUND_LFE);
-  BOOL_SETTING(audio_stream_parameters.surround_rear_ambience, AUDIO_SECTION_NAME, "SurroundRearAmbience",
-               AudioStreamParameters::DEFAULT_SURROUND_REAR_AMBIENCE);
-  BOOL_SETTING(audio_stream_parameters.surround_multiband, AUDIO_SECTION_NAME, "SurroundMultiBand",
-               AudioStreamParameters::DEFAULT_SURROUND_MULTIBAND);
+  ENUM_SETTING(audio_stretch_mode, AUDIO_SECTION_NAME, "StretchMode", DEFAULT_AUDIO_STRETCH_MODE,
+               &ParseAudioStretchMode);
+  INT_SETTING(audio_output_latency_ms, AUDIO_SECTION_NAME, "OutputLatencyMS", DEFAULT_AUDIO_OUTPUT_LATENCY_MS);
+  BOOL_SETTING(audio_output_latency_minimal, AUDIO_SECTION_NAME, "OutputLatencyMinimal",
+               DEFAULT_AUDIO_OUTPUT_LATENCY_MINIMAL);
+  INT_SETTING(audio_buffer_ms, AUDIO_SECTION_NAME, "BufferMS", DEFAULT_AUDIO_BUFFER_MS, 10,
+              std::numeric_limits<u16>::max());
+  INT_SETTING(audio_stretch_sequence_length_ms, AUDIO_SECTION_NAME, "StretchSequenceLengthMS",
+              DEFAULT_AUDIO_STRETCH_SEQUENCE_LENGTH);
+  INT_SETTING(audio_stretch_seekwindow_ms, AUDIO_SECTION_NAME, "StretchSeekWindowMS", DEFAULT_AUDIO_STRETCH_SEEKWINDOW);
+  INT_SETTING(audio_stretch_overlap_ms, AUDIO_SECTION_NAME, "StretchOverlapMS", DEFAULT_AUDIO_STRETCH_OVERLAP);
+  BOOL_SETTING(audio_stretch_use_quickseek, AUDIO_SECTION_NAME, "StretchUseQuickSeek",
+               DEFAULT_AUDIO_STRETCH_USE_QUICKSEEK);
+  BOOL_SETTING(audio_stretch_use_aa_filter, AUDIO_SECTION_NAME, "StretchUseAAFilter",
+               DEFAULT_AUDIO_STRETCH_USE_AA_FILTER);
+  ENUM_SETTING(audio_surround_mode, AUDIO_SECTION_NAME, "SurroundMode", DEFAULT_AUDIO_SURROUND_MODE,
+               &AudioMatrixDecoder::ParseMode);
+  BOOL_SETTING(audio_surround_lfe, AUDIO_SECTION_NAME, "SurroundLFE", DEFAULT_AUDIO_SURROUND_LFE);
+  BOOL_SETTING(audio_surround_rear_ambience, AUDIO_SECTION_NAME, "SurroundRearAmbience",
+               DEFAULT_AUDIO_SURROUND_REAR_AMBIENCE);
+  BOOL_SETTING(audio_surround_multiband, AUDIO_SECTION_NAME, "SurroundMultiBand", DEFAULT_AUDIO_SURROUND_MULTIBAND);
   INT_SETTING(audio_output_volume, AUDIO_SECTION_NAME, "OutputVolume", 100);
   INT_SETTING(audio_fast_forward_volume, AUDIO_SECTION_NAME, "FastForwardVolume", 100);
   INT_SETTING(audio_sound_effect_volume, AUDIO_SECTION_NAME, "SoundEffectVolume", 100);
@@ -778,6 +696,7 @@ void Settings::Serialize(SettingsAccessor& intf)
   INT_SETTING(gpu_max_run_ahead_cycles, HACKS_SECTION_NAME, "GPUMaxRunAheadCycles", DEFAULT_GPU_MAX_RUN_AHEAD_CYCLES,
               SettingFlags::NoCopy);
   BOOL_SETTING(mdec_use_old_routines, HACKS_SECTION_NAME, "UseOldMDECRoutines", false, SettingFlags::NoCopy);
+  BOOL_SETTING(spu_immediate_key_on_off, HACKS_SECTION_NAME, "SPUImmediateKeyOnOff", false, SettingFlags::NoCopy);
   BOOL_SETTING(export_shared_memory, HACKS_SECTION_NAME, "ExportSharedMemory", false, SettingFlags::NoCopy);
 
   BOOL_SETTING(pcsx_expansion_region_enable, DEBUG_SECTION_NAME, "PCSXExpansionRegion", false, SettingFlags::NoCopy);
@@ -788,11 +707,16 @@ void Settings::Serialize(SettingsAccessor& intf)
   BOOL_SETTING(enable_gdb_server, DEBUG_SECTION_NAME, "EnableGDBServer", false, SettingFlags::NoCopy);
   INT_SETTING(gdb_server_port, DEBUG_SECTION_NAME, "GDBServerPort", DEFAULT_GDB_SERVER_PORT, SettingFlags::NoCopy);
 
-  BOOL_SETTING(sio_redirect_to_tty, SIO_SECTION_NAME, "RedirectToTTY", false, SettingFlags::NoCopy);
+  ENUM_SETTING(sio_link_mode, SIO_SECTION_NAME, "LinkMode", DEFAULT_SIO_LINK_MODE, &ParseSIOLinkModeName,
+               SettingFlags::NoCopy);
+  STRING_SETTING(sio_link_address, SIO_SECTION_NAME, "LinkAddress", DEFAULT_SIO_LINK_ADDRESS, SettingFlags::NoCopy);
+  INT_SETTING(sio_link_port, SIO_SECTION_NAME, "LinkPort", DEFAULT_SIO_LINK_PORT, 1, 65535, SettingFlags::NoCopy);
+  INT_SETTING(sio_link_latency, SIO_SECTION_NAME, "LinkLatency", DEFAULT_SIO_LINK_LATENCY, MIN_SIO_LINK_LATENCY,
+              MAX_SIO_LINK_LATENCY);
 
   BOOL_SETTING(pcdrv_enable, PCDRV_SECTION_NAME, "Enabled", false, SettingFlags::NoCopy);
   BOOL_SETTING(pcdrv_enable_writes, PCDRV_SECTION_NAME, "EnableWrites", false, SettingFlags::NoCopy);
-  STRING_SETTING(pcdrv_root, PCDRV_SECTION_NAME, "Root", SettingFlags::NoCopy);
+  STRING_SETTING(pcdrv_root, PCDRV_SECTION_NAME, "Root", {}, SettingFlags::NoCopy);
   pcdrv_root = Path::ToNativePath(pcdrv_root);
 
   debug_window_visibility = ImGuiManager::SerializeDebugWindowVisibility(intf, debug_window_visibility);
@@ -1099,6 +1023,7 @@ void Settings::ApplySettingRestrictions()
     apply_compatibility_settings = true;
     texture_replacements.enable_vram_write_replacements = false;
     mdec_use_old_routines = false;
+    spu_immediate_key_on_off = false;
     bios_patch_fast_boot = false;
     bios_reset_spu_on_game_start = false;
     runahead_frames = 0;
@@ -1200,6 +1125,16 @@ void Settings::FixIncompatibleSettings(const SettingsInterface& si, bool display
   // fastmem should be off if we're not using the recompiler, save the allocation
   if (cpu_execution_mode != CPUExecutionMode::Recompiler)
     cpu_fastmem_mode = CPUFastmemMode::Disabled;
+
+  // Runahead and rewind re-run frames, which a link cable peer can't follow. The loopback plug isn't
+  // supported either, since memory states don't reschedule the bytes in flight.
+  const bool sio_allows_rewind = (sio_link_mode == SIOLinkMode::OnDemand || sio_link_mode == SIOLinkMode::TTY);
+  if (!sio_allows_rewind && (IsRunaheadEnabled() || rewind_enable))
+  {
+    WARNING_LOG("Disabling runahead and rewind while the serial port is in use.");
+    runahead_frames = 0;
+    rewind_enable = false;
+  }
 
   if (IsRunaheadEnabled())
   {
@@ -2900,6 +2835,94 @@ const char* Settings::GetPIODeviceTypeModeDisplayName(PIODeviceType type)
 {
   return Host::TranslateToCString("Settings", s_pio_device_type_display_names[static_cast<size_t>(type)],
                                   "PIODeviceType");
+}
+
+static constexpr const std::array s_audio_stretch_mode_names = {
+  "None",
+  "Resample",
+  "TimeStretch",
+};
+static constexpr const std::array s_audio_stretch_mode_display_names = {
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Off", "AudioStretchMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Resampling", "AudioStretchMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Time Stretch", "AudioStretchMode"),
+};
+static constexpr const std::array s_audio_stretch_mode_long_display_names = {
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Off (Noisy)", "AudioStretchMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Resampling (Pitch Shift)", "AudioStretchMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Time Stretch (Tempo Change, Best Sound)", "AudioStretchMode"),
+};
+static_assert(s_audio_stretch_mode_names.size() == static_cast<size_t>(AudioStretchMode::Count));
+static_assert(s_audio_stretch_mode_display_names.size() == static_cast<size_t>(AudioStretchMode::Count));
+static_assert(s_audio_stretch_mode_long_display_names.size() == static_cast<size_t>(AudioStretchMode::Count));
+
+std::optional<AudioStretchMode> Settings::ParseAudioStretchMode(std::string_view str)
+{
+  int index = 0;
+  for (const char* name : s_audio_stretch_mode_names)
+  {
+    if (str == name)
+      return static_cast<AudioStretchMode>(index);
+
+    index++;
+  }
+
+  return std::nullopt;
+}
+
+const char* Settings::GetAudioStretchModeName(AudioStretchMode mode)
+{
+  return s_audio_stretch_mode_names[static_cast<size_t>(mode)];
+}
+
+const char* Settings::GetAudioStretchModeDisplayName(AudioStretchMode mode)
+{
+  return Host::TranslateToCString("Settings", s_audio_stretch_mode_display_names[static_cast<size_t>(mode)],
+                                  "AudioStretchMode");
+}
+
+const char* Settings::GetAudioStretchModeLongDisplayName(AudioStretchMode mode)
+{
+  return Host::TranslateToCString("Settings", s_audio_stretch_mode_long_display_names[static_cast<size_t>(mode)],
+                                  "AudioStretchMode");
+}
+
+static constexpr const std::array s_sio_link_mode_names = {
+  "OnDemand", "Loopback", "TTY", "Server", "Client", "RawServer",
+};
+static constexpr const std::array s_sio_link_mode_display_names = {
+  TRANSLATE_DISAMBIG_NOOP("Settings", "On Demand", "SIOLinkMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Loopback Plug", "SIOLinkMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "TTY Console", "SIOLinkMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Link Cable (Server)", "SIOLinkMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Link Cable (Client)", "SIOLinkMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Raw TCP Server", "SIOLinkMode"),
+};
+static_assert(s_sio_link_mode_names.size() == static_cast<size_t>(SIOLinkMode::MaxCount));
+static_assert(s_sio_link_mode_display_names.size() == static_cast<size_t>(SIOLinkMode::MaxCount));
+
+std::optional<SIOLinkMode> Settings::ParseSIOLinkModeName(std::string_view str)
+{
+  u32 index = 0;
+  for (const char* name : s_sio_link_mode_names)
+  {
+    if (str == name)
+      return static_cast<SIOLinkMode>(index);
+
+    index++;
+  }
+
+  return std::nullopt;
+}
+
+const char* Settings::GetSIOLinkModeName(SIOLinkMode mode)
+{
+  return s_sio_link_mode_names[static_cast<size_t>(mode)];
+}
+
+const char* Settings::GetSIOLinkModeDisplayName(SIOLinkMode mode)
+{
+  return Host::TranslateToCString("Settings", s_sio_link_mode_display_names[static_cast<size_t>(mode)], "SIOLinkMode");
 }
 
 namespace EmuFolders {

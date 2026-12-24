@@ -5,15 +5,10 @@
 
 #include "qtutils.h"
 
-#include "core/game_list.h"
 #include "core/host.h"
-#include "core/input_types.h"
-#include "core/system.h"
 #include "core/types.h"
 
-#include "util/gpu_device.h"
-#include "util/imgui_manager.h"
-#include "util/input_manager.h"
+#include "util/window_info.h"
 
 #include <QtCore/QByteArray>
 #include <QtCore/QList>
@@ -27,13 +22,11 @@
 
 #include <atomic>
 #include <functional>
-#include <map>
 #include <memory>
 #include <mutex>
 #include <optional>
 #include <string>
 #include <utility>
-#include <variant>
 #include <vector>
 
 class QActionGroup;
@@ -44,6 +37,7 @@ class QTimer;
 class QTranslator;
 
 class INISettingsInterface;
+class SettingsInterface;
 enum class MediaCaptureMode : u8;
 
 enum class RenderAPI : u8;
@@ -51,13 +45,19 @@ class GPUDevice;
 
 class GPUBackend;
 
+struct SystemBootParameters;
+
 class MainWindow;
 class DisplayWidget;
 class InputDeviceListModel;
 
 namespace Host {
 enum class NumberFormatType : u8;
-}
+enum class AuxiliaryRenderWindowEvent : u8;
+union AuxiliaryRenderWindowEventParam;
+using AuxiliaryRenderWindowHandle = void*;
+using AuxiliaryRenderWindowUserData = void*;
+} // namespace Host
 
 namespace Achievements {
 enum class LoginRequestReason;
@@ -95,9 +95,9 @@ public:
   /// Queues an input event for an additional render window to the emu thread.
   void queueAuxiliaryRenderWindowInputEvent(Host::AuxiliaryRenderWindowUserData userdata,
                                             Host::AuxiliaryRenderWindowEvent event,
-                                            Host::AuxiliaryRenderWindowEventParam param1 = {},
-                                            Host::AuxiliaryRenderWindowEventParam param2 = {},
-                                            Host::AuxiliaryRenderWindowEventParam param3 = {});
+                                            Host::AuxiliaryRenderWindowEventParam param1,
+                                            Host::AuxiliaryRenderWindowEventParam param2,
+                                            Host::AuxiliaryRenderWindowEventParam param3);
 
 Q_SIGNALS:
   void errorReported(const QString& title, const QString& message);
@@ -131,6 +131,8 @@ Q_SIGNALS:
   void achievementsHardcoreModeChanged(bool enabled);
   void mediaCaptureStarted(MediaCaptureMode mode);
   void mediaCaptureStopped();
+  void linkCableStarted(SIOLinkMode mode);
+  void linkCableStopped();
 
   bool onCreateAuxiliaryRenderWindow(RenderAPI render_api, qint32 x, qint32 y, quint32 width, quint32 height,
                                      const QString& title, const QString& icon_name,
@@ -216,61 +218,6 @@ private:
   bool m_http_downloader_active = false;
   bool m_video_thread_run_idle = false;
   bool m_is_fullscreen_ui_started = false;
-};
-
-class InputDeviceListModel final : public QAbstractListModel
-{
-  Q_OBJECT
-
-public:
-  struct Device
-  {
-    InputBindingKey key;
-    QString identifier;
-    QString display_name;
-  };
-
-  struct Effect
-  {
-    InputBindingInfo::Type type;
-    InputBindingKey key;
-    std::string name;
-    std::string display_name;
-  };
-
-  using DeviceList = QList<Device>;
-  using EffectList = QList<Effect>;
-
-  explicit InputDeviceListModel(QObject* parent = nullptr);
-  ~InputDeviceListModel() override;
-
-  // Safe to access on UI thread.
-  ALWAYS_INLINE const DeviceList& getDeviceList() const { return m_devices; }
-  ALWAYS_INLINE const EffectList& getEffectList() const { return m_effects; }
-
-  /// Returns the device name for the specified key, or an empty string if not found.
-  QString getDeviceName(const InputBindingKey& key);
-
-  /// Returns whether any effects are available for the specified type.
-  bool hasEffectsOfType(InputBindingInfo::Type type);
-
-  int rowCount(const QModelIndex& parent = QModelIndex()) const override;
-  QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
-
-  // NOTE: Should only be called on core thread.
-  void enumerateDevices();
-
-  void onDeviceConnected(const InputBindingKey& key, const QString& identifier, const QString& device_name,
-                         const EffectList& effects);
-  void onDeviceDisconnected(const InputBindingKey& key, const QString& identifier);
-
-  static QIcon getIconForKey(const InputBindingKey& key);
-
-private:
-  void resetLists(const DeviceList& devices, const EffectList& motors);
-
-  DeviceList m_devices;
-  EffectList m_effects;
 };
 
 extern CoreThread* g_core_thread;

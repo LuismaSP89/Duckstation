@@ -4,6 +4,7 @@
 #include "spu.h"
 #include "cdrom.h"
 #include "core.h"
+#include "core_audio_stream.h"
 #include "dma.h"
 #include "imgui_overlays.h"
 #include "interrupt_controller.h"
@@ -369,6 +370,7 @@ static GSVector2i ProcessReverb(GSVector2i input);
 static void InternalGeneratePendingSamples();
 template<bool Debug>
 static void Execute(void* param, TickCount ticks);
+static void ProcessImmediateKeyOnOff();
 static void UpdateEventInterval();
 static void RecomputeActiveVoiceMask();
 
@@ -554,13 +556,13 @@ void SPU::CreateOutputStream()
 {
   INFO_LOG("Creating '{}' audio stream, sample rate = {}, buffer = {}, latency = {}{}, stretching = {}",
            AudioStream::GetBackendName(g_settings.audio_backend), static_cast<u32>(SAMPLE_RATE),
-           g_settings.audio_stream_parameters.buffer_ms, g_settings.audio_stream_parameters.output_latency_ms,
-           g_settings.audio_stream_parameters.output_latency_minimal ? " (or minimal)" : "",
-           CoreAudioStream::GetStretchModeName(g_settings.audio_stream_parameters.stretch_mode));
+           g_settings.audio_buffer_ms, g_settings.audio_output_latency_ms,
+           g_settings.audio_output_latency_minimal ? " (or minimal)" : "",
+           Settings::GetAudioStretchModeName(g_settings.audio_stretch_mode));
 
   Error error;
-  if (!s_state.audio_stream.Initialize(g_settings.audio_backend, SAMPLE_RATE, g_settings.audio_stream_parameters,
-                                       g_settings.audio_driver, g_settings.audio_output_device, &error))
+  if (!s_state.audio_stream.Initialize(g_settings.audio_backend, SAMPLE_RATE, g_settings.audio_driver,
+                                       g_settings.audio_output_device, &error))
   {
     Host::AddIconOSDMessage(
       OSDMessageType::Error, "SPUAudioStream", ICON_EMOJI_WARNING,
@@ -568,8 +570,7 @@ void SPU::CreateOutputStream()
         TRANSLATE_FS("SPU",
                      "Failed to create or configure audio stream, falling back to null output. The error was:\n{}"),
         error.GetDescription()));
-    s_state.audio_stream.Initialize(AudioBackend::Null, SAMPLE_RATE, g_settings.audio_stream_parameters, {}, {},
-                                    nullptr);
+    s_state.audio_stream.Initialize(AudioBackend::Null, SAMPLE_RATE, {}, {}, nullptr);
   }
 
   s_state.audio_stream.SetOutputVolume(System::GetAudioOutputVolume());
@@ -901,15 +902,19 @@ u16 SPU::ReadRegister(u32 offset)
       return s_state.reverb_registers.vROUT;
 
     case 0x1F801D88 - SPU_BASE:
+      GeneratePendingSamples();
       return Truncate16(s_state.key_on_register);
 
     case 0x1F801D8A - SPU_BASE:
+      GeneratePendingSamples();
       return Truncate16(s_state.key_on_register >> 16);
 
     case 0x1F801D8C - SPU_BASE:
+      GeneratePendingSamples();
       return Truncate16(s_state.key_off_register);
 
     case 0x1F801D8E - SPU_BASE:
+      GeneratePendingSamples();
       return Truncate16(s_state.key_off_register >> 16);
 
     case 0x1F801D90 - SPU_BASE:
@@ -1060,6 +1065,8 @@ void SPU::WriteRegister(u32 offset, u16 value)
       DEBUG_LOG("SPU key on low <- 0x{:04X}", value);
       GeneratePendingSamples();
       s_state.key_on_register = (s_state.key_on_register & 0xFFFF0000) | ZeroExtend32(value);
+      if (g_settings.spu_immediate_key_on_off)
+        ProcessImmediateKeyOnOff();
       UpdateEventInterval();
     }
     break;
@@ -1069,6 +1076,8 @@ void SPU::WriteRegister(u32 offset, u16 value)
       DEBUG_LOG("SPU key on high <- 0x{:04X}", value);
       GeneratePendingSamples();
       s_state.key_on_register = (s_state.key_on_register & 0x0000FFFF) | (ZeroExtend32(value) << 16);
+      if (g_settings.spu_immediate_key_on_off)
+        ProcessImmediateKeyOnOff();
       UpdateEventInterval();
     }
     break;
@@ -1078,6 +1087,8 @@ void SPU::WriteRegister(u32 offset, u16 value)
       DEBUG_LOG("SPU key off low <- 0x{:04X}", value);
       GeneratePendingSamples();
       s_state.key_off_register = (s_state.key_off_register & 0xFFFF0000) | ZeroExtend32(value);
+      if (g_settings.spu_immediate_key_on_off)
+        ProcessImmediateKeyOnOff();
     }
     break;
 
@@ -1086,6 +1097,8 @@ void SPU::WriteRegister(u32 offset, u16 value)
       DEBUG_LOG("SPU key off high <- 0x{:04X}", value);
       GeneratePendingSamples();
       s_state.key_off_register = (s_state.key_off_register & 0x0000FFFF) | (ZeroExtend32(value) << 16);
+      if (g_settings.spu_immediate_key_on_off)
+        ProcessImmediateKeyOnOff();
     }
     break;
 
@@ -2926,6 +2939,33 @@ void SPU::Execute(void* param, TickCount ticks)
   }
 
   UpdateEventInterval();
+}
+
+void SPU::ProcessImmediateKeyOnOff()
+{
+  u32 key_off_register = s_state.key_off_register;
+  s_state.key_off_register = 0;
+
+  u32 key_on_register = s_state.key_on_register;
+  s_state.key_on_register = 0;
+
+  for (u32 voice = 0; voice < NUM_VOICES; voice++)
+  {
+    if (key_off_register & 1u)
+      s_state.voices[voice].KeyOff();
+    key_off_register >>= 1;
+
+    if (key_on_register & 1u)
+    {
+      s_state.voices[voice].KeyOn();
+
+      // Games look for free voices by scanning for a volume of zero, which it would otherwise be until
+      // the first attack tick. One is inaudible.
+      s_state.voices[voice].regs.adsr_volume = 1;
+      s_state.active_voice_mask |= (1u << voice);
+    }
+    key_on_register >>= 1;
+  }
 }
 
 void SPU::UpdateEventInterval()

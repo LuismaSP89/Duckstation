@@ -10,6 +10,7 @@
     <ClCompile Include="cheats_tests.cpp" />
     <ClCompile Include="controller_helpers_tests.cpp" />
     <ClCompile Include="controller_test_utils.cpp" />
+    <ClCompile Include="core_audio_stream_tests.cpp" />
     <ClCompile Include="cpu_disasm_tests.cpp" />
     <ClCompile Include="cpu_execution_tests.cpp" />
     <ClCompile Include="cpu_pgxp_tests.cpp" />
@@ -20,6 +21,7 @@
     <ClCompile Include="dma_tests.cpp" />
     <ClCompile Include="fullscreenui_widgets_tests.cpp" />
     <ClCompile Include="game_list_tests.cpp" />
+    <ClCompile Include="gpu_hw_tests.cpp" />
     <ClCompile Include="gpu_hw_texture_cache_tests.cpp" />
     <ClCompile Include="gpu_sw_rasterizer_tests.cpp" />
     <ClCompile Include="gpu_tests.cpp" />
@@ -35,6 +37,7 @@
     <ClCompile Include="playstation_mouse_tests.cpp" />
     <ClCompile Include="psxdiag_tests.cpp" />
     <ClCompile Include="settings_tests.cpp" />
+    <ClCompile Include="sio_tests.cpp" />
     <ClCompile Include="spu_tests.cpp" />
     <ClCompile Include="stub_host.cpp" />
     <ClCompile Include="timers_tests.cpp" />

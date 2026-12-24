@@ -10,6 +10,7 @@ add_executable(core-tests
   controller_helpers_tests.cpp
   controller_test_utils.cpp
   controller_test_utils.h
+  core_audio_stream_tests.cpp
   cpu_disasm_tests.cpp
   cpu_execution_tests.cpp
   cpu_pgxp_tests.cpp
@@ -21,6 +22,7 @@ add_executable(core-tests
   dma_tests.cpp
   fullscreenui_widgets_tests.cpp
   game_list_tests.cpp
+  gpu_hw_tests.cpp
   gpu_hw_texture_cache_tests.cpp
   gpu_sw_rasterizer_tests.cpp
   gpu_tests.cpp
@@ -36,6 +38,7 @@ add_executable(core-tests
   playstation_mouse_tests.cpp
   psxdiag_tests.cpp
   settings_tests.cpp
+  sio_tests.cpp
   spu_tests.cpp
   stub_host.cpp
   timers_tests.cpp

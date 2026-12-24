@@ -13,6 +13,7 @@
     <ClCompile Include="cheats.cpp" />
     <ClCompile Include="config_mode_controller.cpp" />
     <ClCompile Include="core.cpp" />
+    <ClCompile Include="core_audio_stream.cpp" />
     <ClCompile Include="cpu_call_stack.cpp" />
     <ClCompile Include="cpu_core.cpp" />
     <ClCompile Include="cpu_disasm.cpp" />
@@ -110,6 +111,7 @@
     <ClInclude Include="achievements.h" />
     <ClInclude Include="controller_helpers.h" />
     <ClInclude Include="core.h" />
+    <ClInclude Include="core_audio_stream.h" />
     <ClInclude Include="core_private.h" />
     <ClInclude Include="cpu_call_stack.h" />
     <ClInclude Include="cpu_code_cache_private.h" />
@@ -160,7 +162,6 @@
     <ClInclude Include="gte_types.h" />
     <ClInclude Include="host.h" />
     <ClInclude Include="imgui_overlays.h" />
-    <ClInclude Include="input_types.h" />
     <ClInclude Include="interrupt_controller.h" />
     <ClInclude Include="jogcon.h" />
     <ClInclude Include="justifier.h" />
@@ -223,6 +224,9 @@
   <ItemGroup>
     <None Include="cdrom.inl" />
     <None Include="gpu_sw_rasterizer.inl" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{868B98C8-65A1-494B-8346-250A73A48C0A}</ProjectGuid>

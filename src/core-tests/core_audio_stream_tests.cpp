@@ -1,7 +1,10 @@
 // SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
-#include "util/core_audio_stream.h"
+#include "core/core_audio_stream.h"
+#include "core/settings.h"
+
+#include "util/dyn_soundtouch.h"
 
 #include "common/xorshift_prng.h"
 
@@ -11,6 +14,7 @@
 #include <array>
 #include <atomic>
 #include <cmath>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <memory>
@@ -23,8 +27,8 @@ namespace {
 struct SimConfig
 {
   AudioStretchMode mode = AudioStretchMode::TimeStretch;
-  u16 buffer_ms = AudioStreamParameters::DEFAULT_BUFFER_MS;
-  u32 callback_frames = 896;
+  u16 buffer_ms = Settings::DEFAULT_AUDIO_BUFFER_MS;
+  std::vector<u32> callback_frames = {896};
   double seconds = 20.0;
 
   // nominal speed, and the speed the producer actually runs at relative to it
@@ -151,10 +155,19 @@ private:
 class CoreAudioStreamTest : public testing::Test
 {
 protected:
+  void SetUp() override
+  {
+    m_old_settings = g_settings;
+    g_settings = Settings{};
+  }
+
+  void TearDown() override { g_settings = m_old_settings; }
+
   using SampleType = CoreAudioStream::SampleType;
 
   static constexpr u32 SAMPLE_RATE = 44100;
   static constexpr u32 NUM_CHANNELS = CoreAudioStream::NUM_CHANNELS;
+  static constexpr u32 EXTRA_TARGET_DECAY_SECONDS = CoreAudioStream::EXTRA_TARGET_DECAY_SECONDS;
 
   // emulated audio per host frame
   static constexpr u32 FRAMES_PER_HOST_FRAME = SAMPLE_RATE / 60;
@@ -170,13 +183,15 @@ protected:
   static constexpr double MAX_AMPLITUDE = SINE_AMPLITUDE * 1.1 + 2.0;
 
   // Sets up the stream as Initialize() would, but without an output, and unpaused so it accepts writes.
-  void Create(AudioStretchMode mode, u16 buffer_ms = AudioStreamParameters::DEFAULT_BUFFER_MS)
+  void Create(AudioStretchMode mode, u16 buffer_ms = Settings::DEFAULT_AUDIO_BUFFER_MS)
   {
+    ASSERT_TRUE(g_dyn_soundtouch.Open(nullptr));
+
     m_stream.Destroy();
     m_stream.m_sample_rate = SAMPLE_RATE;
     m_stream.m_volume = 100;
-    m_stream.m_parameters.stretch_mode = mode;
-    m_stream.m_parameters.buffer_ms = buffer_ms;
+    m_stream.m_stretch_mode = mode;
+    g_settings.audio_buffer_ms = buffer_ms;
     m_stream.m_filling = false;
     m_stream.m_paused = false;
     m_stream.AllocateBuffer();
@@ -204,6 +219,22 @@ protected:
   u32 GetWritePos() const { return m_stream.m_wpos.load(std::memory_order_relaxed); }
   u32 GetWritePosAcquire() const { return m_stream.m_wpos.load(std::memory_order_acquire); }
   bool IsFilling() const { return m_stream.m_filling; }
+  u32 GetTargetSize() const { return m_stream.GetTargetSize(); }
+
+  void CheckNullOutput() const
+  {
+    EXPECT_EQ(m_stream.m_stretch_mode, AudioStretchMode::Off);
+    EXPECT_EQ(m_stream.m_surround_mode, AudioSurroundMode::Disabled);
+  }
+
+  void CheckCacheLines() const
+  {
+    const auto line = [](const void* ptr) { return reinterpret_cast<std::uintptr_t>(ptr) / HOST_CACHE_LINE_SIZE; };
+    EXPECT_NE(line(&m_stream.m_wpos), line(&m_stream.m_rpos));
+
+    // cleared by the audio thread on every stretched callback
+    EXPECT_NE(line(&m_stream.m_wpos), line(&m_stream.m_stretch_reset_request));
+  }
 
   // Writes frames the same way as the SPU, returns the number that were written.
   template<typename F>
@@ -237,10 +268,10 @@ protected:
 
     SimResult result;
     XorShift128PlusPlus rng;
-    std::vector<SampleType> output(config.callback_frames * NUM_CHANNELS);
+    std::vector<SampleType> output(std::ranges::max(config.callback_frames) * NUM_CHANNELS);
+    size_t callback_index = 0;
 
-    const double consumer_period =
-      (static_cast<double>(config.callback_frames) / SAMPLE_RATE) * (1.0 + config.drift_ppm * 1e-6);
+    const double frame_period = (1.0 + config.drift_ppm * 1e-6) / SAMPLE_RATE;
     const double phase_step = 2.0 * std::numbers::pi * SINE_FREQUENCY / SAMPLE_RATE;
     const double latency_start = config.seconds * 0.5;
 
@@ -284,7 +315,7 @@ protected:
         if (!mode_changed && config.mode_change_at >= 0.0 && time >= config.mode_change_at)
         {
           // the stream is recreated when parameters change
-          Create(config.mode_change_to, m_stream.m_parameters.buffer_ms);
+          Create(config.mode_change_to, g_settings.audio_buffer_ms);
           mode_changed = true;
         }
 
@@ -322,11 +353,13 @@ protected:
       {
         const double time = next_consume;
         const bool was_filling = IsFilling();
-        ReadFrames(output.data(), config.callback_frames);
+        const u32 callback_frames = config.callback_frames[callback_index];
+        callback_index = (callback_index + 1) % config.callback_frames.size();
+        ReadFrames(output.data(), callback_frames);
         if (!was_filling && IsFilling() && time >= 1.0)
           result.underruns++;
 
-        for (u32 i = 0; i < config.callback_frames; i++)
+        for (u32 i = 0; i < callback_frames; i++)
         {
           const SampleType left = output[i * NUM_CHANNELS + 0];
           const SampleType right = output[i * NUM_CHANNELS + 1];
@@ -346,7 +379,7 @@ protected:
           result.max_latency_ms = std::max(result.max_latency_ms, latency_ms);
         }
 
-        next_consume += consumer_period;
+        next_consume += callback_frames * frame_period;
         if (!consumer_stalled && config.consumer_stall_at >= 0.0 && next_consume >= config.consumer_stall_at)
         {
           next_consume += config.consumer_stall_ms * 1e-3;
@@ -366,7 +399,29 @@ protected:
   }
 
   CoreAudioStream m_stream;
+  Settings m_old_settings;
 };
+
+TEST_F(CoreAudioStreamTest, NullBackendInitialization)
+{
+  g_settings.audio_buffer_ms = 37;
+  g_settings.audio_stretch_mode = AudioStretchMode::Resample;
+  g_settings.audio_surround_mode = AudioSurroundMode::Surround51;
+  ASSERT_TRUE(m_stream.Initialize(AudioBackend::Null, SAMPLE_RATE, {}, {}, nullptr));
+  CheckNullOutput();
+  EXPECT_EQ(m_stream.GetBufferSize(), CoreAudioStream::GetBufferSizeForMS(SAMPLE_RATE, 37));
+  EXPECT_TRUE(m_stream.IsPaused());
+  m_stream.SetPaused(false);
+  EXPECT_TRUE(m_stream.IsPaused());
+  SampleType* buffer;
+  u32 space;
+  EXPECT_FALSE(m_stream.BeginWrite(&buffer, &space));
+}
+
+TEST_F(CoreAudioStreamTest, ThreadStateCacheLineSeparation)
+{
+  CheckCacheLines();
+}
 
 //////////////////////////////////////////////////////////////////////////
 // Ring buffer
@@ -426,7 +481,7 @@ TEST_F(CoreAudioStreamTest, UncommittedWritesAreInvisible)
 {
   for (const AudioStretchMode mode : {AudioStretchMode::Off, AudioStretchMode::TimeStretch})
   {
-    SCOPED_TRACE(CoreAudioStream::GetStretchModeName(mode));
+    SCOPED_TRACE(Settings::GetAudioStretchModeName(mode));
     Create(mode);
 
     SampleType* buffer;
@@ -539,6 +594,119 @@ TEST_F(CoreAudioStreamTest, OffModeOverflowDropsInput)
   EXPECT_LT(total_written, static_cast<u64>(write_counter - 1));
 }
 
+TEST_F(CoreAudioStreamTest, VolumeScaling)
+{
+  Create(AudioStretchMode::Off);
+  // Five frames exercise both the vectorized path and the scalar tail.
+  std::array<SampleType, 5 * NUM_CHANNELS> output;
+  for (const u32 volume : {100u, 50u, 200u, 0u})
+  {
+    SCOPED_TRACE(volume);
+    const auto generate = [](SampleType* frame) {
+      frame[0] = 20000;
+      frame[1] = -20000;
+    };
+    ASSERT_EQ(WriteFrames(5, generate), 5u);
+    m_stream.SetOutputVolume(volume);
+    ReadFrames(output.data(), 5);
+    const int amplitude = 200 * volume;
+    for (u32 i = 0; i < output.size(); i += NUM_CHANNELS)
+    {
+      EXPECT_EQ(output[i], std::min(amplitude, 32767));
+      EXPECT_EQ(output[i + 1], std::max(-amplitude, -32768));
+    }
+  }
+}
+
+TEST_F(CoreAudioStreamTest, UnalignedCallbackSizes)
+{
+  for (const AudioStretchMode mode : {AudioStretchMode::Resample, AudioStretchMode::TimeStretch})
+  {
+    SCOPED_TRACE(Settings::GetAudioStretchModeName(mode));
+    Create(mode);
+    const auto generate = [](SampleType* frame) {
+      frame[0] = 8000;
+      frame[1] = -8000;
+    };
+    ASSERT_EQ(WriteFrames(8192, generate), 8192u);
+    constexpr SampleType guard = 30000;
+    for (const u32 frames : {127u, 441u, 735u, 1023u})
+    {
+      SCOPED_TRACE(frames);
+      const u32 samples = frames * NUM_CHANNELS;
+      std::vector<SampleType> output(1 + samples + 8, guard);
+      ReadFrames(output.data() + 1, frames);
+      EXPECT_EQ(output.front(), guard);
+      for (u32 i = samples + 1; i < output.size(); i++)
+        EXPECT_EQ(output[i], guard);
+      EXPECT_FALSE(IsFilling());
+
+      // The output starts one element in, so these are the left and right samples of the last frame.
+      EXPECT_GT(output[samples - 1], 0);
+      EXPECT_LT(output[samples], 0);
+    }
+  }
+}
+
+TEST_F(CoreAudioStreamTest, BufferedFramesAtNominalRate)
+{
+  Create(AudioStretchMode::Resample);
+  const auto silence = [](SampleType* frame) { frame[0] = frame[1] = 0; };
+  ASSERT_EQ(WriteFrames(8192, silence), 8192u);
+  std::array<SampleType, 512 * NUM_CHANNELS> output;
+  ReadFrames(output.data(), 512);
+  ASSERT_EQ(GetReadPos(), GetWritePos());
+  const u32 stretched = m_stream.GetBufferedFramesRelaxed();
+  ASSERT_GT(stretched, 0u);
+
+  // Only the input still waiting in the ring plays at the new rate.
+  ASSERT_EQ(WriteFrames(1024, silence), 1024u);
+  m_stream.SetNominalRate(2.0f);
+  EXPECT_EQ(m_stream.GetBufferedFramesRelaxed(), stretched + 512);
+  m_stream.SetNominalRate(0.5f);
+  EXPECT_EQ(m_stream.GetBufferedFramesRelaxed(), stretched + 2048);
+}
+
+TEST_F(CoreAudioStreamTest, RepeatedUnderrunRecovery)
+{
+  Create(AudioStretchMode::TimeStretch);
+  constexpr u32 frames = 512;
+  std::array<SampleType, frames * NUM_CHANNELS> output;
+  const auto silence = [](SampleType* frame) { frame[0] = frame[1] = 0; };
+  const u32 target = GetTargetSize();
+
+  const auto play = [&](u32 seconds) {
+    for (u32 i = 0; i < seconds * SAMPLE_RATE; i += frames)
+    {
+      ASSERT_EQ(WriteFrames(frames, silence), frames);
+      ReadFrames(output.data(), frames);
+      ASSERT_FALSE(IsFilling());
+    }
+  };
+
+  // Start empty so that the initial fill is distinct from the first short gap.
+  ReadFrames(output.data(), frames);
+  ASSERT_TRUE(IsFilling());
+  ASSERT_EQ(WriteFrames(4096, silence), 4096u);
+  for (u32 gap = 0; gap < 2; gap++)
+  {
+    ASSERT_NO_FATAL_FAILURE(play(2));
+    EXPECT_EQ(GetTargetSize(), target);
+
+    // Stop producing just until the first short read, then refill immediately.
+    for (u32 i = 0; i < SAMPLE_RATE && !IsFilling(); i += frames)
+      ReadFrames(output.data(), frames);
+    ASSERT_TRUE(IsFilling());
+    ASSERT_EQ(WriteFrames(4096, silence), 4096u);
+    ReadFrames(output.data(), frames);
+    ASSERT_FALSE(IsFilling());
+  }
+
+  EXPECT_GT(GetTargetSize(), target);
+  ASSERT_NO_FATAL_FAILURE(play(EXTRA_TARGET_DECAY_SECONDS * 2));
+  EXPECT_EQ(GetTargetSize(), target);
+}
+
 //////////////////////////////////////////////////////////////////////////
 // Simulated playback
 //////////////////////////////////////////////////////////////////////////
@@ -573,6 +741,23 @@ TEST_F(CoreAudioStreamTest, NormalSpeedTimeStretch)
   EXPECT_EQ(result.clicks, 0u) << result;
   EXPECT_EQ(result.bad_frames, 0u) << result;
   EXPECT_LT(result.avg_latency_ms, 70.0) << result;
+}
+
+TEST_F(CoreAudioStreamTest, VariableCallbackSizes)
+{
+  SimConfig config;
+  config.callback_frames = {256, 512, 1024, 1536, 512};
+  for (const AudioStretchMode mode : {AudioStretchMode::Resample, AudioStretchMode::TimeStretch})
+  {
+    SCOPED_TRACE(Settings::GetAudioStretchModeName(mode));
+    config.mode = mode;
+    const SimResult result = RunSimulation(config);
+    EXPECT_EQ(result.underruns, 0u) << result;
+    EXPECT_EQ(result.clicks, 0u) << result;
+    EXPECT_EQ(result.bad_frames, 0u) << result;
+    EXPECT_GT(result.avg_latency_ms, 0.0) << result;
+    EXPECT_LT(result.max_latency_ms, 120.0) << result;
+  }
 }
 
 TEST_F(CoreAudioStreamTest, JitterTimeStretch)
@@ -769,8 +954,8 @@ TEST_F(CoreAudioStreamTest, ModeChange)
                                 std::pair{AudioStretchMode::Off, AudioStretchMode::TimeStretch},
                                 std::pair{AudioStretchMode::Resample, AudioStretchMode::TimeStretch}})
   {
-    SCOPED_TRACE(CoreAudioStream::GetStretchModeName(from));
-    SCOPED_TRACE(CoreAudioStream::GetStretchModeName(to));
+    SCOPED_TRACE(Settings::GetAudioStretchModeName(from));
+    SCOPED_TRACE(Settings::GetAudioStretchModeName(to));
     SimConfig config;
     config.mode = from;
     config.mode_change_at = 5.0;

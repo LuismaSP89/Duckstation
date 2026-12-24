@@ -24,6 +24,7 @@
     <ClCompile Include="debuggercodeview.cpp" />
     <ClCompile Include="debuggingsettingswidget.cpp" />
     <ClCompile Include="emulationsettingswidget.cpp" />
+    <ClCompile Include="linkexpansionsettingswidget.cpp" />
     <ClCompile Include="folderssettingswidget.cpp" />
     <ClCompile Include="debuggermodels.cpp" />
     <ClCompile Include="debuggerwindow.cpp" />
@@ -36,6 +37,7 @@
     <ClCompile Include="iconlabel.cpp" />
     <ClCompile Include="inputbindingdialog.cpp" />
     <ClCompile Include="inputbindingwidgets.cpp" />
+    <ClCompile Include="inputdevicelistmodel.cpp" />
     <ClCompile Include="isobrowserwindow.cpp" />
     <ClCompile Include="logwindow.cpp" />
     <ClCompile Include="memoryeditorwindow.cpp" />
@@ -49,7 +51,7 @@
     <ClCompile Include="memorycardsettingswidget.cpp" />
     <ClCompile Include="memorycardeditorwindow.cpp" />
     <ClCompile Include="osdsettingswidget.cpp" />
-    <ClCompile Include="percentselector.cpp" />
+    <ClCompile Include="valueselector.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
@@ -90,6 +92,7 @@
     <QtMoc Include="hotkeysettingswidget.h" />
     <QtMoc Include="iconlabel.h" />
     <QtMoc Include="inputbindingwidgets.h" />
+    <QtMoc Include="inputdevicelistmodel.h" />
     <QtMoc Include="advancedsettingswidget.h" />
     <QtMoc Include="qtprogresscallback.h" />
     <QtMoc Include="inputbindingdialog.h" />
@@ -117,7 +120,7 @@
     <QtMoc Include="isobrowserwindow.h" />
     <QtMoc Include="debuggercodeview.h" />
     <QtMoc Include="osdsettingswidget.h" />
-    <QtMoc Include="percentselector.h" />
+    <QtMoc Include="valueselector.h" />
     <QtMoc Include="debuggingsettingswidget.h" />
     <ClInclude Include="flowlayout.h" />
     <ClInclude Include="pch.h" />
@@ -130,6 +133,7 @@
     <QtMoc Include="animatedstackedwidget.h" />
     <QtMoc Include="consolesettingswidget.h" />
     <QtMoc Include="emulationsettingswidget.h" />
+    <QtMoc Include="linkexpansionsettingswidget.h" />
     <QtMoc Include="folderssettingswidget.h" />
     <QtMoc Include="gamelistsettingswidget.h" />
     <QtMoc Include="gamelistwidget.h" />
@@ -157,6 +161,9 @@
       <FileType>Document</FileType>
     </QtUi>
     <QtUi Include="emulationsettingswidget.ui">
+      <FileType>Document</FileType>
+    </QtUi>
+    <QtUi Include="linkexpansionsettingswidget.ui">
       <FileType>Document</FileType>
     </QtUi>
     <QtUi Include="gamelistsettingswidget.ui">
@@ -422,6 +429,9 @@
     <Message Text="Copying common data files" Importance="High" />
     <Copy SourceFiles="@(CommonDataFiles)" DestinationFolder="$(BinaryOutputDir)\%(RecursiveDir)" SkipUnchangedFiles="true" />
   </Target>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{28F14272-0EC4-41BB-849F-182ADB81AF70}</ProjectGuid>
   </PropertyGroup>

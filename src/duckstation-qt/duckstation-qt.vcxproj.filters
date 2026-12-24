@@ -9,6 +9,7 @@
     <ClCompile Include="gamelistsettingswidget.cpp" />
     <ClCompile Include="qtutils.cpp" />
     <ClCompile Include="inputbindingwidgets.cpp" />
+    <ClCompile Include="inputdevicelistmodel.cpp" />
     <ClCompile Include="hotkeysettingswidget.cpp" />
     <ClCompile Include="audiosettingswidget.cpp" />
     <ClCompile Include="displaywidget.cpp" />
@@ -28,6 +29,7 @@
     <ClCompile Include="debuggermodels.cpp" />
     <ClCompile Include="memoryviewwidget.cpp" />
     <ClCompile Include="emulationsettingswidget.cpp" />
+    <ClCompile Include="linkexpansionsettingswidget.cpp" />
     <ClCompile Include="folderssettingswidget.cpp" />
     <ClCompile Include="achievementsettingswidget.cpp" />
     <ClCompile Include="achievementlogindialog.cpp" />
@@ -55,7 +57,7 @@
     <ClCompile Include="iconlabel.cpp" />
     <ClCompile Include="qtwindowinfo.cpp" />
     <ClCompile Include="osdsettingswidget.cpp" />
-    <ClCompile Include="percentselector.cpp" />
+    <ClCompile Include="valueselector.cpp" />
     <ClCompile Include="capturesettingswidget.cpp" />
     <ClCompile Include="debuggingsettingswidget.cpp" />
     <ClCompile Include="asynchttprequest.cpp" />
@@ -92,6 +94,7 @@
     <QtMoc Include="settingswindow.h" />
     <QtMoc Include="hotkeysettingswidget.h" />
     <QtMoc Include="inputbindingwidgets.h" />
+    <QtMoc Include="inputdevicelistmodel.h" />
     <QtMoc Include="audiosettingswidget.h" />
     <QtMoc Include="displaywidget.h" />
     <QtMoc Include="interfacesettingswidget.h" />
@@ -107,6 +110,7 @@
     <QtMoc Include="debuggermodels.h" />
     <QtMoc Include="debuggerwindow.h" />
     <QtMoc Include="emulationsettingswidget.h" />
+    <QtMoc Include="linkexpansionsettingswidget.h" />
     <QtMoc Include="folderssettingswidget.h" />
     <QtMoc Include="achievementsettingswidget.h" />
     <QtMoc Include="achievementlogindialog.h" />
@@ -129,7 +133,7 @@
     <QtMoc Include="memoryeditorwindow.h" />
     <QtMoc Include="memoryviewwidget.h" />
     <QtMoc Include="osdsettingswidget.h" />
-    <QtMoc Include="percentselector.h" />
+    <QtMoc Include="valueselector.h" />
     <QtMoc Include="capturesettingswidget.h" />
     <QtMoc Include="debuggingsettingswidget.h" />
     <QtMoc Include="asynchttprequest.h" />
@@ -160,6 +164,7 @@
     <QtUi Include="memorycardeditorwindow.ui" />
     <QtUi Include="gamecheatcodeeditordialog.ui" />
     <QtUi Include="emulationsettingswidget.ui" />
+    <QtUi Include="linkexpansionsettingswidget.ui" />
     <QtUi Include="achievementsettingswidget.ui" />
     <QtUi Include="achievementlogindialog.ui" />
     <QtUi Include="debuggerwindow.ui" />
@@ -283,5 +288,8 @@
     <QtTs Include="translations\duckstation-qt_da.ts">
       <Filter>translations</Filter>
     </QtTs>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
   </ItemGroup>
 </Project>

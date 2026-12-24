@@ -1091,6 +1091,10 @@ Denne økten starter i frakoblet modus.</translation>
         <translation>Aktiver spillrettelser automatisk</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <translation>Umiddelbar start og stopp av SPU-stemmer</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
         <translation>CD-ROM-emulering</translation>
     </message>
@@ -1240,6 +1244,10 @@ Denne økten starter i frakoblet modus.</translation>
     <message>
         <source>Checked</source>
         <translation>Avmerket</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <translation>Starter og stopper stemmer så snart spillet ber om det, uten å vente på neste lydsample. Dette kan rette opp lyder som mangler eller fortsetter å spille ved overklokking, men kan gi lydproblemer i andre spill.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
@@ -2480,6 +2488,11 @@ Gjeldende tilordning: %s</translation>
         <translation>Utelatte stier</translation>
     </message>
     <message>
+        <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
+        <comment>game_folders_empty</comment>
+        <translation>Ingen spillmapper er lagt til. Trykk på +-knappen for å legge til en mappe med spillene dine.</translation>
+    </message>
+    <message>
         <source>No games have been excluded.</source>
         <comment>game_folders_excluded_empty</comment>
         <translation>Ingen spill er utelatt.</translation>
@@ -3039,42 +3052,6 @@ Gjeldende tilordning: %s</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Du har låst opp %1$d av %2$d prestasjon og opptjent %3$d av %4$d mulige poeng.</numerusform>
-            <numerusform>Du har låst opp %1$d av %2$d prestasjoner og opptjent %3$d av %4$d mulige poeng.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked all achievements and earned %1$d points!</source>
-        <comment>achievement_summary_all_unlocked_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements and earned %1$d points!&quot;</extracomment>
-        <translation>
-            <numerusform>Du har låst opp alle prestasjonene og opptjent %1$d poeng!</numerusform>
-            <numerusform>Du har låst opp alle prestasjonene og opptjent %1$d poeng!</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_subset_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement in this subset, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Du har låst opp %1$d av %2$d prestasjon i dette delsettet og opptjent %3$d av %4$d mulige poeng.</numerusform>
-            <numerusform>Du har låst opp %1$d av %2$d prestasjoner i dette delsettet og opptjent %3$d av %4$d mulige poeng.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked all achievements in this subset and earned %1$d points!</source>
-        <comment>achievement_subset_all_unlocked_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements in this subset and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements in this subset and earned %1$d points!&quot;</extracomment>
-        <translation>
-            <numerusform>Du har låst opp alle prestasjonene i dette delsettet og opptjent %1$d poeng!</numerusform>
-            <numerusform>Du har låst opp alle prestasjonene i dette delsettet og opptjent %1$d poeng!</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
         <source>%1$d achievements are not supported by DuckStation and cannot be unlocked.</source>
         <comment>achievement_unsupported_count_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;%1$d achievement is not supported by DuckStation and cannot be unlocked.&quot;; other=&quot;%1$d achievements are not supported by DuckStation and cannot be unlocked.&quot;</extracomment>
@@ -3082,36 +3059,6 @@ Gjeldende tilordning: %s</translation>
             <numerusform>%1$d prestasjon støttes ikke av DuckStation og kan ikke låses opp.</numerusform>
             <numerusform>%1$d prestasjoner støttes ikke av DuckStation og kan ikke låses opp.</numerusform>
         </translation>
-    </message>
-    <message>
-        <source>Game was beaten on %1$s, and completed on %2$s.</source>
-        <comment>achievement_game_beaten_completed_format_string</comment>
-        <translation>Spillet ble vunnet %1$s og fullført %2$s.</translation>
-    </message>
-    <message>
-        <source>Subset was beaten on %1$s, and completed on %2$s.</source>
-        <comment>achievement_subset_beaten_completed_format_string</comment>
-        <translation>Delsettet ble vunnet %1$s og fullført %2$s.</translation>
-    </message>
-    <message>
-        <source>Game was beaten on %1$s.</source>
-        <comment>achievement_game_beaten_format_string</comment>
-        <translation>Spillet ble vunnet %1$s.</translation>
-    </message>
-    <message>
-        <source>Subset was beaten on %1$s.</source>
-        <comment>achievement_subset_beaten_format_string</comment>
-        <translation>Delsettet ble vunnet %1$s.</translation>
-    </message>
-    <message>
-        <source>Game was completed on %1$s.</source>
-        <comment>achievement_game_completed_format_string</comment>
-        <translation>Spillet ble fullført %1$s.</translation>
-    </message>
-    <message>
-        <source>Subset was completed on %1$s.</source>
-        <comment>achievement_subset_completed_format_string</comment>
-        <translation>Delsettet ble fullført %1$s.</translation>
     </message>
     <message>
         <source>Unlocked %1$s</source>
@@ -3179,62 +3126,18 @@ Gjeldende tilordning: %s</translation>
         <translation>%1$s er løsnet fra OSD.</translation>
     </message>
     <message numerus="yes">
-        <source>This game has %d leaderboards.</source>
+        <source>%d leaderboards</source>
         <comment>leaderboard_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard.&quot;; other=&quot;This game has %d leaderboards.&quot;</extracomment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard&quot;; other=&quot;%d leaderboards&quot;</extracomment>
         <translation>
-            <numerusform>Dette spillet har %d resultatliste.</numerusform>
-            <numerusform>Dette spillet har %d resultatlister.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>This game has %d leaderboards. Submission requires hardcore mode.</source>
-        <comment>leaderboard_summary_no_submission_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard. Submission requires hardcore mode.&quot;; other=&quot;This game has %d leaderboards. Submission requires hardcore mode.&quot;</extracomment>
-        <translation>
-            <numerusform>Dette spillet har %d resultatliste. Innsending krever hardcore-modus.</numerusform>
-            <numerusform>Dette spillet har %d resultatlister. Innsending krever hardcore-modus.</numerusform>
+            <numerusform>%d resultatliste</numerusform>
+            <numerusform>%d resultatlister</numerusform>
         </translation>
     </message>
     <message>
-        <source>Rank</source>
-        <comment>leaderboard_heading_rank</comment>
-        <translation>Plassering</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <comment>leaderboard_heading_name</comment>
-        <translation>Navn</translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <comment>leaderboard_heading_time</comment>
-        <translation>Tid</translation>
-    </message>
-    <message>
-        <source>Score</source>
-        <comment>leaderboard_heading_score</comment>
-        <translation>Poengsum</translation>
-    </message>
-    <message>
-        <source>Value</source>
-        <comment>leaderboard_heading_value</comment>
-        <translation>Verdi</translation>
-    </message>
-    <message>
-        <source>Date Submitted</source>
-        <comment>leaderboard_heading_date_submitted</comment>
-        <translation>Innsendingsdato</translation>
-    </message>
-    <message>
-        <source>Show Nearby</source>
-        <comment>leaderboard_show_nearby</comment>
-        <translation>Vis nærliggende</translation>
-    </message>
-    <message>
-        <source>Show All</source>
-        <comment>leaderboard_show_all</comment>
-        <translation>Vis alle</translation>
+        <source>Scores are only submitted in hardcore mode.</source>
+        <comment>leaderboard_hardcore_only_warning</comment>
+        <translation>Resultater sendes bare inn i Hardcore-modus.</translation>
     </message>
     <message>
         <source>No entries found.</source>
@@ -3405,21 +3308,6 @@ Gjeldende tilordning: %s</translation>
         <source>Controller settings initialized with global settings.</source>
         <comment>input_settings_store_initialized</comment>
         <translation>Kontrollerinnstillingene er initialisert med globale innstillinger.</translation>
-    </message>
-    <message>
-        <source>Game Specific Settings</source>
-        <comment>input_settings_game_specific</comment>
-        <translation>Spillspesifikke innstillinger</translation>
-    </message>
-    <message>
-        <source>Game Specific Controller Settings</source>
-        <comment>input_settings_game_specific_input</comment>
-        <translation>Spillspesifikke kontrollerinnstillinger</translation>
-    </message>
-    <message>
-        <source>Uses separate controller settings for this game instead of the global settings.</source>
-        <comment>input_settings_game_specific_summary</comment>
-        <translation>Bruker egne kontrollerinnstillinger for dette spillet i stedet for de globale innstillingene.</translation>
     </message>
     <message>
         <source>Settings are unavailable for this game.</source>
@@ -3735,15 +3623,6 @@ Gjeldende tilordning: %s</translation>
         <comment>settings_achievements_logged_in_since</comment>
         <translation>Innlogget siden %s</translation>
     </message>
-    <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_unpromoted_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d unpromoted achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Du har låst opp %1$d av %2$d uoffisielle prestasjoner og fått %3$d av %4$d mulige poeng.</numerusform>
-            <numerusform>Du har låst opp %1$d av %2$d uoffisielle prestasjoner og fått %3$d av %4$d mulige poeng.</numerusform>
-        </translation>
-    </message>
     <message>
         <source>Unpromoted</source>
         <comment>achievement_unpromoted</comment>
@@ -3823,11 +3702,6 @@ Gjeldende tilordning: %s</translation>
         <source>Show Touchscreen Controller</source>
         <comment>settings_show_touchscreen_controller</comment>
         <translation>Vis berøringskontroller</translation>
-    </message>
-    <message>
-        <source>Chooses when the touchscreen controller is shown.</source>
-        <comment>settings_summary_show_touchscreen_controller</comment>
-        <translation>Velger når berøringskontrolleren vises.</translation>
     </message>
     <message>
         <source>Never</source>
@@ -5226,19 +5100,9 @@ Flere kantoverlegg kan legges i
         <translation>Kantoverlegg</translation>
     </message>
     <message>
-        <source>Patches Unavailable</source>
-        <comment>game_properties_patches_unavailable</comment>
-        <translation>Spillrettelser utilgjengelige</translation>
-    </message>
-    <message>
         <source>No patches are available for this game.</source>
         <comment>game_properties_patches_unavailable_summary</comment>
         <translation>Ingen spillrettelser er tilgjengelige for dette spillet.</translation>
-    </message>
-    <message>
-        <source>Patch Codes Unavailable</source>
-        <comment>game_properties_patch_codes_unavailable</comment>
-        <translation>Rettelseskoder utilgjengelige</translation>
     </message>
     <message>
         <source>No patch codes are available for this game.</source>
@@ -6346,6 +6210,69 @@ Spill med flere spor i bin-format krever et CUE-ark (.cue) for å starte.</trans
         <comment>settings_category_audio_surround</comment>
         <translation>Surrounddekoding</translation>
     </message>
+    <message numerus="yes">
+        <source>%1$d pts</source>
+        <comment>achievement_points_short_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%1$d pt&quot;; other=&quot;%1$d pts&quot;</extracomment>
+        <translation>
+            <numerusform>%1$d poeng</numerusform>
+            <numerusform>%1$d poeng</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d unlocked</source>
+        <comment>achievement_summary_unlocked_format_string</comment>
+        <translation>%1$d av %2$d låst opp</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1$d of %2$d points</source>
+        <comment>achievement_summary_points_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%1$d of %2$d point&quot;; other=&quot;%1$d of %2$d points&quot;</extracomment>
+        <translation>
+            <numerusform>%1$d av %2$d poeng</numerusform>
+            <numerusform>%1$d av %2$d poeng</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d unpromoted</source>
+        <comment>achievement_summary_unpromoted_format_string</comment>
+        <translation>%1$d av %2$d uoffisielle prestasjoner</translation>
+    </message>
+    <message>
+        <source>Beaten %1$s</source>
+        <comment>achievement_beaten_format_string</comment>
+        <translation>Spillet fullført %1$s</translation>
+    </message>
+    <message>
+        <source>Completed %1$s</source>
+        <comment>achievement_completed_format_string</comment>
+        <translation>Alle prestasjoner låst opp %1$s</translation>
+    </message>
+    <message>
+        <source>%1$s of players</source>
+        <comment>achievement_rarity_short_format_string</comment>
+        <translation>%1$s av spillerne</translation>
+    </message>
+    <message>
+        <source>%1$s · %2$s of %3$s</source>
+        <comment>leaderboard_standing_format_string</comment>
+        <translation>%1$s · %2$s av %3$s</translation>
+    </message>
+    <message>
+        <source>Rank %s</source>
+        <comment>leaderboard_rank_format_string</comment>
+        <translation>Plass %s</translation>
+    </message>
+    <message>
+        <source>Around You</source>
+        <comment>leaderboard_show_nearby</comment>
+        <translation>Nærliggende plasseringer</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <comment>leaderboard_show_all</comment>
+        <translation>Toppresultater</translation>
+    </message>
     <message>
         <source>Tap a button to resize it.</source>
         <comment>touchscreen_controller_resize_hint</comment>
@@ -6355,6 +6282,111 @@ Spill med flere spor i bin-format krever et CUE-ark (.cue) for å starte.</trans
         <source>Move Screen</source>
         <comment>touchscreen_controller_move_screen</comment>
         <translation>Flytt skjermen</translation>
+    </message>
+    <message>
+        <source>Selects when the touchscreen controller is shown.</source>
+        <comment>settings_summary_show_touchscreen_controller</comment>
+        <translation>Angir når berøringskontrolleren vises.</translation>
+    </message>
+    <message>
+        <source>Controller Settings</source>
+        <comment>input_settings_source</comment>
+        <translation>Kontrollerinnstillinger</translation>
+    </message>
+    <message>
+        <source>Selects whether this game uses the global controller settings, its own settings, or an input profile.</source>
+        <comment>input_settings_source_summary</comment>
+        <translation>Angir om dette spillet bruker de globale kontrollerinnstillingene, egne innstillinger eller en inndataprofil.</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <comment>input_settings_source_global</comment>
+        <translation>Globale</translation>
+    </message>
+    <message>
+        <source>Game Specific</source>
+        <comment>input_settings_source_game_specific</comment>
+        <translation>Spillspesifikke</translation>
+    </message>
+    <message>
+        <source>Profile: %s</source>
+        <comment>input_settings_source_profile</comment>
+        <translation>Profil: %s</translation>
+    </message>
+    <message>
+        <source>Load Profile</source>
+        <comment>input_profile_load</comment>
+        <translation>Last inn profil</translation>
+    </message>
+    <message>
+        <source>Save Profile</source>
+        <comment>input_profile_save</comment>
+        <translation>Lagre profil</translation>
+    </message>
+    <message>
+        <source>Delete Profile</source>
+        <comment>input_profile_delete</comment>
+        <translation>Slett profil</translation>
+    </message>
+    <message>
+        <source>Create New…</source>
+        <comment>input_profile_create_new</comment>
+        <translation>Opprett ny profil …</translation>
+    </message>
+    <message>
+        <source>Input Profile Name</source>
+        <comment>input_profile_name</comment>
+        <translation>Navn på inndataprofil</translation>
+    </message>
+    <message>
+        <source>No input profiles available.</source>
+        <comment>input_profile_none_available</comment>
+        <translation>Ingen inndataprofiler er tilgjengelige.</translation>
+    </message>
+    <message>
+        <source>Loading input profile &apos;%s&apos; will overwrite the current bindings and touchscreen layout. Do you want to continue?</source>
+        <comment>input_profile_load_confirm</comment>
+        <translation>Hvis du laster inn inndataprofilen «%s», overskrives de nåværende knappetildelingene og oppsettet for berøringskontrolleren. Vil du fortsette?</translation>
+    </message>
+    <message>
+        <source>Delete input profile &apos;%s&apos;? Games using it will fall back to the global controller settings.</source>
+        <comment>input_profile_delete_confirm</comment>
+        <translation>Vil du slette inndataprofilen «%s»? Spill som bruker den, går tilbake til de globale kontrollerinnstillingene.</translation>
+    </message>
+    <message>
+        <source>&apos;%s&apos; is not a valid profile name.</source>
+        <comment>input_profile_invalid_name</comment>
+        <translation>«%s» er ikke et gyldig profilnavn.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; loaded.</source>
+        <comment>input_profile_loaded</comment>
+        <translation>Inndataprofilen «%s» ble lastet inn.</translation>
+    </message>
+    <message>
+        <source>Failed to load input profile &apos;%s&apos;.</source>
+        <comment>input_profile_load_failed</comment>
+        <translation>Kunne ikke laste inn inndataprofilen «%s».</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; saved.</source>
+        <comment>input_profile_saved</comment>
+        <translation>Inndataprofilen «%s» ble lagret.</translation>
+    </message>
+    <message>
+        <source>Failed to save input profile &apos;%s&apos;.</source>
+        <comment>input_profile_save_failed</comment>
+        <translation>Kunne ikke lagre inndataprofilen «%s».</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; deleted.</source>
+        <comment>input_profile_deleted</comment>
+        <translation>Inndataprofilen «%s» ble slettet.</translation>
+    </message>
+    <message>
+        <source>Failed to delete input profile &apos;%s&apos;.</source>
+        <comment>input_profile_delete_failed</comment>
+        <translation>Kunne ikke slette inndataprofilen «%s».</translation>
     </message>
     <message>
         <source>Now</source>
@@ -6540,6 +6572,20 @@ Spill med flere spor i bin-format krever et CUE-ark (.cue) for å starte.</trans
         <translation>Tar opp. Angi sekvensen med en kontroller eller et tastatur, og trykk deretter på «Stopp opptak». Inndata fra berøringsskjermen tas ikke opp.</translation>
     </message>
     <message>
+        <source>No BIOS Image Found</source>
+        <comment>setup_wizard_no_bios_title</comment>
+        <translation>Fant ingen BIOS-avbildning</translation>
+    </message>
+    <message>
+        <source>No BIOS images were found. DuckStation WILL NOT be able to run games without a BIOS image.
+
+Are you sure you wish to continue without selecting a BIOS image?</source>
+        <comment>setup_wizard_no_bios_message</comment>
+        <translation>Fant ingen BIOS-avbildninger. DuckStation KAN IKKE kjøre spill uten en BIOS-avbildning.
+
+Er du sikker på at du vil fortsette uten å velge en BIOS-avbildning?</translation>
+    </message>
+    <message>
         <source>Swiping outside the controls moves the right stick. With Floating Left Stick on, only the right half of the screen does.</source>
         <comment>settings_summary_bind_to_right_stick</comment>
         <translation>Sveiping utenfor kontrollene beveger høyre spak. Når Flytende venstre spak er på, gjelder dette bare høyre halvdel av skjermen.</translation>
@@ -6653,6 +6699,30 @@ Spill med flere spor i bin-format krever et CUE-ark (.cue) for å starte.</trans
         <source>Macro 8</source>
         <comment>touchscreen_controller_macro_8</comment>
         <translation>Makro 8</translation>
+    </message>
+    <message>
+        <source>Update Notes</source>
+        <comment>legacy_settings_migration_title</comment>
+        <translation>Merknader til oppdateringen</translation>
+    </message>
+    <message>
+        <source>This DuckStation update includes a new user interface. Your settings, controller bindings, game folders and achievements login have been carried over from the previous version.
+
+Your touchscreen controller layout was also converted, but the new controller is laid out differently, so some buttons may need adjusting. Some other settings could not be carried over and have been reset to their defaults. Please review your settings, and change any that are no longer set the way you want.</source>
+        <comment>legacy_settings_migration_message</comment>
+        <translation>Denne DuckStation-oppdateringen har et nytt brukergrensesnitt. Innstillingene, knappetildelingene for kontrolleren, spillmappene og innloggingen til RetroAchievements er overført fra forrige versjon.
+
+Oppsettet for berøringskontrolleren er også konvertert. Den nye kontrolleren har et annet oppsett, så du må kanskje flytte noen knapper. Noen andre innstillinger kunne ikke overføres og er tilbakestilt til standardverdiene. Gå gjennom innstillingene, og endre dem som ikke lenger er slik du vil ha dem.</translation>
+    </message>
+    <message>
+        <source>No games match the selected filter.</source>
+        <comment>game_list_filter_no_matches</comment>
+        <translation>Ingen spill samsvarer med det valgte filteret.</translation>
+    </message>
+    <message>
+        <source>No matching games.</source>
+        <comment>game_list_search_no_matches</comment>
+        <translation>Ingen spill samsvarer med søket.</translation>
     </message>
     <message>
         <source>DuckStation can automatically download covers for games which do not currently have a cover set. Depending on your jurisdiction, game covers may be copyrighted. You are only authorized to use this tool with your own servers and images, we do not provide any.</source>
@@ -11670,6 +11740,15 @@ Alle tilordninger og all konfigurasjon går tapt. Denne handlingen kan ikke angr
     <message>
         <source>Mouse</source>
         <translation>Mus</translation>
+    </message>
+</context>
+<context>
+    <name>CoreAudioStream</name>
+    <message>
+        <source>Failed to load SoundTouch, audio stretching is disabled:
+{}</source>
+        <translation>Kunne ikke laste inn SoundTouch. Tidsstrekking av lyd er deaktivert:
+{}</translation>
     </message>
 </context>
 <context>
@@ -18720,6 +18799,14 @@ Rekursiv skanning tar lengre tid, men finner filer i undermapper.</translation>
         <translation>Fremskynder venteløkker og skalerer tidsgrensen for venting på vertikal blanking når spillrettelsen er aktivert.</translation>
     </message>
     <message>
+        <source>Enables Immediate Key On/Off</source>
+        <translation>Aktiverer umiddelbar start og stopp av stemmer</translation>
+    </message>
+    <message>
+        <source>Starts and stops SPU voices immediately when enabled, which can fix missing sounds when overclocking.</source>
+        <translation>Når dette er aktivert, starter og stopper SPU-stemmer umiddelbart. Det kan rette opp manglende lyder ved overklokking.</translation>
+    </message>
+    <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
         <translation>Bare én av disse rettelsene kan være aktiv om gangen. Når du aktiverer denne rettelsen, deaktiveres de andre.</translation>
     </message>
@@ -23209,7 +23296,7 @@ Feil: {1}</translation>
     </message>
 </context>
 <context>
-    <name>MemoryCardEditorDialog</name>
+    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Memory Card Editor</source>
         <translation>Minnekortredigering</translation>
@@ -23250,9 +23337,6 @@ Feil: {1}</translation>
         <source>Memory Card 1:</source>
         <translation>Minnekort 1:</translation>
     </message>
-</context>
-<context>
-    <name>MemoryCardEditorWindow</name>
     <message>
         <source>DuckStation Memory Card (*.mcd)</source>
         <translation>DuckStation-minnekort (*.mcd)</translation>
@@ -27856,6 +27940,10 @@ Du må lagre til et minnekort og tilbakestille spillet for å fjerne virkningene
         <translation>Bruk av gamle MDEC-rutiner deaktivert.</translation>
     </message>
     <message>
+        <source>SPU immediate key on/off disabled.</source>
+        <translation>Umiddelbar start og stopp av SPU-stemmer er deaktivert.</translation>
+    </message>
+    <message>
         <source>PIO device removed.</source>
         <translation>PIO-enhet fjernet.</translation>
     </message>
@@ -27914,6 +28002,10 @@ Du må lagre til et minnekort og tilbakestille spillet for å fjerne virkningene
     <message>
         <source>Cached interpreter is being used, this may be incompatible with some games.</source>
         <translation>Bufret fortolker brukes. Dette kan være inkompatibelt med enkelte spill.</translation>
+    </message>
+    <message>
+        <source>SPU immediate key on/off is enabled. This may break sound in some games.</source>
+        <translation>Umiddelbar start og stopp av SPU-stemmer er aktivert. Dette kan gi lydproblemer i noen spill.</translation>
     </message>
     <message>
         <source>Texture cache is enabled. This feature is experimental, some games may not render correctly.</source>

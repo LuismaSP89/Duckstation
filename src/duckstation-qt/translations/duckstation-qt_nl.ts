@@ -1112,6 +1112,10 @@ Deze sessie wordt in offlinemodus gestart.</translation>
         <translation>Pauzeren bij het starten</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <translation>SPU-stemmen onmiddellijk starten en stoppen</translation>
+    </message>
+    <message>
         <source>Physical Disc Readahead:</source>
         <translation>Vooruitlezen bij fysieke schijven:</translation>
     </message>
@@ -1241,6 +1245,10 @@ Deze sessie wordt in offlinemodus gestart.</translation>
     <message>
         <source>Checked</source>
         <translation>Aangevinkt</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <translation>Start en stopt stemmen zodra de game daarom vraagt, zonder te wachten op het volgende audiosample. Dit kan bij overklokken ontbrekende of aanhoudende geluiden verhelpen, maar in andere games geluidsproblemen veroorzaken.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
@@ -2156,6 +2164,11 @@ Huidige toewijzing: %s</translation>
         <translation>Map verwijderen</translation>
     </message>
     <message>
+        <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
+        <comment>game_folders_empty</comment>
+        <translation>Er zijn nog geen gamemappen toegevoegd. Tik op de knop + om een map met uw games toe te voegen.</translation>
+    </message>
+    <message>
         <source>Global Settings</source>
         <comment>settings_category_global</comment>
         <translation>Globale instellingen</translation>
@@ -2359,72 +2372,6 @@ Huidige toewijzing: %s</translation>
             <numerusform>%1$d punten</numerusform>
         </translation>
     </message>
-    <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Prestaties ontgrendeld: %1$d van %2$d. Punten verdiend: %3$d van %4$d.</numerusform>
-            <numerusform>Prestaties ontgrendeld: %1$d van %2$d. Punten verdiend: %3$d van %4$d.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked all achievements and earned %1$d points!</source>
-        <comment>achievement_summary_all_unlocked_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements and earned %1$d points!&quot;</extracomment>
-        <translation>
-            <numerusform>Je hebt alle prestaties ontgrendeld en %1$d punt verdiend!</numerusform>
-            <numerusform>Je hebt alle prestaties ontgrendeld en %1$d punten verdiend!</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_subset_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement in this subset, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Prestaties in deze subset ontgrendeld: %1$d van %2$d. Punten verdiend: %3$d van %4$d.</numerusform>
-            <numerusform>Prestaties in deze subset ontgrendeld: %1$d van %2$d. Punten verdiend: %3$d van %4$d.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked all achievements in this subset and earned %1$d points!</source>
-        <comment>achievement_subset_all_unlocked_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements in this subset and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements in this subset and earned %1$d points!&quot;</extracomment>
-        <translation>
-            <numerusform>Je hebt alle prestaties in deze subset ontgrendeld en %1$d punt verdiend!</numerusform>
-            <numerusform>Je hebt alle prestaties in deze subset ontgrendeld en %1$d punten verdiend!</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Game was beaten on %1$s, and completed on %2$s.</source>
-        <comment>achievement_game_beaten_completed_format_string</comment>
-        <translation>De game is uitgespeeld op %1$s en volledig voltooid op %2$s.</translation>
-    </message>
-    <message>
-        <source>Subset was beaten on %1$s, and completed on %2$s.</source>
-        <comment>achievement_subset_beaten_completed_format_string</comment>
-        <translation>De subset is uitgespeeld op %1$s en volledig voltooid op %2$s.</translation>
-    </message>
-    <message>
-        <source>Game was beaten on %1$s.</source>
-        <comment>achievement_game_beaten_format_string</comment>
-        <translation>De game is uitgespeeld op %1$s.</translation>
-    </message>
-    <message>
-        <source>Subset was beaten on %1$s.</source>
-        <comment>achievement_subset_beaten_format_string</comment>
-        <translation>De subset is uitgespeeld op %1$s.</translation>
-    </message>
-    <message>
-        <source>Game was completed on %1$s.</source>
-        <comment>achievement_game_completed_format_string</comment>
-        <translation>De game is volledig voltooid op %1$s.</translation>
-    </message>
-    <message>
-        <source>Subset was completed on %1$s.</source>
-        <comment>achievement_subset_completed_format_string</comment>
-        <translation>De subset is volledig voltooid op %1$s.</translation>
-    </message>
     <message>
         <source>Unlocked %1$s</source>
         <comment>achievement_unlocked_format_string</comment>
@@ -2491,62 +2438,18 @@ Huidige toewijzing: %s</translation>
         <translation>%1$s van OSD losgemaakt.</translation>
     </message>
     <message numerus="yes">
-        <source>This game has %d leaderboards.</source>
+        <source>%d leaderboards</source>
         <comment>leaderboard_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard.&quot;; other=&quot;This game has %d leaderboards.&quot;</extracomment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard&quot;; other=&quot;%d leaderboards&quot;</extracomment>
         <translation>
-            <numerusform>Deze game heeft %d klassement.</numerusform>
-            <numerusform>Deze game heeft %d klassementen.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>This game has %d leaderboards. Submission requires hardcore mode.</source>
-        <comment>leaderboard_summary_no_submission_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard. Submission requires hardcore mode.&quot;; other=&quot;This game has %d leaderboards. Submission requires hardcore mode.&quot;</extracomment>
-        <translation>
-            <numerusform>Deze game heeft %d klassement. Indienen vereist hardcoremodus.</numerusform>
-            <numerusform>Deze game heeft %d klassementen. Indienen vereist hardcoremodus.</numerusform>
+            <numerusform>%d klassement</numerusform>
+            <numerusform>%d klassementen</numerusform>
         </translation>
     </message>
     <message>
-        <source>Rank</source>
-        <comment>leaderboard_heading_rank</comment>
-        <translation>Rang</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <comment>leaderboard_heading_name</comment>
-        <translation>Naam</translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <comment>leaderboard_heading_time</comment>
-        <translation>Tijd</translation>
-    </message>
-    <message>
-        <source>Score</source>
-        <comment>leaderboard_heading_score</comment>
-        <translation>Score</translation>
-    </message>
-    <message>
-        <source>Value</source>
-        <comment>leaderboard_heading_value</comment>
-        <translation>Waarde</translation>
-    </message>
-    <message>
-        <source>Date Submitted</source>
-        <comment>leaderboard_heading_date_submitted</comment>
-        <translation>Datum ingediend</translation>
-    </message>
-    <message>
-        <source>Show Nearby</source>
-        <comment>leaderboard_show_nearby</comment>
-        <translation>Nabije posities tonen</translation>
-    </message>
-    <message>
-        <source>Show All</source>
-        <comment>leaderboard_show_all</comment>
-        <translation>Alles tonen</translation>
+        <source>Scores are only submitted in hardcore mode.</source>
+        <comment>leaderboard_hardcore_only_warning</comment>
+        <translation>Scores worden alleen in de hardcoremodus verzonden.</translation>
     </message>
     <message>
         <source>No entries found.</source>
@@ -2684,9 +2587,114 @@ Huidige toewijzing: %s</translation>
         <translation>Aanraakschermcontroller inschakelen</translation>
     </message>
     <message>
+        <source>Selects when the touchscreen controller is shown.</source>
+        <comment>settings_summary_show_touchscreen_controller</comment>
+        <translation>Bepaalt wanneer de touchscreencontroller wordt weergegeven.</translation>
+    </message>
+    <message>
         <source>Controller settings initialized with global settings.</source>
         <comment>input_settings_store_initialized</comment>
         <translation>Controllerinstellingen geïnitialiseerd met de algemene instellingen.</translation>
+    </message>
+    <message>
+        <source>Controller Settings</source>
+        <comment>input_settings_source</comment>
+        <translation>Controllerinstellingen</translation>
+    </message>
+    <message>
+        <source>Selects whether this game uses the global controller settings, its own settings, or an input profile.</source>
+        <comment>input_settings_source_summary</comment>
+        <translation>Bepaalt of deze game de algemene controllerinstellingen, eigen instellingen of een invoerprofiel gebruikt.</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <comment>input_settings_source_global</comment>
+        <translation>Algemeen</translation>
+    </message>
+    <message>
+        <source>Game Specific</source>
+        <comment>input_settings_source_game_specific</comment>
+        <translation>Gamespecifiek</translation>
+    </message>
+    <message>
+        <source>Profile: %s</source>
+        <comment>input_settings_source_profile</comment>
+        <translation>Profiel: %s</translation>
+    </message>
+    <message>
+        <source>Load Profile</source>
+        <comment>input_profile_load</comment>
+        <translation>Profiel laden</translation>
+    </message>
+    <message>
+        <source>Save Profile</source>
+        <comment>input_profile_save</comment>
+        <translation>Profiel opslaan</translation>
+    </message>
+    <message>
+        <source>Delete Profile</source>
+        <comment>input_profile_delete</comment>
+        <translation>Profiel verwijderen</translation>
+    </message>
+    <message>
+        <source>Create New…</source>
+        <comment>input_profile_create_new</comment>
+        <translation>Nieuw profiel maken…</translation>
+    </message>
+    <message>
+        <source>Input Profile Name</source>
+        <comment>input_profile_name</comment>
+        <translation>Naam van invoerprofiel</translation>
+    </message>
+    <message>
+        <source>No input profiles available.</source>
+        <comment>input_profile_none_available</comment>
+        <translation>Geen invoerprofielen beschikbaar.</translation>
+    </message>
+    <message>
+        <source>Loading input profile &apos;%s&apos; will overwrite the current bindings and touchscreen layout. Do you want to continue?</source>
+        <comment>input_profile_load_confirm</comment>
+        <translation>Als u invoerprofiel ‘%s’ laadt, worden de huidige knoptoewijzingen en de indeling van de touchscreencontroller overschreven. Wilt u doorgaan?</translation>
+    </message>
+    <message>
+        <source>Delete input profile &apos;%s&apos;? Games using it will fall back to the global controller settings.</source>
+        <comment>input_profile_delete_confirm</comment>
+        <translation>Invoerprofiel ‘%s’ verwijderen? Games die het gebruiken, vallen terug op de algemene controllerinstellingen.</translation>
+    </message>
+    <message>
+        <source>&apos;%s&apos; is not a valid profile name.</source>
+        <comment>input_profile_invalid_name</comment>
+        <translation>‘%s’ is geen geldige profielnaam.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; loaded.</source>
+        <comment>input_profile_loaded</comment>
+        <translation>Invoerprofiel ‘%s’ geladen.</translation>
+    </message>
+    <message>
+        <source>Failed to load input profile &apos;%s&apos;.</source>
+        <comment>input_profile_load_failed</comment>
+        <translation>Invoerprofiel ‘%s’ kon niet worden geladen.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; saved.</source>
+        <comment>input_profile_saved</comment>
+        <translation>Invoerprofiel ‘%s’ opgeslagen.</translation>
+    </message>
+    <message>
+        <source>Failed to save input profile &apos;%s&apos;.</source>
+        <comment>input_profile_save_failed</comment>
+        <translation>Invoerprofiel ‘%s’ kon niet worden opgeslagen.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; deleted.</source>
+        <comment>input_profile_deleted</comment>
+        <translation>Invoerprofiel ‘%s’ verwijderd.</translation>
+    </message>
+    <message>
+        <source>Failed to delete input profile &apos;%s&apos;.</source>
+        <comment>input_profile_delete_failed</comment>
+        <translation>Invoerprofiel ‘%s’ kon niet worden verwijderd.</translation>
     </message>
     <message>
         <source>If the touchscreen controller is not used, an external controller must be mapped.</source>
@@ -3267,6 +3275,20 @@ Huidige toewijzing: %s</translation>
         <translation>Deze veelgebruikte video-opties kunnen na de configuratie opnieuw worden gewijzigd.</translation>
     </message>
     <message>
+        <source>No BIOS Image Found</source>
+        <comment>setup_wizard_no_bios_title</comment>
+        <translation>Geen BIOS-image gevonden</translation>
+    </message>
+    <message>
+        <source>No BIOS images were found. DuckStation WILL NOT be able to run games without a BIOS image.
+
+Are you sure you wish to continue without selecting a BIOS image?</source>
+        <comment>setup_wizard_no_bios_message</comment>
+        <translation>Er zijn geen BIOS-images gevonden. DuckStation kan GEEN games uitvoeren zonder BIOS-image.
+
+Weet u zeker dat u wilt doorgaan zonder een BIOS-image te selecteren?</translation>
+    </message>
+    <message>
         <source>View Selection</source>
         <comment>setup_wizard_view_title</comment>
         <translation>Weergaveselectie</translation>
@@ -3374,6 +3396,30 @@ Huidige toewijzing: %s</translation>
         <source>Right Button</source>
         <comment>touchscreen_controller_mouse_right</comment>
         <translation>Rechterknop</translation>
+    </message>
+    <message>
+        <source>Update Notes</source>
+        <comment>legacy_settings_migration_title</comment>
+        <translation>Opmerkingen bij de update</translation>
+    </message>
+    <message>
+        <source>This DuckStation update includes a new user interface. Your settings, controller bindings, game folders and achievements login have been carried over from the previous version.
+
+Your touchscreen controller layout was also converted, but the new controller is laid out differently, so some buttons may need adjusting. Some other settings could not be carried over and have been reset to their defaults. Please review your settings, and change any that are no longer set the way you want.</source>
+        <comment>legacy_settings_migration_message</comment>
+        <translation>Deze DuckStation-update bevat een nieuwe gebruikersinterface. Uw instellingen, controllerknoptoewijzingen, gamemappen en aanmelding bij RetroAchievements zijn overgenomen uit de vorige versie.
+
+De indeling van uw touchscreencontroller is ook omgezet. Omdat de knoppen op de nieuwe controller anders zijn ingedeeld, moet u mogelijk enkele knoppen verplaatsen. Sommige andere instellingen konden niet worden overgenomen en zijn teruggezet op hun standaardwaarden. Controleer uw instellingen en wijzig de instellingen die niet meer aan uw voorkeuren voldoen.</translation>
+    </message>
+    <message>
+        <source>No games match the selected filter.</source>
+        <comment>game_list_filter_no_matches</comment>
+        <translation>Geen games komen overeen met het geselecteerde filter.</translation>
+    </message>
+    <message>
+        <source>No matching games.</source>
+        <comment>game_list_search_no_matches</comment>
+        <translation>Geen games komen overeen met de zoekopdracht.</translation>
     </message>
     <message>
         <source>Scaling</source>
@@ -4516,15 +4562,6 @@ Huidige toewijzing: %s</translation>
         <translation>Aangemeld sinds %s</translation>
     </message>
     <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_unpromoted_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d unpromoted achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Je hebt %1$d van de %2$d niet-gepromoveerde prestaties ontgrendeld en daarmee %3$d van de %4$d mogelijke punten behaald.</numerusform>
-            <numerusform>Je hebt %1$d van de %2$d niet-gepromoveerde prestaties ontgrendeld en daarmee %3$d van de %4$d mogelijke punten behaald.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
         <source>%1$d achievements are not supported by DuckStation and cannot be unlocked.</source>
         <comment>achievement_unsupported_count_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;%1$d achievement is not supported by DuckStation and cannot be unlocked.&quot;; other=&quot;%1$d achievements are not supported by DuckStation and cannot be unlocked.&quot;</extracomment>
@@ -4532,6 +4569,21 @@ Huidige toewijzing: %s</translation>
             <numerusform>%1$d prestatie wordt niet ondersteund door DuckStation en kan niet worden ontgrendeld.</numerusform>
             <numerusform>%1$d prestaties worden niet ondersteund door DuckStation en kunnen niet worden ontgrendeld.</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Beaten %1$s</source>
+        <comment>achievement_beaten_format_string</comment>
+        <translation>Uitgespeeld op %1$s</translation>
+    </message>
+    <message>
+        <source>Completed %1$s</source>
+        <comment>achievement_completed_format_string</comment>
+        <translation>Alle prestaties ontgrendeld op %1$s</translation>
+    </message>
+    <message>
+        <source>%1$s of players</source>
+        <comment>achievement_rarity_short_format_string</comment>
+        <translation>%1$s van de spelers</translation>
     </message>
     <message>
         <source>Unpromoted</source>
@@ -4552,6 +4604,26 @@ Huidige toewijzing: %s</translation>
         <source>Unpromoted achievement unlock reset.</source>
         <comment>achievement_unpromoted_unlock_reset</comment>
         <translation>Ontgrendeling van niet-gepromoveerde prestatie gereset.</translation>
+    </message>
+    <message>
+        <source>%1$s · %2$s of %3$s</source>
+        <comment>leaderboard_standing_format_string</comment>
+        <translation>%1$s · %2$s van %3$s</translation>
+    </message>
+    <message>
+        <source>Rank %s</source>
+        <comment>leaderboard_rank_format_string</comment>
+        <translation>Plaats %s</translation>
+    </message>
+    <message>
+        <source>Around You</source>
+        <comment>leaderboard_show_nearby</comment>
+        <translation>Rond jouw plaats</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <comment>leaderboard_show_all</comment>
+        <translation>Hoogste plaatsen</translation>
     </message>
     <message>
         <source>DuckStation uses RetroAchievements (retroachievements.org) as an achievement database and for tracking progress. A RetroAchievements account is not required to use DuckStation.</source>
@@ -4654,11 +4726,6 @@ Huidige toewijzing: %s</translation>
         <translation>Touchscreencontroller tonen</translation>
     </message>
     <message>
-        <source>Chooses when the touchscreen controller is shown.</source>
-        <comment>settings_summary_show_touchscreen_controller</comment>
-        <translation>Bepaalt wanneer de touchscreencontroller wordt getoond.</translation>
-    </message>
-    <message>
         <source>Never</source>
         <comment>touchscreen_controller_show_never</comment>
         <translation>Nooit</translation>
@@ -4677,11 +4744,6 @@ Huidige toewijzing: %s</translation>
         <source>Always</source>
         <comment>touchscreen_controller_show_always</comment>
         <translation>Altijd</translation>
-    </message>
-    <message>
-        <source>Game Specific Settings</source>
-        <comment>input_settings_game_specific</comment>
-        <translation>Instellingen voor deze game</translation>
     </message>
     <message>
         <source>Settings are unavailable for this game.</source>
@@ -5726,19 +5788,9 @@ Aanvullende randoverlays kunnen worden toegevoegd in
         <translation>Randoverlay</translation>
     </message>
     <message>
-        <source>Patches Unavailable</source>
-        <comment>game_properties_patches_unavailable</comment>
-        <translation>Patches niet beschikbaar</translation>
-    </message>
-    <message>
         <source>No patches are available for this game.</source>
         <comment>game_properties_patches_unavailable_summary</comment>
         <translation>Er zijn geen patches beschikbaar voor deze game.</translation>
-    </message>
-    <message>
-        <source>Patch Codes Unavailable</source>
-        <comment>game_properties_patch_codes_unavailable</comment>
-        <translation>Patchcodes niet beschikbaar</translation>
     </message>
     <message>
         <source>No patch codes are available for this game.</source>
@@ -7251,15 +7303,33 @@ Games met meerdere tracks in bin-formaat hebben een cuesheet (.cue) nodig om te 
         <comment>settings_region</comment>
         <translation>Regio</translation>
     </message>
-    <message>
-        <source>Game Specific Controller Settings</source>
-        <comment>input_settings_game_specific_input</comment>
-        <translation>Controllerinstellingen voor deze game</translation>
+    <message numerus="yes">
+        <source>%1$d pts</source>
+        <comment>achievement_points_short_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%1$d pt&quot;; other=&quot;%1$d pts&quot;</extracomment>
+        <translation>
+            <numerusform>%1$d pt.</numerusform>
+            <numerusform>%1$d pt.</numerusform>
+        </translation>
     </message>
     <message>
-        <source>Uses separate controller settings for this game instead of the global settings.</source>
-        <comment>input_settings_game_specific_summary</comment>
-        <translation>Gebruikt afzonderlijke controllerinstellingen voor deze game in plaats van de globale instellingen.</translation>
+        <source>%1$d of %2$d unlocked</source>
+        <comment>achievement_summary_unlocked_format_string</comment>
+        <translation>%1$d van %2$d ontgrendeld</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1$d of %2$d points</source>
+        <comment>achievement_summary_points_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%1$d of %2$d point&quot;; other=&quot;%1$d of %2$d points&quot;</extracomment>
+        <translation>
+            <numerusform>%1$d van %2$d punt</numerusform>
+            <numerusform>%1$d van %2$d punten</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d unpromoted</source>
+        <comment>achievement_summary_unpromoted_format_string</comment>
+        <translation>%1$d van %2$d niet-gepromoveerde prestaties</translation>
     </message>
     <message>
         <source>Copy %s to…</source>
@@ -11672,6 +11742,15 @@ Alle bindingen en configuratie gaan verloren. Deze actie kan niet ongedaan worde
     <message>
         <source>Mouse</source>
         <translation>Muis</translation>
+    </message>
+</context>
+<context>
+    <name>CoreAudioStream</name>
+    <message>
+        <source>Failed to load SoundTouch, audio stretching is disabled:
+{}</source>
+        <translation>SoundTouch kon niet worden geladen. Tijdrekken van audio is uitgeschakeld:
+{}</translation>
     </message>
 </context>
 <context>
@@ -18722,6 +18801,14 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
         <translation>Versnelt wachtlussen en schaalt de time-out voor wachten op verticale blanking als de patch is ingeschakeld.</translation>
     </message>
     <message>
+        <source>Enables Immediate Key On/Off</source>
+        <translation>Schakelt onmiddellijk starten en stoppen van stemmen in</translation>
+    </message>
+    <message>
+        <source>Starts and stops SPU voices immediately when enabled, which can fix missing sounds when overclocking.</source>
+        <translation>Als deze optie is ingeschakeld, starten en stoppen SPU-stemmen onmiddellijk. Dit kan ontbrekende geluiden bij overklokken verhelpen.</translation>
+    </message>
+    <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
         <translation>Er kan maar één van deze patches tegelijk actief zijn. Als je deze patch inschakelt, worden de andere uitgeschakeld.</translation>
     </message>
@@ -23211,7 +23298,7 @@ Fout: {1}</translation>
     </message>
 </context>
 <context>
-    <name>MemoryCardEditorDialog</name>
+    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Memory Card Editor</source>
         <translation>Geheugenkaart Bewerken</translation>
@@ -23252,9 +23339,6 @@ Fout: {1}</translation>
         <source>Open...</source>
         <translation>Openen...</translation>
     </message>
-</context>
-<context>
-    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Single Save Files (*.mcs);;All Files (*.*)</source>
         <translation>Afzonderlijke savebestanden (*.mcs);;Alle bestanden (*.*)</translation>
@@ -27838,6 +27922,10 @@ U moet op een geheugenkaart opslaan en de game resetten om alle effecten te wiss
         <translation>Oude MDEC-routines gebruiken uitgeschakeld.</translation>
     </message>
     <message>
+        <source>SPU immediate key on/off disabled.</source>
+        <translation>Onmiddellijk starten en stoppen van SPU-stemmen is uitgeschakeld.</translation>
+    </message>
+    <message>
         <source>PIO device removed.</source>
         <translation>PIO-apparaat verwijderd.</translation>
     </message>
@@ -27876,6 +27964,10 @@ U moet op een geheugenkaart opslaan en de game resetten om alle effecten te wiss
     <message>
         <source>Cached interpreter is being used, this may be incompatible with some games.</source>
         <translation>Er wordt een gecachte interpreter gebruikt; deze is mogelijk incompatibel met sommige games.</translation>
+    </message>
+    <message>
+        <source>SPU immediate key on/off is enabled. This may break sound in some games.</source>
+        <translation>Onmiddellijk starten en stoppen van SPU-stemmen is ingeschakeld. Dit kan in sommige games geluidsproblemen veroorzaken.</translation>
     </message>
     <message>
         <source>Texture cache is enabled. This feature is experimental, some games may not render correctly.</source>

@@ -10,6 +10,7 @@
 #include "gamelistsettingswidget.h"
 #include "gamelistwidget.h"
 #include "graphicssettingswidget.h"
+#include "inputdevicelistmodel.h"
 #include "interfacesettingswidget.h"
 #include "mainwindow.h"
 #include "qthost.h"
@@ -40,6 +41,7 @@
 using namespace Qt::StringLiterals;
 
 SetupWizardDialog::SetupWizardDialog()
+  : m_search_directories_placeholder_icon(u":/icons/monochrome/svg/folder-add-line.svg"_s)
 {
   setupUi();
   updatePageLabels(-1);
@@ -222,6 +224,10 @@ void SetupWizardDialog::languageChanged()
 
 void SetupWizardDialog::setupBIOSPage()
 {
+  m_ui.imageNTSCJLabel->setIcon(QtUtils::GetIconForRegion(ConsoleRegion::NTSC_J));
+  m_ui.imageNTSCULabel->setIcon(QtUtils::GetIconForRegion(ConsoleRegion::NTSC_U));
+  m_ui.imagePALLabel->setIcon(QtUtils::GetIconForRegion(ConsoleRegion::PAL));
+
   SettingWidgetBinder::BindWidgetToFolderSetting(nullptr, m_ui.biosSearchDirectory, m_ui.browseBiosSearchDirectory,
                                                  tr("Select BIOS Directory"), m_ui.biosSearchDirectoryMore,
                                                  Settings::BIOS_SECTION_NAME, "SearchDirectory",
@@ -317,7 +323,8 @@ bool SetupWizardDialog::eventFilter(QObject* object, QEvent* event)
   if (event->type() == QEvent::Paint && object == m_ui.searchDirectoryList->viewport() &&
       QtUtils::DrawItemViewPlaceholderText(
         m_ui.searchDirectoryList,
-        tr("No search directories. Add a folder, or drag one here, to choose where your games are stored.")))
+        tr("No search directories. Add a folder, or drag one here, to choose where your games are stored."),
+        &m_search_directories_placeholder_icon))
   {
     return true;
   }
@@ -416,7 +423,7 @@ void SetupWizardDialog::setupControllerPage(bool initial)
     const std::string section = fmt::format("Pad{}", port + 1);
     const PadWidgets& w = pad_widgets[port];
 
-    for (const Controller::ControllerInfo* cinfo : Controller::GetControllerInfoList())
+    for (const ControllerInfo* cinfo : Controller::GetControllerInfoList())
       w.type_combo->addItem(QtUtils::StringViewToQString(cinfo->GetDisplayName()), QString::fromUtf8(cinfo->name));
 
     ControllerSettingWidgetBinder::BindWidgetToInputProfileString(
@@ -438,8 +445,8 @@ void SetupWizardDialog::setupControllerPage(bool initial)
       w.type_combo->blockSignals(false);
   }
 
-  m_ui.pauseMenuHotkey->initialize(nullptr, InputBindingInfo::Type::Button, Settings::HOTKEYS_SECTION_NAME,
-                                   "OpenPauseMenu", tr("Open Pause Menu"));
+  m_ui.pauseMenuHotkey->initialize(nullptr, InputBindingType::Button, Settings::HOTKEYS_SECTION_NAME, "OpenPauseMenu",
+                                   tr("Open Pause Menu"));
 }
 
 void SetupWizardDialog::updateStylesheets()
@@ -615,11 +622,12 @@ void SetupWizardDialog::setupAchievementsPage(bool initial)
     title_font.setPixelSize(20);
     m_ui.achievementsTitleLabel->setFont(title_font);
 
-    SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.enable, Settings::ACHIEVEMENTS_SECTION_NAME, "Enabled",
-                                                 false);
+    SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.enableAchievements, Settings::ACHIEVEMENTS_SECTION_NAME,
+                                                 "Enabled", false);
     SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.hardcoreMode, Settings::ACHIEVEMENTS_SECTION_NAME,
                                                  "ChallengeMode", false);
-    connect(m_ui.enable, &ToggleButton::checkStateChanged, this, &SetupWizardDialog::updateAchievementsEnableState);
+    connect(m_ui.enableAchievements, &ToggleButton::checkStateChanged, this,
+            &SetupWizardDialog::updateAchievementsEnableState);
     connect(m_ui.achievementsLoginButton, &QPushButton::clicked, this, &SetupWizardDialog::onAchievementsLoginPressed);
     connect(m_ui.achievementsLogoutButton, &QPushButton::clicked, this,
             &SetupWizardDialog::onAchievementsLogoutPressed);
@@ -702,9 +710,10 @@ void SetupWizardDialog::onAchievementsLoginCompleted()
   updateAchievementsLoginState();
 
   // Login can enable achievements/hardcore.
-  if (!m_ui.enable->isChecked() && Core::GetBaseBoolSettingValue(Settings::ACHIEVEMENTS_SECTION_NAME, "Enabled", false))
+  if (!m_ui.enableAchievements->isChecked() &&
+      Core::GetBaseBoolSettingValue(Settings::ACHIEVEMENTS_SECTION_NAME, "Enabled", false))
   {
-    m_ui.enable->setChecked(true);
+    m_ui.enableAchievements->setChecked(true);
     updateAchievementsEnableState();
   }
   if (!m_ui.hardcoreMode->isChecked() &&

@@ -13,6 +13,7 @@
 #include "togglebutton.h"
 
 #include "core/cheats.h"
+#include "core/settings.h"
 
 #include "common/assert.h"
 
@@ -125,8 +126,8 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
   if (info.override_cpu_overclock.has_value())
   {
     add_pill(u":/icons/monochrome/svg/dashboard-3-line.svg"_s,
-             tr("%1% Overclock").arg(info.override_cpu_overclock.value()),
-             tr("Overclocks the emulated CPU when enabled, unless an overclock is already set."));
+             tr("At Least %1% Overclock").arg(info.override_cpu_overclock.value()),
+             tr("Overclocks the emulated CPU when enabled. Your settings or other patches can raise it further."));
   }
   if (info.force_pgxp_preserve_projection_precision)
   {
@@ -137,6 +138,12 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
   {
     add_pill(u":/icons/monochrome/svg/timer-line.svg"_s, tr("Enables Idle Timeout Scaling"),
              tr("Enables idle fast forwarding and idle timeout scaling when enabled."));
+  }
+  if (info.force_spu_immediate_key_on_off)
+  {
+    add_pill(
+      u":/icons/monochrome/svg/volume-up-line.svg"_s, tr("Enables Immediate Key On/Off"),
+      tr("Starts and stops SPU voices immediately when enabled, which can fix missing sounds when overclocking."));
   }
   if (!info.exclusive_group.empty())
   {
@@ -270,7 +277,7 @@ GamePatchSettingsWidget::GamePatchSettingsWidget(SettingsWindow* dialog, QWidget
 {
   m_ui.setupUi(this);
 
-  m_ui.scrollArea->viewport()->setAutoFillBackground(false);
+  m_ui.patchesScrollArea->viewport()->setAutoFillBackground(false);
 
   connect(m_ui.reload, &QPushButton::clicked, this, &GamePatchSettingsWidget::onReloadClicked);
   connect(m_ui.add, &QPushButton::clicked, this, &GamePatchSettingsWidget::onAddClicked);
@@ -349,14 +356,14 @@ void GamePatchSettingsWidget::reloadList()
 
   const bool has_visible_patches =
     std::ranges::any_of(m_patches, [](const Cheats::CodeInfo& pi) { return !pi.hidden; });
-  m_patches_container = new QWidget(m_ui.scrollArea);
+  m_patches_container = new QWidget(m_ui.patchesScrollArea);
   if (!has_visible_patches)
     m_patches_container->setProperty("class", u"card"_s);
 
   QVBoxLayout* const layout = new QVBoxLayout(m_patches_container);
   layout->setContentsMargins(0, 0, 6, 0);
   layout->setSpacing(8);
-  m_ui.scrollArea->setWidget(m_patches_container);
+  m_ui.patchesScrollArea->setWidget(m_patches_container);
 
   // QScrollArea enables auto-fill when installing its contents.
   m_patches_container->setAutoFillBackground(false);

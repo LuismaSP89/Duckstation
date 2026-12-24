@@ -15,6 +15,8 @@
 #include "core/core.h"
 #include "core/game_database.h"
 #include "core/game_list.h"
+#include "core/settings.h"
+#include "core/system.h"
 
 #include "util/translation.h"
 
@@ -27,6 +29,7 @@
 
 #include <QtCore/QDateTime>
 #include <QtCore/QSignalBlocker>
+#include <QtCore/QTimeZone>
 #include <QtWidgets/QDialog>
 #include <QtWidgets/QDialogButtonBox>
 #include <QtWidgets/QTextEdit>
@@ -374,7 +377,7 @@ void GameSummaryWidget::onChangeSerialClicked()
   }
   else
   {
-    dialog_ui.layout->removeWidget(dialog_ui.customState);
+    dialog_ui.mainLayout->removeWidget(dialog_ui.customState);
     delete dialog_ui.customState;
   }
 

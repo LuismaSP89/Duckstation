@@ -96,11 +96,11 @@ static bool IsEventActive(std::string_view name)
 }
 
 /// Integer settings that can be negative must not be shown with %u.
-static void ExpectSignedIntegerFormats(const Controller::ControllerInfo& info)
+static void ExpectSignedIntegerFormats(const ControllerInfo& info)
 {
-  for (const SettingInfo& si : info.settings)
+  for (const InputSettingInfo& si : info.settings)
   {
-    if (si.type == SettingInfo::Type::Integer && si.IntegerMinValue() < 0)
+    if (si.type == InputSettingInfo::Type::Integer && si.IntegerMinValue() < 0)
       EXPECT_EQ(std::string_view(si.format), "%d") << si.name;
   }
 }
@@ -120,7 +120,7 @@ TEST(LightgunController, ButtonBindings)
 
   controller.SetBindState(0, 0.5f);
   EXPECT_EQ(controller.GetBindState(0), 1.0f);
-  EXPECT_EQ(controller.GetButtonStateBits(), UINT16_C(0x0004));
+  EXPECT_EQ(controller.GetButtonStateBits(), 0x0004u);
 
   controller.SetBindState(0, 0.0f);
   EXPECT_EQ(controller.GetBindState(0), 0.0f);
@@ -152,13 +152,13 @@ TEST(LightgunController, DeviceButtonMappings)
   guncon.SetBindState(static_cast<u32>(GunCon::Binding::Trigger), 1.0f);
   guncon.SetBindState(static_cast<u32>(GunCon::Binding::A), 1.0f);
   guncon.SetBindState(static_cast<u32>(GunCon::Binding::B), 1.0f);
-  EXPECT_EQ(guncon.GetButtonStateBits(), UINT16_C(0x6008));
+  EXPECT_EQ(guncon.GetButtonStateBits(), 0x6008u);
 
   Justifier justifier(0);
   justifier.SetBindState(static_cast<u32>(Justifier::Binding::Trigger), 1.0f);
   justifier.SetBindState(static_cast<u32>(Justifier::Binding::Start), 1.0f);
   justifier.SetBindState(static_cast<u32>(Justifier::Binding::Back), 1.0f);
-  EXPECT_EQ(justifier.GetButtonStateBits(), UINT16_C(0xC008));
+  EXPECT_EQ(justifier.GetButtonStateBits(), 0xC008u);
 }
 
 TEST(LightgunController, StateApplication)

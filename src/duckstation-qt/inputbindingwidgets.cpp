@@ -4,17 +4,21 @@
 #include "inputbindingwidgets.h"
 #include "controllersettingswindow.h"
 #include "inputbindingdialog.h"
+#include "inputdevicelistmodel.h"
 #include "qthost.h"
 #include "qtutils.h"
 
 #include "core/core.h"
 #include "core/host.h"
+#include "core/settings.h"
 
 #include "common/assert.h"
 #include "common/bitutils.h"
 #include "common/log.h"
 #include "common/string_util.h"
 #include "common/thirdparty/SmallVector.h"
+
+#include <fmt/format.h>
 
 #include <QtCore/QPointer>
 #include <QtCore/QTimer>
@@ -36,7 +40,7 @@ InputBindingWidget::InputBindingWidget(QWidget* parent) : QPushButton(parent)
   connect(this, &QPushButton::clicked, this, &InputBindingWidget::onClicked);
 }
 
-InputBindingWidget::InputBindingWidget(QWidget* parent, SettingsInterface* sif, InputBindingInfo::Type bind_type,
+InputBindingWidget::InputBindingWidget(QWidget* parent, SettingsInterface* sif, InputBindingType bind_type,
                                        std::string section_name, std::string key_name,
                                        const QString display_name /* = */)
   : QPushButton(parent)
@@ -94,7 +98,7 @@ void InputBindingWidget::stopBindingCapture()
   Host::RunOnCoreThread(&InputManager::StopBindingCapture);
 }
 
-void InputBindingWidget::initialize(SettingsInterface* sif, InputBindingInfo::Type bind_type, std::string section_name,
+void InputBindingWidget::initialize(SettingsInterface* sif, InputBindingType bind_type, std::string section_name,
                                     std::string key_name, const QString& display_name)
 {
   m_sif = sif;
@@ -480,7 +484,7 @@ void InputBindingWidget::showEffectBindingDialog()
   if (!g_core_thread->getInputDeviceListModel()->hasEffectsOfType(m_bind_type))
   {
     QtUtils::AsyncMessageBox(this, QMessageBox::Critical, tr("Error"),
-                             (m_bind_type == InputBindingInfo::Type::Motor) ?
+                             (m_bind_type == InputBindingType::Motor) ?
                                tr("No devices with vibration motors were detected.") :
                                tr("No devices with LEDs were detected."));
     return;

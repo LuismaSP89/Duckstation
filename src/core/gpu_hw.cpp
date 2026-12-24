@@ -53,7 +53,7 @@ static constexpr GPUTextureFormat VRAM_DS_DEPTH_FORMAT = GPUTextureFormat::D32F;
 static constexpr GPUTextureFormat VRAM_DS_COLOR_FORMAT = GPUTextureFormat::R32F;
 
 // Limit on the number of polygons that PGXP depth bias accumulates over.
-static constexpr s32 MAX_PGXP_DEPTH_DRAW_INDEX = 2048;
+static constexpr u16 MAX_PGXP_DEPTH_DRAW_INDEX = 2048;
 
 #if defined(_DEBUG) || defined(_DEVEL)
 
@@ -190,12 +190,6 @@ ALWAYS_INLINE u32 Truncate32To16(u32 color)
     .rgba32();
 }
 
-/// Returns true if two given spans overlap.
-ALWAYS_INLINE bool SpansOverlap(s32 start1, s32 end1, s32 start2, s32 end2)
-{
-  return (start1 <= end2 && start2 <= end1);
-}
-
 /// Computes the clamped average Z for the given polygon Z values.
 template<typename... Args>
 ALWAYS_INLINE float ComputePolygonAverageZ(Args... args)
@@ -297,7 +291,6 @@ bool GPU_HW::Initialize(bool upload_vram, Error* error)
   m_texture_filtering = g_gpu_settings.gpu_texture_filter;
   m_sprite_texture_filtering = g_gpu_settings.gpu_sprite_texture_filter;
   m_framebuffer_upload_filtering = GetFramebufferUploadFilter(m_resolution_scale);
-  m_line_detect_mode = (m_resolution_scale > 1) ? g_gpu_settings.gpu_line_detect_mode : GPULineDetectMode::Disabled;
   m_downsample_mode = GetDownsampleMode(m_resolution_scale);
   m_wireframe_mode = g_gpu_settings.gpu_wireframe_mode;
   m_supports_dual_source_blend = features.dual_source_blend;
@@ -365,8 +358,7 @@ void GPU_HW::ClearVRAM()
     GPUTextureCache::Invalidate();
 
   // Don't need to finish the current draw.
-  if (m_batch_vertex_ptr)
-    UnmapGPUBuffer(0, 0);
+  ClearBatch();
 
   m_texpage_dirty = false;
   m_compute_uv_range = m_clamp_uvs;
@@ -374,8 +366,6 @@ void GPU_HW::ClearVRAM()
   std::memset(g_vram, 0, GetVRAMSizeInBytes());
   std::memset(g_gpu_clut, 0, sizeof(g_gpu_clut));
 
-  m_batch = {};
-  m_current_depth = 1;
   m_last_depth_z = 1.0f;
 
   g_gpu_device->ClearRenderTarget(m_vram_texture.get(), 0);
@@ -404,6 +394,8 @@ void GPU_HW::ClearBatch()
   m_batch = {};
   m_batch_ubo_data.u_set_mask_while_drawing = 0;
   m_batch_ubo_dirty = true;
+  m_current_draw_rect = INVALID_RECT;
+  m_current_uv_rect = INVALID_RECT;
 
   // UpdateVRAMOnGPU() will write depth, no need to do it again.
   m_current_depth = 1;
@@ -498,6 +490,12 @@ void GPU_HW::DoMemoryState(StateWrapper& sw, System::MemorySaveState& mss)
 
       g_gpu_device->CopyTextureRegion(m_vram_texture.get(), 0, 0, 0, 0, mss.vram_texture.get(), 0, 0, 0, 0,
                                       m_vram_texture->GetWidth(), m_vram_texture->GetHeight());
+
+      // Copying doesn't write depth, unlike UpdateVRAMOnGPU().
+      if (m_write_mask_as_depth)
+        UpdateDepthBufferFromMaskBit();
+      else if (m_pgxp_depth_buffer)
+        ClearDepthBuffer(false);
     }
     else
     {
@@ -562,12 +560,15 @@ bool GPU_HW::UpdateSettings(const GPUSettings& old_settings, Error* error)
      g_gpu_settings.gpu_modulation_crop != old_settings.gpu_modulation_crop ||
      g_gpu_settings.IsUsingShaderBlending() != old_settings.IsUsingShaderBlending() ||
      m_texture_filtering != g_gpu_settings.gpu_texture_filter ||
-     m_sprite_texture_filtering != g_gpu_settings.gpu_sprite_texture_filter || m_clamp_uvs != clamp_uvs ||
+     m_sprite_texture_filtering != g_gpu_settings.gpu_sprite_texture_filter ||
+     g_gpu_settings.gpu_pgxp_enable != old_settings.gpu_pgxp_enable ||
      g_gpu_settings.gpu_sprite_nearest_coverage != old_settings.gpu_sprite_nearest_coverage ||
      (features.geometry_shaders && g_gpu_settings.gpu_wireframe_mode != old_settings.gpu_wireframe_mode) ||
      m_pgxp_depth_buffer != g_gpu_settings.UsingPGXPDepthBuffer() ||
      (features.noperspective_interpolation && g_gpu_settings.gpu_pgxp_enable &&
       g_gpu_settings.gpu_pgxp_color_correction != old_settings.gpu_pgxp_color_correction) ||
+     (features.noperspective_interpolation && g_gpu_settings.gpu_pgxp_enable &&
+      g_gpu_settings.gpu_pgxp_texture_correction != old_settings.gpu_pgxp_texture_correction) ||
      m_allow_sprite_mode != ShouldAllowSpriteMode(m_resolution_scale, g_gpu_settings.gpu_texture_filter,
                                                   g_gpu_settings.gpu_sprite_texture_filter) ||
      (!old_settings.gpu_texture_cache && g_gpu_settings.gpu_texture_cache));
@@ -631,13 +632,12 @@ bool GPU_HW::UpdateSettings(const GPUSettings& old_settings, Error* error)
   m_texture_filtering = g_gpu_settings.gpu_texture_filter;
   m_sprite_texture_filtering = g_gpu_settings.gpu_sprite_texture_filter;
   m_framebuffer_upload_filtering = GetFramebufferUploadFilter(resolution_scale);
-  m_line_detect_mode = (m_resolution_scale > 1) ? g_gpu_settings.gpu_line_detect_mode : GPULineDetectMode::Disabled;
   m_downsample_mode = GetDownsampleMode(resolution_scale);
   m_wireframe_mode = g_gpu_settings.gpu_wireframe_mode;
   m_true_color = g_gpu_settings.IsUsingTrueColor();
   m_truncate_color = (g_gpu_settings.gpu_dithering_mode == GPUDitheringMode::TrueColor);
   m_clamp_uvs = clamp_uvs;
-  m_compute_uv_range = m_clamp_uvs;
+  m_compute_uv_range = (m_clamp_uvs || ShouldCheckForTexPageOverlap());
   m_allow_sprite_mode = ShouldAllowSpriteMode(resolution_scale, m_texture_filtering, m_sprite_texture_filtering);
   m_use_texture_cache = g_gpu_settings.gpu_texture_cache;
   m_texture_dumping = m_use_texture_cache && g_gpu_settings.texture_replacements.dump_textures;
@@ -649,6 +649,9 @@ bool GPU_HW::UpdateSettings(const GPUSettings& old_settings, Error* error)
   {
     m_pgxp_depth_buffer = g_gpu_settings.UsingPGXPDepthBuffer();
     m_batch.use_depth_buffer = false;
+
+    // Counter has a different range in each mode, and the depth buffer is going to be recreated.
+    m_current_depth = 1;
   }
 
   CheckSettings();
@@ -714,6 +717,9 @@ bool GPU_HW::UpdateSettings(const GPUSettings& old_settings, Error* error)
   else if (!m_use_texture_cache && old_settings.gpu_texture_cache)
   {
     GPUTextureCache::Shutdown(g_gpu_settings.texture_replacements.enable_vram_write_replacements);
+
+    // Force the next textured draw to check the page again, otherwise it'll keep using the page texture shaders.
+    m_batch.texture_mode = BatchTextureMode::Disabled;
   }
 
   if (!GPUTextureCache::UpdateSettings(m_use_texture_cache, old_settings, error))
@@ -841,6 +847,10 @@ void GPU_HW::CheckSettings()
       Host::RemoveKeyedOSDMessage("BoxDownsampleUnsupported");
     }
   }
+
+  // MSAA uses the upscaled shaders, see CompilePipelines(). Has to be after MSAA is potentially disabled above.
+  m_line_detect_mode = (m_resolution_scale > 1 || IsUsingMultisampling()) ? g_gpu_settings.gpu_line_detect_mode :
+                                                                            GPULineDetectMode::Disabled;
 }
 
 u32 GPU_HW::CalculateResolutionScale() const
@@ -1432,8 +1442,10 @@ bool GPU_HW::CompilePipelines(Error* error)
     batch_fragment_shaders.enumerate(destroy_shader);
   });
 
+  // The vertex offset for native resolution moves the edges of rectangles to the middle of pixels, which only partially
+  // covers them with MSAA. Use the upscaled shaders instead, which don't have the offset.
   GPU_HW_ShaderGen::BatchVertexShaderSelector vssel = {};
-  vssel.upscaled = upscaled;
+  vssel.upscaled = (upscaled || msaa);
   vssel.msaa = msaa;
   vssel.per_sample_shading = per_sample_shading;
   vssel.pgxp_depth = m_pgxp_depth_buffer;
@@ -1483,7 +1495,7 @@ bool GPU_HW::CompilePipelines(Error* error)
   }
 
   GPU_HW_ShaderGen::BatchFragmentShaderSelector fssel = {};
-  fssel.upscaled = upscaled;
+  fssel.upscaled = (upscaled || msaa);
   fssel.msaa = msaa;
   fssel.per_sample_shading = per_sample_shading;
   fssel.modulation_crop = modulation_crop;
@@ -3002,6 +3014,10 @@ void GPU_HW::ComputePolygonUVLimits(const GPUBackendDrawCommand* cmd, BatchVerte
     max = max.max_u16(v3);
   }
 
+  // The highest coordinate is assumed to be at the exclusive edge. This is wrong for flipped quads at native
+  // resolution, where it's the first texel drawn, so the first column/row repeats the next one. Above native,
+  // HandleFlippedQuadTextureCoordinates() takes care of it. Only happens when clamping UVs at 1x without MSAA, i.e.
+  // with PGXP or texture filtering, so it's not worth handling.
   u32 min_u = min.extract16<0>();
   u32 min_v = min.extract16<1>();
   u32 max_u = max.extract16<0>();
@@ -3335,6 +3351,12 @@ void GPU_HW::DrawSprite(const GPUBackendDrawRectangleCommand* cmd)
   const u32 rectangle_width = cmd->width;
   const u32 rectangle_height = cmd->height;
 
+  // Flipped coordinates start from the far edge of the first texel, except at native resolution, where the vertex
+  // offset means that they're sampled at the vertex position. MSAA uses the upscaled shaders, see CompilePipelines().
+  const bool native_texcoords = (m_resolution_scale == 1 && !IsUsingMultisampling());
+  const u32 native_flip_offset_x = BoolToUInt32(native_texcoords && flip_x);
+  const u32 native_flip_offset_y = BoolToUInt32(native_texcoords && flip_y);
+
   // Split the rectangle into multiple quads if it's greater than 256x256, as the texture page should repeat.
   u32 tex_top = orig_tex_top;
   for (u32 y_offset = 0; y_offset < rectangle_height;)
@@ -3368,19 +3390,15 @@ void GPU_HW::DrawSprite(const GPUBackendDrawRectangleCommand* cmd)
                                                static_cast<s32>(max_u), static_cast<s32>(max_v)));
       }
 
+      const u16 start_u = Truncate16(tex_start_x - native_flip_offset_x);
+      const u16 start_v = Truncate16(tex_start_y - native_flip_offset_y);
+      const u16 end_u = Truncate16(tex_right - native_flip_offset_x);
+      const u16 end_v = Truncate16(tex_bottom - native_flip_offset_y);
       const u32 base_vertex = m_batch_vertex_count;
-      (m_batch_vertex_ptr++)
-        ->Set(quad_start_x, quad_start_y, depth, 1.0f, color, texpage, Truncate16(tex_start_x), Truncate16(tex_start_y),
-              uv_limits);
-      (m_batch_vertex_ptr++)
-        ->Set(quad_end_x, quad_start_y, depth, 1.0f, color, texpage, Truncate16(tex_right), Truncate16(tex_start_y),
-              uv_limits);
-      (m_batch_vertex_ptr++)
-        ->Set(quad_start_x, quad_end_y, depth, 1.0f, color, texpage, Truncate16(tex_start_x), Truncate16(tex_bottom),
-              uv_limits);
-      (m_batch_vertex_ptr++)
-        ->Set(quad_end_x, quad_end_y, depth, 1.0f, color, texpage, Truncate16(tex_right), Truncate16(tex_bottom),
-              uv_limits);
+      (m_batch_vertex_ptr++)->Set(quad_start_x, quad_start_y, depth, 1.0f, color, texpage, start_u, start_v, uv_limits);
+      (m_batch_vertex_ptr++)->Set(quad_end_x, quad_start_y, depth, 1.0f, color, texpage, end_u, start_v, uv_limits);
+      (m_batch_vertex_ptr++)->Set(quad_start_x, quad_end_y, depth, 1.0f, color, texpage, start_u, end_v, uv_limits);
+      (m_batch_vertex_ptr++)->Set(quad_end_x, quad_end_y, depth, 1.0f, color, texpage, end_u, end_v, uv_limits);
       m_batch_vertex_count += 4;
       m_batch_vertex_space -= 4;
 
@@ -3478,7 +3496,8 @@ void GPU_HW::DrawPrecisePolygon(const GPUBackendDrawPrecisePolygonCommand* cmd)
                                 ComputePolygonAverageZ(vertices[0].w, vertices[1].w, vertices[2].w, vertices[3].w) :
                                 ComputePolygonAverageZ(vertices[0].w, vertices[1].w, vertices[2].w);
       CheckForDepthClear(cmd, average_z);
-      m_current_depth = std::min(m_current_depth + 1, MAX_PGXP_DEPTH_DRAW_INDEX);
+      if (m_current_depth < MAX_PGXP_DEPTH_DRAW_INDEX)
+        m_current_depth++;
     }
 
     FinishPolygonDraw(cmd, vertices, num_vertices, true, is_3d, clamped_draw_rect_012, clamped_draw_rect_123);
@@ -3633,8 +3652,11 @@ ALWAYS_INLINE_RELEASE void GPU_HW::FinishPolygonDraw(const GPUBackendDrawCommand
                                                      const GSVector4i clamped_draw_rect_012,
                                                      const GSVector4i clamped_draw_rect_123)
 {
+  // MSAA uses the upscaled shaders, see CompilePipelines().
+  const bool native_texcoords = (m_resolution_scale == 1 && !IsUsingMultisampling());
+
   // Use PGXP to exclude primitives that are definitely 3D.
-  if (m_resolution_scale > 1 && !is_3d && cmd->quad_polygon)
+  if (!native_texcoords && !is_3d && cmd->quad_polygon)
     HandleFlippedQuadTextureCoordinates(cmd, vertices.data());
   else if (m_allow_sprite_mode)
     SetBatchSpriteMode(cmd, is_precise ? !is_3d : IsPossibleSpritePolygon(vertices.data()));
@@ -3656,7 +3678,7 @@ ALWAYS_INLINE_RELEASE void GPU_HW::FinishPolygonDraw(const GPUBackendDrawCommand
   // separately, so the shared vertices need to be duplicated if their offsets differ between the two halves.
   BatchVertex second_tri_vertices[2];
   bool split_quad = false;
-  if (m_resolution_scale == 1 && !clamp_uvs && cmd->texture_enable)
+  if (native_texcoords && !clamp_uvs && cmd->texture_enable)
   {
     ComputeNativeTexCoordOffsets(&vertices[0], &vertices[1], &vertices[2]);
     if (num_vertices == 4)
@@ -3774,6 +3796,9 @@ ALWAYS_INLINE_RELEASE void GPU_HW::CheckForTexPageOverlap(const GPUBackendDrawCo
         {
           FlushRender();
           EnsureVertexBufferSpaceForCommand(cmd);
+
+          // Flushing clears the UV rect, but it's still needed for the checks below.
+          m_current_uv_rect = uv_rect;
         }
 
         // We need to swap the dirty tracking over to drawn/written.
@@ -3789,24 +3814,34 @@ ALWAYS_INLINE_RELEASE void GPU_HW::CheckForTexPageOverlap(const GPUBackendDrawCo
         return;
       }
     }
+
+    // The combined UV rect includes any gaps between the reads, so only the incoming UVs can trigger an update. If the
+    // combined rect does touch a dirty area, restart it, otherwise a later read of the gap would skip this check.
     if (m_texpage_dirty & TEXPAGE_DIRTY_DRAWN_RECT)
     {
       DebugAssert(!m_vram_dirty_draw_rect.eq(INVALID_RECT));
-      update_drawn = m_current_uv_rect.rintersects(m_vram_dirty_draw_rect);
+      update_drawn = uv_rect.rintersects(m_vram_dirty_draw_rect);
       if (update_drawn)
       {
-        GL_INS_FMT("Updating VRAM cache due to UV {} intersection with dirty DRAW {}", m_current_uv_rect,
-                   m_vram_dirty_draw_rect);
+        GL_INS_FMT("Updating VRAM cache due to UV {} intersection with dirty DRAW {}", uv_rect, m_vram_dirty_draw_rect);
+      }
+      else if (m_current_uv_rect.rintersects(m_vram_dirty_draw_rect))
+      {
+        m_current_uv_rect = uv_rect;
       }
     }
     if (m_texpage_dirty & TEXPAGE_DIRTY_WRITTEN_RECT)
     {
       DebugAssert(!m_vram_dirty_write_rect.eq(INVALID_RECT));
-      update_written = m_current_uv_rect.rintersects(m_vram_dirty_write_rect);
+      update_written = uv_rect.rintersects(m_vram_dirty_write_rect);
       if (update_written)
       {
-        GL_INS_FMT("Updating VRAM cache due to UV {} intersection with dirty WRITE {}", m_current_uv_rect,
+        GL_INS_FMT("Updating VRAM cache due to UV {} intersection with dirty WRITE {}", uv_rect,
                    m_vram_dirty_write_rect);
+      }
+      else if (m_current_uv_rect.rintersects(m_vram_dirty_write_rect))
+      {
+        m_current_uv_rect = uv_rect;
       }
     }
 
@@ -4102,7 +4137,11 @@ void GPU_HW::UpdateVRAM(u32 x, u32 y, u32 width, u32 height, const void* data, b
   {
     // set new vertex counter since we want this to take into consideration previous masked pixels
     if (!m_pgxp_depth_buffer)
+    {
+      if (m_current_depth >= MAX_BATCH_VERTEX_COUNTER_IDS)
+        ResetBatchVertexDepth();
       m_current_depth++;
+    }
   }
   else
   {
@@ -4229,10 +4268,18 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
   const bool intersect_with_draw = m_vram_dirty_draw_rect.rintersects(src_bounds);
   const bool intersect_with_write = m_vram_dirty_write_rect.rintersects(src_bounds);
   const bool overlaps_with_self = src_bounds.rintersects(dst_bounds);
+
+  // Rows wider than 128 pixels which move right onto themselves read back pixels they have already written, see
+  // GPU_SW_Rasterizer::CopyVRAM(). The shader works out which source pixels those were. Shifts of up to half a piece
+  // are simple enough to do with texture copies, which avoids starting a render pass.
+  const u32 x_offset = (dst_x - src_x) % VRAM_WIDTH;
+  const bool reads_overwritten_pixels = (width > VRAM_COPY_PIECE_WIDTH && x_offset > 0 && x_offset < width &&
+                                         (src_y & vram_height_mask) == (dst_y & vram_height_mask));
+
   const bool use_shader =
-    (set_mask || check_mask || ((src_x % VRAM_WIDTH) + width) > VRAM_WIDTH ||
-     ((src_y & vram_height_mask) + height) > vram_height || ((dst_x % VRAM_WIDTH) + width) > VRAM_WIDTH ||
-     ((dst_y & vram_height_mask) + height) > vram_height) ||
+    ((reads_overwritten_pixels && x_offset > (VRAM_COPY_PIECE_WIDTH / 2)) || set_mask || check_mask ||
+     ((src_x % VRAM_WIDTH) + width) > VRAM_WIDTH || ((src_y & vram_height_mask) + height) > vram_height ||
+     ((dst_x % VRAM_WIDTH) + width) > VRAM_WIDTH || ((dst_y & vram_height_mask) + height) > vram_height) ||
     (!intersect_with_draw && !intersect_with_write && !overlaps_with_self);
 
   // If we're copying a region that hasn't been drawn to, and we're using the TC, we can do it in local memory.
@@ -4246,25 +4293,34 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
     return;
   }
 
-  if (overlaps_with_self && src_x != dst_x && src_y != dst_y &&
-      SpansOverlap(src_x, src_x + width, dst_x, dst_x + width) &&
-      SpansOverlap(src_y, src_y + height, dst_y, dst_y + height))
+  // The shader can't tell which of the overwritten pixels were masked, so copy each piece separately.
+  if (reads_overwritten_pixels && check_mask)
   {
-    const u32 chunk_size = std::min(std::max(src_y, dst_y) - std::min(src_y, dst_y), height);
-    if (chunk_size < height)
+    for (u32 offset = 0; offset < width; offset += VRAM_COPY_PIECE_WIDTH)
     {
-      WARNING_LOG("Breaking {}x{} copy into {} high chunks ({},{} => {},{})", width, height, chunk_size, src_x, src_y,
-                  dst_x, dst_y);
-      for (u32 chunk_dst_y = dst_y; chunk_dst_y < dst_y + height; chunk_dst_y += chunk_size)
-      {
-        const u32 chunk_src_y = (src_y + (chunk_dst_y - dst_y)) & vram_height_mask;
-        const u32 current_chunk_height = std::min(chunk_size, (dst_y + height) - chunk_dst_y);
-        CopyVRAM(src_x, chunk_src_y, dst_x, chunk_dst_y & vram_height_mask, width, current_chunk_height, set_mask,
-                 check_mask);
-      }
-
-      return;
+      CopyVRAM((src_x + offset) % VRAM_WIDTH, src_y, (dst_x + offset) % VRAM_WIDTH, dst_y,
+               std::min<u32>(width - offset, VRAM_COPY_PIECE_WIDTH), height, set_mask, check_mask);
     }
+
+    return;
+  }
+
+  // Rows are copied from top to bottom, so a row reads back the one written y_offset rows earlier, if there was one.
+  const u32 y_offset = (dst_y - src_y) & vram_height_mask;
+  const bool columns_overlap = (x_offset < width || (VRAM_WIDTH - x_offset) < width);
+  if (y_offset > 0 && y_offset < height && columns_overlap)
+  {
+    WARNING_LOG("Breaking {}x{} copy into {} high chunks ({},{} => {},{})", width, height, y_offset, src_x, src_y,
+                dst_x, dst_y);
+    for (u32 chunk_dst_y = dst_y; chunk_dst_y < dst_y + height; chunk_dst_y += y_offset)
+    {
+      const u32 chunk_src_y = (src_y + (chunk_dst_y - dst_y)) & vram_height_mask;
+      const u32 current_chunk_height = std::min(y_offset, (dst_y + height) - chunk_dst_y);
+      CopyVRAM(src_x, chunk_src_y, dst_x, chunk_dst_y & vram_height_mask, width, current_chunk_height, set_mask,
+               check_mask);
+    }
+
+    return;
   }
 
   if (m_draw_with_software_renderer)
@@ -4286,6 +4342,14 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
       BindVRAMRenderTarget();
     }
 
+    // Set new vertex counter since we want this to take into consideration previous masked pixels.
+    if (check_mask && !m_pgxp_depth_buffer)
+    {
+      if (m_current_depth >= MAX_BATCH_VERTEX_COUNTER_IDS)
+        ResetBatchVertexDepth();
+      m_current_depth++;
+    }
+
     struct VRAMCopyUBOData
     {
       float u_src_x;
@@ -4299,20 +4363,21 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
       float u_resolution_scale;
       u32 u_set_mask_bit;
       float u_depth_value;
-      u32 pad;
+      float u_overlap_offset;
     };
-    const VRAMCopyUBOData uniforms = {static_cast<float>((src_x % VRAM_WIDTH) * m_resolution_scale),
-                                      static_cast<float>((src_y & vram_height_mask) * m_resolution_scale),
-                                      static_cast<float>((dst_x % VRAM_WIDTH) * m_resolution_scale),
-                                      static_cast<float>((dst_y & vram_height_mask) * m_resolution_scale),
-                                      static_cast<float>(((dst_x + width) % VRAM_WIDTH) * m_resolution_scale),
-                                      static_cast<float>(((dst_y + height) & vram_height_mask) * m_resolution_scale),
-                                      static_cast<float>(m_vram_texture->GetWidth()),
-                                      static_cast<float>(vram_height * m_resolution_scale),
-                                      static_cast<float>(m_resolution_scale),
-                                      BoolToUInt32(set_mask),
-                                      GetCurrentNormalizedVertexDepth(),
-                                      0u};
+    const VRAMCopyUBOData uniforms = {
+      static_cast<float>((src_x % VRAM_WIDTH) * m_resolution_scale),
+      static_cast<float>((src_y & vram_height_mask) * m_resolution_scale),
+      static_cast<float>((dst_x % VRAM_WIDTH) * m_resolution_scale),
+      static_cast<float>((dst_y & vram_height_mask) * m_resolution_scale),
+      static_cast<float>(((dst_x + width) % VRAM_WIDTH) * m_resolution_scale),
+      static_cast<float>(((dst_y + height) & vram_height_mask) * m_resolution_scale),
+      static_cast<float>(m_vram_texture->GetWidth()),
+      static_cast<float>(vram_height * m_resolution_scale),
+      static_cast<float>(m_resolution_scale),
+      BoolToUInt32(set_mask),
+      GetCurrentNormalizedVertexDepth(),
+      static_cast<float>(reads_overwritten_pixels ? (x_offset * m_resolution_scale) : 0)};
 
     g_gpu_device->SetPipeline(
       m_vram_copy_pipelines[BoolToUInt8((check_mask && m_write_mask_as_depth) || shader_check_mask)].get());
@@ -4338,13 +4403,14 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
     // Only need to restore scissor/uniforms.
     m_batch_ubo_dirty = true;
     SetScissor();
-
-    if (check_mask && !m_pgxp_depth_buffer)
-      m_current_depth++;
-
     return;
   }
 
+  // NOTE: This doesn't update the depth buffer. When it's holding the mask bit, the destination keeps its old mask, so
+  // later draws/copies there which check the mask can be wrong. Nothing is known to depend on this. If something does,
+  // call ResetBatchVertexDepth() before the next masked operation, rather than using the shader, see above.
+  // To check whether a glitch is caused by this, it should go away with both shader blending (mask isn't in depth) and
+  // MSAA (always uses the shader). Disabling texture copies to self makes no difference.
   GPUTexture* src_tex = m_vram_texture.get();
   if (!g_gpu_device->GetFeatures().texture_copy_to_self || overlaps_with_self)
   {
@@ -4373,15 +4439,22 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
       AddUnclampedDrawnRectangle(dst_bounds);
   }
 
-  if (check_mask && !m_pgxp_depth_buffer)
-  {
-    // set new vertex counter since we want this to take into consideration previous masked pixels
-    m_current_depth++;
-  }
-
   g_gpu_device->CopyTextureRegion(m_vram_texture.get(), dst_x * m_resolution_scale, dst_y * m_resolution_scale, 0, 0,
                                   src_tex, src_x * m_resolution_scale, src_y * m_resolution_scale, 0, 0,
                                   width * m_resolution_scale, height * m_resolution_scale);
+
+  // The start of each piece after the first repeats the pixels before it.
+  if (reads_overwritten_pixels)
+  {
+    for (u32 offset = VRAM_COPY_PIECE_WIDTH; offset < width; offset += VRAM_COPY_PIECE_WIDTH)
+    {
+      g_gpu_device->CopyTextureRegion(
+        m_vram_texture.get(), (dst_x + offset) * m_resolution_scale, dst_y * m_resolution_scale, 0, 0, src_tex,
+        (src_x + offset - x_offset) * m_resolution_scale, src_y * m_resolution_scale, 0, 0,
+        std::min(x_offset, width - offset) * m_resolution_scale, height * m_resolution_scale);
+    }
+  }
+
   if (src_tex != m_vram_texture.get())
     m_vram_read_texture->MakeReadyForSampling();
 }

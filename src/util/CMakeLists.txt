@@ -23,8 +23,6 @@ add_library(util
   cd_image_ppf.cpp
   compress_helpers.cpp
   compress_helpers.h
-  core_audio_stream.cpp
-  core_audio_stream.h
   cubeb_audio_stream.cpp
   cue_parser.cpp
   cue_parser.h
@@ -35,6 +33,7 @@ add_library(util
   dyn_libzip.h
   dyn_sdl.h
   dyn_shaderc.h
+  dyn_soundtouch.h
   dyn_spirv_cross.h
   dyn_sqlite.h
   elf_file.cpp
@@ -117,7 +116,7 @@ get_target_property(LIBZIP_INCLUDE_DIRS libzip::zip INTERFACE_INCLUDE_DIRECTORIE
 target_include_directories(util PRIVATE ${JPEG_INCLUDE_DIRS} ${PNG_INCLUDE_DIRS} ${WEBP_INCLUDE_DIRS} ${LIBZIP_INCLUDE_DIRS})
 target_link_libraries(util PUBLIC common imgui)
 target_link_libraries(util PRIVATE libchdr lzma reshadefx cubeb xxhash)
-target_link_libraries(util PRIVATE CURL::libcurl SDL3::Headers SoundTouch::SoundTouchDLL ZLIB::ZLIB zstd::libzstd_shared)
+target_link_libraries(util PRIVATE CURL::libcurl SDL3::Headers ZLIB::ZLIB zstd::libzstd_shared)
 
 if(LINUX)
   target_sources(util PRIVATE

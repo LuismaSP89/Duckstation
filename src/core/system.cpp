@@ -9,6 +9,7 @@
 #include "cheats.h"
 #include "controller.h"
 #include "core.h"
+#include "core_audio_stream.h"
 #include "core_private.h"
 #include "cpu_code_cache.h"
 #include "cpu_core.h"
@@ -53,6 +54,7 @@
 #include "util/iso_reader.h"
 #include "util/media_capture.h"
 #include "util/postprocessing.h"
+#include "util/sockets.h"
 #include "util/state_wrapper.h"
 #include "util/translation.h"
 
@@ -262,7 +264,6 @@ static bool DoState(StateWrapper& sw, bool update_display);
 static void DoMemoryState(StateWrapper& sw, MemorySaveState& mss, bool is_rollback, bool update_display);
 
 static bool IsExecutionInterrupted();
-static void CheckForAndExitExecution();
 
 static bool DoRunahead();
 
@@ -284,6 +285,10 @@ struct StateVars
   bool system_executing = false;
   bool system_interrupted = false;
   bool frame_step_request = false;
+
+  SIOLinkMode link_cable_session_mode = SIOLinkMode::OnDemand;
+  u16 link_cable_session_port = 0;
+  std::string link_cable_session_address;
 
   bool throttler_enabled = false;
   bool optimal_frame_pacing = false;
@@ -384,6 +389,8 @@ struct StateVars
   // Used to track play time. We use a monotonic timer here, in case of clock changes.
   Timer::Value session_start_time = 0;
 
+  std::unique_ptr<SocketMultiplexer> socket_multiplexer;
+
   // internal async task counters
   std::atomic_uint32_t outstanding_save_state_tasks{0};
 };
@@ -441,7 +448,7 @@ ALWAYS_INLINE bool System::IsExecutionInterrupted()
   return s_state.state != State::Running || s_state.system_interrupted;
 }
 
-ALWAYS_INLINE_RELEASE void System::CheckForAndExitExecution()
+void System::CheckForAndExitExecution()
 {
   if (IsExecutionInterrupted()) [[unlikely]]
   {
@@ -1227,6 +1234,24 @@ void System::LoadSettings(bool display_osd_messages)
       g_settings.gpu_vram_size == GPUVRAMSize::Default)
   {
     g_settings.gpu_vram_size = GPUVRAMSize::Expanded2MB;
+  }
+
+  // Link cable sessions started from the UI aren't stored in the config.
+  if (g_settings.sio_link_mode == SIOLinkMode::OnDemand)
+  {
+    g_settings.sio_link_mode = s_state.link_cable_session_mode;
+    if (!s_state.link_cable_session_address.empty())
+    {
+      g_settings.sio_link_address = s_state.link_cable_session_address;
+      g_settings.sio_link_port = s_state.link_cable_session_port;
+    }
+  }
+  else
+  {
+    // Don't start the session again if the config is changed back later.
+    s_state.link_cable_session_mode = SIOLinkMode::OnDemand;
+    s_state.link_cable_session_address = {};
+    s_state.link_cable_session_port = 0;
   }
 
   g_settings.FixIncompatibleSettings(si, display_osd_messages);
@@ -2320,6 +2345,9 @@ void System::DestroySystem()
   s_state.boot_mode = BootMode::None;
   s_state.vsync_mailbox_fallback = false;
   s_state.frame_step_request = false;
+  s_state.link_cable_session_mode = SIOLinkMode::OnDemand;
+  s_state.link_cable_session_port = 0;
+  s_state.link_cable_session_address = {};
 
   s_state.state = State::Shutdown;
 
@@ -2973,6 +3001,9 @@ bool System::DoState(StateWrapper& sw, bool update_display)
 
   if (!sw.DoMarker("Events") || !TimingEvents::DoState(sw))
     return false;
+
+  if (sw.IsReading())
+    SIO::RescheduleAfterStateLoad();
 
   if (!sw.DoMarker("Overclock"))
     return false;
@@ -4206,7 +4237,7 @@ void System::AccumulatePreFrameSleepTime(Timer::Value current_time)
   }
 }
 
-void System::FormatLatencyStats(SmallStringBase& str)
+void System::GetLatencyStats(PerformanceStatList& stats)
 {
   CoreAudioStream& audio_stream = SPU::GetOutputStream();
   const u32 audio_latency =
@@ -4220,15 +4251,12 @@ void System::FormatLatencyStats(SmallStringBase& str)
                                       (std::max(queued_frame_count, 1u))) -
     Timer::ConvertValueToMilliseconds(static_cast<Timer::Value>(s_state.runahead_frames) * s_state.frame_period));
 
-#define BOLD(text) "\x02" text "\x01"
-#define DOT_SEP " \u2022 "
-
-  str.format("{}ms " BOLD("AL") DOT_SEP "{:.0f}ms " BOLD("AF") DOT_SEP "{:.0f}ms " BOLD("PF") DOT_SEP
-             "{:.0f}ms " BOLD("IL") DOT_SEP "{} " BOLD("QF"),
-             audio_latency, active_frame_time, pre_frame_time, input_latency, queued_frame_count);
-
-#undef DOT_SEP
-#undef BOLD
+  stats.emplace_back("Audio", TinyString::from_format("{} ms", audio_latency));
+  stats.emplace_back("Input", TinyString::from_format("{:.0f} ms", input_latency));
+  stats.emplace_back("Active", s_state.pre_frame_sleep ?
+                                 TinyString::from_format("{:.0f} ({:.0f}) ms", active_frame_time, pre_frame_time) :
+                                 TinyString::from_format("{:.0f} ms", active_frame_time));
+  stats.emplace_back("Queued", TinyString::from_format("{}", queued_frame_count));
 }
 
 void System::UpdateSpeedLimiterState()
@@ -5194,10 +5222,8 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
     if (g_settings.audio_backend != old_settings.audio_backend ||
         g_settings.audio_driver != old_settings.audio_driver ||
         g_settings.audio_output_device != old_settings.audio_output_device ||
-        g_settings.audio_stream_parameters.output_latency_ms !=
-          old_settings.audio_stream_parameters.output_latency_ms ||
-        g_settings.audio_stream_parameters.output_latency_minimal !=
-          old_settings.audio_stream_parameters.output_latency_minimal)
+        g_settings.audio_output_latency_ms != old_settings.audio_output_latency_ms ||
+        g_settings.audio_output_latency_minimal != old_settings.audio_output_latency_minimal)
     {
       if (g_settings.audio_backend != old_settings.audio_backend)
       {
@@ -5214,7 +5240,17 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
       if (sound_effects_active)
         SoundEffectManager::EnsureInitialized();
     }
-    else if (g_settings.audio_stream_parameters != old_settings.audio_stream_parameters)
+    else if (g_settings.audio_stretch_mode != old_settings.audio_stretch_mode ||
+             g_settings.audio_buffer_ms != old_settings.audio_buffer_ms ||
+             g_settings.audio_stretch_sequence_length_ms != old_settings.audio_stretch_sequence_length_ms ||
+             g_settings.audio_stretch_seekwindow_ms != old_settings.audio_stretch_seekwindow_ms ||
+             g_settings.audio_stretch_overlap_ms != old_settings.audio_stretch_overlap_ms ||
+             g_settings.audio_stretch_use_quickseek != old_settings.audio_stretch_use_quickseek ||
+             g_settings.audio_stretch_use_aa_filter != old_settings.audio_stretch_use_aa_filter ||
+             g_settings.audio_surround_mode != old_settings.audio_surround_mode ||
+             g_settings.audio_surround_lfe != old_settings.audio_surround_lfe ||
+             g_settings.audio_surround_rear_ambience != old_settings.audio_surround_rear_ambience ||
+             g_settings.audio_surround_multiband != old_settings.audio_surround_multiband)
     {
       SPU::CreateOutputStream();
     }
@@ -5353,6 +5389,7 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
              g_settings.gpu_pgxp_vertex_cache != old_settings.gpu_pgxp_vertex_cache ||
              g_settings.gpu_pgxp_depth_clear_threshold != old_settings.gpu_pgxp_depth_clear_threshold ||
              g_settings.gpu_pgxp_depth_bias != old_settings.gpu_pgxp_depth_bias ||
+             g_settings.gpu_pgxp_transparent_depth != old_settings.gpu_pgxp_transparent_depth ||
              g_settings.display_active_start_offset != old_settings.display_active_start_offset ||
              g_settings.display_active_end_offset != old_settings.display_active_end_offset ||
              g_settings.display_line_start_offset != old_settings.display_line_start_offset ||
@@ -5394,6 +5431,7 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
              g_settings.display_show_gpu_stats != old_settings.display_show_gpu_stats ||
              g_settings.display_show_resolution != old_settings.display_show_resolution ||
              g_settings.display_show_latency_stats != old_settings.display_show_latency_stats ||
+             g_settings.display_show_sio_stats != old_settings.display_show_sio_stats ||
              g_settings.display_show_cpu_usage != old_settings.display_show_cpu_usage ||
              g_settings.display_show_gpu_usage != old_settings.display_show_gpu_usage ||
              g_settings.display_show_frame_times != old_settings.display_show_frame_times ||
@@ -5537,6 +5575,8 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
       if (g_settings.pio_device_type != old_settings.pio_device_type)
         CPU::CodeCache::Reset();
     }
+
+    SIO::UpdateSettings(old_settings);
 
     if (g_settings.inhibit_screensaver != old_settings.inhibit_screensaver)
       InhibitScreensaver(!IsPaused() && g_settings.inhibit_screensaver);
@@ -5783,6 +5823,8 @@ void System::WarnAboutUnsafeSettings()
       append(TRANSLATE_SV("System", "VRAM write texture replacements disabled."));
     if (g_settings.mdec_use_old_routines)
       append(TRANSLATE_SV("System", "Use old MDEC routines disabled."));
+    if (g_settings.spu_immediate_key_on_off)
+      append(TRANSLATE_SV("System", "SPU immediate key on/off disabled."));
     if (g_settings.pio_device_type != PIODeviceType::None)
       append(TRANSLATE_SV("System", "PIO device removed."));
     if (g_settings.pcdrv_enable)
@@ -5847,6 +5889,9 @@ void System::WarnAboutUnsafeSettings()
     }
     if (g_settings.cpu_execution_mode == CPUExecutionMode::CachedInterpreter)
       append(TRANSLATE_SV("System", "Cached interpreter is being used, this may be incompatible with some games."));
+
+    if (g_settings.spu_immediate_key_on_off)
+      append(TRANSLATE_SV("System", "SPU immediate key on/off is enabled. This may break sound in some games."));
 
     // Always display TC warning.
     if (g_settings.gpu_texture_cache)
@@ -7238,6 +7283,35 @@ std::string System::GetMostRecentResumeSaveStatePath()
   return std::move(most_recent->FileName);
 }
 
+void System::StartLinkCableSession(SIOLinkMode mode, std::string address /* = {} */, u16 port /* = 0 */)
+{
+  if (!IsValid())
+    return;
+
+  // Disconnect first, otherwise retrying with the same address wouldn't do anything.
+  StopLinkCableSession();
+
+  s_state.link_cable_session_mode = mode;
+  s_state.link_cable_session_address = std::move(address);
+  s_state.link_cable_session_port = port;
+  ApplySettings(false);
+
+  // Don't leave runahead and rewind disabled if it couldn't be started.
+  if (!SIO::IsLinkCableActive())
+    StopLinkCableSession();
+}
+
+void System::StopLinkCableSession()
+{
+  if (s_state.link_cable_session_mode == SIOLinkMode::OnDemand)
+    return;
+
+  s_state.link_cable_session_mode = SIOLinkMode::OnDemand;
+  s_state.link_cable_session_address = {};
+  s_state.link_cable_session_port = 0;
+  ApplySettings(false);
+}
+
 void System::ToggleWidescreen()
 {
   g_settings.gpu_widescreen_hack = !g_settings.gpu_widescreen_hack;
@@ -7467,4 +7541,18 @@ u64 System::GetSessionPlayedTime()
 {
   const Timer::Value ctime = Timer::GetCurrentValue();
   return static_cast<u64>(std::round(Timer::ConvertValueToSeconds(ctime - s_state.session_start_time)));
+}
+
+SocketMultiplexer* System::GetSocketMultiplexer(Error* error)
+{
+  if (!s_state.socket_multiplexer)
+    s_state.socket_multiplexer = SocketMultiplexer::Create(error);
+
+  return s_state.socket_multiplexer.get();
+}
+
+void System::ReleaseSocketMultiplexer()
+{
+  if (s_state.socket_multiplexer && !s_state.socket_multiplexer->HasAnyOpenSockets())
+    s_state.socket_multiplexer.reset();
 }

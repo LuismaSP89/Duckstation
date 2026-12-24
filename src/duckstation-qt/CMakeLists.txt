@@ -124,12 +124,17 @@ set(SRCS
   inputbindingdialog.ui
   inputbindingwidgets.cpp
   inputbindingwidgets.h
+  inputdevicelistmodel.cpp
+  inputdevicelistmodel.h
   interfacesettingswidget.cpp
   interfacesettingswidget.h
   interfacesettingswidget.ui
   isobrowserwindow.cpp
   isobrowserwindow.h
   isobrowserwindow.ui
+  linkexpansionsettingswidget.cpp
+  linkexpansionsettingswidget.h
+  linkexpansionsettingswidget.ui
   logwindow.cpp
   logwindow.h
   mainwindow.cpp
@@ -152,8 +157,6 @@ set(SRCS
   osdsettingswidget.cpp
   osdsettingswidget.h
   osdsettingswidget.ui
-  percentselector.cpp
-  percentselector.h
   postprocessingsettingswidget.cpp
   postprocessingsettingswidget.h
   postprocessingchainconfigwidget.ui
@@ -189,6 +192,8 @@ set(SRCS
   texturereplacementsettingsdialog.ui
   togglebutton.cpp
   togglebutton.h
+  valueselector.cpp
+  valueselector.h
   verticalscrollarea.cpp
   verticalscrollarea.h
 )

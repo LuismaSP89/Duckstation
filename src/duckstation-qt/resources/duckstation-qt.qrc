@@ -165,6 +165,7 @@
 		<file>icons/monochrome/svg/layout-right-line.svg</file>
 		<file>icons/monochrome/svg/layout-top-line.svg</file>
 		<file>icons/monochrome/svg/lightbulb-line.svg</file>
+		<file>icons/monochrome/svg/links-line.svg</file>
 		<file>icons/monochrome/svg/list-check.svg</file>
 		<file>icons/monochrome/svg/lock-line.svg</file>
 		<file>icons/monochrome/svg/login-box-line.svg</file>
@@ -232,6 +233,7 @@
 		<file>icons/monochrome/svg/trophy-line.svg</file>
 		<file>icons/monochrome/svg/tv-2-line.svg</file>
 		<file>icons/monochrome/svg/upload-line.svg</file>
+		<file>icons/monochrome/svg/usb-line.svg</file>
 		<file>icons/monochrome/svg/user-add-line.svg</file>
 		<file>icons/monochrome/svg/video-off-line.svg</file>
 		<file>icons/monochrome/svg/video-on-line.svg</file>

@@ -1111,6 +1111,10 @@ Diese Sitzung startet im Offline-Modus.</translation>
         <translation>Beim Starten pausieren</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <translation>SPU-Stimmen sofort ein- und ausschalten</translation>
+    </message>
+    <message>
         <source>Physical Disc Readahead:</source>
         <translation>Vorauslesen bei physischen Discs:</translation>
     </message>
@@ -1240,6 +1244,10 @@ Diese Sitzung startet im Offline-Modus.</translation>
     <message>
         <source>Checked</source>
         <translation>Aktiviert</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <translation>Startet und stoppt Stimmen, sobald das Spiel dies anfordert, statt erst beim nächsten Audio-Sample. Kann beim Übertakten fehlende oder hängenbleibende Töne beheben, in anderen Spielen aber Tonprobleme verursachen.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
@@ -2155,6 +2163,11 @@ Aktuelle Belegung: %s</translation>
         <translation>Ordner entfernen</translation>
     </message>
     <message>
+        <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
+        <comment>game_folders_empty</comment>
+        <translation>Es wurden noch keine Spieleordner hinzugefügt. Tippen Sie auf +, um einen Ordner mit Ihren Spielen hinzuzufügen.</translation>
+    </message>
+    <message>
         <source>Global Settings</source>
         <comment>settings_category_global</comment>
         <translation>Globale Einstellungen</translation>
@@ -2358,72 +2371,6 @@ Aktuelle Belegung: %s</translation>
             <numerusform>%1$d Punkte</numerusform>
         </translation>
     </message>
-    <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Sie haben %1$d von %2$d Achievement freigeschaltet und %3$d von %4$d möglichen Punkten erhalten.</numerusform>
-            <numerusform>Sie haben %1$d von %2$d Achievements freigeschaltet und %3$d von %4$d möglichen Punkten erhalten.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked all achievements and earned %1$d points!</source>
-        <comment>achievement_summary_all_unlocked_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements and earned %1$d points!&quot;</extracomment>
-        <translation>
-            <numerusform>Sie haben alle Achievements freigeschaltet und %1$d Punkt erhalten!</numerusform>
-            <numerusform>Sie haben alle Achievements freigeschaltet und %1$d Punkte erhalten!</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_subset_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement in this subset, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Sie haben %1$d von %2$d Achievement in dieser Untergruppe freigeschaltet und %3$d von %4$d möglichen Punkten erhalten.</numerusform>
-            <numerusform>Sie haben %1$d von %2$d Achievements in dieser Untergruppe freigeschaltet und %3$d von %4$d möglichen Punkten erhalten.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked all achievements in this subset and earned %1$d points!</source>
-        <comment>achievement_subset_all_unlocked_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements in this subset and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements in this subset and earned %1$d points!&quot;</extracomment>
-        <translation>
-            <numerusform>Sie haben alle Achievements in dieser Untergruppe freigeschaltet und %1$d Punkt erhalten!</numerusform>
-            <numerusform>Sie haben alle Achievements in dieser Untergruppe freigeschaltet und %1$d Punkte erhalten!</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Game was beaten on %1$s, and completed on %2$s.</source>
-        <comment>achievement_game_beaten_completed_format_string</comment>
-        <translation>Das Spiel wurde am %1$s durchgespielt und am %2$s vollständig abgeschlossen.</translation>
-    </message>
-    <message>
-        <source>Subset was beaten on %1$s, and completed on %2$s.</source>
-        <comment>achievement_subset_beaten_completed_format_string</comment>
-        <translation>Die Untergruppe wurde am %1$s durchgespielt und am %2$s vollständig abgeschlossen.</translation>
-    </message>
-    <message>
-        <source>Game was beaten on %1$s.</source>
-        <comment>achievement_game_beaten_format_string</comment>
-        <translation>Das Spiel wurde am %1$s durchgespielt.</translation>
-    </message>
-    <message>
-        <source>Subset was beaten on %1$s.</source>
-        <comment>achievement_subset_beaten_format_string</comment>
-        <translation>Die Untergruppe wurde am %1$s durchgespielt.</translation>
-    </message>
-    <message>
-        <source>Game was completed on %1$s.</source>
-        <comment>achievement_game_completed_format_string</comment>
-        <translation>Das Spiel wurde am %1$s vollständig abgeschlossen.</translation>
-    </message>
-    <message>
-        <source>Subset was completed on %1$s.</source>
-        <comment>achievement_subset_completed_format_string</comment>
-        <translation>Die Untergruppe wurde am %1$s vollständig abgeschlossen.</translation>
-    </message>
     <message>
         <source>Unlocked %1$s</source>
         <comment>achievement_unlocked_format_string</comment>
@@ -2490,62 +2437,18 @@ Aktuelle Belegung: %s</translation>
         <translation>%1$s von OSD gelöst.</translation>
     </message>
     <message numerus="yes">
-        <source>This game has %d leaderboards.</source>
+        <source>%d leaderboards</source>
         <comment>leaderboard_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard.&quot;; other=&quot;This game has %d leaderboards.&quot;</extracomment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard&quot;; other=&quot;%d leaderboards&quot;</extracomment>
         <translation>
-            <numerusform>Dieses Spiel hat %d Bestenliste.</numerusform>
-            <numerusform>Dieses Spiel hat %d Bestenlisten.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>This game has %d leaderboards. Submission requires hardcore mode.</source>
-        <comment>leaderboard_summary_no_submission_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard. Submission requires hardcore mode.&quot;; other=&quot;This game has %d leaderboards. Submission requires hardcore mode.&quot;</extracomment>
-        <translation>
-            <numerusform>Dieses Spiel hat %d Bestenliste. Einreichungen erfordern den Hardcore-Modus.</numerusform>
-            <numerusform>Dieses Spiel hat %d Bestenlisten. Einreichungen erfordern den Hardcore-Modus.</numerusform>
+            <numerusform>%d Bestenliste</numerusform>
+            <numerusform>%d Bestenlisten</numerusform>
         </translation>
     </message>
     <message>
-        <source>Rank</source>
-        <comment>leaderboard_heading_rank</comment>
-        <translation>Rang</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <comment>leaderboard_heading_name</comment>
-        <translation>Name</translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <comment>leaderboard_heading_time</comment>
-        <translation>Zeit</translation>
-    </message>
-    <message>
-        <source>Score</source>
-        <comment>leaderboard_heading_score</comment>
-        <translation>Punktzahl</translation>
-    </message>
-    <message>
-        <source>Value</source>
-        <comment>leaderboard_heading_value</comment>
-        <translation>Wert</translation>
-    </message>
-    <message>
-        <source>Date Submitted</source>
-        <comment>leaderboard_heading_date_submitted</comment>
-        <translation>Einreichungsdatum</translation>
-    </message>
-    <message>
-        <source>Show Nearby</source>
-        <comment>leaderboard_show_nearby</comment>
-        <translation>Benachbarte Einträge anzeigen</translation>
-    </message>
-    <message>
-        <source>Show All</source>
-        <comment>leaderboard_show_all</comment>
-        <translation>Alle anzeigen</translation>
+        <source>Scores are only submitted in hardcore mode.</source>
+        <comment>leaderboard_hardcore_only_warning</comment>
+        <translation>Punktzahlen werden nur im Hardcore-Modus übermittelt.</translation>
     </message>
     <message>
         <source>No entries found.</source>
@@ -2683,9 +2586,114 @@ Aktuelle Belegung: %s</translation>
         <translation>Touchscreen-Controller aktivieren</translation>
     </message>
     <message>
+        <source>Selects when the touchscreen controller is shown.</source>
+        <comment>settings_summary_show_touchscreen_controller</comment>
+        <translation>Legt fest, wann der Touchscreen-Controller angezeigt wird.</translation>
+    </message>
+    <message>
         <source>Controller settings initialized with global settings.</source>
         <comment>input_settings_store_initialized</comment>
         <translation>Controller-Einstellungen mit den globalen Einstellungen initialisiert.</translation>
+    </message>
+    <message>
+        <source>Controller Settings</source>
+        <comment>input_settings_source</comment>
+        <translation>Controller-Einstellungen</translation>
+    </message>
+    <message>
+        <source>Selects whether this game uses the global controller settings, its own settings, or an input profile.</source>
+        <comment>input_settings_source_summary</comment>
+        <translation>Legt fest, ob dieses Spiel die globalen Controller-Einstellungen, eigene Einstellungen oder ein Eingabeprofil verwendet.</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <comment>input_settings_source_global</comment>
+        <translation>Global</translation>
+    </message>
+    <message>
+        <source>Game Specific</source>
+        <comment>input_settings_source_game_specific</comment>
+        <translation>Spielspezifisch</translation>
+    </message>
+    <message>
+        <source>Profile: %s</source>
+        <comment>input_settings_source_profile</comment>
+        <translation>Profil: %s</translation>
+    </message>
+    <message>
+        <source>Load Profile</source>
+        <comment>input_profile_load</comment>
+        <translation>Profil laden</translation>
+    </message>
+    <message>
+        <source>Save Profile</source>
+        <comment>input_profile_save</comment>
+        <translation>Profil speichern</translation>
+    </message>
+    <message>
+        <source>Delete Profile</source>
+        <comment>input_profile_delete</comment>
+        <translation>Profil löschen</translation>
+    </message>
+    <message>
+        <source>Create New…</source>
+        <comment>input_profile_create_new</comment>
+        <translation>Neu erstellen…</translation>
+    </message>
+    <message>
+        <source>Input Profile Name</source>
+        <comment>input_profile_name</comment>
+        <translation>Name des Eingabeprofils</translation>
+    </message>
+    <message>
+        <source>No input profiles available.</source>
+        <comment>input_profile_none_available</comment>
+        <translation>Keine Eingabeprofile verfügbar.</translation>
+    </message>
+    <message>
+        <source>Loading input profile &apos;%s&apos; will overwrite the current bindings and touchscreen layout. Do you want to continue?</source>
+        <comment>input_profile_load_confirm</comment>
+        <translation>Beim Laden des Eingabeprofils „%s“ werden die aktuelle Tastenbelegung und das Touchscreen-Layout überschrieben. Möchten Sie fortfahren?</translation>
+    </message>
+    <message>
+        <source>Delete input profile &apos;%s&apos;? Games using it will fall back to the global controller settings.</source>
+        <comment>input_profile_delete_confirm</comment>
+        <translation>Eingabeprofil „%s“ löschen? Spiele, die es verwenden, greifen danach auf die globalen Controller-Einstellungen zurück.</translation>
+    </message>
+    <message>
+        <source>&apos;%s&apos; is not a valid profile name.</source>
+        <comment>input_profile_invalid_name</comment>
+        <translation>„%s“ ist kein gültiger Profilname.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; loaded.</source>
+        <comment>input_profile_loaded</comment>
+        <translation>Eingabeprofil „%s“ geladen.</translation>
+    </message>
+    <message>
+        <source>Failed to load input profile &apos;%s&apos;.</source>
+        <comment>input_profile_load_failed</comment>
+        <translation>Eingabeprofil „%s“ konnte nicht geladen werden.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; saved.</source>
+        <comment>input_profile_saved</comment>
+        <translation>Eingabeprofil „%s“ gespeichert.</translation>
+    </message>
+    <message>
+        <source>Failed to save input profile &apos;%s&apos;.</source>
+        <comment>input_profile_save_failed</comment>
+        <translation>Eingabeprofil „%s“ konnte nicht gespeichert werden.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; deleted.</source>
+        <comment>input_profile_deleted</comment>
+        <translation>Eingabeprofil „%s“ gelöscht.</translation>
+    </message>
+    <message>
+        <source>Failed to delete input profile &apos;%s&apos;.</source>
+        <comment>input_profile_delete_failed</comment>
+        <translation>Eingabeprofil „%s“ konnte nicht gelöscht werden.</translation>
     </message>
     <message>
         <source>If the touchscreen controller is not used, an external controller must be mapped.</source>
@@ -3266,6 +3274,20 @@ Aktuelle Belegung: %s</translation>
         <translation>Diese häufig verwendeten Videooptionen können nach der Einrichtung erneut geändert werden.</translation>
     </message>
     <message>
+        <source>No BIOS Image Found</source>
+        <comment>setup_wizard_no_bios_title</comment>
+        <translation>Kein BIOS-Abbild gefunden</translation>
+    </message>
+    <message>
+        <source>No BIOS images were found. DuckStation WILL NOT be able to run games without a BIOS image.
+
+Are you sure you wish to continue without selecting a BIOS image?</source>
+        <comment>setup_wizard_no_bios_message</comment>
+        <translation>Es wurden keine BIOS-Abbilder gefunden. DuckStation wird OHNE BIOS-Abbild KEINE Spiele starten können.
+
+Möchten Sie wirklich fortfahren, ohne ein BIOS-Abbild auszuwählen?</translation>
+    </message>
+    <message>
         <source>View Selection</source>
         <comment>setup_wizard_view_title</comment>
         <translation>Ansichtswahl</translation>
@@ -3373,6 +3395,30 @@ Aktuelle Belegung: %s</translation>
         <source>Right Button</source>
         <comment>touchscreen_controller_mouse_right</comment>
         <translation>Rechte Taste</translation>
+    </message>
+    <message>
+        <source>Update Notes</source>
+        <comment>legacy_settings_migration_title</comment>
+        <translation>Hinweise zum Update</translation>
+    </message>
+    <message>
+        <source>This DuckStation update includes a new user interface. Your settings, controller bindings, game folders and achievements login have been carried over from the previous version.
+
+Your touchscreen controller layout was also converted, but the new controller is laid out differently, so some buttons may need adjusting. Some other settings could not be carried over and have been reset to their defaults. Please review your settings, and change any that are no longer set the way you want.</source>
+        <comment>legacy_settings_migration_message</comment>
+        <translation>Dieses DuckStation-Update enthält eine neue Benutzeroberfläche. Ihre Einstellungen, Controller-Belegungen und Spieleordner sowie Ihre Anmeldung bei RetroAchievements wurden aus der vorherigen Version übernommen.
+
+Das Layout Ihres Touchscreen-Controllers wurde ebenfalls übernommen. Da die Bedienelemente des neuen Controllers anders angeordnet sind, müssen Sie möglicherweise einige Tasten neu positionieren. Einige andere Einstellungen konnten nicht übernommen werden und wurden auf die Standardwerte zurückgesetzt. Prüfen Sie Ihre Einstellungen und passen Sie die an, die nicht mehr Ihren Wünschen entsprechen.</translation>
+    </message>
+    <message>
+        <source>No games match the selected filter.</source>
+        <comment>game_list_filter_no_matches</comment>
+        <translation>Keine Spiele entsprechen dem ausgewählten Filter.</translation>
+    </message>
+    <message>
+        <source>No matching games.</source>
+        <comment>game_list_search_no_matches</comment>
+        <translation>Keine passenden Spiele gefunden.</translation>
     </message>
     <message>
         <source>Scaling</source>
@@ -4515,15 +4561,6 @@ Aktuelle Belegung: %s</translation>
         <translation>Angemeldet seit %s</translation>
     </message>
     <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_unpromoted_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d unpromoted achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Sie haben %1$d von %2$d nicht freigegebenen Achievements freigeschaltet und %3$d von %4$d möglichen Punkten erhalten.</numerusform>
-            <numerusform>Sie haben %1$d von %2$d nicht freigegebenen Achievements freigeschaltet und %3$d von %4$d möglichen Punkten erhalten.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
         <source>%1$d achievements are not supported by DuckStation and cannot be unlocked.</source>
         <comment>achievement_unsupported_count_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;%1$d achievement is not supported by DuckStation and cannot be unlocked.&quot;; other=&quot;%1$d achievements are not supported by DuckStation and cannot be unlocked.&quot;</extracomment>
@@ -4531,6 +4568,21 @@ Aktuelle Belegung: %s</translation>
             <numerusform>%1$d Achievement wird von DuckStation nicht unterstützt und kann nicht freigeschaltet werden.</numerusform>
             <numerusform>%1$d Achievements werden von DuckStation nicht unterstützt und können nicht freigeschaltet werden.</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Beaten %1$s</source>
+        <comment>achievement_beaten_format_string</comment>
+        <translation>Spiel am %1$s durchgespielt</translation>
+    </message>
+    <message>
+        <source>Completed %1$s</source>
+        <comment>achievement_completed_format_string</comment>
+        <translation>Alle Achievements am %1$s freigeschaltet</translation>
+    </message>
+    <message>
+        <source>%1$s of players</source>
+        <comment>achievement_rarity_short_format_string</comment>
+        <translation>%1$s der Spieler</translation>
     </message>
     <message>
         <source>Unpromoted</source>
@@ -4551,6 +4603,26 @@ Aktuelle Belegung: %s</translation>
         <source>Unpromoted achievement unlock reset.</source>
         <comment>achievement_unpromoted_unlock_reset</comment>
         <translation>Freischaltung des nicht freigegebenen Achievements zurückgesetzt.</translation>
+    </message>
+    <message>
+        <source>%1$s · %2$s of %3$s</source>
+        <comment>leaderboard_standing_format_string</comment>
+        <translation>%1$s · %2$s von %3$s</translation>
+    </message>
+    <message>
+        <source>Rank %s</source>
+        <comment>leaderboard_rank_format_string</comment>
+        <translation>Rang %s</translation>
+    </message>
+    <message>
+        <source>Around You</source>
+        <comment>leaderboard_show_nearby</comment>
+        <translation>Benachbarte Plätze</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <comment>leaderboard_show_all</comment>
+        <translation>Spitzenplätze</translation>
     </message>
     <message>
         <source>DuckStation uses RetroAchievements (retroachievements.org) as an achievement database and for tracking progress. A RetroAchievements account is not required to use DuckStation.</source>
@@ -4653,11 +4725,6 @@ Aktuelle Belegung: %s</translation>
         <translation>Touchscreen-Controller anzeigen</translation>
     </message>
     <message>
-        <source>Chooses when the touchscreen controller is shown.</source>
-        <comment>settings_summary_show_touchscreen_controller</comment>
-        <translation>Legt fest, wann der Touchscreen-Controller angezeigt wird.</translation>
-    </message>
-    <message>
         <source>Never</source>
         <comment>touchscreen_controller_show_never</comment>
         <translation>Nie</translation>
@@ -4676,11 +4743,6 @@ Aktuelle Belegung: %s</translation>
         <source>Always</source>
         <comment>touchscreen_controller_show_always</comment>
         <translation>Immer</translation>
-    </message>
-    <message>
-        <source>Game Specific Settings</source>
-        <comment>input_settings_game_specific</comment>
-        <translation>Spielspezifische Einstellungen</translation>
     </message>
     <message>
         <source>Settings are unavailable for this game.</source>
@@ -5725,19 +5787,9 @@ Zusätzliche Rahmen-Overlays können unter
         <translation>Rahmen-Overlay</translation>
     </message>
     <message>
-        <source>Patches Unavailable</source>
-        <comment>game_properties_patches_unavailable</comment>
-        <translation>Patches nicht verfügbar</translation>
-    </message>
-    <message>
         <source>No patches are available for this game.</source>
         <comment>game_properties_patches_unavailable_summary</comment>
         <translation>Für dieses Spiel sind keine Patches verfügbar.</translation>
-    </message>
-    <message>
-        <source>Patch Codes Unavailable</source>
-        <comment>game_properties_patch_codes_unavailable</comment>
-        <translation>Patch-Codes nicht verfügbar</translation>
     </message>
     <message>
         <source>No patch codes are available for this game.</source>
@@ -7250,15 +7302,33 @@ Spiele im BIN-Format mit mehreren Spuren benötigen zum Starten ein Cuesheet (.c
         <comment>settings_region</comment>
         <translation>Region</translation>
     </message>
-    <message>
-        <source>Game Specific Controller Settings</source>
-        <comment>input_settings_game_specific_input</comment>
-        <translation>Spielspezifische Controller-Einstellungen</translation>
+    <message numerus="yes">
+        <source>%1$d pts</source>
+        <comment>achievement_points_short_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%1$d pt&quot;; other=&quot;%1$d pts&quot;</extracomment>
+        <translation>
+            <numerusform>%1$d Pkt.</numerusform>
+            <numerusform>%1$d Pkt.</numerusform>
+        </translation>
     </message>
     <message>
-        <source>Uses separate controller settings for this game instead of the global settings.</source>
-        <comment>input_settings_game_specific_summary</comment>
-        <translation>Verwendet für dieses Spiel separate Controller-Einstellungen anstelle der globalen Einstellungen.</translation>
+        <source>%1$d of %2$d unlocked</source>
+        <comment>achievement_summary_unlocked_format_string</comment>
+        <translation>%1$d von %2$d freigeschaltet</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1$d of %2$d points</source>
+        <comment>achievement_summary_points_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%1$d of %2$d point&quot;; other=&quot;%1$d of %2$d points&quot;</extracomment>
+        <translation>
+            <numerusform>%1$d von %2$d Punkt</numerusform>
+            <numerusform>%1$d von %2$d Punkten</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d unpromoted</source>
+        <comment>achievement_summary_unpromoted_format_string</comment>
+        <translation>%1$d von %2$d nicht freigegebenen Achievements</translation>
     </message>
     <message>
         <source>Copy %s to…</source>
@@ -11670,6 +11740,15 @@ Alle Zuordnungen und Einstellungen gehen verloren. Sie können diese Aktion nich
     <message>
         <source>Mouse</source>
         <translation>Maus</translation>
+    </message>
+</context>
+<context>
+    <name>CoreAudioStream</name>
+    <message>
+        <source>Failed to load SoundTouch, audio stretching is disabled:
+{}</source>
+        <translation>SoundTouch konnte nicht geladen werden. Die Audiostreckung ist deaktiviert:
+{}</translation>
     </message>
 </context>
 <context>
@@ -18721,6 +18800,14 @@ Rekursives Durchsuchen benötigt mehr Zeit, erkennt allerdings auch Dateien in U
         <translation>Beschleunigt Leerlaufschleifen und skaliert das Zeitlimit für Warteschleifen, wenn der Patch aktiviert ist.</translation>
     </message>
     <message>
+        <source>Enables Immediate Key On/Off</source>
+        <translation>Aktiviert das sofortige Ein- und Ausschalten von Stimmen</translation>
+    </message>
+    <message>
+        <source>Starts and stops SPU voices immediately when enabled, which can fix missing sounds when overclocking.</source>
+        <translation>Wenn die Option aktiviert ist, werden SPU-Stimmen sofort gestartet und gestoppt. Das kann beim Übertakten fehlende Töne beheben.</translation>
+    </message>
+    <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
         <translation>Es kann immer nur einer dieser Patches aktiv sein. Wenn du diesen Patch aktivierst, werden die anderen deaktiviert.</translation>
     </message>
@@ -23210,7 +23297,7 @@ Fehler: {1}</translation>
     </message>
 </context>
 <context>
-    <name>MemoryCardEditorDialog</name>
+    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Memory Card Editor</source>
         <translation>Memory-Card-Editor</translation>
@@ -23251,9 +23338,6 @@ Fehler: {1}</translation>
         <source>Open...</source>
         <translation>Öffnen…</translation>
     </message>
-</context>
-<context>
-    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Single Save Files (*.mcs);;All Files (*.*)</source>
         <translation>Einzelne Speicherdateien (*.mcs);;Alle Dateien (*.*)</translation>
@@ -27816,6 +27900,10 @@ Sie müssen auf eine Speicherkarte speichern und das Spiel zurücksetzen, um etw
         <translation>Verwendung alter MDEC-Routinen deaktiviert.</translation>
     </message>
     <message>
+        <source>SPU immediate key on/off disabled.</source>
+        <translation>Sofortiges Ein- und Ausschalten von SPU-Stimmen deaktiviert.</translation>
+    </message>
+    <message>
         <source>PIO device removed.</source>
         <translation>PIO-Gerät entfernt.</translation>
     </message>
@@ -27854,6 +27942,10 @@ Sie müssen auf eine Speicherkarte speichern und das Spiel zurücksetzen, um etw
     <message>
         <source>Cached interpreter is being used, this may be incompatible with some games.</source>
         <translation>Zwischengespeicherter Interpreter wird verwendet; dies ist möglicherweise mit einigen Spielen nicht kompatibel.</translation>
+    </message>
+    <message>
+        <source>SPU immediate key on/off is enabled. This may break sound in some games.</source>
+        <translation>Sofortiges Ein- und Ausschalten von SPU-Stimmen aktiviert. Dies kann in einigen Spielen Tonprobleme verursachen.</translation>
     </message>
     <message>
         <source>Texture cache is enabled. This feature is experimental, some games may not render correctly.</source>

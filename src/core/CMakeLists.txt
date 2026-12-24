@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-# SPDX-License-Identifier: CC-BY-NC-ND-4.0
+# SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 add_library(core
   achievements.cpp
@@ -31,6 +31,8 @@ add_library(core
   controller_helpers.h
   core.cpp
   core.h
+  core_audio_stream.cpp
+  core_audio_stream.h
   cpu_call_stack.cpp
   cpu_call_stack.h
   cpu_code_cache.cpp
@@ -93,7 +95,6 @@ add_library(core
   gte_types.h
   host.h
   hotkeys.cpp
-  input_types.h
   imgui_overlays.cpp
   imgui_overlays.h
   interrupt_controller.cpp
@@ -233,5 +234,5 @@ function(add_core_resources target)
   endif()
 
   # Copy dynamically-loaded libraries into the bundle.
-  add_runtime_libraries(${target} DiscordRPC::discord-rpc)
+  add_runtime_libraries(${target} DiscordRPC::discord-rpc SoundTouch::SoundTouchDLL)
 endfunction()

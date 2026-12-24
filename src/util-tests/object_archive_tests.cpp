@@ -8,6 +8,7 @@
 #include "common/path.h"
 #include "common/scoped_guard.h"
 #include "common/types.h"
+#include "common/xorshift_prng.h"
 
 #include <fmt/format.h>
 #include <gtest/gtest.h>
@@ -302,6 +303,39 @@ TEST(ObjectArchive, InsertAndLookupCompressed)
   EXPECT_EQ(std::memcmp(result->data(), payload.data(), payload.size()), 0);
 }
 
+TEST(ObjectArchive, CorruptedCompressedObjectRejected)
+{
+  TempArchiveFiles files;
+  ASSERT_TRUE(files.IsValid());
+
+  // Random data is stored as raw blocks, so without a checksum corruption would go unnoticed.
+  std::vector<u8> payload(4096);
+  XorShift128PlusPlus rng(1);
+  std::ranges::generate(payload, [&rng]() { return static_cast<u8>(rng.NextRange(256)); });
+
+  Error error;
+  {
+    ObjectArchive archive;
+    auto [idx, blob] = files.Release();
+    ASSERT_TRUE(archive.CreateFile(idx, blob, TEST_VERSION, &error)) << error.GetDescription();
+    ASSERT_TRUE(archive.Insert(StringToCacheKey("key"), payload, ObjectArchive::CompressType::Zstandard, &error))
+      << error.GetDescription();
+  }
+
+  ASSERT_TRUE(files.Reopen());
+  u8 value;
+  ASSERT_TRUE(FileSystem::FSeek64(files.BlobFile(), 2048, SEEK_SET, &error)) << error.GetDescription();
+  ASSERT_EQ(std::fread(&value, sizeof(value), 1, files.BlobFile()), 1u);
+  value ^= 1;
+  ASSERT_TRUE(FileSystem::FSeek64(files.BlobFile(), 2048, SEEK_SET, &error)) << error.GetDescription();
+  ASSERT_EQ(std::fwrite(&value, sizeof(value), 1, files.BlobFile()), 1u);
+
+  ObjectArchive archive;
+  auto [idx, blob] = files.Release();
+  ASSERT_TRUE(archive.OpenFile(idx, blob, TEST_VERSION, &error)) << error.GetDescription();
+  EXPECT_FALSE(archive.Lookup(StringToCacheKey("key"), &error).has_value());
+}
+
 // ---------------------------------------------------------------------------
 // Duplicate key rejection
 // ---------------------------------------------------------------------------
@@ -462,6 +496,84 @@ TEST(ObjectArchive, CloseAndReopenPersistence)
     ASSERT_EQ(result->size(), sizeof(payload));
     EXPECT_EQ(std::memcmp(result->data(), payload, sizeof(payload)), 0);
   }
+}
+
+TEST(ObjectArchive, TruncatedIndexEntryDiscarded)
+{
+  const u8 payload[] = {0xCA, 0xFE, 0xBA, 0xBE};
+
+  // The full index is 48 bytes: 8 byte file header, and two entries with a 16 byte header and 4 byte key.
+  // Cut the last entry off in the middle of the key, and in the middle of the header.
+  for (const s64 truncated_size : {46, 38})
+  {
+    SCOPED_TRACE(truncated_size);
+
+    TempArchiveFiles files;
+    ASSERT_TRUE(files.IsValid());
+
+    Error error;
+    {
+      ObjectArchive archive;
+      auto [idx, blob] = files.Release();
+      ASSERT_TRUE(archive.CreateFile(idx, blob, TEST_VERSION, &error)) << error.GetDescription();
+      for (const std::string_view key : {"key1", "key2"})
+      {
+        ASSERT_TRUE(archive.Insert(StringToCacheKey(key), payload, ObjectArchive::CompressType::Uncompressed, &error))
+          << error.GetDescription();
+      }
+    }
+
+    ASSERT_TRUE(files.Reopen());
+    ASSERT_TRUE(FileSystem::FTruncate64(files.IndexFile(), truncated_size, &error)) << error.GetDescription();
+
+    // The complete entry should survive, and inserting should not be affected by the partial entry.
+    {
+      ObjectArchive archive;
+      auto [idx, blob] = files.Release();
+      ASSERT_TRUE(archive.OpenFile(idx, blob, TEST_VERSION, &error)) << error.GetDescription();
+      EXPECT_EQ(archive.GetSize(), 1u);
+      ASSERT_TRUE(archive.Insert(StringToCacheKey("key3"), payload, ObjectArchive::CompressType::Uncompressed, &error))
+        << error.GetDescription();
+    }
+
+    ASSERT_TRUE(files.Reopen());
+    {
+      ObjectArchive archive;
+      auto [idx, blob] = files.Release();
+      ASSERT_TRUE(archive.OpenFile(idx, blob, TEST_VERSION, &error)) << error.GetDescription();
+      EXPECT_EQ(archive.GetSize(), 2u);
+      EXPECT_TRUE(archive.Contains(StringToCacheKey("key1")));
+      EXPECT_TRUE(archive.Contains(StringToCacheKey("key3")));
+    }
+  }
+}
+
+TEST(ObjectArchive, OutOfRangeIndexEntryRejected)
+{
+  TempArchiveFiles files;
+  ASSERT_TRUE(files.IsValid());
+
+  const u8 payload[] = {0xCA, 0xFE, 0xBA, 0xBE};
+
+  Error error;
+  {
+    ObjectArchive archive;
+    auto [idx, blob] = files.Release();
+    ASSERT_TRUE(archive.CreateFile(idx, blob, TEST_VERSION, &error)) << error.GetDescription();
+    ASSERT_TRUE(archive.Insert(StringToCacheKey("key"), payload, ObjectArchive::CompressType::Uncompressed, &error))
+      << error.GetDescription();
+  }
+
+  // Patch the offset, which is the first field after the 8 byte file header. Adding the size wraps around to 3.
+  ASSERT_TRUE(files.Reopen());
+  const u32 bad_offset = 0xFFFFFFFFu;
+  ASSERT_TRUE(FileSystem::FSeek64(files.IndexFile(), 8, SEEK_SET, &error)) << error.GetDescription();
+  ASSERT_EQ(std::fwrite(&bad_offset, sizeof(bad_offset), 1, files.IndexFile()), 1u);
+  ASSERT_TRUE(FileSystem::FSeek64(files.IndexFile(), 0, SEEK_SET, &error)) << error.GetDescription();
+
+  ObjectArchive archive;
+  auto [idx, blob] = files.Release();
+  EXPECT_FALSE(archive.OpenFile(idx, blob, TEST_VERSION, &error));
 }
 
 // ---------------------------------------------------------------------------

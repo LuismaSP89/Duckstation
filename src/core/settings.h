@@ -5,7 +5,7 @@
 
 #include "types.h"
 
-#include "util/core_audio_stream.h"
+#include "util/audio_matrix_decoder.h"
 
 #include "common/small_string.h"
 
@@ -61,7 +61,8 @@ public:
   template<typename T, typename ParseFunction>
   T Enum(T value, const char* section, const char* key, std::type_identity_t<T> default_value,
          ParseFunction parse_function, SettingFlags flags = SettingFlags::None);
-  void String(std::string& value, const char* section, const char* key, SettingFlags flags = SettingFlags::None);
+  void String(std::string& value, const char* section, const char* key, std::string_view default_value = {},
+              SettingFlags flags = SettingFlags::None);
 
   /// Visits a key which is not stored in Settings. Does nothing when loading.
   void Key(const char* section, const char* key, SettingFlags flags = SettingFlags::None);
@@ -180,6 +181,7 @@ struct GPUSettings
   bool display_show_gpu_stats : 1 = false;
   bool display_show_resolution : 1 = false;
   bool display_show_latency_stats : 1 = false;
+  bool display_show_sio_stats : 1 = false;
   bool display_show_cpu_usage : 1 = false;
   bool display_show_gpu_usage : 1 = false;
   bool display_show_frame_times : 1 = false;
@@ -379,14 +381,14 @@ struct Settings : public GPUSettings
   bool mdec_use_old_routines : 1 = false;
   bool mdec_disable_cdrom_speedup : 1 = false;
 
+  bool spu_immediate_key_on_off : 1 = false;
+
   bool pcdrv_enable : 1 = false;
   bool pcdrv_enable_writes : 1 = false;
   bool pcsx_expansion_region_enable : 1 = false;
 
   bool pio_switch_active : 1 = true;
   bool pio_flash_write_enable : 1 = false;
-
-  bool sio_redirect_to_tty : 1 = false;
 
   bool memory_card_use_playlist_title : 1 = true;
   bool memory_card_fast_forward_access : 1 = false;
@@ -413,6 +415,12 @@ struct Settings : public GPUSettings
   bool load_devices_from_save_states : 1 = false;
 
   bool audio_output_muted : 1 = false;
+  bool audio_output_latency_minimal : 1 = DEFAULT_AUDIO_OUTPUT_LATENCY_MINIMAL;
+  bool audio_stretch_use_quickseek : 1 = DEFAULT_AUDIO_STRETCH_USE_QUICKSEEK;
+  bool audio_stretch_use_aa_filter : 1 = DEFAULT_AUDIO_STRETCH_USE_AA_FILTER;
+  bool audio_surround_lfe : 1 = DEFAULT_AUDIO_SURROUND_LFE;
+  bool audio_surround_rear_ambience : 1 = DEFAULT_AUDIO_SURROUND_REAR_AMBIENCE;
+  bool audio_surround_multiband : 1 = DEFAULT_AUDIO_SURROUND_MULTIBAND;
 
   bool sync_to_host_refresh_rate : 1 = false;
   bool inhibit_screensaver : 1 = true;
@@ -444,15 +452,15 @@ struct Settings : public GPUSettings
   bool achievements_sound_effects : 1 = true;
   bool achievements_prefetch_badges : 1 = DEFAULT_ACHIEVEMENT_BADGE_PREFETCH;
 
-  u32 cdrom_max_seek_speedup_cycles = DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES;
-  u32 cdrom_max_read_speedup_cycles = DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES;
   u8 cdrom_read_speedup = 1;
   u8 cdrom_seek_speedup = 1;
   u8 cdrom_cd_audio_volume = 100;
+  u32 cdrom_max_seek_speedup_cycles = DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES;
+  u32 cdrom_max_read_speedup_cycles = DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES;
   CDROMMechaconVersion cdrom_mechacon_version = DEFAULT_CDROM_MECHACON_VERSION;
 
-  u16 rewind_buffer_size_mb = DEFAULT_REWIND_BUFFER_SIZE_MB;
   u8 runahead_frames = 0;
+  u16 rewind_buffer_size_mb = DEFAULT_REWIND_BUFFER_SIZE_MB;
 
   DisplayScreenshotFormat display_screenshot_format = DEFAULT_DISPLAY_SCREENSHOT_FORMAT;
   u8 display_screenshot_quality = DEFAULT_DISPLAY_SCREENSHOT_QUALITY;
@@ -499,15 +507,27 @@ struct Settings : public GPUSettings
   u8 cdrom_readahead_sectors = DEFAULT_CDROM_READAHEAD_SECTORS;
   u8 cdrom_physical_readahead_sectors = DEFAULT_CDROM_PHYSICAL_READAHEAD_SECTORS;
 
+  SIOLinkMode sio_link_mode = DEFAULT_SIO_LINK_MODE;
+  u16 sio_link_port = DEFAULT_SIO_LINK_PORT;
+  u16 sio_link_latency = DEFAULT_SIO_LINK_LATENCY;
+
   AudioBackend audio_backend = AudioStream::DEFAULT_BACKEND;
   u8 audio_sound_effect_volume = 100;
-  AudioStreamParameters audio_stream_parameters;
+  AudioStretchMode audio_stretch_mode = DEFAULT_AUDIO_STRETCH_MODE;
+  AudioSurroundMode audio_surround_mode = DEFAULT_AUDIO_SURROUND_MODE;
+  u16 audio_buffer_ms = DEFAULT_AUDIO_BUFFER_MS;
+  u16 audio_output_latency_ms = DEFAULT_AUDIO_OUTPUT_LATENCY_MS;
+  u16 audio_stretch_sequence_length_ms = DEFAULT_AUDIO_STRETCH_SEQUENCE_LENGTH;
+  u16 audio_stretch_seekwindow_ms = DEFAULT_AUDIO_STRETCH_SEEKWINDOW;
+  u16 audio_stretch_overlap_ms = DEFAULT_AUDIO_STRETCH_OVERLAP;
 
   std::string gpu_adapter;
   std::string audio_driver;
   std::string audio_output_device;
 
   std::string pio_flash_image_path;
+
+  std::string sio_link_address;
 
   std::string pcdrv_root;
 
@@ -725,6 +745,15 @@ struct Settings : public GPUSettings
   static const char* GetPIODeviceTypeModeName(PIODeviceType type);
   static const char* GetPIODeviceTypeModeDisplayName(PIODeviceType type);
 
+  static std::optional<AudioStretchMode> ParseAudioStretchMode(std::string_view str);
+  static const char* GetAudioStretchModeName(AudioStretchMode mode);
+  static const char* GetAudioStretchModeDisplayName(AudioStretchMode mode);
+  static const char* GetAudioStretchModeLongDisplayName(AudioStretchMode mode);
+
+  static std::optional<SIOLinkMode> ParseSIOLinkModeName(std::string_view str);
+  static const char* GetSIOLinkModeName(SIOLinkMode mode);
+  static const char* GetSIOLinkModeDisplayName(SIOLinkMode mode);
+
   static constexpr ConsoleRegion DEFAULT_CONSOLE_REGION = ConsoleRegion::Auto;
   static constexpr ForceVideoTimingMode DEFAULT_FORCE_VIDEO_TIMING_MODE = ForceVideoTimingMode::Disabled;
 
@@ -769,6 +798,29 @@ struct Settings : public GPUSettings
   static constexpr MemoryCardType DEFAULT_MEMORY_CARD_2_TYPE = MemoryCardType::None;
   static constexpr MultitapMode DEFAULT_MULTITAP_MODE = MultitapMode::Disabled;
   static constexpr PIODeviceType DEFAULT_PIO_DEVICE_TYPE = PIODeviceType::None;
+
+  static constexpr AudioStretchMode DEFAULT_AUDIO_STRETCH_MODE = AudioStretchMode::TimeStretch;
+  static constexpr u16 DEFAULT_AUDIO_BUFFER_MS = 50;
+  static constexpr u16 DEFAULT_AUDIO_OUTPUT_LATENCY_MS = 20;
+  static constexpr bool DEFAULT_AUDIO_OUTPUT_LATENCY_MINIMAL = false;
+  static constexpr u16 DEFAULT_AUDIO_STRETCH_SEQUENCE_LENGTH = 30;
+  static constexpr u16 DEFAULT_AUDIO_STRETCH_SEEKWINDOW = 20;
+  static constexpr u16 DEFAULT_AUDIO_STRETCH_OVERLAP = 10;
+  static constexpr bool DEFAULT_AUDIO_STRETCH_USE_QUICKSEEK = false;
+  static constexpr bool DEFAULT_AUDIO_STRETCH_USE_AA_FILTER = false;
+  static constexpr AudioSurroundMode DEFAULT_AUDIO_SURROUND_MODE = AudioSurroundMode::Disabled;
+  static constexpr bool DEFAULT_AUDIO_SURROUND_LFE = false;
+  static constexpr bool DEFAULT_AUDIO_SURROUND_REAR_AMBIENCE = false;
+  static constexpr bool DEFAULT_AUDIO_SURROUND_MULTIBAND = false;
+
+  static constexpr SIOLinkMode DEFAULT_SIO_LINK_MODE = SIOLinkMode::OnDemand;
+  static constexpr const char* DEFAULT_SIO_LINK_ADDRESS = "127.0.0.1";
+  static constexpr u16 DEFAULT_SIO_LINK_PORT = 2600;
+
+  // Link cable latency in microseconds. Each instance can only run this far ahead of the other.
+  static constexpr u16 DEFAULT_SIO_LINK_LATENCY = 120;
+  static constexpr u16 MIN_SIO_LINK_LATENCY = 10;
+  static constexpr u16 MAX_SIO_LINK_LATENCY = 10000;
 
   static constexpr u8 DEFAULT_ACHIEVEMENT_NOTIFICATION_TIME = 5;
   static constexpr u8 DEFAULT_LEADERBOARD_NOTIFICATION_TIME = 10;

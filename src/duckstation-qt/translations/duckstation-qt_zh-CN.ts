@@ -1096,6 +1096,10 @@ Unread messages: {}</source>
         <translation>已勾选</translation>
     </message>
     <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <translation>在游戏发出请求时立即启动或停止声部，无需等待下一个音频采样。此选项可修复超频时声音缺失或卡住的问题，但可能导致其他游戏的声音异常。</translation>
+    </message>
+    <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>允许在缺少所需子通道数据（例如 SBI 文件）的情况下启动受 libcrypt 保护的游戏。这些游戏将无法正常运行。</translation>
     </message>
@@ -1182,6 +1186,10 @@ Unread messages: {}</source>
     <message>
         <source>Pause On Start</source>
         <translation>启动时暂停</translation>
+    </message>
+    <message>
+        <source>SPU Immediate Key On/Off</source>
+        <translation>SPU 声部即时启停</translation>
     </message>
     <message>
         <source>Physical Disc Readahead:</source>
@@ -2141,6 +2149,11 @@ Current Binding: %s</source>
         <translation>移除文件夹</translation>
     </message>
     <message>
+        <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
+        <comment>game_folders_empty</comment>
+        <translation>尚未添加游戏文件夹。请点按 + 按钮，添加存放游戏的文件夹。</translation>
+    </message>
+    <message>
         <source>Global Settings</source>
         <comment>settings_category_global</comment>
         <translation>全局设置</translation>
@@ -2343,68 +2356,6 @@ Current Binding: %s</source>
             <numerusform>%1$d 点</numerusform>
         </translation>
     </message>
-    <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>您已解锁 %2$d 项成就中的 %1$d 项，获得了 %4$d 点可得分数中的 %3$d 点。</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked all achievements and earned %1$d points!</source>
-        <comment>achievement_summary_all_unlocked_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements and earned %1$d points!&quot;</extracomment>
-        <translation>
-            <numerusform>您已解锁全部成就，并获得了 %1$d 点！</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_subset_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement in this subset, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>您已解锁此子集 %2$d 项成就中的 %1$d 项，获得了 %4$d 点可得分数中的 %3$d 点。</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked all achievements in this subset and earned %1$d points!</source>
-        <comment>achievement_subset_all_unlocked_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements in this subset and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements in this subset and earned %1$d points!&quot;</extracomment>
-        <translation>
-            <numerusform>您已解锁此子集的全部成就，并获得了 %1$d 点！</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Game was beaten on %1$s, and completed on %2$s.</source>
-        <comment>achievement_game_beaten_completed_format_string</comment>
-        <translation>游戏于 %1$s 通关，并于 %2$s 完成全部成就。</translation>
-    </message>
-    <message>
-        <source>Subset was beaten on %1$s, and completed on %2$s.</source>
-        <comment>achievement_subset_beaten_completed_format_string</comment>
-        <translation>子集于 %1$s 通关，并于 %2$s 完成全部成就。</translation>
-    </message>
-    <message>
-        <source>Game was beaten on %1$s.</source>
-        <comment>achievement_game_beaten_format_string</comment>
-        <translation>游戏于 %1$s 通关。</translation>
-    </message>
-    <message>
-        <source>Subset was beaten on %1$s.</source>
-        <comment>achievement_subset_beaten_format_string</comment>
-        <translation>子集于 %1$s 通关。</translation>
-    </message>
-    <message>
-        <source>Game was completed on %1$s.</source>
-        <comment>achievement_game_completed_format_string</comment>
-        <translation>游戏于 %1$s 完成全部成就。</translation>
-    </message>
-    <message>
-        <source>Subset was completed on %1$s.</source>
-        <comment>achievement_subset_completed_format_string</comment>
-        <translation>子集于 %1$s 完成全部成就。</translation>
-    </message>
     <message>
         <source>Unlocked %1$s</source>
         <comment>achievement_unlocked_format_string</comment>
@@ -2471,60 +2422,17 @@ Current Binding: %s</source>
         <translation>%1$s 已从OSD取消固定。</translation>
     </message>
     <message numerus="yes">
-        <source>This game has %d leaderboards.</source>
+        <source>%d leaderboards</source>
         <comment>leaderboard_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard.&quot;; other=&quot;This game has %d leaderboards.&quot;</extracomment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard&quot;; other=&quot;%d leaderboards&quot;</extracomment>
         <translation>
-            <numerusform>此游戏有 %d 个排行榜。</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>This game has %d leaderboards. Submission requires hardcore mode.</source>
-        <comment>leaderboard_summary_no_submission_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard. Submission requires hardcore mode.&quot;; other=&quot;This game has %d leaderboards. Submission requires hardcore mode.&quot;</extracomment>
-        <translation>
-            <numerusform>此游戏有 %d 个排行榜。提交成绩需要启用硬核模式。</numerusform>
+            <numerusform>%d 个排行榜</numerusform>
         </translation>
     </message>
     <message>
-        <source>Rank</source>
-        <comment>leaderboard_heading_rank</comment>
-        <translation>排名</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <comment>leaderboard_heading_name</comment>
-        <translation>名称</translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <comment>leaderboard_heading_time</comment>
-        <translation>时间</translation>
-    </message>
-    <message>
-        <source>Score</source>
-        <comment>leaderboard_heading_score</comment>
-        <translation>得分</translation>
-    </message>
-    <message>
-        <source>Value</source>
-        <comment>leaderboard_heading_value</comment>
-        <translation>值</translation>
-    </message>
-    <message>
-        <source>Date Submitted</source>
-        <comment>leaderboard_heading_date_submitted</comment>
-        <translation>提交日期</translation>
-    </message>
-    <message>
-        <source>Show Nearby</source>
-        <comment>leaderboard_show_nearby</comment>
-        <translation>显示附近</translation>
-    </message>
-    <message>
-        <source>Show All</source>
-        <comment>leaderboard_show_all</comment>
-        <translation>显示全部</translation>
+        <source>Scores are only submitted in hardcore mode.</source>
+        <comment>leaderboard_hardcore_only_warning</comment>
+        <translation>仅在硬核模式下提交分数。</translation>
     </message>
     <message>
         <source>No entries found.</source>
@@ -2662,9 +2570,114 @@ Current Binding: %s</source>
         <translation>启用触屏控制器</translation>
     </message>
     <message>
+        <source>Selects when the touchscreen controller is shown.</source>
+        <comment>settings_summary_show_touchscreen_controller</comment>
+        <translation>选择何时显示触屏控制器。</translation>
+    </message>
+    <message>
         <source>Controller settings initialized with global settings.</source>
         <comment>input_settings_store_initialized</comment>
         <translation>控制器设置已使用全局设置初始化。</translation>
+    </message>
+    <message>
+        <source>Controller Settings</source>
+        <comment>input_settings_source</comment>
+        <translation>控制器设置</translation>
+    </message>
+    <message>
+        <source>Selects whether this game uses the global controller settings, its own settings, or an input profile.</source>
+        <comment>input_settings_source_summary</comment>
+        <translation>选择此游戏使用全局控制器设置、游戏专用设置还是输入配置文件。</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <comment>input_settings_source_global</comment>
+        <translation>全局</translation>
+    </message>
+    <message>
+        <source>Game Specific</source>
+        <comment>input_settings_source_game_specific</comment>
+        <translation>游戏专用</translation>
+    </message>
+    <message>
+        <source>Profile: %s</source>
+        <comment>input_settings_source_profile</comment>
+        <translation>配置文件：%s</translation>
+    </message>
+    <message>
+        <source>Load Profile</source>
+        <comment>input_profile_load</comment>
+        <translation>加载配置文件</translation>
+    </message>
+    <message>
+        <source>Save Profile</source>
+        <comment>input_profile_save</comment>
+        <translation>保存配置文件</translation>
+    </message>
+    <message>
+        <source>Delete Profile</source>
+        <comment>input_profile_delete</comment>
+        <translation>删除配置文件</translation>
+    </message>
+    <message>
+        <source>Create New…</source>
+        <comment>input_profile_create_new</comment>
+        <translation>新建配置文件…</translation>
+    </message>
+    <message>
+        <source>Input Profile Name</source>
+        <comment>input_profile_name</comment>
+        <translation>输入配置文件的名称</translation>
+    </message>
+    <message>
+        <source>No input profiles available.</source>
+        <comment>input_profile_none_available</comment>
+        <translation>没有可用的输入配置文件。</translation>
+    </message>
+    <message>
+        <source>Loading input profile &apos;%s&apos; will overwrite the current bindings and touchscreen layout. Do you want to continue?</source>
+        <comment>input_profile_load_confirm</comment>
+        <translation>加载输入配置文件“%s”将覆盖当前的按键绑定和触屏布局。要继续吗？</translation>
+    </message>
+    <message>
+        <source>Delete input profile &apos;%s&apos;? Games using it will fall back to the global controller settings.</source>
+        <comment>input_profile_delete_confirm</comment>
+        <translation>要删除输入配置文件“%s”吗？使用此文件的游戏将恢复使用全局控制器设置。</translation>
+    </message>
+    <message>
+        <source>&apos;%s&apos; is not a valid profile name.</source>
+        <comment>input_profile_invalid_name</comment>
+        <translation>“%s”不是有效的配置文件名称。</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; loaded.</source>
+        <comment>input_profile_loaded</comment>
+        <translation>已加载输入配置文件“%s”。</translation>
+    </message>
+    <message>
+        <source>Failed to load input profile &apos;%s&apos;.</source>
+        <comment>input_profile_load_failed</comment>
+        <translation>无法加载输入配置文件“%s”。</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; saved.</source>
+        <comment>input_profile_saved</comment>
+        <translation>已保存输入配置文件“%s”。</translation>
+    </message>
+    <message>
+        <source>Failed to save input profile &apos;%s&apos;.</source>
+        <comment>input_profile_save_failed</comment>
+        <translation>无法保存输入配置文件“%s”。</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; deleted.</source>
+        <comment>input_profile_deleted</comment>
+        <translation>已删除输入配置文件“%s”。</translation>
+    </message>
+    <message>
+        <source>Failed to delete input profile &apos;%s&apos;.</source>
+        <comment>input_profile_delete_failed</comment>
+        <translation>无法删除输入配置文件“%s”。</translation>
     </message>
     <message>
         <source>If the touchscreen controller is not used, an external controller must be mapped.</source>
@@ -3244,6 +3257,20 @@ Current Binding: %s</source>
         <translation>设置完成后也可以再次更改这些常用视频选项。</translation>
     </message>
     <message>
+        <source>No BIOS Image Found</source>
+        <comment>setup_wizard_no_bios_title</comment>
+        <translation>未找到 BIOS 镜像</translation>
+    </message>
+    <message>
+        <source>No BIOS images were found. DuckStation WILL NOT be able to run games without a BIOS image.
+
+Are you sure you wish to continue without selecting a BIOS image?</source>
+        <comment>setup_wizard_no_bios_message</comment>
+        <translation>未找到 BIOS 镜像。没有 BIOS 镜像，DuckStation 将无法运行游戏。
+
+确定不选择 BIOS 镜像并继续吗？</translation>
+    </message>
+    <message>
         <source>View Selection</source>
         <comment>setup_wizard_view_title</comment>
         <translation>视图选择</translation>
@@ -3350,6 +3377,30 @@ Current Binding: %s</source>
         <source>Right Button</source>
         <comment>touchscreen_controller_mouse_right</comment>
         <translation>右键</translation>
+    </message>
+    <message>
+        <source>Update Notes</source>
+        <comment>legacy_settings_migration_title</comment>
+        <translation>更新说明</translation>
+    </message>
+    <message>
+        <source>This DuckStation update includes a new user interface. Your settings, controller bindings, game folders and achievements login have been carried over from the previous version.
+
+Your touchscreen controller layout was also converted, but the new controller is laid out differently, so some buttons may need adjusting. Some other settings could not be carried over and have been reset to their defaults. Please review your settings, and change any that are no longer set the way you want.</source>
+        <comment>legacy_settings_migration_message</comment>
+        <translation>本次 DuckStation 更新采用了新的用户界面。旧版本中的设置、控制器按键绑定、游戏文件夹和成就服务登录状态均已保留。
+
+触屏控制器的布局也已转换。由于新控制器的布局有所不同，可能需要调整部分按钮的位置。另有一些设置无法迁移，已恢复为默认值。请检查设置，并按需调整不符合您偏好的选项。</translation>
+    </message>
+    <message>
+        <source>No games match the selected filter.</source>
+        <comment>game_list_filter_no_matches</comment>
+        <translation>没有符合所选筛选条件的游戏。</translation>
+    </message>
+    <message>
+        <source>No matching games.</source>
+        <comment>game_list_search_no_matches</comment>
+        <translation>没有符合搜索条件的游戏。</translation>
     </message>
     <message>
         <source>Scaling</source>
@@ -4492,20 +4543,27 @@ Current Binding: %s</source>
         <translation>登录时间：%s</translation>
     </message>
     <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_unpromoted_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d unpromoted achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>已解锁 %2$d 项未晋级成就中的 %1$d 项，获得 %3$d 分（满分 %4$d 分）。</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
         <source>%1$d achievements are not supported by DuckStation and cannot be unlocked.</source>
         <comment>achievement_unsupported_count_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;%1$d achievement is not supported by DuckStation and cannot be unlocked.&quot;; other=&quot;%1$d achievements are not supported by DuckStation and cannot be unlocked.&quot;</extracomment>
         <translation>
             <numerusform>DuckStation 不支持 %1$d 项成就，无法解锁这些成就。</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Beaten %1$s</source>
+        <comment>achievement_beaten_format_string</comment>
+        <translation>于 %1$s 通关</translation>
+    </message>
+    <message>
+        <source>Completed %1$s</source>
+        <comment>achievement_completed_format_string</comment>
+        <translation>于 %1$s 解锁全部成就</translation>
+    </message>
+    <message>
+        <source>%1$s of players</source>
+        <comment>achievement_rarity_short_format_string</comment>
+        <translation>%1$s 的玩家</translation>
     </message>
     <message>
         <source>Unpromoted</source>
@@ -4526,6 +4584,26 @@ Current Binding: %s</source>
         <source>Unpromoted achievement unlock reset.</source>
         <comment>achievement_unpromoted_unlock_reset</comment>
         <translation>已重置未晋级成就解锁状态。</translation>
+    </message>
+    <message>
+        <source>%1$s · %2$s of %3$s</source>
+        <comment>leaderboard_standing_format_string</comment>
+        <translation>%1$s · %2$s/%3$s</translation>
+    </message>
+    <message>
+        <source>Rank %s</source>
+        <comment>leaderboard_rank_format_string</comment>
+        <translation>第 %s 名</translation>
+    </message>
+    <message>
+        <source>Around You</source>
+        <comment>leaderboard_show_nearby</comment>
+        <translation>附近排名</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <comment>leaderboard_show_all</comment>
+        <translation>榜单前列</translation>
     </message>
     <message>
         <source>DuckStation uses RetroAchievements (retroachievements.org) as an achievement database and for tracking progress. A RetroAchievements account is not required to use DuckStation.</source>
@@ -4628,11 +4706,6 @@ Current Binding: %s</source>
         <translation>显示触屏控制器</translation>
     </message>
     <message>
-        <source>Chooses when the touchscreen controller is shown.</source>
-        <comment>settings_summary_show_touchscreen_controller</comment>
-        <translation>选择何时显示触屏控制器。</translation>
-    </message>
-    <message>
         <source>Never</source>
         <comment>touchscreen_controller_show_never</comment>
         <translation>从不</translation>
@@ -4651,11 +4724,6 @@ Current Binding: %s</source>
         <source>Always</source>
         <comment>touchscreen_controller_show_always</comment>
         <translation>始终</translation>
-    </message>
-    <message>
-        <source>Game Specific Settings</source>
-        <comment>input_settings_game_specific</comment>
-        <translation>游戏专用设置</translation>
     </message>
     <message>
         <source>Settings are unavailable for this game.</source>
@@ -5697,19 +5765,9 @@ Additional border overlays can be added in
         <translation>边框覆盖</translation>
     </message>
     <message>
-        <source>Patches Unavailable</source>
-        <comment>game_properties_patches_unavailable</comment>
-        <translation>补丁不可用</translation>
-    </message>
-    <message>
         <source>No patches are available for this game.</source>
         <comment>game_properties_patches_unavailable_summary</comment>
         <translation>此游戏没有可用的补丁。</translation>
-    </message>
-    <message>
-        <source>Patch Codes Unavailable</source>
-        <comment>game_properties_patch_codes_unavailable</comment>
-        <translation>补丁代码不可用</translation>
     </message>
     <message>
         <source>No patch codes are available for this game.</source>
@@ -7218,15 +7276,31 @@ bin格式的多轨游戏需要提示单（.cue）才能启动。</translation>
         <comment>settings_region</comment>
         <translation>区域</translation>
     </message>
-    <message>
-        <source>Game Specific Controller Settings</source>
-        <comment>input_settings_game_specific_input</comment>
-        <translation>游戏专用控制器设置</translation>
+    <message numerus="yes">
+        <source>%1$d pts</source>
+        <comment>achievement_points_short_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%1$d pt&quot;; other=&quot;%1$d pts&quot;</extracomment>
+        <translation>
+            <numerusform>%1$d 点</numerusform>
+        </translation>
     </message>
     <message>
-        <source>Uses separate controller settings for this game instead of the global settings.</source>
-        <comment>input_settings_game_specific_summary</comment>
-        <translation>为此游戏使用独立的控制器设置，以代替全局设置。</translation>
+        <source>%1$d of %2$d unlocked</source>
+        <comment>achievement_summary_unlocked_format_string</comment>
+        <translation>已解锁 %1$d/%2$d</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1$d of %2$d points</source>
+        <comment>achievement_summary_points_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%1$d of %2$d point&quot;; other=&quot;%1$d of %2$d points&quot;</extracomment>
+        <translation>
+            <numerusform>%1$d/%2$d 点</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d unpromoted</source>
+        <comment>achievement_summary_unpromoted_format_string</comment>
+        <translation>未晋级成就：%1$d/%2$d</translation>
     </message>
     <message>
         <source>Copy %s to…</source>
@@ -11628,6 +11702,15 @@ All bindings and configuration will be lost. You cannot undo this action.</sourc
     <message>
         <source>NeGcon (Rumble)</source>
         <translation>NeGcon（震动）</translation>
+    </message>
+</context>
+<context>
+    <name>CoreAudioStream</name>
+    <message>
+        <source>Failed to load SoundTouch, audio stretching is disabled:
+{}</source>
+        <translation>无法加载 SoundTouch，音频拉伸已禁用：
+{}</translation>
     </message>
 </context>
 <context>
@@ -18667,6 +18750,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>启用后，将加速空闲循环，并缩放等待垂直消隐的超时。</translation>
     </message>
     <message>
+        <source>Enables Immediate Key On/Off</source>
+        <translation>启用声部即时启停</translation>
+    </message>
+    <message>
+        <source>Starts and stops SPU voices immediately when enabled, which can fix missing sounds when overclocking.</source>
+        <translation>启用后会立即启动和停止 SPU 声部，可修复超频时声音缺失的问题。</translation>
+    </message>
+    <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
         <translation>这些补丁一次只能启用一个。启用此补丁会禁用其他补丁。</translation>
     </message>
@@ -23142,7 +23233,7 @@ Error: {1}</source>
     </message>
 </context>
 <context>
-    <name>MemoryCardEditorDialog</name>
+    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Icon</source>
         <translation>图标</translation>
@@ -23183,9 +23274,6 @@ Error: {1}</source>
         <source>Memory Card Editor</source>
         <translation>记忆卡编辑器</translation>
     </message>
-</context>
-<context>
-    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Single Save Files (*.mcs);;All Files (*.*)</source>
         <translation>单个保存文件 (*.mcs);;全部文件 (*.*)</translation>
@@ -27809,6 +27897,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
         <translation>使用旧的MDEC例程已禁用。</translation>
     </message>
     <message>
+        <source>SPU immediate key on/off disabled.</source>
+        <translation>已禁用 SPU 声部即时启停。</translation>
+    </message>
+    <message>
         <source>PIO device removed.</source>
         <translation>PIO设备已移除。</translation>
     </message>
@@ -27827,6 +27919,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
     <message>
         <source>Reset SPU on game start disabled.</source>
         <translation>已禁用游戏启动时重置SPU。</translation>
+    </message>
+    <message>
+        <source>SPU immediate key on/off is enabled. This may break sound in some games.</source>
+        <translation>已启用 SPU 声部即时启停。这可能导致部分游戏的声音异常。</translation>
     </message>
     <message>
         <source>CD-ROM SubQ Skew is enabled. This will break games.</source>

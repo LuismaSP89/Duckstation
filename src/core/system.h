@@ -24,7 +24,7 @@ class ThreadHandle;
 
 class CDImage;
 class Error;
-class SmallStringBase;
+struct PerformanceStatList;
 class StateWrapper;
 class SocketMultiplexer;
 
@@ -318,7 +318,7 @@ u64 GetSessionPlayedTime();
 /// Populates a game list entry struct with information from the currently-running game.
 bool PopulateGameListEntryFromCurrentGame(GameList::Entry* entry, Error* error);
 
-void FormatLatencyStats(SmallStringBase& str);
+void GetLatencyStats(PerformanceStatList& stats);
 
 /// Visits settings which are not stored in Settings, for restoring defaults and copying to game settings.
 void SerializeSettings(SettingsAccessor& intf);
@@ -499,12 +499,23 @@ std::string GetNewMediaCapturePath(const std::string_view title, const std::stri
 MediaCaptureBackend GetConfiguredMediaCaptureBackend();
 std::string GetConfiguredMediaCaptureContainerForMode(MediaCaptureMode mode);
 
+/// Socket multiplexer shared by the GDB server and serial port, created on first use. Call on the core thread.
+/// Don't store the pointer, release destroys the multiplexer once there are no open sockets.
+SocketMultiplexer* GetSocketMultiplexer(Error* error);
+void ReleaseSocketMultiplexer();
+
 /// Current media capture (if active).
 MediaCapture* GetMediaCapture();
 
 /// Media capture (video and/or audio). If no path is provided, one will be generated automatically.
 bool StartMediaCapture(MediaCaptureMode mode, std::string path = {});
 void StopMediaCapture();
+
+/// Connects the serial port as a link cable server or client, or a raw TCP server, until it is disconnected or the
+/// system is shut down. Only has an effect when the link mode in the settings is on demand. The configured address and
+/// port are used if none is provided.
+void StartLinkCableSession(SIOLinkMode mode, std::string address = {}, u16 port = 0);
+void StopLinkCableSession();
 
 /// Toggle Widescreen Hack and Aspect Ratio
 void ToggleWidescreen();

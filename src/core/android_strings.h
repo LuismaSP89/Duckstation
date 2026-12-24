@@ -175,6 +175,7 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Do Not Scan Subfolders", "game_folders_disab
 TRANSLATE_DISAMBIG_NOOP("Android", "Remove Folder", "game_folders_remove");
 TRANSLATE_DISAMBIG_NOOP("Android", "Game Folders", "game_folders_tab_folders");
 TRANSLATE_DISAMBIG_NOOP("Android", "Excluded Paths", "game_folders_tab_excluded");
+TRANSLATE_DISAMBIG_NOOP("Android", "No game folders have been added. Tap the + button to add a folder containing your games.", "game_folders_empty");
 TRANSLATE_DISAMBIG_NOOP("Android", "No games have been excluded.", "game_folders_excluded_empty");
 TRANSLATE_DISAMBIG_NOOP("Android", "More excluded path actions", "game_folders_excluded_more_actions");
 TRANSLATE_DISAMBIG_NOOP("Android", "Remove From Excluded Paths", "game_folders_excluded_remove");
@@ -303,26 +304,19 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Cancel", "achievement_settings_login_cancel_
 TRANSLATE_DISAMBIG_NOOP("Android", "Login failed: %s", "achievement_settings_login_failed");
 //: Android plural quantities: one="%1$d point"; other="%1$d points"
 TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%1$d points", "achievement_points_format_string");
-//: Android plural quantities: one="You have unlocked %1$d of %2$d achievement, earning %3$d of %4$d possible points."; other="You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points."
-TRANSLATE_ANDROID_PLURAL_NOOP("Android", "You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.", "achievement_summary_format_string");
-//: Android plural quantities: one="You have unlocked all achievements and earned %1$d point!"; other="You have unlocked all achievements and earned %1$d points!"
-TRANSLATE_ANDROID_PLURAL_NOOP("Android", "You have unlocked all achievements and earned %1$d points!", "achievement_summary_all_unlocked_format_string");
-//: Android plural quantities: one="You have unlocked %1$d of %2$d achievement in this subset, earning %3$d of %4$d possible points."; other="You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points."
-TRANSLATE_ANDROID_PLURAL_NOOP("Android", "You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.", "achievement_subset_summary_format_string");
-//: Android plural quantities: one="You have unlocked all achievements in this subset and earned %1$d point!"; other="You have unlocked all achievements in this subset and earned %1$d points!"
-TRANSLATE_ANDROID_PLURAL_NOOP("Android", "You have unlocked all achievements in this subset and earned %1$d points!", "achievement_subset_all_unlocked_format_string");
-//: Android plural quantities: one="You have unlocked %1$d of %2$d unpromoted achievement, earning %3$d of %4$d possible points."; other="You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points."
-TRANSLATE_ANDROID_PLURAL_NOOP("Android", "You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.", "achievement_unpromoted_summary_format_string");
+//: Android plural quantities: one="%1$d pt"; other="%1$d pts"
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%1$d pts", "achievement_points_short_format_string");
+TRANSLATE_DISAMBIG_NOOP("Android", "%1$d of %2$d unlocked", "achievement_summary_unlocked_format_string");
+//: Android plural quantities: one="%1$d of %2$d point"; other="%1$d of %2$d points"
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%1$d of %2$d points", "achievement_summary_points_format_string");
+TRANSLATE_DISAMBIG_NOOP("Android", "%1$d of %2$d unpromoted", "achievement_summary_unpromoted_format_string");
 //: Android plural quantities: one="%1$d achievement is not supported by DuckStation and cannot be unlocked."; other="%1$d achievements are not supported by DuckStation and cannot be unlocked."
 TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%1$d achievements are not supported by DuckStation and cannot be unlocked.", "achievement_unsupported_count_format_string");
-TRANSLATE_DISAMBIG_NOOP("Android", "Game was beaten on %1$s, and completed on %2$s.", "achievement_game_beaten_completed_format_string");
-TRANSLATE_DISAMBIG_NOOP("Android", "Subset was beaten on %1$s, and completed on %2$s.", "achievement_subset_beaten_completed_format_string");
-TRANSLATE_DISAMBIG_NOOP("Android", "Game was beaten on %1$s.", "achievement_game_beaten_format_string");
-TRANSLATE_DISAMBIG_NOOP("Android", "Subset was beaten on %1$s.", "achievement_subset_beaten_format_string");
-TRANSLATE_DISAMBIG_NOOP("Android", "Game was completed on %1$s.", "achievement_game_completed_format_string");
-TRANSLATE_DISAMBIG_NOOP("Android", "Subset was completed on %1$s.", "achievement_subset_completed_format_string");
+TRANSLATE_DISAMBIG_NOOP("Android", "Beaten %1$s", "achievement_beaten_format_string");
+TRANSLATE_DISAMBIG_NOOP("Android", "Completed %1$s", "achievement_completed_format_string");
 TRANSLATE_DISAMBIG_NOOP("Android", "Unlocked %1$s", "achievement_unlocked_format_string");
 TRANSLATE_DISAMBIG_NOOP("Android", "%1$.1f%% of players have this achievement", "achievement_rarity_format_string");
+TRANSLATE_DISAMBIG_NOOP("Android", "%1$s of players", "achievement_rarity_short_format_string");
 TRANSLATE_DISAMBIG_NOOP("Android", "%s (Hardcore Mode)", "achievement_title_challenge_mode_format_string");
 TRANSLATE_DISAMBIG_NOOP("Android", "Missable", "achievement_type_missable");
 TRANSLATE_DISAMBIG_NOOP("Android", "Progression", "achievement_type_progression");
@@ -338,18 +332,13 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Unpromoted achievement unlock reset.", "achi
 TRANSLATE_DISAMBIG_NOOP("Android", "Pinned to OSD", "achievement_pinned_to_osd_icon");
 TRANSLATE_DISAMBIG_NOOP("Android", "%1$s pinned to OSD.", "achievement_pinned_to_osd");
 TRANSLATE_DISAMBIG_NOOP("Android", "%1$s unpinned from OSD.", "achievement_unpinned_from_osd");
-//: Android plural quantities: one="This game has %d leaderboard."; other="This game has %d leaderboards."
-TRANSLATE_ANDROID_PLURAL_NOOP("Android", "This game has %d leaderboards.", "leaderboard_summary_format_string");
-//: Android plural quantities: one="This game has %d leaderboard. Submission requires hardcore mode."; other="This game has %d leaderboards. Submission requires hardcore mode."
-TRANSLATE_ANDROID_PLURAL_NOOP("Android", "This game has %d leaderboards. Submission requires hardcore mode.", "leaderboard_summary_no_submission_format_string");
-TRANSLATE_DISAMBIG_NOOP("Android", "Rank", "leaderboard_heading_rank");
-TRANSLATE_DISAMBIG_NOOP("Android", "Name", "leaderboard_heading_name");
-TRANSLATE_DISAMBIG_NOOP("Android", "Time", "leaderboard_heading_time");
-TRANSLATE_DISAMBIG_NOOP("Android", "Score", "leaderboard_heading_score");
-TRANSLATE_DISAMBIG_NOOP("Android", "Value", "leaderboard_heading_value");
-TRANSLATE_DISAMBIG_NOOP("Android", "Date Submitted", "leaderboard_heading_date_submitted");
-TRANSLATE_DISAMBIG_NOOP("Android", "Show Nearby", "leaderboard_show_nearby");
-TRANSLATE_DISAMBIG_NOOP("Android", "Show All", "leaderboard_show_all");
+//: Android plural quantities: one="%d leaderboard"; other="%d leaderboards"
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%d leaderboards", "leaderboard_summary_format_string");
+TRANSLATE_DISAMBIG_NOOP("Android", "Scores are only submitted in hardcore mode.", "leaderboard_hardcore_only_warning");
+TRANSLATE_DISAMBIG_NOOP("Android", "%1$s · %2$s of %3$s", "leaderboard_standing_format_string");
+TRANSLATE_DISAMBIG_NOOP("Android", "Rank %s", "leaderboard_rank_format_string");
+TRANSLATE_DISAMBIG_NOOP("Android", "Around You", "leaderboard_show_nearby");
+TRANSLATE_DISAMBIG_NOOP("Android", "Top", "leaderboard_show_all");
 TRANSLATE_DISAMBIG_NOOP("Android", "No entries found.", "leaderboard_no_entries");
 TRANSLATE_DISAMBIG_NOOP("Android", "DuckStation uses RetroAchievements (retroachievements.org) as an achievement database and for tracking progress. A RetroAchievements account is not required to use DuckStation.", "settings_achievements_disclaimer");
 TRANSLATE_DISAMBIG_NOOP("Android", "Confirm Logout", "settings_achievements_confirm_logout_title");
@@ -397,15 +386,32 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Change Multitap Mode", "settings_change_mult
 TRANSLATE_DISAMBIG_NOOP("Android", "Multitap: %1$s", "settings_multitap_mode_format");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enable Touchscreen Controller", "settings_enable_touchscreen_controller");
 TRANSLATE_DISAMBIG_NOOP("Android", "Show Touchscreen Controller", "settings_show_touchscreen_controller");
-TRANSLATE_DISAMBIG_NOOP("Android", "Chooses when the touchscreen controller is shown.", "settings_summary_show_touchscreen_controller");
+TRANSLATE_DISAMBIG_NOOP("Android", "Selects when the touchscreen controller is shown.", "settings_summary_show_touchscreen_controller");
 TRANSLATE_DISAMBIG_NOOP("Android", "Never", "touchscreen_controller_show_never");
 TRANSLATE_DISAMBIG_NOOP("Android", "Without a Controller", "touchscreen_controller_show_no_controller");
 TRANSLATE_DISAMBIG_NOOP("Android", "Outside Big Picture", "touchscreen_controller_show_outside_big_picture");
 TRANSLATE_DISAMBIG_NOOP("Android", "Always", "touchscreen_controller_show_always");
 TRANSLATE_DISAMBIG_NOOP("Android", "Controller settings initialized with global settings.", "input_settings_store_initialized");
-TRANSLATE_DISAMBIG_NOOP("Android", "Game Specific Settings", "input_settings_game_specific");
-TRANSLATE_DISAMBIG_NOOP("Android", "Game Specific Controller Settings", "input_settings_game_specific_input");
-TRANSLATE_DISAMBIG_NOOP("Android", "Uses separate controller settings for this game instead of the global settings.", "input_settings_game_specific_summary");
+TRANSLATE_DISAMBIG_NOOP("Android", "Controller Settings", "input_settings_source");
+TRANSLATE_DISAMBIG_NOOP("Android", "Selects whether this game uses the global controller settings, its own settings, or an input profile.", "input_settings_source_summary");
+TRANSLATE_DISAMBIG_NOOP("Android", "Global", "input_settings_source_global");
+TRANSLATE_DISAMBIG_NOOP("Android", "Game Specific", "input_settings_source_game_specific");
+TRANSLATE_DISAMBIG_NOOP("Android", "Profile: %s", "input_settings_source_profile");
+TRANSLATE_DISAMBIG_NOOP("Android", "Load Profile", "input_profile_load");
+TRANSLATE_DISAMBIG_NOOP("Android", "Save Profile", "input_profile_save");
+TRANSLATE_DISAMBIG_NOOP("Android", "Delete Profile", "input_profile_delete");
+TRANSLATE_DISAMBIG_NOOP("Android", "Create New…", "input_profile_create_new");
+TRANSLATE_DISAMBIG_NOOP("Android", "Input Profile Name", "input_profile_name");
+TRANSLATE_DISAMBIG_NOOP("Android", "No input profiles available.", "input_profile_none_available");
+TRANSLATE_DISAMBIG_NOOP("Android", "Loading input profile '%s' will overwrite the current bindings and touchscreen layout. Do you want to continue?", "input_profile_load_confirm");
+TRANSLATE_DISAMBIG_NOOP("Android", "Delete input profile '%s'? Games using it will fall back to the global controller settings.", "input_profile_delete_confirm");
+TRANSLATE_DISAMBIG_NOOP("Android", "'%s' is not a valid profile name.", "input_profile_invalid_name");
+TRANSLATE_DISAMBIG_NOOP("Android", "Input profile '%s' loaded.", "input_profile_loaded");
+TRANSLATE_DISAMBIG_NOOP("Android", "Failed to load input profile '%s'.", "input_profile_load_failed");
+TRANSLATE_DISAMBIG_NOOP("Android", "Input profile '%s' saved.", "input_profile_saved");
+TRANSLATE_DISAMBIG_NOOP("Android", "Failed to save input profile '%s'.", "input_profile_save_failed");
+TRANSLATE_DISAMBIG_NOOP("Android", "Input profile '%s' deleted.", "input_profile_deleted");
+TRANSLATE_DISAMBIG_NOOP("Android", "Failed to delete input profile '%s'.", "input_profile_delete_failed");
 TRANSLATE_DISAMBIG_NOOP("Android", "Settings are unavailable for this game.", "game_settings_unavailable");
 TRANSLATE_DISAMBIG_NOOP("Android", "BIOS", "settings_folder_bios");
 TRANSLATE_DISAMBIG_NOOP("Android", "Memory Cards", "settings_folder_memory_cards");
@@ -655,6 +661,8 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Pause Menu Hotkey", "setup_wizard_pause_hotk
 TRANSLATE_DISAMBIG_NOOP("Android", "Graphics Setup", "setup_wizard_graphics_title");
 TRANSLATE_DISAMBIG_NOOP("Android", "These commonly used video options can be changed again after setup.", "setup_wizard_graphics_message");
 TRANSLATE_DISAMBIG_NOOP("Android", "Supported formats: %s", "setup_wizard_game_folders_supported_formats");
+TRANSLATE_DISAMBIG_NOOP("Android", "No BIOS Image Found", "setup_wizard_no_bios_title");
+TRANSLATE_DISAMBIG_NOOP("Android", "No BIOS images were found. DuckStation WILL NOT be able to run games without a BIOS image.\n\nAre you sure you wish to continue without selecting a BIOS image?", "setup_wizard_no_bios_message");
 TRANSLATE_DISAMBIG_NOOP("Android", "No Game Folders Selected", "setup_wizard_no_directories_title");
 TRANSLATE_DISAMBIG_NOOP("Android", "The game list will be empty until you add a folder. Continue anyway?", "setup_wizard_no_directories_message");
 TRANSLATE_DISAMBIG_NOOP("Android", "Interface Selection", "setup_wizard_interface_title");
@@ -747,9 +755,7 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Additional GLSL, ReShade, and Slang shaders 
 TRANSLATE_DISAMBIG_NOOP("Android", "Additional GLSL, ReShade, and Slang shaders can be added in %1$s.", "postfx_additional_shaders_location");
 TRANSLATE_DISAMBIG_NOOP("Android", "Additional border overlays can be added in %1$s.", "postfx_additional_overlays_location");
 TRANSLATE_DISAMBIG_NOOP("Android", "Border Overlay", "postfx_border_overlay_preset");
-TRANSLATE_DISAMBIG_NOOP("Android", "Patches Unavailable", "game_properties_patches_unavailable");
 TRANSLATE_DISAMBIG_NOOP("Android", "No patches are available for this game.", "game_properties_patches_unavailable_summary");
-TRANSLATE_DISAMBIG_NOOP("Android", "Patch Codes Unavailable", "game_properties_patch_codes_unavailable");
 TRANSLATE_DISAMBIG_NOOP("Android", "No patch codes are available for this game.", "game_properties_patch_codes_unavailable_summary");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enable Codes", "game_properties_enable_patch_codes");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enabling this option will enable any codes selected below to be applied.", "game_properties_enable_patch_codes_summary");
@@ -950,8 +956,12 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Download Covers", "game_list_download_covers
 TRANSLATE_DISAMBIG_NOOP("Android", "Change Background", "game_list_change_background");
 TRANSLATE_DISAMBIG_NOOP("Android", "Show Version", "game_list_show_version");
 TRANSLATE_DISAMBIG_NOOP("Android", "App Version", "version_dialog_title");
+TRANSLATE_DISAMBIG_NOOP("Android", "Update Notes", "legacy_settings_migration_title");
+TRANSLATE_DISAMBIG_NOOP("Android", "This DuckStation update includes a new user interface. Your settings, controller bindings, game folders and achievements login have been carried over from the previous version.\n\nYour touchscreen controller layout was also converted, but the new controller is laid out differently, so some buttons may need adjusting. Some other settings could not be carried over and have been reset to their defaults. Please review your settings, and change any that are no longer set the way you want.", "legacy_settings_migration_message");
 TRANSLATE_DISAMBIG_NOOP("Android", "Third-Party Notices", "game_list_third_party_notices");
 TRANSLATE_DISAMBIG_NOOP("Android", "No games were found. Please add a directory with games to begin.", "game_list_empty_title");
+TRANSLATE_DISAMBIG_NOOP("Android", "No games match the selected filter.", "game_list_filter_no_matches");
+TRANSLATE_DISAMBIG_NOOP("Android", "No matching games.", "game_list_search_no_matches");
 TRANSLATE_DISAMBIG_NOOP("Android", ".cue (Cue Sheets)\n.iso (Single Track Image)\n.ecm (Error Code Modeling Image)\n.mds (Media Descriptor Sidecar)\n.ccd (CloneCD Image)\n.chd (Compressed Hunks of Data)\n.pbp (PlayStation Portable, Only Decrypted)", "game_list_supported_formats");
 TRANSLATE_DISAMBIG_NOOP("Android", "Supported formats are:\n\n%s\n\nMulti-track games in bin format require a cuesheet (.cue) to start.", "game_list_empty_supported_formats");
 TRANSLATE_DISAMBIG_NOOP("Android", "Add Game Directory", "game_list_empty_add_directory");

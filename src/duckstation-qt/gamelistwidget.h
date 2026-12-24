@@ -28,6 +28,7 @@
 Q_DECLARE_METATYPE(const GameList::Entry*);
 
 class QMenu;
+class QSortFilterProxyModel;
 class QStyledItemDelegate;
 
 class GameListSortModel;
@@ -293,6 +294,8 @@ public:
   void setIconSize(int size);
   void focusSearchWidget();
 
+  QSize minimumSizeHint() const override;
+
   // Returns translated supported formats string. Formats are separated by newlines.
   static QString getSupportedFormatsString();
 
@@ -313,6 +316,8 @@ protected:
 
 private:
   void setViewMode(int stack_index);
+  int getMinimumToolbarWidth() const;
+  void updateToolbarVisibility();
   void populateIconSourceMenu(QMenu* menu);
   void updateIconSourceMenu();
   void updateBackground(bool reload_image);

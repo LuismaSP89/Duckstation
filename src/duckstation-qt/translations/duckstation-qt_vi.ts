@@ -1078,6 +1078,10 @@ Phiên này sẽ bắt đầu ở chế độ ngoại tuyến.</translation>
         <translation>Tự động bật bản vá</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <translation>Bật/tắt tức thời các kênh âm thanh SPU</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
         <translation>Mô phỏng CD-ROM</translation>
     </message>
@@ -1226,6 +1230,10 @@ Phiên này sẽ bắt đầu ở chế độ ngoại tuyến.</translation>
     <message>
         <source>Checked</source>
         <translation>Đã chọn</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <translation>Bắt đầu và dừng từng kênh âm thanh ngay khi trò chơi yêu cầu, không đợi đến mẫu âm thanh tiếp theo. Có thể khắc phục tình trạng mất tiếng hoặc âm thanh phát mãi khi ép xung, nhưng có thể gây lỗi âm thanh trong các trò chơi khác.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
@@ -2466,6 +2474,11 @@ Nút gán hiện tại: %s</translation>
         <translation>Đường dẫn loại trừ</translation>
     </message>
     <message>
+        <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
+        <comment>game_folders_empty</comment>
+        <translation>Chưa có thư mục trò chơi nào được thêm. Hãy chạm vào nút + để thêm thư mục chứa trò chơi của bạn.</translation>
+    </message>
+    <message>
         <source>No games have been excluded.</source>
         <comment>game_folders_excluded_empty</comment>
         <translation>Chưa có trò chơi nào bị loại trừ.</translation>
@@ -3024,74 +3037,12 @@ Nút gán hiện tại: %s</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Bạn đã mở khóa %1$d trên %2$d thành tích, đạt %3$d trên %4$d điểm có thể đạt.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked all achievements and earned %1$d points!</source>
-        <comment>achievement_summary_all_unlocked_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements and earned %1$d points!&quot;</extracomment>
-        <translation>
-            <numerusform>Bạn đã mở khóa tất cả thành tích và đạt %1$d điểm!</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_subset_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement in this subset, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Bạn đã mở khóa %1$d trên %2$d thành tích trong bộ con này, đạt %3$d trên %4$d điểm có thể đạt.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked all achievements in this subset and earned %1$d points!</source>
-        <comment>achievement_subset_all_unlocked_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements in this subset and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements in this subset and earned %1$d points!&quot;</extracomment>
-        <translation>
-            <numerusform>Bạn đã mở khóa tất cả thành tích trong bộ con này và đạt %1$d điểm!</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
         <source>%1$d achievements are not supported by DuckStation and cannot be unlocked.</source>
         <comment>achievement_unsupported_count_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;%1$d achievement is not supported by DuckStation and cannot be unlocked.&quot;; other=&quot;%1$d achievements are not supported by DuckStation and cannot be unlocked.&quot;</extracomment>
         <translation>
             <numerusform>DuckStation không hỗ trợ %1$d thành tích nên không thể mở khóa chúng.</numerusform>
         </translation>
-    </message>
-    <message>
-        <source>Game was beaten on %1$s, and completed on %2$s.</source>
-        <comment>achievement_game_beaten_completed_format_string</comment>
-        <translation>Đã phá đảo trò chơi vào %1$s và hoàn thành toàn bộ vào %2$s.</translation>
-    </message>
-    <message>
-        <source>Subset was beaten on %1$s, and completed on %2$s.</source>
-        <comment>achievement_subset_beaten_completed_format_string</comment>
-        <translation>Đã phá đảo bộ con vào %1$s và hoàn thành toàn bộ vào %2$s.</translation>
-    </message>
-    <message>
-        <source>Game was beaten on %1$s.</source>
-        <comment>achievement_game_beaten_format_string</comment>
-        <translation>Đã phá đảo trò chơi vào %1$s.</translation>
-    </message>
-    <message>
-        <source>Subset was beaten on %1$s.</source>
-        <comment>achievement_subset_beaten_format_string</comment>
-        <translation>Đã phá đảo bộ con vào %1$s.</translation>
-    </message>
-    <message>
-        <source>Game was completed on %1$s.</source>
-        <comment>achievement_game_completed_format_string</comment>
-        <translation>Đã hoàn thành toàn bộ trò chơi vào %1$s.</translation>
-    </message>
-    <message>
-        <source>Subset was completed on %1$s.</source>
-        <comment>achievement_subset_completed_format_string</comment>
-        <translation>Đã hoàn thành toàn bộ bộ con vào %1$s.</translation>
     </message>
     <message>
         <source>Unlocked %1$s</source>
@@ -3159,60 +3110,17 @@ Nút gán hiện tại: %s</translation>
         <translation>Đã bỏ ghim %1$s khỏi OSD.</translation>
     </message>
     <message numerus="yes">
-        <source>This game has %d leaderboards.</source>
+        <source>%d leaderboards</source>
         <comment>leaderboard_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard.&quot;; other=&quot;This game has %d leaderboards.&quot;</extracomment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard&quot;; other=&quot;%d leaderboards&quot;</extracomment>
         <translation>
-            <numerusform>Trò chơi này có %d bảng xếp hạng.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>This game has %d leaderboards. Submission requires hardcore mode.</source>
-        <comment>leaderboard_summary_no_submission_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard. Submission requires hardcore mode.&quot;; other=&quot;This game has %d leaderboards. Submission requires hardcore mode.&quot;</extracomment>
-        <translation>
-            <numerusform>Trò chơi này có %d bảng xếp hạng. Cần bật chế độ Hardcore để gửi kết quả.</numerusform>
+            <numerusform>%d bảng xếp hạng</numerusform>
         </translation>
     </message>
     <message>
-        <source>Rank</source>
-        <comment>leaderboard_heading_rank</comment>
-        <translation>Hạng</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <comment>leaderboard_heading_name</comment>
-        <translation>Tên</translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <comment>leaderboard_heading_time</comment>
-        <translation>Thời gian</translation>
-    </message>
-    <message>
-        <source>Score</source>
-        <comment>leaderboard_heading_score</comment>
-        <translation>Điểm</translation>
-    </message>
-    <message>
-        <source>Value</source>
-        <comment>leaderboard_heading_value</comment>
-        <translation>Giá trị</translation>
-    </message>
-    <message>
-        <source>Date Submitted</source>
-        <comment>leaderboard_heading_date_submitted</comment>
-        <translation>Ngày gửi</translation>
-    </message>
-    <message>
-        <source>Show Nearby</source>
-        <comment>leaderboard_show_nearby</comment>
-        <translation>Hiển thị lân cận</translation>
-    </message>
-    <message>
-        <source>Show All</source>
-        <comment>leaderboard_show_all</comment>
-        <translation>Hiển thị tất cả</translation>
+        <source>Scores are only submitted in hardcore mode.</source>
+        <comment>leaderboard_hardcore_only_warning</comment>
+        <translation>Điểm chỉ được gửi trong chế độ Hardcore.</translation>
     </message>
     <message>
         <source>No entries found.</source>
@@ -3383,21 +3291,6 @@ Nút gán hiện tại: %s</translation>
         <source>Controller settings initialized with global settings.</source>
         <comment>input_settings_store_initialized</comment>
         <translation>Đã khởi tạo cài đặt tay cầm từ cài đặt chung.</translation>
-    </message>
-    <message>
-        <source>Game Specific Settings</source>
-        <comment>input_settings_game_specific</comment>
-        <translation>Cài đặt riêng cho trò chơi</translation>
-    </message>
-    <message>
-        <source>Game Specific Controller Settings</source>
-        <comment>input_settings_game_specific_input</comment>
-        <translation>Cài đặt tay cầm riêng cho trò chơi</translation>
-    </message>
-    <message>
-        <source>Uses separate controller settings for this game instead of the global settings.</source>
-        <comment>input_settings_game_specific_summary</comment>
-        <translation>Dùng cài đặt tay cầm riêng cho trò chơi này thay cho cài đặt chung.</translation>
     </message>
     <message>
         <source>Settings are unavailable for this game.</source>
@@ -3712,14 +3605,6 @@ Nút gán hiện tại: %s</translation>
         <comment>settings_achievements_logged_in_since</comment>
         <translation>Đăng nhập từ %s</translation>
     </message>
-    <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_unpromoted_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d unpromoted achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Bạn đã mở khóa %1$d/%2$d thành tích chưa chính thức và đạt %3$d/%4$d điểm.</numerusform>
-        </translation>
-    </message>
     <message>
         <source>Unpromoted</source>
         <comment>achievement_unpromoted</comment>
@@ -3799,11 +3684,6 @@ Nút gán hiện tại: %s</translation>
         <source>Show Touchscreen Controller</source>
         <comment>settings_show_touchscreen_controller</comment>
         <translation>Hiển thị tay cầm cảm ứng</translation>
-    </message>
-    <message>
-        <source>Chooses when the touchscreen controller is shown.</source>
-        <comment>settings_summary_show_touchscreen_controller</comment>
-        <translation>Chọn thời điểm hiển thị tay cầm cảm ứng.</translation>
     </message>
     <message>
         <source>Never</source>
@@ -5199,19 +5079,9 @@ Có thể thêm lớp phủ viền tại
         <translation>Lớp phủ viền</translation>
     </message>
     <message>
-        <source>Patches Unavailable</source>
-        <comment>game_properties_patches_unavailable</comment>
-        <translation>Không có bản vá</translation>
-    </message>
-    <message>
         <source>No patches are available for this game.</source>
         <comment>game_properties_patches_unavailable_summary</comment>
         <translation>Không có bản vá cho trò chơi này.</translation>
-    </message>
-    <message>
-        <source>Patch Codes Unavailable</source>
-        <comment>game_properties_patch_codes_unavailable</comment>
-        <translation>Không có mã vá</translation>
     </message>
     <message>
         <source>No patch codes are available for this game.</source>
@@ -6318,6 +6188,67 @@ Trò chơi nhiều rãnh ở định dạng bin cần có tệp mô tả rãnh (
         <comment>settings_category_audio_surround</comment>
         <translation>Giải mã âm thanh vòm</translation>
     </message>
+    <message numerus="yes">
+        <source>%1$d pts</source>
+        <comment>achievement_points_short_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%1$d pt&quot;; other=&quot;%1$d pts&quot;</extracomment>
+        <translation>
+            <numerusform>%1$d điểm</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d unlocked</source>
+        <comment>achievement_summary_unlocked_format_string</comment>
+        <translation>Đã mở khóa %1$d trên %2$d thành tích</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1$d of %2$d points</source>
+        <comment>achievement_summary_points_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%1$d of %2$d point&quot;; other=&quot;%1$d of %2$d points&quot;</extracomment>
+        <translation>
+            <numerusform>%1$d trên %2$d điểm</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d unpromoted</source>
+        <comment>achievement_summary_unpromoted_format_string</comment>
+        <translation>%1$d trên %2$d thành tích chưa chính thức</translation>
+    </message>
+    <message>
+        <source>Beaten %1$s</source>
+        <comment>achievement_beaten_format_string</comment>
+        <translation>Đã phá đảo vào %1$s</translation>
+    </message>
+    <message>
+        <source>Completed %1$s</source>
+        <comment>achievement_completed_format_string</comment>
+        <translation>Đã mở khóa tất cả thành tích vào %1$s</translation>
+    </message>
+    <message>
+        <source>%1$s of players</source>
+        <comment>achievement_rarity_short_format_string</comment>
+        <translation>%1$s người chơi</translation>
+    </message>
+    <message>
+        <source>%1$s · %2$s of %3$s</source>
+        <comment>leaderboard_standing_format_string</comment>
+        <translation>%1$s · %2$s trên %3$s</translation>
+    </message>
+    <message>
+        <source>Rank %s</source>
+        <comment>leaderboard_rank_format_string</comment>
+        <translation>Hạng %s</translation>
+    </message>
+    <message>
+        <source>Around You</source>
+        <comment>leaderboard_show_nearby</comment>
+        <translation>Hạng lân cận</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <comment>leaderboard_show_all</comment>
+        <translation>Hạng cao nhất</translation>
+    </message>
     <message>
         <source>Tap a button to resize it.</source>
         <comment>touchscreen_controller_resize_hint</comment>
@@ -6327,6 +6258,111 @@ Trò chơi nhiều rãnh ở định dạng bin cần có tệp mô tả rãnh (
         <source>Move Screen</source>
         <comment>touchscreen_controller_move_screen</comment>
         <translation>Di chuyển màn hình</translation>
+    </message>
+    <message>
+        <source>Selects when the touchscreen controller is shown.</source>
+        <comment>settings_summary_show_touchscreen_controller</comment>
+        <translation>Chọn thời điểm hiển thị tay cầm cảm ứng.</translation>
+    </message>
+    <message>
+        <source>Controller Settings</source>
+        <comment>input_settings_source</comment>
+        <translation>Cài đặt tay cầm</translation>
+    </message>
+    <message>
+        <source>Selects whether this game uses the global controller settings, its own settings, or an input profile.</source>
+        <comment>input_settings_source_summary</comment>
+        <translation>Chọn dùng cài đặt tay cầm chung, cài đặt riêng của trò chơi hay một hồ sơ đầu vào.</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <comment>input_settings_source_global</comment>
+        <translation>Chung</translation>
+    </message>
+    <message>
+        <source>Game Specific</source>
+        <comment>input_settings_source_game_specific</comment>
+        <translation>Riêng cho trò chơi</translation>
+    </message>
+    <message>
+        <source>Profile: %s</source>
+        <comment>input_settings_source_profile</comment>
+        <translation>Hồ sơ: %s</translation>
+    </message>
+    <message>
+        <source>Load Profile</source>
+        <comment>input_profile_load</comment>
+        <translation>Nạp hồ sơ</translation>
+    </message>
+    <message>
+        <source>Save Profile</source>
+        <comment>input_profile_save</comment>
+        <translation>Lưu hồ sơ</translation>
+    </message>
+    <message>
+        <source>Delete Profile</source>
+        <comment>input_profile_delete</comment>
+        <translation>Xóa hồ sơ</translation>
+    </message>
+    <message>
+        <source>Create New…</source>
+        <comment>input_profile_create_new</comment>
+        <translation>Tạo hồ sơ mới…</translation>
+    </message>
+    <message>
+        <source>Input Profile Name</source>
+        <comment>input_profile_name</comment>
+        <translation>Tên hồ sơ đầu vào</translation>
+    </message>
+    <message>
+        <source>No input profiles available.</source>
+        <comment>input_profile_none_available</comment>
+        <translation>Không có hồ sơ đầu vào nào khả dụng.</translation>
+    </message>
+    <message>
+        <source>Loading input profile &apos;%s&apos; will overwrite the current bindings and touchscreen layout. Do you want to continue?</source>
+        <comment>input_profile_load_confirm</comment>
+        <translation>Nạp hồ sơ đầu vào “%s” sẽ ghi đè các thiết lập gán nút và bố cục tay cầm cảm ứng hiện tại. Bạn có muốn tiếp tục không?</translation>
+    </message>
+    <message>
+        <source>Delete input profile &apos;%s&apos;? Games using it will fall back to the global controller settings.</source>
+        <comment>input_profile_delete_confirm</comment>
+        <translation>Bạn có muốn xóa hồ sơ đầu vào “%s” không? Các trò chơi đang dùng hồ sơ này sẽ quay về cài đặt tay cầm chung.</translation>
+    </message>
+    <message>
+        <source>&apos;%s&apos; is not a valid profile name.</source>
+        <comment>input_profile_invalid_name</comment>
+        <translation>“%s” không phải là tên hồ sơ hợp lệ.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; loaded.</source>
+        <comment>input_profile_loaded</comment>
+        <translation>Đã nạp hồ sơ đầu vào “%s”.</translation>
+    </message>
+    <message>
+        <source>Failed to load input profile &apos;%s&apos;.</source>
+        <comment>input_profile_load_failed</comment>
+        <translation>Không thể nạp hồ sơ đầu vào “%s”.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; saved.</source>
+        <comment>input_profile_saved</comment>
+        <translation>Đã lưu hồ sơ đầu vào “%s”.</translation>
+    </message>
+    <message>
+        <source>Failed to save input profile &apos;%s&apos;.</source>
+        <comment>input_profile_save_failed</comment>
+        <translation>Không thể lưu hồ sơ đầu vào “%s”.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; deleted.</source>
+        <comment>input_profile_deleted</comment>
+        <translation>Đã xóa hồ sơ đầu vào “%s”.</translation>
+    </message>
+    <message>
+        <source>Failed to delete input profile &apos;%s&apos;.</source>
+        <comment>input_profile_delete_failed</comment>
+        <translation>Không thể xóa hồ sơ đầu vào “%s”.</translation>
     </message>
     <message>
         <source>Now</source>
@@ -6510,6 +6546,20 @@ Trò chơi nhiều rãnh ở định dạng bin cần có tệp mô tả rãnh (
         <translation>Đang ghi. Nhập chuỗi bằng tay cầm hoặc bàn phím, sau đó chạm vào “Dừng ghi”. Thao tác trên màn hình cảm ứng không được ghi lại.</translation>
     </message>
     <message>
+        <source>No BIOS Image Found</source>
+        <comment>setup_wizard_no_bios_title</comment>
+        <translation>Không tìm thấy ảnh BIOS</translation>
+    </message>
+    <message>
+        <source>No BIOS images were found. DuckStation WILL NOT be able to run games without a BIOS image.
+
+Are you sure you wish to continue without selecting a BIOS image?</source>
+        <comment>setup_wizard_no_bios_message</comment>
+        <translation>Không tìm thấy ảnh BIOS nào. DuckStation sẽ KHÔNG THỂ chạy trò chơi nếu không có ảnh BIOS.
+
+Bạn có chắc muốn tiếp tục mà không chọn ảnh BIOS không?</translation>
+    </message>
+    <message>
         <source>Swiping outside the controls moves the right stick. With Floating Left Stick on, only the right half of the screen does.</source>
         <comment>settings_summary_bind_to_right_stick</comment>
         <translation>Vuốt bên ngoài các nút điều khiển để di chuyển cần phải. Khi bật Cần trái nổi, thao tác này chỉ hoạt động ở nửa bên phải màn hình.</translation>
@@ -6623,6 +6673,30 @@ Trò chơi nhiều rãnh ở định dạng bin cần có tệp mô tả rãnh (
         <source>Macro 8</source>
         <comment>touchscreen_controller_macro_8</comment>
         <translation>Macro 8</translation>
+    </message>
+    <message>
+        <source>Update Notes</source>
+        <comment>legacy_settings_migration_title</comment>
+        <translation>Ghi chú cập nhật</translation>
+    </message>
+    <message>
+        <source>This DuckStation update includes a new user interface. Your settings, controller bindings, game folders and achievements login have been carried over from the previous version.
+
+Your touchscreen controller layout was also converted, but the new controller is laid out differently, so some buttons may need adjusting. Some other settings could not be carried over and have been reset to their defaults. Please review your settings, and change any that are no longer set the way you want.</source>
+        <comment>legacy_settings_migration_message</comment>
+        <translation>Bản cập nhật DuckStation này có giao diện người dùng mới. Các cài đặt, thiết lập gán nút tay cầm, thư mục trò chơi và phiên đăng nhập RetroAchievements của bạn đã được chuyển từ phiên bản trước.
+
+Bố cục tay cầm cảm ứng cũng đã được chuyển đổi. Do cách bố trí tay cầm mới khác trước, bạn có thể cần chỉnh lại vị trí một số nút. Một số cài đặt khác không thể chuyển sang và đã được đặt lại về mặc định. Hãy kiểm tra các cài đặt và sửa những mục không còn phù hợp với lựa chọn của bạn.</translation>
+    </message>
+    <message>
+        <source>No games match the selected filter.</source>
+        <comment>game_list_filter_no_matches</comment>
+        <translation>Không có trò chơi nào khớp với bộ lọc đã chọn.</translation>
+    </message>
+    <message>
+        <source>No matching games.</source>
+        <comment>game_list_search_no_matches</comment>
+        <translation>Không có trò chơi nào khớp với nội dung tìm kiếm.</translation>
     </message>
     <message>
         <source>DuckStation can automatically download covers for games which do not currently have a cover set. Depending on your jurisdiction, game covers may be copyrighted. You are only authorized to use this tool with your own servers and images, we do not provide any.</source>
@@ -11628,6 +11702,15 @@ Mọi nút gán và cấu hình sẽ bị mất. Bạn không thể hoàn tác t
     <message>
         <source>Mouse</source>
         <translation>Chuột</translation>
+    </message>
+</context>
+<context>
+    <name>CoreAudioStream</name>
+    <message>
+        <source>Failed to load SoundTouch, audio stretching is disabled:
+{}</source>
+        <translation>Không thể nạp SoundTouch. Tính năng co giãn thời gian âm thanh đã bị tắt:
+{}</translation>
     </message>
 </context>
 <context>
@@ -18667,6 +18750,14 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
         <translation>Khi bật, hệ thống tua nhanh vòng lặp chờ và điều chỉnh thời gian chờ khoảng trống quét dọc.</translation>
     </message>
     <message>
+        <source>Enables Immediate Key On/Off</source>
+        <translation>Cho phép bật/tắt tức thời các kênh âm thanh</translation>
+    </message>
+    <message>
+        <source>Starts and stops SPU voices immediately when enabled, which can fix missing sounds when overclocking.</source>
+        <translation>Khi bật tùy chọn này, các kênh âm thanh SPU bắt đầu và dừng ngay lập tức, có thể khắc phục tình trạng mất tiếng khi ép xung.</translation>
+    </message>
+    <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
         <translation>Mỗi lần chỉ bật được một trong các bản vá này. Bật bản vá này sẽ tắt các bản vá còn lại.</translation>
     </message>
@@ -23142,7 +23233,7 @@ Lỗi: {1}</translation>
     </message>
 </context>
 <context>
-    <name>MemoryCardEditorDialog</name>
+    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Memory Card Editor</source>
         <translation>Trình chỉnh sửa thẻ nhớ</translation>
@@ -23183,9 +23274,6 @@ Lỗi: {1}</translation>
         <source>Memory Card 1:</source>
         <translation>Thẻ nhớ 1:</translation>
     </message>
-</context>
-<context>
-    <name>MemoryCardEditorWindow</name>
     <message>
         <source>DuckStation Memory Card (*.mcd)</source>
         <translation>Thẻ nhớ DuckStation (*.mcd)</translation>
@@ -27785,6 +27873,10 @@ Bạn phải lưu vào thẻ nhớ và đặt lại trò chơi để xóa mọi 
         <translation>Đã tắt dùng quy trình MDEC cũ.</translation>
     </message>
     <message>
+        <source>SPU immediate key on/off disabled.</source>
+        <translation>Đã tắt tính năng bật/tắt tức thời các kênh âm thanh SPU.</translation>
+    </message>
+    <message>
         <source>PIO device removed.</source>
         <translation>Đã gỡ thiết bị PIO.</translation>
     </message>
@@ -27843,6 +27935,10 @@ Bạn phải lưu vào thẻ nhớ và đặt lại trò chơi để xóa mọi 
     <message>
         <source>Cached interpreter is being used, this may be incompatible with some games.</source>
         <translation>Đang dùng trình thông dịch có bộ nhớ đệm, có thể không tương thích với một số trò chơi.</translation>
+    </message>
+    <message>
+        <source>SPU immediate key on/off is enabled. This may break sound in some games.</source>
+        <translation>Đã bật tính năng bật/tắt tức thời các kênh âm thanh SPU. Tùy chọn này có thể gây lỗi âm thanh trong một số trò chơi.</translation>
     </message>
     <message>
         <source>Texture cache is enabled. This feature is experimental, some games may not render correctly.</source>

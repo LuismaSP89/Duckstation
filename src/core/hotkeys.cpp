@@ -4,6 +4,7 @@
 #include "achievements.h"
 #include "cheats.h"
 #include "core.h"
+#include "core_audio_stream.h"
 #include "cpu_code_cache.h"
 #include "cpu_core.h"
 #include "cpu_pgxp.h"
@@ -82,6 +83,8 @@ static void HotkeyToggleOSD()
     Core::GetBoolSettingValue(Settings::DISPLAY_SECTION_NAME, "ShowResolution", false);
   g_settings.display_show_latency_stats ^=
     Core::GetBoolSettingValue(Settings::DISPLAY_SECTION_NAME, "ShowLatencyStatistics", false);
+  g_settings.display_show_sio_stats ^=
+    Core::GetBoolSettingValue(Settings::DISPLAY_SECTION_NAME, "ShowSIOStatistics", false);
   g_settings.display_show_cpu_usage ^= Core::GetBoolSettingValue(Settings::DISPLAY_SECTION_NAME, "ShowCPU", false);
   g_settings.display_show_gpu_usage ^= Core::GetBoolSettingValue(Settings::DISPLAY_SECTION_NAME, "ShowGPU", false);
   g_settings.display_show_frame_times ^=

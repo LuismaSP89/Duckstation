@@ -72,12 +72,12 @@
     <ClInclude Include="texture_decompress.h" />
     <ClInclude Include="animated_image.h" />
     <ClInclude Include="dyn_shaderc.h" />
+    <ClInclude Include="dyn_soundtouch.h" />
     <ClInclude Include="dyn_spirv_cross.h" />
     <ClInclude Include="spirv_module.h" />
     <ClInclude Include="postprocessing_shader_slang.h" />
     <ClInclude Include="imgui_gsvector.h" />
     <ClInclude Include="translation.h" />
-    <ClInclude Include="core_audio_stream.h" />
     <ClInclude Include="vulkan_headers.h" />
     <ClInclude Include="gpu_types.h" />
     <ClInclude Include="object_archive.h" />
@@ -173,7 +173,6 @@
     <ClCompile Include="spirv_module.cpp" />
     <ClCompile Include="postprocessing_shader_slang.cpp" />
     <ClCompile Include="translation.cpp" />
-    <ClCompile Include="core_audio_stream.cpp" />
     <ClCompile Include="cd_image_ccd.cpp" />
     <ClCompile Include="object_archive.cpp" />
     <ClCompile Include="http_cache.cpp" />
@@ -186,5 +185,8 @@
   <ItemGroup>
     <None Include="metal_shaders.metal" />
     <None Include="opengl_context_agl.mm" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
   </ItemGroup>
 </Project>

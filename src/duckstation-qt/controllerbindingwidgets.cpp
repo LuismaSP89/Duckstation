@@ -6,6 +6,7 @@
 #include "controllersettingwidgetbinder.h"
 #include "inputbindingdialog.h"
 #include "inputbindingwidgets.h"
+#include "inputdevicelistmodel.h"
 #include "mainwindow.h"
 #include "qthost.h"
 #include "qtutils.h"
@@ -114,7 +115,7 @@ static QIcon getIconForControllerType(ControllerType type)
 
 void ControllerBindingWidget::populateControllerTypes()
 {
-  for (const Controller::ControllerInfo* cinfo : Controller::GetControllerInfoList())
+  for (const ControllerInfo* cinfo : Controller::GetControllerInfoList())
     m_ui.controllerType->addItem(getIconForControllerType(cinfo->type),
                                  QtUtils::StringViewToQString(cinfo->GetDisplayName()),
                                  QVariant(static_cast<int>(cinfo->type)));
@@ -135,10 +136,10 @@ void ControllerBindingWidget::populateControllerTypes()
 
 void ControllerBindingWidget::populateWidgets()
 {
-  const bool is_initializing = (m_ui.stackedWidget->count() == 0);
+  const bool is_initializing = (m_ui.pages->count() == 0);
   if (m_bindings_widget)
   {
-    m_ui.stackedWidget->removeWidget(m_bindings_widget);
+    m_ui.pages->removeWidget(m_bindings_widget);
     delete m_bindings_widget;
     m_bindings_widget = nullptr;
     m_image_widget = nullptr;
@@ -147,13 +148,13 @@ void ControllerBindingWidget::populateWidgets()
   }
   if (m_settings_widget)
   {
-    m_ui.stackedWidget->removeWidget(m_settings_widget);
+    m_ui.pages->removeWidget(m_settings_widget);
     delete m_settings_widget;
     m_settings_widget = nullptr;
   }
   if (m_macros_widget)
   {
-    m_ui.stackedWidget->removeWidget(m_macros_widget);
+    m_ui.pages->removeWidget(m_macros_widget);
     delete m_macros_widget;
     m_macros_widget = nullptr;
   }
@@ -285,19 +286,19 @@ void ControllerBindingWidget::populateWidgets()
   if (m_image_widget)
     m_image_widget->setSource(QtHost::GetResourceQPath(m_controller_info->image_name, true));
 
-  m_ui.stackedWidget->addWidget(m_bindings_widget);
-  m_ui.stackedWidget->setCurrentWidget(m_bindings_widget);
+  m_ui.pages->addWidget(m_bindings_widget);
+  m_ui.pages->setCurrentWidget(m_bindings_widget);
 
   if (has_settings)
   {
     m_settings_widget = new ControllerCustomSettingsWidget(this);
-    m_ui.stackedWidget->addWidget(m_settings_widget);
+    m_ui.pages->addWidget(m_settings_widget);
   }
 
   if (has_macros)
   {
     m_macros_widget = new ControllerMacroWidget(this);
-    m_ui.stackedWidget->addWidget(m_macros_widget);
+    m_ui.pages->addWidget(m_macros_widget);
   }
 
   for (InputBindingWidget* const widget : m_bindings_widget->findChildren<InputBindingWidget*>())
@@ -449,10 +450,9 @@ void ControllerBindingWidget::updateImageHighlight()
   if (const InputBindingWidget* const widget = m_hovered_binding ? m_hovered_binding : m_focused_binding)
   {
     const QString name = widget->objectName();
-    const auto it =
-      std::ranges::find_if(m_controller_info->bindings, [&name](const Controller::ControllerBindingInfo& bi) {
-        return (name == QLatin1StringView(bi.name));
-      });
+    const auto it = std::ranges::find_if(m_controller_info->bindings, [&name](const ControllerBindingInfo& bi) {
+      return (name == QLatin1StringView(bi.name));
+    });
     if (it != m_controller_info->bindings.end())
       element = it->image_element;
   }
@@ -462,7 +462,7 @@ void ControllerBindingWidget::updateImageHighlight()
 
 void ControllerBindingWidget::updateHeaderToolButtons()
 {
-  const QWidget* current_widget = m_ui.stackedWidget->currentWidget();
+  const QWidget* current_widget = m_ui.pages->currentWidget();
   const QSignalBlocker bindings_sb(m_ui.bindings);
   const QSignalBlocker settings_sb(m_ui.settings);
   const QSignalBlocker macros_sb(m_ui.macros);
@@ -533,10 +533,10 @@ void ControllerBindingWidget::onBindAllClicked()
 {
   // Motors and other effects have their own UI, like with automatic mapping.
   std::vector<InputBindingAllDialog::Step> steps;
-  for (const Controller::ControllerBindingInfo& bi : m_controller_info->bindings)
+  for (const ControllerBindingInfo& bi : m_controller_info->bindings)
   {
-    if (bi.type != InputBindingInfo::Type::Button && bi.type != InputBindingInfo::Type::Axis &&
-        bi.type != InputBindingInfo::Type::HalfAxis)
+    if (bi.type != InputBindingType::Button && bi.type != InputBindingType::Axis &&
+        bi.type != InputBindingType::HalfAxis)
     {
       continue;
     }
@@ -583,7 +583,7 @@ void ControllerBindingWidget::onClearBindingsClicked()
 
 void ControllerBindingWidget::onBindingsClicked()
 {
-  m_ui.stackedWidget->setCurrentWidget(m_bindings_widget);
+  m_ui.pages->setCurrentWidget(m_bindings_widget);
   updateHeaderToolButtons();
 }
 
@@ -592,7 +592,7 @@ void ControllerBindingWidget::onSettingsClicked()
   if (!m_settings_widget)
     return;
 
-  m_ui.stackedWidget->setCurrentWidget(m_settings_widget);
+  m_ui.pages->setCurrentWidget(m_settings_widget);
   updateHeaderToolButtons();
 }
 
@@ -601,7 +601,7 @@ void ControllerBindingWidget::onMacrosClicked()
   if (!m_macros_widget)
     return;
 
-  m_ui.stackedWidget->setCurrentWidget(m_macros_widget);
+  m_ui.pages->setCurrentWidget(m_macros_widget);
   updateHeaderToolButtons();
 }
 
@@ -674,12 +674,11 @@ void ControllerBindingWidget::createBindingWidgets(QWidget* parent)
   constexpr int NUM_AXIS_COLUMNS = 2;
   int column = 0;
   int row = 0;
-  for (const Controller::ControllerBindingInfo& bi : m_controller_info->bindings)
+  for (const ControllerBindingInfo& bi : m_controller_info->bindings)
   {
-    if (bi.type == InputBindingInfo::Type::Axis || bi.type == InputBindingInfo::Type::HalfAxis ||
-        bi.type == InputBindingInfo::Type::Pointer || bi.type == InputBindingInfo::Type::RelativePointer ||
-        bi.type == InputBindingInfo::Type::Device || bi.type == InputBindingInfo::Type::Motor ||
-        bi.type == InputBindingInfo::Type::LED)
+    if (bi.type == InputBindingType::Axis || bi.type == InputBindingType::HalfAxis ||
+        bi.type == InputBindingType::Pointer || bi.type == InputBindingType::RelativePointer ||
+        bi.type == InputBindingType::Device || bi.type == InputBindingType::Motor || bi.type == InputBindingType::LED)
     {
       if (!axis_gbox)
       {
@@ -710,9 +709,9 @@ void ControllerBindingWidget::createBindingWidgets(QWidget* parent)
   const int num_button_columns = axis_layout ? 2 : 4;
   row = 0;
   column = 0;
-  for (const Controller::ControllerBindingInfo& bi : m_controller_info->bindings)
+  for (const ControllerBindingInfo& bi : m_controller_info->bindings)
   {
-    if (bi.type == InputBindingInfo::Type::Button)
+    if (bi.type == InputBindingType::Button)
     {
       if (!button_gbox)
       {
@@ -762,12 +761,12 @@ void ControllerBindingWidget::bindBindingWidgets(QWidget* parent)
   DebugAssert(m_controller_info);
 
   const std::string& config_section = getConfigSection();
-  for (const Controller::ControllerBindingInfo& bi : m_controller_info->bindings)
+  for (const ControllerBindingInfo& bi : m_controller_info->bindings)
   {
-    if (bi.type == InputBindingInfo::Type::Axis || bi.type == InputBindingInfo::Type::HalfAxis ||
-        bi.type == InputBindingInfo::Type::Button || bi.type == InputBindingInfo::Type::Pointer ||
-        bi.type == InputBindingInfo::Type::RelativePointer || bi.type == InputBindingInfo::Type::Motor ||
-        bi.type == InputBindingInfo::Type::LED || bi.type == InputBindingInfo::Type::Device)
+    if (bi.type == InputBindingType::Axis || bi.type == InputBindingType::HalfAxis ||
+        bi.type == InputBindingType::Button || bi.type == InputBindingType::Pointer ||
+        bi.type == InputBindingType::RelativePointer || bi.type == InputBindingType::Motor ||
+        bi.type == InputBindingType::LED || bi.type == InputBindingType::Device)
     {
       InputBindingWidget* widget = parent->findChild<InputBindingWidget*>(QString::fromUtf8(bi.name));
       if (!widget)
@@ -877,10 +876,9 @@ void ControllerMacroWidget::createWidgets(ControllerBindingWidget* bwidget)
 
 //////////////////////////////////////////////////////////////////////////
 
-static const Controller::ControllerBindingInfo* findMacroBindingInfo(const Controller::ControllerInfo* cinfo,
-                                                                     u32 bind_index)
+static const ControllerBindingInfo* findMacroBindingInfo(const ControllerInfo* cinfo, u32 bind_index)
 {
-  for (const Controller::ControllerBindingInfo& bi : cinfo->bindings)
+  for (const ControllerBindingInfo& bi : cinfo->bindings)
   {
     if (bi.bind_index == bind_index)
       return &bi;
@@ -925,7 +923,7 @@ ControllerMacroEditWidget::ControllerMacroEditWidget(ControllerMacroWidget* pare
     saveSequence();
   });
 
-  m_ui.trigger->initialize(dialog->getEditingSettingsInterface(), InputBindingInfo::Type::Macro, section,
+  m_ui.trigger->initialize(dialog->getEditingSettingsInterface(), InputBindingType::Macro, section,
                            fmt::format("Macro{}", index + 1u),
                            tr("Controller %1 Macro %2").arg(m_bwidget->getPortNumber() + 1).arg(index + 1));
 
@@ -944,7 +942,7 @@ bool ControllerMacroEditWidget::loadSequence()
   ControllerSettingsWindow* dialog = m_bwidget->getDialog();
   SettingsInterface* sif = dialog->getEditingSettingsInterface();
   const std::string& section = m_bwidget->getConfigSection();
-  const Controller::ControllerInfo* cinfo = m_bwidget->getControllerInfo();
+  const ControllerInfo* cinfo = m_bwidget->getControllerInfo();
   const u32 index = m_index;
 
   // Macros from before sequences were added are shown converted, and only rewritten when changed.
@@ -992,12 +990,12 @@ void ControllerMacroEditWidget::hideEvent(QHideEvent* event)
 
 QString ControllerMacroEditWidget::getSummary(QString* tooltip) const
 {
-  const Controller::ControllerInfo* cinfo = m_bwidget->getControllerInfo();
+  const ControllerInfo* cinfo = m_bwidget->getControllerInfo();
   llvm::SmallVector<u32, 8> seen_binds;
   tooltip->clear();
   for (const InputManager::MacroSequenceAction& action : m_actions)
   {
-    const Controller::ControllerBindingInfo* bi = findMacroBindingInfo(cinfo, action.bind_index);
+    const ControllerBindingInfo* bi = findMacroBindingInfo(cinfo, action.bind_index);
     if (!bi || std::ranges::find(seen_binds, action.bind_index) != seen_binds.end())
       continue;
 
@@ -1075,13 +1073,12 @@ void ControllerMacroEditWidget::onDeadzoneChanged()
 }
 
 /// Shows a menu of the controller's binds below a button, returning the selected one.
-static const Controller::ControllerBindingInfo* selectMacroBind(QAbstractButton* button,
-                                                                const Controller::ControllerInfo* cinfo)
+static const ControllerBindingInfo* selectMacroBind(QAbstractButton* button, const ControllerInfo* cinfo)
 {
   QMenu menu(button);
-  for (const Controller::ControllerBindingInfo& bi : cinfo->bindings)
+  for (const ControllerBindingInfo& bi : cinfo->bindings)
   {
-    if (bi.type != InputBindingInfo::Type::Motor)
+    if (bi.type != InputBindingType::Motor)
       menu.addAction(QtUtils::StringViewToQString(cinfo->GetBindingDisplayName(bi)))->setData(bi.bind_index);
   }
 
@@ -1091,8 +1088,8 @@ static const Controller::ControllerBindingInfo* selectMacroBind(QAbstractButton*
 
 void ControllerMacroEditWidget::onQuickSetupClicked()
 {
-  const Controller::ControllerInfo* cinfo = m_bwidget->getControllerInfo();
-  const Controller::ControllerBindingInfo* bi = selectMacroBind(m_ui.quickSetup, cinfo);
+  const ControllerInfo* cinfo = m_bwidget->getControllerInfo();
+  const ControllerBindingInfo* bi = selectMacroBind(m_ui.quickSetup, cinfo);
   if (!bi)
     return;
 
@@ -1192,8 +1189,7 @@ void ControllerMacroEditWidget::stopRecording(bool save)
 
 void ControllerMacroEditWidget::onAddActionClicked(bool wait)
 {
-  const Controller::ControllerBindingInfo* bi =
-    wait ? nullptr : selectMacroBind(m_ui.addInput, m_bwidget->getControllerInfo());
+  const ControllerBindingInfo* bi = wait ? nullptr : selectMacroBind(m_ui.addInput, m_bwidget->getControllerInfo());
   if (!wait && !bi)
     return;
 
@@ -1247,7 +1243,7 @@ void ControllerMacroEditWidget::onClearClicked()
 
 void ControllerMacroEditWidget::populateSequence(s32 selected_row)
 {
-  const Controller::ControllerInfo* cinfo = m_bwidget->getControllerInfo();
+  const ControllerInfo* cinfo = m_bwidget->getControllerInfo();
 
   m_ui.sequence->setRowCount(0);
   m_ui.sequence->setRowCount(static_cast<int>(m_actions.size()));
@@ -1259,7 +1255,7 @@ void ControllerMacroEditWidget::populateSequence(s32 selected_row)
     if (m_recording)
     {
       const bool is_wait = (action.bind_index == InputManager::MacroSequenceAction::WAIT_BIND_INDEX);
-      const Controller::ControllerBindingInfo* bi = is_wait ? nullptr : findMacroBindingInfo(cinfo, action.bind_index);
+      const ControllerBindingInfo* bi = is_wait ? nullptr : findMacroBindingInfo(cinfo, action.bind_index);
       QTableWidgetItem* const action_item = new QTableWidgetItem(
         is_wait ? tr("Wait") : (bi ? QtUtils::StringViewToQString(cinfo->GetBindingDisplayName(*bi)) : QString()));
       QTableWidgetItem* const value_item =
@@ -1274,9 +1270,9 @@ void ControllerMacroEditWidget::populateSequence(s32 selected_row)
 
     QComboBox* const action_cb = new QComboBox(m_ui.sequence);
     action_cb->addItem(tr("Wait"), InputManager::MacroSequenceAction::WAIT_BIND_INDEX);
-    for (const Controller::ControllerBindingInfo& bi : cinfo->bindings)
+    for (const ControllerBindingInfo& bi : cinfo->bindings)
     {
-      if (bi.type != InputBindingInfo::Type::Motor)
+      if (bi.type != InputBindingType::Motor)
         action_cb->addItem(QtUtils::StringViewToQString(cinfo->GetBindingDisplayName(bi)), bi.bind_index);
     }
     action_cb->setCurrentIndex(std::max(action_cb->findData(action.bind_index), 0));
@@ -1358,9 +1354,9 @@ void ControllerMacroEditWidget::updateSequenceSummary()
       total_frames += action.frames;
   }
 
-  m_ui.groupBox->setTitle(tr("Sequence (%1, %2)")
-                            .arg(tr("%n action(s)", nullptr, static_cast<int>(m_actions.size())))
-                            .arg(tr("%n frame(s)", nullptr, static_cast<int>(total_frames))));
+  m_ui.sequenceGroup->setTitle(tr("Sequence (%1, %2)")
+                                 .arg(tr("%n action(s)", nullptr, static_cast<int>(m_actions.size())))
+                                 .arg(tr("%n frame(s)", nullptr, static_cast<int>(total_frames))));
 }
 
 void ControllerMacroEditWidget::saveSequence()
@@ -1393,18 +1389,18 @@ void ControllerMacroEditWidget::saveSequence()
 //////////////////////////////////////////////////////////////////////////
 
 static void createSettingWidgets(SettingsInterface* const sif, QWidget* parent_widget, QGridLayout* layout,
-                                 const std::string& section, std::span<const SettingInfo> settings,
+                                 const std::string& section, std::span<const InputSettingInfo> settings,
                                  const char* tr_context)
 {
   int current_row = 0;
 
-  for (const SettingInfo& si : settings)
+  for (const InputSettingInfo& si : settings)
   {
     std::string key_name = si.name;
 
     switch (si.type)
     {
-      case SettingInfo::Type::Boolean:
+      case InputSettingInfo::Type::Boolean:
       {
         QCheckBox* cb = new QCheckBox(QCoreApplication::translate(tr_context, si.display_name), parent_widget);
         cb->setObjectName(si.name);
@@ -1415,7 +1411,7 @@ static void createSettingWidgets(SettingsInterface* const sif, QWidget* parent_w
       }
       break;
 
-      case SettingInfo::Type::Integer:
+      case InputSettingInfo::Type::Integer:
       {
         QSpinBox* sb = new QSpinBox(parent_widget);
         sb->setObjectName(si.name);
@@ -1431,7 +1427,7 @@ static void createSettingWidgets(SettingsInterface* const sif, QWidget* parent_w
       }
       break;
 
-      case SettingInfo::Type::IntegerList:
+      case InputSettingInfo::Type::IntegerList:
       {
         QComboBox* cb = new QComboBox(parent_widget);
         cb->setObjectName(si.name);
@@ -1446,7 +1442,7 @@ static void createSettingWidgets(SettingsInterface* const sif, QWidget* parent_w
       }
       break;
 
-      case SettingInfo::Type::Float:
+      case InputSettingInfo::Type::Float:
       {
         QDoubleSpinBox* sb = new QDoubleSpinBox(parent_widget);
         sb->setObjectName(si.name);
@@ -1481,7 +1477,7 @@ static void createSettingWidgets(SettingsInterface* const sif, QWidget* parent_w
       }
       break;
 
-      case SettingInfo::Type::String:
+      case InputSettingInfo::Type::String:
       {
         QLineEdit* le = new QLineEdit(parent_widget);
         le->setObjectName(si.name);
@@ -1494,7 +1490,7 @@ static void createSettingWidgets(SettingsInterface* const sif, QWidget* parent_w
       }
       break;
 
-      case SettingInfo::Type::Path:
+      case InputSettingInfo::Type::Path:
       {
         QLineEdit* le = new QLineEdit(parent_widget);
         le->setObjectName(si.name);
@@ -1531,13 +1527,13 @@ static void createSettingWidgets(SettingsInterface* const sif, QWidget* parent_w
   }
 }
 
-static void restoreDefaultSettingWidgets(QWidget* parent_widget, std::span<const SettingInfo> settings)
+static void restoreDefaultSettingWidgets(QWidget* parent_widget, std::span<const InputSettingInfo> settings)
 {
-  for (const SettingInfo& si : settings)
+  for (const InputSettingInfo& si : settings)
   {
     switch (si.type)
     {
-      case SettingInfo::Type::Boolean:
+      case InputSettingInfo::Type::Boolean:
       {
         QCheckBox* widget = parent_widget->findChild<QCheckBox*>(si.name);
         if (widget)
@@ -1545,7 +1541,7 @@ static void restoreDefaultSettingWidgets(QWidget* parent_widget, std::span<const
       }
       break;
 
-      case SettingInfo::Type::Integer:
+      case InputSettingInfo::Type::Integer:
       {
         QSpinBox* widget = parent_widget->findChild<QSpinBox*>(si.name);
         if (widget)
@@ -1553,7 +1549,7 @@ static void restoreDefaultSettingWidgets(QWidget* parent_widget, std::span<const
       }
       break;
 
-      case SettingInfo::Type::IntegerList:
+      case InputSettingInfo::Type::IntegerList:
       {
         QComboBox* widget = parent_widget->findChild<QComboBox*>(si.name);
         if (widget)
@@ -1561,7 +1557,7 @@ static void restoreDefaultSettingWidgets(QWidget* parent_widget, std::span<const
       }
       break;
 
-      case SettingInfo::Type::Float:
+      case InputSettingInfo::Type::Float:
       {
         QDoubleSpinBox* widget = parent_widget->findChild<QDoubleSpinBox*>(si.name);
         if (widget)
@@ -1574,7 +1570,7 @@ static void restoreDefaultSettingWidgets(QWidget* parent_widget, std::span<const
       }
       break;
 
-      case SettingInfo::Type::String:
+      case InputSettingInfo::Type::String:
       {
         QLineEdit* widget = parent_widget->findChild<QLineEdit*>(si.name);
         if (widget)
@@ -1582,7 +1578,7 @@ static void restoreDefaultSettingWidgets(QWidget* parent_widget, std::span<const
       }
       break;
 
-      case SettingInfo::Type::Path:
+      case InputSettingInfo::Type::Path:
       {
         QLineEdit* widget = parent_widget->findChild<QLineEdit*>(si.name);
         if (widget)
@@ -1596,7 +1592,7 @@ static void restoreDefaultSettingWidgets(QWidget* parent_widget, std::span<const
 ControllerCustomSettingsWidget::ControllerCustomSettingsWidget(ControllerBindingWidget* parent)
   : QWidget(parent), m_parent(parent)
 {
-  const Controller::ControllerInfo* cinfo = parent->getControllerInfo();
+  const ControllerInfo* cinfo = parent->getControllerInfo();
   DebugAssert(cinfo);
   if (cinfo->settings.empty())
     return;
@@ -1637,7 +1633,7 @@ ControllerCustomSettingsWidget::~ControllerCustomSettingsWidget() = default;
 
 void ControllerCustomSettingsWidget::restoreDefaults()
 {
-  const Controller::ControllerInfo* cinfo = m_parent->getControllerInfo();
+  const ControllerInfo* cinfo = m_parent->getControllerInfo();
   DebugAssert(cinfo);
 
   restoreDefaultSettingWidgets(this, cinfo->settings);
@@ -1645,7 +1641,7 @@ void ControllerCustomSettingsWidget::restoreDefaults()
 
 ControllerCustomSettingsDialog::ControllerCustomSettingsDialog(QWidget* parent, SettingsInterface* sif,
                                                                const std::string& section,
-                                                               std::span<const SettingInfo> settings,
+                                                               std::span<const InputSettingInfo> settings,
                                                                const char* tr_context, const QString& window_title)
   : QDialog(parent)
 {

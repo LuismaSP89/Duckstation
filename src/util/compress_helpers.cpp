@@ -82,12 +82,12 @@ const char* CompressHelpers::ZlibErrorToString(int res)
 
 std::optional<size_t> CompressHelpers::GetDeflateDecompressedSize(std::span<const u8> data, Error* error)
 {
-  z_stream zs;
+  z_stream zs = {};
   int res = inflateInit(&zs);
   if (res != Z_OK)
   {
     Error::SetStringFmt(error, "inflateInit() failed: {} ({})", ZlibErrorToString(res), res);
-    return false;
+    return std::nullopt;
   }
 
   u8 temp_buf[1024];
@@ -95,13 +95,13 @@ std::optional<size_t> CompressHelpers::GetDeflateDecompressedSize(std::span<cons
   zs.next_in = const_cast<u8*>(data.data());
   zs.avail_in = static_cast<u32>(data.size());
 
-  while (zs.avail_in > 0)
+  while (res != Z_STREAM_END)
   {
     zs.next_out = temp_buf;
     zs.avail_out = sizeof(temp_buf);
 
-    res = inflate(&zs, Z_FINISH);
-    if (res != Z_OK)
+    res = inflate(&zs, Z_NO_FLUSH);
+    if (res != Z_OK && res != Z_STREAM_END)
     {
       Error::SetStringFmt(error, "inflate() failed: {} ({})", ZlibErrorToString(res), res);
       inflateEnd(&zs);
@@ -116,12 +116,23 @@ std::optional<size_t> CompressHelpers::GetDeflateDecompressedSize(std::span<cons
 bool CompressHelpers::DecompressDeflate(std::span<u8> dst, size_t uncompressed_size, std::span<const u8> data,
                                         Error* error)
 {
+  if (dst.size() < uncompressed_size)
+  {
+    Error::SetStringFmt(error, "Destination buffer is too small, expected {}, got {}", uncompressed_size, dst.size());
+    return false;
+  }
+
   unsigned long src_len = static_cast<unsigned long>(data.size());
   unsigned long dest_len = static_cast<unsigned long>(uncompressed_size);
   const int res = uncompress2(dst.data(), &dest_len, data.data(), &src_len);
   if (res != Z_OK)
   {
     Error::SetStringFmt(error, "uncompress2() failed: {} ({})", ZlibErrorToString(res), res);
+    return false;
+  }
+  else if (dest_len != uncompressed_size) [[unlikely]]
+  {
+    Error::SetStringFmt(error, "uncompress2() only returned {} of {} bytes.", dest_len, uncompressed_size);
     return false;
   }
 
@@ -135,7 +146,7 @@ std::optional<size_t> CompressHelpers::GetZstdDecompressedSize(std::span<const u
       runtime_decompressed_size >= std::numeric_limits<size_t>::max()) [[unlikely]]
   {
     Error::SetStringView(error, "Failed to get uncompressed size.");
-    return false;
+    return std::nullopt;
   }
 
   return static_cast<size_t>(runtime_decompressed_size);
@@ -466,7 +477,7 @@ std::optional<size_t> CompressHelpers::GetDecompressedSize(CompressType type, st
   if (data.size() == 0) [[unlikely]]
   {
     Error::SetStringView(error, "Buffer is empty.");
-    return false;
+    return std::nullopt;
   }
 
   switch (type)
@@ -578,10 +589,13 @@ std::optional<size_t> CompressHelpers::DecompressBuffer(std::span<u8> dst, Compr
 
     case CompressType::Deflate:
     {
-      if (!decompressed_size.has_value() && !(decompressed_size = GetZstdDecompressedSize(data, error)).has_value())
+      if (!decompressed_size.has_value() && !(decompressed_size = GetDeflateDecompressedSize(data, error)).has_value())
         return std::nullopt;
 
-      return DecompressDeflate(dst, decompressed_size.value(), data, error);
+      if (!DecompressDeflate(dst, decompressed_size.value(), data, error))
+        return std::nullopt;
+
+      return decompressed_size;
     }
 
     case CompressType::Zstandard:
@@ -599,12 +613,12 @@ std::optional<size_t> CompressHelpers::DecompressBuffer(std::span<u8> dst, Compr
     {
       XzDecompressor dc;
       if (!dc.Init(data, error))
-        return false;
+        return std::nullopt;
 
       if (!dc.Decompress(dst, error))
         return std::nullopt;
 
-      return decompressed_size;
+      return dc.GetStreamSize();
     }
 
       DefaultCaseIsUnreachable()
@@ -664,12 +678,23 @@ bool CompressHelpers::CompressHelper(ByteBuffer& ret, CompressType type, T data,
 
       ret.resize(compressed_size);
 
-      const size_t result = ZSTD_compress(ret.data(), compressed_size, data.data(), data.size(),
-                                          (clevel < 0) ? 0 : std::clamp(clevel, 1, 22));
+      ZSTD_CCtx* const cctx = ZSTD_createCCtx();
+      if (!cctx) [[unlikely]]
+      {
+        Error::SetStringView(error, "ZSTD_createCCtx() failed.");
+        return false;
+      }
+
+      // Checksums are off by default, unlike the other formats. Decompression verifies them when present.
+      ZSTD_CCtx_setParameter(cctx, ZSTD_c_compressionLevel, (clevel < 0) ? 0 : std::clamp(clevel, 1, 22));
+      ZSTD_CCtx_setParameter(cctx, ZSTD_c_checksumFlag, 1);
+
+      const size_t result = ZSTD_compress2(cctx, ret.data(), compressed_size, data.data(), data.size());
+      ZSTD_freeCCtx(cctx);
       if (ZSTD_isError(result)) [[unlikely]]
       {
         const char* errstr = ZSTD_getErrorString(ZSTD_getErrorCode(result));
-        Error::SetStringFmt(error, "ZSTD_compress() failed: {}", errstr ? errstr : "<unknown>");
+        Error::SetStringFmt(error, "ZSTD_compress2() failed: {}", errstr ? errstr : "<unknown>");
         return false;
       }
 

@@ -11,8 +11,12 @@
     <ClCompile Include="ini_settings_interface_tests.cpp" />
     <ClCompile Include="object_archive_tests.cpp" />
     <ClCompile Include="cd_image_tests.cpp" />
+    <ClCompile Include="compress_helpers_tests.cpp" />
     <ClCompile Include="shiftjis_tests.cpp" />
-    <ClCompile Include="core_audio_stream_tests.cpp" />
+    <ClCompile Include="sockets_tests.cpp" />
     <ClCompile Include="symbol_file_tests.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
   </ItemGroup>
 </Project>

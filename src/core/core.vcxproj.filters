@@ -75,6 +75,7 @@
     <ClCompile Include="fullscreenui_game_list.cpp" />
     <ClCompile Include="fullscreenui_achievements.cpp" />
     <ClCompile Include="core.cpp" />
+    <ClCompile Include="core_audio_stream.cpp" />
     <ClCompile Include="sound_effect_manager.cpp" />
     <ClCompile Include="discord_presence.cpp" />
   </ItemGroup>
@@ -127,7 +128,6 @@
     <ClInclude Include="host.h" />
     <ClInclude Include="achievements.h" />
     <ClInclude Include="game_database.h" />
-    <ClInclude Include="input_types.h" />
     <ClInclude Include="negcon_rumble.h" />
     <ClInclude Include="pcdrv.h" />
     <ClInclude Include="game_list.h" />
@@ -163,6 +163,7 @@
     <ClInclude Include="fullscreenui_private.h" />
     <ClInclude Include="fullscreenui_strings.h" />
     <ClInclude Include="core.h" />
+    <ClInclude Include="core_audio_stream.h" />
     <ClInclude Include="core_private.h" />
     <ClInclude Include="sound_effect_manager.h" />
     <ClInclude Include="gpu_helpers.h" />
@@ -173,5 +174,8 @@
   <ItemGroup>
     <None Include="cdrom.inl" />
     <None Include="gpu_sw_rasterizer.inl" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
   </ItemGroup>
 </Project>

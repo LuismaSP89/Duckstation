@@ -16,6 +16,7 @@
 
 #include "common/bitutils.h"
 #include "common/string_util.h"
+#include "common/threading.h"
 
 #include <QtCore/QDateTime>
 #include <QtCore/QPointer>
@@ -168,7 +169,7 @@ AchievementSettingsWidget::AchievementSettingsWidget(SettingsWindow* dialog, QWi
   else
   {
     // remove login, not relevant for per-game
-    m_ui.verticalLayout->removeWidget(m_ui.loginBox);
+    m_ui.mainLayout->removeWidget(m_ui.loginBox);
     delete m_ui.loginBox;
     m_ui.loginBox = nullptr;
     m_ui.userBadge = nullptr;
